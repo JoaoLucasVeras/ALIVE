@@ -4,8 +4,26 @@
     {
       "name": "alive-web",
       "runtimeExecutable": ".venv-viewer/Scripts/python.exe",
-      "runtimeArgs": ["-m", "alive.settlement_web", "--no-browser"],
+      "runtimeArgs": [
+        "-m",
+        "alive.settlement_web",
+        "--no-browser"
+      ],
       "port": 8765
+    },
+    {
+      "name": "alive-site",
+      "runtimeExecutable": ".venv-viewer/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8780",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "tmp/site"
+      ],
+      "port": 8780
     }
   ]
 }

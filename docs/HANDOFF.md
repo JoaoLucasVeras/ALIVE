@@ -34,6 +34,18 @@ where the simulation itself is real-time; that is an engine change and has not
 been started or designed. Decisions
 are in `docs/UI_REDESIGN.md`. Still uncommitted and not pushed.
 
+## Public site (2026-11-16)
+
+GitHub Pages is enabled (build type: workflow) at
+https://joaolucasveras.github.io/ALIVE/. `.github/workflows/pages.yml` runs
+`docs/site/build_site.py`, which publishes a landing page (`docs/site/index.html`),
+the handbook (`docs/handbook/dist`) and a replay demo: the real web page with its
+server replaced by a recording of one engine run. The `github-pages` environment
+allows deployments from `main` and `ui/settlement-viewer-redesign`. Work was
+pushed to `origin/ui/settlement-viewer-redesign`; `main` is unchanged. The first
+CI run failed on one legacy test, `test_defaults_and_legacy_switch_preserve_complete_traces`,
+whose golden trace hash differs on Linux; it passes on Windows and is not yet fixed.
+
 ## Reading order
 
 1. `docs/PROJECT_VISION.md`: agreed first release and long-term component catalog.
