@@ -2,8 +2,8 @@
 globalThis.ALIVE_HANDBOOK = {
   name: "ALIVE",
   expansion: "Adaptive Life in Virtual Environments",
-  updated: "2026-10-28",
-  revision: "0.10",
+  updated: "2026-11-03",
+  revision: "0.11-settlements",
   sections: [
     {
       id: "start", title: "Start here", kicker: "THE PROJECT, IN FIVE MINUTES",
@@ -210,3 +210,19 @@ globalThis.ALIVE_HANDBOOK = {
     }
   ]
 };
+
+// Settlement-release overlay: retain earlier experiments as historical evidence.
+for (const id of ['start', 'state', 'architecture', 'roadmap', 'work', 'vision', 'interface', 'uirebuild', 'research', 'decisions']) {
+  const section = globalThis.ALIVE_HANDBOOK.sections.find(s => s.id === id);
+  section.blocks.unshift({type: 'callout', title: 'Current direction: three-settlement sandbox',
+    text: 'The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.'});
+}
+globalThis.ALIVE_HANDBOOK.sections.find(s => s.id === 'start').blocks.unshift({type: 'source',
+  title: 'Settlement release: start here', items: [
+    {label: 'Launch and testing walkthrough', path: 'docs/SETTLEMENT_RELEASE.md'},
+    {label: 'First release and mature component catalog', path: 'docs/PROJECT_VISION.md'},
+    {label: 'Settlement engine', path: 'src/alive/settlements.py'},
+    {label: 'Interactive settlement viewer', path: 'src/alive/settlement_viewer.py'},
+    {label: 'Learning and paired evaluation', path: 'src/alive/settlement_learning.py'}]});
+globalThis.ALIVE_HANDBOOK.sections.find(s => s.id === 'journal').blocks.unshift({type: 'paragraph',
+  title: 'Settlement release implementation', text: 'User approved a three-settlement first release and requested implementation. Added fixed centers, separate inventories/knowledge, fair shared-deposit allocation, workforce presets, research, teaching with recipient consent, population dynamics, drought scheduling, manual takeover, history, JSON export/load, a packaged Q-learning controller, and reproducible evaluation. Complete-release walkthrough and limitations are recorded in docs/SETTLEMENT_RELEASE.md. Earlier moving-community results do not establish performance of the new engine.'});

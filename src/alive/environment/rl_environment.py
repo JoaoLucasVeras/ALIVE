@@ -4,13 +4,15 @@ import gymnasium as gym
 import numpy as np
 from .episode import Episode
 from .scenarios import scenario_by_name
+from .resolver import ActionResolver, ResolverConfig
 
 
 class AliveEnv(gym.Env):
     metadata = {"render_modes": ["ansi"]}
 
-    def __init__(self, scenario="stable", render_mode=None):
-        self.episode = Episode(scenario_by_name(scenario))
+    def __init__(self, scenario="stable", render_mode=None, population_dynamics=False):
+        config = ResolverConfig.with_population_dynamics() if population_dynamics else ResolverConfig()
+        self.episode = Episode(scenario_by_name(scenario), ActionResolver(config))
         initial = self.episode.reset(0)
         self.action_space = gym.spaces.Discrete(len(initial.action_mask))
         self.observation_space = gym.spaces.Box(0, 1, (len(initial.values),), dtype=np.float32)

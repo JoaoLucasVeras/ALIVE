@@ -20,7 +20,7 @@ class Observation:
         return dict(zip(self.names, self.values))
 
 
-def observe(world: GridWorld, state: WorldState) -> Observation:
+def observe(world: GridWorld, state: WorldState, *, population_dynamics=False) -> Observation:
     world.validate_state(state)
     c, cfg = state.community, world.config
     features = {
@@ -30,6 +30,11 @@ def observe(world: GridWorld, state: WorldState) -> Observation:
         "population": min(c.population / cfg.starting_population, 1.0),
         "labor": min(c.available_labor / cfg.starting_population, 1.0),
     }
+    if population_dynamics:
+        # Additional bounded features retain information above the starting size.
+        # Keep legacy features unchanged for existing rule policies.
+        features["population_unclipped"] = c.population / (c.population + cfg.starting_population)
+        features["labor_unclipped"] = c.available_labor / (c.available_labor + cfg.starting_population)
     for resource in Resource:
         amount = c.resources.amount(resource)
         features[resource.value] = amount / (amount + 30.0)

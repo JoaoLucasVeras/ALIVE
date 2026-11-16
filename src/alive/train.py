@@ -11,6 +11,7 @@ from pathlib import Path
 import torch
 from .environment.episode import Episode
 from .environment.scenarios import scenario_by_name
+from .environment.resolver import ActionResolver, ResolverConfig
 from .rl_policy import RecurrentPolicy, interface_contract
 
 
@@ -25,13 +26,15 @@ def advantages(rewards, values, bootstrap, gamma=0.99, lam=0.95):
 
 
 def train(updates=100, episodes_per_update=4, epochs=4, seed=0,
-          scenario="stable", output="results/training", device="cpu", hidden_size=128):
+          scenario="stable", output="results/training", device="cpu", hidden_size=128,
+          population_dynamics=False):
     if min(updates, episodes_per_update, epochs, hidden_size) < 1 or seed < 0:
         raise ValueError("counts must be positive and seed non-negative")
     torch.manual_seed(seed)
     torch.set_num_threads(1)
     device = torch.device(device)
-    episode = Episode(scenario_by_name(scenario))
+    config = ResolverConfig.with_population_dynamics() if population_dynamics else ResolverConfig()
+    episode = Episode(scenario_by_name(scenario), ActionResolver(config))
     obs = episode.reset(seed)
     contract = interface_contract(episode, obs)
     policy = RecurrentPolicy(len(obs.values), len(obs.action_mask), hidden_size).to(device)
@@ -39,7 +42,8 @@ def train(updates=100, episodes_per_update=4, epochs=4, seed=0,
     path = Path(output)
     path.mkdir(parents=True, exist_ok=True)
     settings = dict(updates=updates, episodes_per_update=episodes_per_update,
-                    epochs=epochs, seed=seed, scenario=scenario, device=str(device))
+                    epochs=epochs, seed=seed, scenario=scenario, device=str(device),
+                    population_dynamics=population_dynamics, contract=contract)
     (path / "configuration.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
     history = []
     for update in range(updates):
@@ -118,6 +122,7 @@ def main():
     parser.add_argument("--scenario", choices=("stable", "scarcity"), default="stable")
     parser.add_argument("--output", default="results/training")
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--population-dynamics", action="store_true")
     train(**vars(parser.parse_args()))
 
 

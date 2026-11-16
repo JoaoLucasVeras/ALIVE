@@ -59,8 +59,6 @@ class Viewer:
         self.episode = Episode(scenario_by_name(self.scenario), self.resolver())
         self.observation = self.episode.reset(self.seed)
         if self.controller == "rl":
-            if self.population_dynamics:
-                raise ValueError("RL checkpoints were trained on fixed-population rules; use rules/random/manual with growth")
             if not self.checkpoint:
                 raise ValueError("RL controller requires --checkpoint")
             import torch

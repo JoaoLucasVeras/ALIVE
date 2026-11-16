@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIVE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a thin status bar, the map as the stage, one plain-language village card beside it, a timeline underneath. */
+:root {
+  --bg: #EDF1EB; --surface: #FBFCFA; --raised: #F0F3EE; --ink: #17231E; --muted: #5B6A63; --line: #D6DDD7;
+  --ground: #DCE6D8; --ground-dry: #E9DFC2; --dot: #C3D0C2; --dot-dry: #DED4B4;
+  --accent: #0E6B5B; --on-accent: #FFFFFF; --warn: #B23A2B; --warn-bg: #F8E1DC; --good: #2B7A4C; --good-bg: #DDF0E3; --know: #5B56C9;
+  --s0: #2479B4; --s1: #B8730D; --s2: #7550C4;
+  --food: #C4912A; --wood: #3C8A56; --stone: #76858E;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1613; --surface: #16211D; --raised: #1E2B26; --ink: #E5EDE8; --muted: #94A49C; --line: #2A3933;
+  --ground: #1A2A24; --ground-dry: #34301D; --dot: #24382F; --dot-dry: #453F27;
+  --accent: #4FC2AC; --on-accent: #06221C; --warn: #F0877A; --warn-bg: #4A2520; --good: #6FCB93; --good-bg: #1D3B2A; --know: #A9A5F5;
+  --s0: #5BC4E1; --s1: #F3B95C; --s2: #B88FE6;
+  --food: #DAAD5D; --wood: #58B070; --stone: #A6B7C3; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1613; --surface: #16211D; --raised: #1E2B26; --ink: #E5EDE8; --muted: #94A49C; --line: #2A3933;
+  --ground: #1A2A24; --ground-dry: #34301D; --dot: #24382F; --dot-dry: #453F27;
+  --accent: #4FC2AC; --on-accent: #06221C; --warn: #F0877A; --warn-bg: #4A2520; --good: #6FCB93; --good-bg: #1D3B2A; --know: #A9A5F5;
+  --s0: #5BC4E1; --s1: #F3B95C; --s2: #B88FE6;
+  --food: #DAAD5D; --wood: #58B070; --stone: #A6B7C3; color-scheme: dark }
+:root[data-theme="light"] { color-scheme: light; }
+
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); font-variant-numeric: tabular-nums;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button, select { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; border-radius: 8px; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+
+/* status bar */
+.bar { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; }
+.brand { font: 700 20px/1 var(--display); letter-spacing: .04em; }
+.turn { display: flex; align-items: baseline; gap: 6px; }
+.turn b { font: 700 20px/1 var(--display); }
+.turn span { color: var(--muted); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-weight: 500; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.grow { flex: 1; }
+.group { display: flex; align-items: center; gap: 6px; }
+.btn { padding: 7px 12px; background: var(--raised); font-weight: 500; }
+.btn:hover { background: var(--line); }
+.btn.primary { background: var(--accent); color: var(--on-accent); min-width: 84px; }
+.btn.icon { width: 36px; padding: 7px 0; text-align: center; }
+
+/* main */
+main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; min-height: 0; }
+.stage { position: relative; min-height: 0; border-radius: 16px; overflow: hidden; background: var(--ground); transition: background .8s; }
+.stage.dry { background: var(--ground-dry); }
+.stage svg { width: 100%; height: 100%; display: block; }
+svg text { font-family: var(--body); fill: var(--ink); }
+.dotfill { fill: var(--dot); transition: fill .8s; } .dry .dotfill { fill: var(--dot-dry); }
+.c0 { --c: var(--s0); } .c1 { --c: var(--s1); } .c2 { --c: var(--s2); }
+.food { --r: var(--food); } .wood { --r: var(--wood); } .stone { --r: var(--stone); }
+.work { stroke: var(--c); opacity: .38; stroke-linecap: round; }
+.flow { stroke: var(--c); stroke-width: 2; stroke-dasharray: 1 14; stroke-linecap: round; }
+.hut-wall { fill: var(--c); opacity: .55; } .hut-roof { fill: var(--c); }
+.pill { fill: var(--surface); stroke: var(--line); }
+.name { font: 600 15px var(--body); fill: var(--c); }
+.sel { fill: none; stroke: var(--ink); stroke-width: 2; }
+.settle, .dep { cursor: pointer; }
+.warnchip rect { fill: var(--warn-bg); } .warnchip text { fill: var(--warn); font-weight: 600; font-size: 12px; }
+.dep .ico { fill: var(--r); } .dep .ico2 { fill: var(--r); opacity: .6; } .dep.low { opacity: .45; }
+.dep .gauge { fill: var(--line); } .dep .level { fill: var(--r); }
+.arc { fill: none; stroke: var(--know); stroke-width: 2.5; stroke-dasharray: 2 13; stroke-linecap: round; }
+.found { fill: none; stroke: var(--good); stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; }
+.foot { display: grid; gap: 4px; min-width: 0; }
+.news { margin: 0; min-height: 1.5em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.news b { color: var(--ink); font-weight: 500; } .news .dotsep { margin: 0 10px; opacity: .6; }
+.intro { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--bg) 72%, transparent); }
+.intro > div { max-width: 380px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: grid; gap: 10px; }
+.intro h3 { font: 700 17px var(--display); }
+.intro p { color: var(--muted); }
+.finish { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.finish > div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; max-width: 420px; display: grid; gap: 10px; }
+.finish h2 { font: 700 22px var(--display); }
+.finish ul { margin: 0; padding-left: 18px; }
+
+/* village card */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 18px; min-height: 0; overflow: hidden auto; }
+.card h2 { font: 700 26px/1 var(--display); color: var(--c); }
+.story { margin-top: 6px; font-size: 15px; }
+.story.bad { color: var(--warn); }
+.label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.vital { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 7px 0; }
+.vital + .vital { border-top: 1px solid var(--line); }
+.vital svg { width: 20px; height: 20px; }
+.vital b { font: 700 18px var(--display); margin-right: 8px; }
+.vital .word { font-size: 13px; font-weight: 500; }
+.up { color: var(--good); } .down { color: var(--warn); } .flat { color: var(--muted); }
+.split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; margin-top: 8px; }
+.split i { display: block; height: 100%; }
+.techs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tech { padding: 8px 2px 6px; background: var(--raised); display: grid; justify-items: center; gap: 2px; font-size: 12.5px; font-weight: 500; border: 1px solid transparent; }
+.tech i { font-style: normal; font-size: 15px; line-height: 1; color: var(--muted); }
+.tech.on { background: var(--good-bg); } .tech.on i { color: var(--good); }
+.tech.off i { color: var(--warn); } .tech.prog i { color: var(--know); }
+.tech[aria-pressed="true"] { border-color: var(--accent); }
+.note { color: var(--muted); font-size: 13px; margin-top: 8px; min-height: 2.9em; }
+.control { background: var(--raised); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.control .line { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.control select { background: var(--surface); border: 1px solid var(--line); padding: 6px 8px; width: 100%; }
+.take { padding: 8px 14px; background: var(--c); color: var(--surface); font-weight: 600; white-space: nowrap; }
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.plans button { padding: 7px 2px; background: var(--surface); border: 1px solid var(--line); font-weight: 500; font-size: 13px; }
+.plans button[aria-pressed="true"] { background: var(--c); color: var(--surface); border-color: var(--c); }
+.link { color: var(--accent); font-weight: 500; padding: 0; text-align: left; }
+details { margin-top: auto; border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-weight: 500; }
+details table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+details td { padding: 3px 0; } details td:last-child { text-align: right; } details td:first-child { color: var(--muted); }
+
+/* timeline */
+.time { display: flex; align-items: center; gap: 12px; }
+.track { position: relative; flex: 1; height: 28px; display: flex; align-items: center; }
+.track input { width: 100%; margin: 0; accent-color: var(--accent); }
+.marks { position: absolute; left: 8px; right: 8px; top: 0; height: 6px; pointer-events: none; }
+.marks i { position: absolute; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--know); }
+.marks i.environment, .marks i.schedule { background: var(--warn); } .marks i.controller, .marks i.human_assignment { background: var(--ink); } .marks i.discovery { background: var(--good); }
+.where { color: var(--muted); white-space: nowrap; }
+.where.past { color: var(--warn); font-weight: 500; }
+
+/* popovers */
+.pop { position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); width: 320px; max-height: 60vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 4px; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.anchor { position: relative; }
+.pop h3 { font: 700 16px var(--display); margin-bottom: 4px; }
+.pop .item { display: grid; grid-template-columns: 26px 1fr; gap: 2px 6px; padding: 6px 4px; border-radius: 8px; text-align: left; width: 100%; }
+.pop button.item:hover { background: var(--raised); }
+.pop .item small { grid-column: 2; color: var(--muted); font-size: 12.5px; }
+.pop .done { color: var(--good); }
+.card > p { color: var(--muted); } .pop .fail { color: var(--warn); } .pop .open { color: var(--muted); }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 12.5px; max-width: 280px; white-space: pre-line; }
+
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .stage { aspect-ratio: 1000 / 680; }
+  .pop { width: min(320px, calc(100vw - 32px)); }
+}
+@media (prefers-reduced-motion: reduce) { .stage, .dotfill { transition: none; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="brand">ALIVE</span>
+  <span class="turn"><b id="turn"></b><span id="turnOf"></span></span>
+  <span class="chip" id="cond" hidden></span>
+  <span class="grow"></span>
+  <span class="group">
+    <button class="btn primary" id="play">Play</button>
+    <button class="btn" id="speed" data-tip="Speed: turns per second. Click to change."></button>
+  </span>
+  <span class="group">
+    <span class="anchor"><button class="btn" id="goalsBtn" data-pop="goals">Goals</button><div class="pop" id="goals" hidden></div></span>
+    <button class="btn icon" id="theme" aria-label="Switch between light and dark mode"></button>
+    <span class="anchor"><button class="btn icon" data-pop="menu" aria-label="More: events, world conditions, save and load">⋯</button><div class="pop" id="menu" hidden></div></span>
+  </span>
+</div>
+
+<main>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid meet" id="map" role="img" aria-label="Map of three villages and their resource deposits">
+      <defs><pattern id="dots" width="26" height="23" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" class="dotfill"/></pattern></defs>
+      <rect width="1000" height="680" fill="url(#dots)"/>
+      <g id="dyn"></g>
+    </svg>
+    <div class="intro" id="intro" hidden><div>
+      <h3>Three villages, one valley</h3>
+      <p>Each village gathers food, wood and stone, learns new skills and can teach its neighbours. Each hut is 10 people. Press Play to watch time pass, and click a village to see how it is doing.</p>
+      <div><button class="btn primary" id="introOk">Got it</button></div>
+    </div></div>
+    <div class="finish" id="finish" hidden></div>
+  </div>
+  <aside class="card" id="card"></aside>
+</main>
+
+<div class="foot">
+<p class="news" id="news"></p>
+<div class="time">
+  <div class="track"><div class="marks" id="marks"></div><input type="range" id="scrub" min="0" max="1" step="any" value="0" aria-label="History: drag to look back"></div>
+  <span class="where" id="where"></span>
+  <button class="btn" id="live" hidden>Back to now</button>
+</div>
+</div>
+<div id="tip" hidden></div>
+<script>
+const RES = ['food', 'wood', 'stone'], RNAME = ['Food', 'Wood', 'Stone'];
+const WHO = {rules: 'Rules AI', learned: 'Learned AI', random: 'Random AI', manual: 'You'};
+const PLANS = [['Balanced', 'balanced', [.65, .22, .13]], ['Food', 'food', [.9, .06, .04]], ['Wood', 'wood', [.4, .55, .05]], ['Stone', 'stone', [.4, .05, .55]]];
+const ICON = {
+  people: '<svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="3.5" fill="currentColor"/><path d="M3 18c0-4 3-6.5 7-6.5s7 2.5 7 6.5z" fill="currentColor"/></svg>',
+  food: '<svg viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="3" fill="var(--food)"/></svg>',
+  wood: '<svg viewBox="0 0 20 20"><path d="M10 2L17 17H3Z" fill="var(--wood)"/></svg>',
+  stone: '<svg viewBox="0 0 20 20"><path d="M2 17L6 7L12 3L18 17Z" fill="var(--stone)"/></svg>'};
+/* D: this run's static data, frames and events. L: live state from the engine.
+   The engine advances one step per "day". S.view is the whole day on show; S.t is the
+   smooth clock that glides between days while playing, so nothing on the map jumps. */
+let D = null, L = null;
+const S = {view: 0, t: 0, sel: 0, playing: false, speed: 2, tech: null, pop: null, more: false, confirm: null, busy: false, saves: [], dismissed: 0};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const days = s => s.replace(/\bturns\b/g, 'days').replace(/\bturn\b/g, 'day');
+const head = () => D.frames.length - 1;
+const frame = () => D.frames[S.view];
+const live = () => S.playing || S.view === head();
+const ctlOf = i => live() ? L.controllers[i] : frame().c[i].ctl;
+const huts = p => p <= 0 ? 0 : Math.max(1, Math.min(9, Math.round(p / 10)));
+const signed = v => (v > 0 ? '+' : '') + v.toFixed(2);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ---------- talking to the engine ---------- */
+function merge(r, quiet) {
+  const fresh = !D || D.run !== r.run, follow = fresh || (!S.playing && S.view === head()), seen = fresh ? 0 : D.events.length;
+  if (fresh) { D = Object.assign({run: r.run, frames: [], events: []}, r.static); S.tech = null; S.confirm = null; S.playing = false; }
+  else Object.assign(D, r.static);
+  D.frames.length = Math.min(D.frames.length, r.from);
+  D.frames.push(...r.frames);
+  D.events = r.events; L = r.live;
+  if (!fresh && !quiet) r.events.slice(seen).forEach(e => say(e.text, e.t));
+  if (follow || S.view > head()) { S.view = head(); S.t = S.view; }
+}
+async function api(path, body) {
+  try {
+    const res = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({since: D ? D.frames.length : 0, run: D ? D.run : null}, body || {}))});
+    const data = await res.json();
+    if (!res.ok) { say(data.error || 'That did not work.'); return null; }
+    merge(data); render(); return data;
+  } catch (e) { S.playing = false; say('Lost contact with ALIVE. Is its window still open?'); render(); return null; }
+}
+const act = (path, body) => { if (!live()) return say('Go back to now to make changes. Past days can only be viewed.'); return api(path, body); };
+
+function researchBlock(c, t) {
+  const T = D.techs[t];
+  if (c.k.includes(t)) return 'Already known.';
+  const miss = T.pre.find(p => !c.k.includes(p));
+  if (miss !== undefined) return 'Needs ' + D.techs[miss].name + ' first.';
+  if (!(t in c.pr)) {
+    const short = T.cost.map((v, r) => c.s[r] < v ? v + ' ' + RES[r] : null).filter(Boolean);
+    if (short.length) return 'Not enough supplies yet: needs ' + short.join(' and ') + '.';
+  }
+  return null;
+}
+
+/* ---------- map ---------- */
+function shown() {
+  const a = D.frames[S.view], b = D.frames[S.view + 1], u = S.t - S.view;
+  if (!S.playing || !b || u <= 0) return a;
+  const mix = (x, y) => x + (y - x) * u;
+  return {ff: a.ff, d: a.d.map((v, j) => mix(v, b.d[j])), c: a.c.map((c, i) => {
+    const w = {};
+    c.w.forEach(([j, v]) => { w[j] = [v, 0]; });
+    b.c[i].w.forEach(([j, v]) => { (w[j] = w[j] || [0, 0])[1] = v; });
+    return Object.assign({}, c, {p: mix(c.p, b.c[i].p), w: Object.entries(w).map(([j, v]) => [+j, mix(v[0], v[1])]).filter(x => x[1] > .05)});
+  })};
+}
+function hut(x, y, k) {
+  const w = 16 * k, h = 10 * k;
+  return `<rect class="hut-wall" x="${x - w / 2}" y="${y - h / 2 + 3}" width="${w}" height="${h}" rx="2"/><path class="hut-roof" d="M${x - w / 2 - 4} ${y - h / 2 + 4}L${x} ${y - h / 2 - 8 * k}L${x + w / 2 + 4} ${y - h / 2 + 4}Z"/>`;
+}
+function depIcon(r) {
+  if (r === 'food') return '<rect class="ico" x="-14" y="-10" width="28" height="20" rx="4"/><path d="M-10 -3H10M-10 4H10" stroke="var(--surface)" stroke-width="2" opacity=".6"/>';
+  if (r === 'wood') return '<path class="ico2" d="M-16 10L-8 -9L0 10Z"/><path class="ico2" d="M1 11L9 -8L17 11Z"/><path class="ico" d="M-8 9L0 -13L8 9Z"/>';
+  return '<path class="ico2" d="M-15 10L-10 -3L-2 -9L4 10Z"/><path class="ico" d="M-5 10L1 -5L9 -10L15 10Z"/>';
+}
+function hit(a, b) { return a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]; }
+function drawMap() {
+  const f = shown(), sel = S.sel, out = [];
+  const dash = S.playing ? -((performance.now() / 1000 * 15 * Math.min(3, S.speed)) % 15) : 0;
+  const taken = D.deposits.map(d => [d.x - 20, d.y - 20, 40, 44]).concat(D.centers.map(([x, y]) => [x - 62, y - 48, 124, 96]));
+  const claims = {};
+  f.c.forEach((c, i) => c.w.forEach(([j, n]) => {
+    (claims[j] = claims[j] || []).push(D.names[i] + ' (' + Math.max(1, Math.round(n)) + ' workers)');
+    const [x1, y1] = D.centers[i], d = D.deposits[j];
+    out.push(`<g class="c${i}"><line class="work" x1="${x1}" y1="${y1}" x2="${d.x}" y2="${d.y}" stroke-width="${Math.max(1.5, Math.min(11, n / 3)).toFixed(2)}"/><line class="flow" x1="${x1}" y1="${y1}" x2="${d.x}" y2="${d.y}" stroke-dashoffset="${dash.toFixed(1)}"/></g>`);
+  }));
+  for (let k = D.events.length - 1; k >= 0; k--) {
+    const e = D.events[k], age = S.t - 1 - e.t;
+    if (age < 0 || age >= 5) continue;
+    if (e.kind === 'exchange') {
+      const [x1, y1] = D.centers[e.donor], [x2, y2] = D.centers[e.recipient];
+      const mx = (x1 + x2) / 2 + (y2 - y1) * .18, my = (y1 + y2) / 2 - (x2 - x1) * .18;
+      out.push(`<path class="arc" d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}" stroke-dashoffset="${dash.toFixed(1)}" opacity="${(1 - age / 5).toFixed(2)}"><title>${esc(e.text)}</title></path>`);
+    } else if (e.kind === 'discovery') {
+      const [x, y] = D.centers[e.who[0]], grow = 1 + age * .08;
+      out.push(`<ellipse class="found" cx="${x}" cy="${y}" rx="${(74 * grow).toFixed(1)}" ry="${(54 * grow).toFixed(1)}" opacity="${(1 - age / 5).toFixed(2)}"/>`);
+    }
+  }
+  D.deposits.forEach((d, j) => {
+    const amt = Math.round(f.d[j]), share = f.d[j] / d.cap, name = d.r[0].toUpperCase() + d.r.slice(1);
+    let tip = `${name}: ${amt} left of ${d.cap}` + (share < .05 ? '\nNearly used up.' : '') + (d.r === 'food' && f.ff < 1 ? '\nRegrowing slowly.' : '');
+    if (claims[j]) tip += '\nWorked by ' + claims[j].join(', ') + (claims[j].length > 1 ? '\nShared between villages.' : '');
+    out.push(`<g class="dep ${d.r}${share < .05 ? ' low' : ''}" transform="translate(${d.x} ${d.y})" data-tip="${esc(tip)}"><rect x="-18" y="-16" width="36" height="38" fill="transparent"/>${depIcon(d.r)}<rect class="gauge" x="-16" y="14" width="32" height="5" rx="2.5"/><rect class="level" x="-16" y="14" width="${Math.max(share > 0 ? 2 : 0, 32 * share).toFixed(1)}" height="5" rx="2.5"/></g>`);
+  });
+  f.c.forEach((c, i) => {
+    const [x, y] = D.centers[i], n = huts(c.p), g = [];
+    if (i === sel) g.push(`<ellipse class="sel" cx="${x}" cy="${y}" rx="64" ry="46"/>`);
+    if (!n) g.push(`<rect x="${x - 14}" y="${y - 9}" width="28" height="20" rx="2" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 3"/>`);
+    D.huts.slice(0, n).map(([dx, dy], k) => [dx, dy, k]).sort((a, b) => a[1] - b[1]).forEach(([dx, dy, k]) => g.push(hut(x + dx, y + dy, k ? .95 : 1.35)));
+    if (c.ac.includes(3)) { const gx = n < 4 ? x - 32 : x - 56, gy = n < 4 ? y + 10 : y - 14; g.push(`<rect x="${gx}" y="${gy}" width="14" height="12" rx="2" fill="var(--stone)"/><rect x="${gx - 2}" y="${gy - 4}" width="18" height="6" rx="2" fill="var(--wood)"/>`); }
+    if (c.ac.includes(0)) g.push(`<circle cx="${x}" cy="${y + 22}" r="5.5" fill="#E0702F"/><circle cx="${x}" cy="${y + 21}" r="2.6" fill="#FAD66E"/>`);
+    const label = `${D.names[i]} · ${Math.round(c.p)}` + (ctlOf(i) === 'manual' ? ' · You' : '');
+    const warn = c.p <= 0 ? 'Abandoned' : c.sh > 0 ? 'No food' : '', w = label.length * 8.2 + 26, h = 28 + (warn ? 26 : 0);
+    const mine = taken[D.deposits.length + i];
+    const opts = [[x - w / 2, y + 52, w, h], [x - w / 2, y - 54 - h, w, h], [x + 68, y - h / 2, w, h], [x - 68 - w, y - h / 2, w, h],
+                  [x - w / 2, y + 96, w, h], [x - w / 2, y - 98 - h, w, h], [x + 112, y - h / 2, w, h], [x - 112 - w, y - h / 2, w, h]];
+    const fits = o => o[0] > 6 && o[1] > 6 && o[0] + o[2] < 994 && o[1] + o[3] < 674 && !taken.some(t => t !== mine && hit(o, t));
+    const b = opts.find(fits) || opts[0];
+    taken.push(b);
+    const bx = b[0] + w / 2;
+    g.push(`<rect class="pill" x="${b[0]}" y="${b[1]}" width="${w}" height="26" rx="13"/><text class="name" x="${bx}" y="${b[1] + 18}" text-anchor="middle">${label}</text>`);
+    if (warn) g.push(`<g class="warnchip"><rect x="${bx - 42}" y="${b[1] + 31}" width="84" height="22" rx="11"/><text x="${bx}" y="${b[1] + 46}" text-anchor="middle">${warn}</text></g>`);
+    out.push(`<g class="settle c${i}" data-sel="${i}" data-tip="${esc(story(i)[0])}\nClick to see more."><rect x="${x - 62}" y="${y - 48}" width="124" height="96" fill="transparent"/>${g.join('')}</g>`);
+  });
+  $('dyn').innerHTML = out.join('');
+  $('stage').classList.toggle('dry', f.ff < 1);
+}
+
+/* ---------- village card: plain language first, exact numbers on request ---------- */
+function story(i) {
+  const c = frame().c[i], n = D.names[i], lowFood = c.n && c.n[0] < -.005 && c.s[0] < -c.n[0] * 15;
+  if (c.p <= 0) return [n + ' has been abandoned. Nobody is left.', true];
+  if (c.sh > 0) return [n + ' has run out of food and is losing people.', true];
+  if (c.dp > .005) return [n + ' is growing.' + (lowFood ? ' Food is starting to run low.' : ''), false];
+  if (c.dp < -.005) return [n + ' is slowly shrinking.', true];
+  return [n + ' is holding steady.' + (lowFood ? ' Food is starting to run low.' : ''), false];
+}
+function supplyWord(c, k) {
+  const n = c.n ? c.n[k] : null;
+  if (k === 0 && c.sh > 0) return ['down', 'None left'];
+  if (n === null) return ['flat', 'Starting stock'];
+  if (n < -.005 && c.s[k] < -n * 100) return ['down', `↓ Runs out in about ${Math.max(1, Math.round(c.s[k] / -n))} days`];
+  if (n < -.005) return ['flat', '↓ Falling slowly'];
+  if (n > .005) return ['up', '↑ Rising'];
+  return ['flat', 'Steady'];
+}
+function doing(c) {
+  const a = c.a;
+  if (c.n === null) return 'Nothing yet. Press Play to begin.';
+  if (a.startsWith('Balanced')) return 'Workers are spread across food, wood and stone.';
+  if (a.startsWith('Food')) return 'Almost everyone is gathering food.';
+  if (a.startsWith('Wood')) return 'Over half the workers are gathering wood.';
+  if (a.startsWith('Stone')) return 'Over half the workers are gathering stone.';
+  if (a.startsWith('Researching')) return `Some workers are learning ${a.slice(12)}. The rest gather supplies.`;
+  return `Some workers are ${a[0].toLowerCase() + a.slice(1)}. The rest gather supplies.`;
+}
+function techNote(c, t) {
+  if (t === null) return 'Select a skill to see what it does.';
+  const T = D.techs[t], blk = researchBlock(c, t);
+  const state = c.ac.includes(t) ? 'In use.' : c.k.includes(t) ? 'Known, but not in use: the village cannot pay its upkeep.' : t in c.pr ? `Being learned: ${Math.round(c.pr[t] * 100)}% done.` : blk ? 'Not yet. ' + blk : `Not yet. Could be learned now for ${T.costText}.`;
+  return `<b>${T.name}.</b> ${days(T.effect)} ${state}`;
+}
+function optionLabel(action) {
+  const p = action.split(':'), name = k => D.techs.find(t => t.key === k).name;
+  return p[0] === 'research' ? 'Learn ' + name(p[1]) : `Teach ${name(p[2])} to ${D.names[+p[1]]}`;
+}
+let cardHTML = '';
+function drawCard() {
+  const f = frame(), i = S.sel, c = f.c[i], ctl = ctlOf(i), [text, bad] = story(i);
+  const pw = c.dp === null ? ['flat', ''] : c.dp > .005 ? ['up', '↑ Growing'] : c.dp < -.005 ? ['down', '↓ Shrinking'] : ['flat', 'Steady'];
+  const cols = ['var(--food)', 'var(--wood)', 'var(--stone)', 'var(--know)'], names = ['food', 'wood', 'stone', 'learning and teaching'];
+  let h = `<div><h2>${D.names[i]}</h2><p class="story${bad ? ' bad' : ''}">${text}</p></div>
+  <div><div class="vital" data-tip="Each day a few people are born if there is spare food, and people die if food runs out."><span class="flat">${ICON.people}</span><span><b>${Math.round(c.p)}</b>people</span><span class="word ${pw[0]}">${pw[1]}</span></div>` +
+    RES.map((r, k) => { const [cls, word] = supplyWord(c, k); return `<div class="vital">${ICON[r]}<span><b>${Math.round(c.s[k])}</b>${r}</span><span class="word ${cls}">${word}</span></div>`; }).join('') + `</div>
+  <div><div class="label">Right now</div><p>${doing(c)}</p>
+    <div class="split" data-tip="${c.sp.map((v, k) => v ? Math.round(v * 100) + '% ' + names[k] : '').filter(Boolean).join('\n')}">${c.sp.map((v, k) => v ? `<i style="width:${v * 100}%;background:${cols[k]}"></i>` : '').join('')}</div></div>
+  <div><div class="label">Skills</div><div class="techs">${D.techs.map((T, t) => {
+      const st = c.ac.includes(t) ? ['on', '✓'] : c.k.includes(t) ? ['off', '!'] : t in c.pr ? ['prog', '…'] : ['', '○'];
+      return `<button class="tech ${st[0]}" data-tech="${t}" aria-pressed="${S.tech === t}"><i>${st[1]}</i>${T.name}</button>`; }).join('')}</div>
+    <p class="note">${techNote(c, S.tech)}</p></div>`;
+  if (!live()) h += `<div class="control"><p>You are looking at day ${S.view}. Go back to now to make changes.</p></div>`;
+  else if (L.done) h += `<div class="control"><p>The run is over. Start over from the ⋯ menu to play again.</p></div>`;
+  else if (c.p <= 0) h += `<div class="control"><p>Nobody is left here to give instructions to.</p></div>`;
+  else if (ctl !== 'manual') h += `<div class="control c${i}"><div class="line"><span>Run by the <b>${WHO[ctl]}</b></span><button class="take" data-ctl="manual">Take control</button></div>
+    <button class="link" data-cycle="1" data-tip="Rules AI: a fixed, sensible script.\nLearned AI: trained by trial and error.\nRandom AI: picks anything allowed.">Use a different AI</button></div>`;
+  else {
+    const special = L.legal[i].filter(a => a.includes(':')), current = L.manual[i];
+    h += `<div class="control c${i}"><p><b>You are in control.</b> What should ${D.names[i]} focus on?</p>
+      <div class="plans">${PLANS.map(p => `<button data-assign="${p[1]}" aria-pressed="${current === p[1]}" data-tip="${p[2].map((v, r) => Math.round(v * 100) + '% ' + RES[r]).join(', ')}">${p[0]}</button>`).join('')}</div>
+      <select id="special" aria-label="Learn or teach a skill"><option value="">${current.includes(':') ? 'Now: ' + optionLabel(current) : 'Learn or teach a skill…'}</option>${special.map(a => `<option value="${a}">${optionLabel(a)}</option>`).join('')}${special.length ? '' : '<option disabled>Nothing available right now</option>'}</select>
+      <p class="flat" style="font-size:12.5px">Your choice keeps going until you change it.</p>
+      <button class="link" data-ctl="rules">Hand back to the AI</button></div>`;
+  }
+  const n = c.n || [0, 0, 0];
+  h += `<details id="more"${S.more ? ' open' : ''}><summary>Exact numbers</summary><table>
+    <tr><td>People</td><td>${c.p.toFixed(1)} (${c.dp === null ? 'no change yet' : signed(c.dp) + ' per day'})</td></tr>
+    <tr><td>Workers</td><td>${(c.p * .6).toFixed(1)} (60% of people)</td></tr>
+    ${RES.map((r, k) => `<tr><td>${RNAME[k]}</td><td>${c.s[k].toFixed(1)} (${signed(n[k])} per day)</td></tr>`).join('')}
+    <tr><td>Work split</td><td>${c.sp.slice(0, 3).map(v => Math.round(v * 100)).join(' / ')}${c.sp[3] ? ' / ' + Math.round(c.sp[3] * 100) : ''}%</td></tr>
+    <tr><td>Accepts lessons</td><td>${c.acc ? 'Yes' : 'No'}${live() && !L.done ? ` · <button class="link" data-accept="${c.acc ? 0 : 1}">change</button>` : ''}</td></tr></table></details>`;
+  const picking = document.activeElement && document.activeElement.id === 'special';
+  if (h !== cardHTML && !picking) { $('card').innerHTML = h; cardHTML = h; }
+  $('card').className = 'card c' + i;
+}
+
+/* ---------- bar, timeline, popovers ---------- */
+function goals() {
+  const f = frame(), past = D.events.filter(e => e.t < S.view);
+  let hungry = null;
+  for (let t = 1; t <= S.view && !hungry; t++) D.frames[t].c.forEach((c, i) => { if (c.sh > 0 && !hungry) hungry = `${D.names[i]} ran out of food on day ${t - 1}.`; });
+  const known = f.c.reduce((a, c) => a + c.k.length, 0), low = Math.min(...f.c.map(c => c.p));
+  return [
+    ['Every village learns all four skills', known === 12 ? 'done' : 'open', known + ' of 12 learned'],
+    ['One village teaches another', past.some(e => e.kind === 'exchange') ? 'done' : 'open', past.filter(e => e.kind === 'exchange').length + ' lessons so far'],
+    ['Nobody goes hungry', hungry ? 'fail' : 'open', hungry || 'So far so good'],
+    ['Every village reaches 50 people', low >= 50 ? 'done' : 'open', 'Smallest has ' + Math.round(low)],
+  ];
+}
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+function menuItems() {
+  const other = D.scenario === 'stable' ? 'scarcity' : 'stable';
+  return [
+    ['events', 'What has happened', 'Every event so far. Click one to jump to it.'],
+    ['drought', L.food_factor < 1 ? 'End the drought' : 'Start a drought', L.food_factor < 1 ? 'Food regrows normally again.' : 'Food regrows slowly until you end it.'],
+    ['schedule', 'Schedule a drought', 'Starts in 20 days and passes 40 days later.'],
+    ['save', 'Save this run', 'Keep it as a file to reopen later.'],
+    ['open', 'Open a saved run', 'Brings back a world and its history.'],
+    ['restart', 'Start over', 'The same world again from day 0.'],
+    ['seed', 'Try a new world', 'A different layout of food, wood and stone.'],
+    ['scenario', other === 'scarcity' ? 'Switch to a scarce world' : 'Switch to a plentiful world', other === 'scarcity' ? 'Food regrows at about half speed from the start.' : 'Food regrows at full speed.']];
+}
+function drawClock() {
+  $('turn').textContent = 'Day ' + S.view;
+  $('scrub').max = Math.max(1, head()); $('scrub').value = S.t;
+}
+function drawChrome() {
+  const f = frame();
+  drawClock();
+  $('turnOf').textContent = 'of ' + D.horizon;
+  const scarce = D.scenario === 'scarcity' && Math.abs(f.ff - .55) < 1e-9;
+  const soon = live() && f.ff >= 1 && L.schedule.length ? L.schedule[0] : null;
+  $('cond').hidden = f.ff >= 1 && !soon;
+  $('cond').textContent = soon ? `Drought coming on day ${soon[0]}` : scarce ? 'Scarce world: food regrows slowly' : f.ff < 1 ? 'Drought: food is regrowing slowly' : '';
+  $('cond').dataset.tip = soon ? 'Scheduled by you from the ⋯ menu.' : `Food deposits regrow at ${Math.round(f.ff * 100)}% of their normal rate.\nWood and stone are not affected.`;
+  $('play').textContent = S.playing ? 'Pause' : L.done ? 'Finished' : 'Play';
+  $('speed').textContent = S.speed + '×';
+  $('speed').dataset.tip = `Speed: ${S.speed} day${S.speed > 1 ? 's' : ''} per second. Click to change.`;
+  $('theme').textContent = isDark() ? '☀' : '☾';
+  $('theme').dataset.tip = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+  $('scrub').disabled = head() === 0;
+  $('marks').innerHTML = D.events.filter(e => e.t < head()).map(e => `<i class="${e.kind}" style="left:${e.t / Math.max(1, head()) * 100}%"></i>`).join('');
+  $('where').className = 'where' + (live() ? '' : ' past');
+  $('where').textContent = live() ? (head() ? 'Drag to look back' : '') : `Looking at day ${S.view}`;
+  $('live').hidden = live();
+  const g = goals(), done = g.filter(x => x[1] === 'done').length;
+  $('goalsBtn').textContent = `Goals ${done}/${g.length}`;
+  $('goals').innerHTML = '<h3>Goals</h3>' + g.map(x => `<div class="item"><span class="${x[1]}">${x[1] === 'done' ? '✓' : x[1] === 'fail' ? '✕' : '○'}</span><span>${x[0]}</span><small>${x[2]}</small></div>`).join('');
+  let menu;
+  if (S.pop === 'events') {
+    const past = D.events.slice().reverse();
+    menu = '<h3>What has happened</h3>' + (past.length ? past.map(e => `<button class="item" data-jump="${Math.min(head(), e.t + 1)}"><span class="open">${e.t}</span><span>${esc(days(e.text))}</span></button>`).join('') : '<p class="flat">Nothing yet.</p>');
+  } else if (S.pop === 'saves') {
+    menu = '<h3>Open a saved run</h3>' + (S.saves.length ? S.saves.map(n => `<button class="item" data-load="${esc(n)}"><span></span><span>${esc(n.replace('.json', ''))}</span></button>`).join('') : '<p class="flat">No saved runs yet. Use Save this run first.</p>');
+  } else menu = menuItems().map(([k, a, b]) => `<button class="item" data-do="${k}"><span></span><span${S.confirm === k ? ' class="fail"' : ''}>${S.confirm === k ? 'Click again to discard this run' : a}</span><small>${b}</small></button>`).join('');
+  if ($('menu').dataset.html !== menu) { $('menu').innerHTML = menu; $('menu').dataset.html = menu; }
+  $('goals').hidden = S.pop !== 'goals';
+  $('menu').hidden = !['menu', 'events', 'saves'].includes(S.pop);
+  const fin = L.done && !S.playing && S.view === head() && S.dismissed !== D.run;
+  $('finish').hidden = !fin;
+  if (fin) $('finish').innerHTML = `<div><h2>The run is over</h2><p>After ${S.view} days:</p><ul>${f.c.map((c, i) => `<li><b>${D.names[i]}</b>: ${Math.round(c.p)} people, ${c.k.length} of 4 skills</li>`).join('')}</ul><p>${g.map(x => (x[1] === 'done' ? '✓ ' : x[1] === 'fail' ? '✕ ' : '○ ') + x[0]).join('<br>')}</p><div style="display:flex;gap:8px"><button class="btn primary" data-do="again">Start over</button><button class="btn" data-do="dismiss">Look around</button></div></div>`;
+}
+function render() { if (!D) return; drawMap(); drawCard(); drawChrome(); }
+const news = [];
+function say(text, day) {
+  news.unshift((day === undefined ? '' : `Day ${day} · `) + days(text));
+  news.length = Math.min(news.length, 3);
+  $('news').innerHTML = news.map((n, k) => k ? `<span>${esc(n)}</span>` : `<b>${esc(n)}</b>`).join('<span class="dotsep">•</span>');
+}
+function seek(t) { S.playing = false; S.view = Math.max(0, Math.min(head(), Math.round(t))); S.t = S.view; render(); }
+async function stepDays(n) { if (S.busy || L.done) return; S.busy = true; await api('/api/step', {n}); S.busy = false; }
+
+/* The clock glides at S.speed days per second; the engine is asked for the next
+   days slightly ahead of the display so there is always a day to glide towards. */
+let last = 0, lastMap = 0;
+function loop(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (S.playing && D) {
+    const h = head();
+    S.t = Math.min(h, S.t + dt * S.speed);
+    if (!L.done && !S.busy && h - S.t < Math.max(1.2, S.speed * .4)) stepDays(Math.max(1, Math.round(S.speed * .4)));
+    if (L.done && S.t >= h) { S.playing = false; S.view = h; S.t = h; render(); }
+    else {
+      const day = Math.min(h, Math.floor(S.t));
+      if (day !== S.view) { S.view = day; drawCard(); drawChrome(); }
+      if (now - lastMap > 30) { lastMap = now; drawMap(); drawClock(); }
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+async function menuDo(k) {
+  const risky = {restart: {}, seed: {next_seed: true}, scenario: {scenario: D.scenario === 'stable' ? 'scarcity' : 'stable'}};
+  if (k === 'events') { S.pop = 'events'; return drawChrome(); }
+  if (k === 'dismiss') { S.dismissed = D.run; return drawChrome(); }
+  if (k === 'again') { S.playing = false; return api('/api/restart', {}); }
+  if (k in risky) {
+    if (head() > 0 && S.confirm !== k) { S.confirm = k; return drawChrome(); }
+    S.pop = null; S.playing = false;
+    return api('/api/restart', risky[k]).then(r => r && say('A fresh world. Press Play to begin.'));
+  }
+  S.confirm = null;
+  if (k === 'open') { try { S.saves = (await (await fetch('/api/saves')).json()).saves; } catch (e) { S.saves = []; } S.pop = 'saves'; return drawChrome(); }
+  S.pop = null;
+  if (k === 'drought') return act('/api/drought', {});
+  if (k === 'schedule') return act('/api/drought', {scheduled: true});
+  if (k === 'save') { const r = await api('/api/save', {}); if (r) say('Saved as ' + r.note); }
+}
+/* The card and map are redrawn while time flows, so actions are taken on press
+   (pointerdown) rather than on click; a click that follows a press is ignored. */
+const TARGETS = '[data-sel],[data-ctl],[data-assign],[data-tech],[data-do],[data-pop],[data-jump],[data-cycle],[data-load],[data-accept]';
+function handle(e) {
+  const t = e.target.closest(TARGETS), inPop = e.target.closest('.pop');
+  if (!t) { if (!inPop && S.pop) { S.pop = null; S.confirm = null; drawChrome(); } return; }
+  const d = t.dataset, i = S.sel;
+  if (d.pop) { S.pop = S.pop === d.pop || (d.pop === 'menu' && S.pop) ? null : d.pop; S.confirm = null; return drawChrome(); }
+  if (d.do) return menuDo(d.do);
+  S.pop = null;
+  if (d.sel !== undefined) { S.sel = +d.sel; S.tech = null; }
+  else if (d.tech !== undefined) S.tech = S.tech === +d.tech ? null : +d.tech;
+  else if (d.jump !== undefined) return seek(+d.jump);
+  else if (d.load) { S.playing = false; return api('/api/load', {name: d.load}).then(r => r && say('Opened ' + d.load.replace('.json', ''))); }
+  else if (d.cycle) { const order = D.policy ? ['rules', 'learned', 'random'] : ['rules', 'random']; return act('/api/control', {community: i, mode: order[(order.indexOf(ctlOf(i)) + 1) % order.length]}); }
+  else if (d.ctl) return act('/api/control', {community: i, mode: d.ctl});
+  else if (d.assign) return act('/api/assign', {community: i, action: d.assign});
+  else if (d.accept !== undefined) return act('/api/consent', {community: i, accepts: d.accept === '1'});
+  render();
+}
+let pressed = 0;
+document.addEventListener('pointerdown', e => { if (e.button) return; pressed = performance.now(); handle(e); });
+document.addEventListener('click', e => { if (performance.now() - pressed > 700) handle(e); });
+document.addEventListener('change', e => { if (e.target.id === 'special' && e.target.value) { const action = e.target.value; e.target.blur(); act('/api/assign', {community: S.sel, action}); } });
+document.addEventListener('toggle', e => { if (e.target.id === 'more') S.more = e.target.open; }, true);
+function togglePlay() {
+  if (!D || L.done) return;
+  S.playing = !S.playing; S.view = head(); S.t = S.view;
+  $('intro').hidden = true; render();
+}
+$('play').onclick = togglePlay;
+$('speed').onclick = () => { S.speed = {1: 2, 2: 5, 5: 10, 10: 1}[S.speed]; drawChrome(); };
+$('theme').onclick = () => { const next = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = next; store.set('alive-theme', next); drawChrome(); };
+$('introOk').onclick = () => { $('intro').hidden = true; store.set('alive-intro', '1'); };
+$('live').onclick = () => seek(head());
+$('scrub').oninput = e => seek(+e.target.value);
+document.addEventListener('keydown', e => {
+  if (!D || (e.target.matches('input, button, select, summary') && e.key === ' ')) return;
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowLeft') seek(S.view - 1);
+  else if (e.key === 'ArrowRight') { if (live()) { S.playing = false; S.view = head(); S.t = S.view; stepDays(1); } else seek(S.view + 1); }
+  else if ('123'.includes(e.key)) { S.sel = +e.key - 1; S.tech = null; render(); }
+  else if (e.key === 'Escape' && S.pop) { S.pop = null; S.confirm = null; drawChrome(); }
+});
+const tip = $('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest ? e.target.closest('[data-tip]') : null;
+  if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - r.width - 8) + 'px';
+  tip.style.top = (e.clientY + 18 + r.height > innerHeight ? e.clientY - r.height - 10 : e.clientY + 18) + 'px';
+});
+const saved = store.get('alive-theme');
+if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+$('intro').hidden = store.get('alive-intro') === '1';
+fetch('/api/state').then(r => r.json()).then(r => {
+  merge(r, true); render();
+  say(head() ? 'Welcome back. Press Play to continue.' : 'Each hut is 10 people. Thicker lines mean more workers. Press Play to begin.');
+  requestAnimationFrame(t => { last = t; loop(t); });
+}).catch(() => { $('card').innerHTML = '<p>Could not reach ALIVE. Start it with <b>python -m alive.settlement_web</b> and reload this page.</p>'; });
+</script>
+</body>
+</html>

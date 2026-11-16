@@ -2,7 +2,7 @@
 
 Adaptive Life in Virtual Environments
 
-Version 0.10 · Reviewed 2026-10-28
+Version 0.11-settlements · Reviewed 2026-11-03
 
 > Maintained snapshot. Implemented features, proposals, and open questions are distinct.
 
@@ -10,6 +10,20 @@ Version 0.10 · Reviewed 2026-10-28
 ## Start here
 
 A living handbook for a world where communities learn, develop technology, and exchange knowledge. Start with the vision. Then check what actually exists.
+
+
+### Settlement release: start here
+
+- Launch and testing walkthrough: docs/SETTLEMENT_RELEASE.md
+- First release and mature component catalog: docs/PROJECT_VISION.md
+- Settlement engine: src/alive/settlements.py
+- Interactive settlement viewer: src/alive/settlement_viewer.py
+- Learning and paired evaluation: src/alive/settlement_learning.py
+
+
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
 
 
 ### The idea
@@ -63,6 +77,11 @@ This handbook was reconciled against the local code, documentation, and recent d
 ## Vision & goals
 
 Build a small complete system that can grow—not a huge technology list with little meaningful behavior.
+
+
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
 
 
 ### The problem we want to explore
@@ -122,6 +141,11 @@ The user requested assessing and documenting individual-level agents as a later 
 ## Current state
 
 The foundation works. The distinctive multi-community behavior remains to be built and demonstrated.
+
+
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
 
 
 ### Capability inventory · reviewed 2026-10-10
@@ -226,6 +250,11 @@ On 2026-10-16 the local suite passed 17 tests; two optional RL tests skipped bec
 The world applies the rules. A policy chooses an action. Training changes the policy—not the rules of physics.
 
 
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
+
+
 ### One simulation turn
 
 Scenario + seed → World state → Local observation + legal mask → Policy selects action → Resolver applies consequences → New state + reward + record
@@ -285,6 +314,11 @@ The supplied Ryzen 7 laptop with 16 GB RAM is suitable for the documentation sit
 ## Interface vision
 
 Proposed direction: an Age of Empires II-inspired resource-management view adapted for an AI-observation simulation with no combat.
+
+
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
 
 
 ### Why this direction fits
@@ -354,6 +388,11 @@ This is a proposed presentation direction, not authorization to redesign the sim
 ## UI rebuild plan
 
 An execution contract for replacing the current viewer with an original, Age of Empires II-inspired non-combat presentation while preserving ALIVE's simulation rules and observer-first purpose.
+
+
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
 
 
 ### Definition of success
@@ -538,6 +577,11 @@ Viewer V2 remains deferred and the existing Pygame viewer remains the observatio
 These are proposed engineering gates, not a new advisor-approved schedule. No new deadlines or task owners have been assigned.
 
 
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
+
+
 ### Milestones and exit criteria
 
 | Milestone | Status | Deliverable / completion gate |
@@ -575,6 +619,11 @@ No delivery dates or labor estimates are committed in this handbook. The existin
 ## Work queue
 
 Start at the top. The immediate work is scope and behavioral validation—not another visual expansion.
+
+
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
 
 
 ### Proposed next actions
@@ -687,6 +736,11 @@ Each task needs one owner, dependencies, a next action, a reviewer, and completi
 ## Development journal
 
 A dated record where evidence exists. Undated implementation history is labeled rather than assigned invented dates.
+
+
+### Settlement release implementation
+
+User approved a three-settlement first release and requested implementation. Added fixed centers, separate inventories/knowledge, fair shared-deposit allocation, workforce presets, research, teaching with recipient consent, population dynamics, drought scheduling, manual takeover, history, JSON export/load, a packaged Q-learning controller, and reproducible evaluation. Complete-release walkthrough and limitations are recorded in docs/SETTLEMENT_RELEASE.md. Earlier moving-community results do not establish performance of the new engine.
 
 
 ### Project history
@@ -904,6 +958,11 @@ Next: Review the contribution and confirm the small Cooking advantage on indepen
 Keep literature, hypotheses, and our own results distinct. A source can motivate a mechanic without validating our implementation.
 
 
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
+
+
 ### Proposed experiment register
 
 | ID / question | Design | Evidence needed / status |
@@ -977,6 +1036,11 @@ Record citation/link; review depth (metadata, abstract, or full paper); central 
 ## Decisions & risks
 
 A proposal is not a decision. Old documents remain useful evidence, but conflicts must be resolved rather than silently inherited.
+
+
+### Current direction: three-settlement sandbox
+
+The first complete-release target now uses three fixed settlement centers, separate economies and knowledge, labor allocation, consent-based teaching, manual/AI control, and researcher-controlled environmental changes. Run python -m alive.settlement_viewer. The earlier single-community prototype and its PPO implementation remain available separately; entries below describe historical work unless explicitly labeled settlement release. The new learned controller uses CPU-only tabular Q-learning; consult the release evidence for performance limits.
 
 
 ### Decision register

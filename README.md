@@ -1,4 +1,18 @@
 # ALIVE
+
+Continuing development or switching assistants? Read [the current handoff](docs/HANDOFF.md) first.
+
+## Settlement sandbox — new testable release
+
+Run `python -m alive.settlement_viewer` (or `Start_ALIVE_Settlements.ps1`) for three
+fixed settlements, workforce allocation, technology exchange, manual/AI control,
+environmental changes, and replay/export. See the [test guide](docs/SETTLEMENT_RELEASE.md).
+The sections below retain documentation for the earlier single-community engine.
+
+Product direction: [first complete release and long-term component catalog](docs/PROJECT_VISION.md).
+This describes planned capabilities; the implementation summary below describes the current prototype.
+
+The [earlier completion plan](docs/FINALIZATION_PLAN.md) is historical and superseded by the current product vision.
 Adaptive Life in Virtual Environments: a simulation where virtual communities learn survival and technology strategies through reinforcement learning.
 
 **Versions.** Version 1 is the shared simulation foundation. Version 1.2 (Akshay) adds research-strategy comparison. Version 1.3 (Aryan) adds population dynamics: births, deaths and labour-scaled gathering.
@@ -107,6 +121,13 @@ python -m alive.viewer --controller rl --checkpoint results/ppo_smoke/policy.pt
 The settlers represent one aggregate community, not individually simulated people. Animated legs, resource particles and research pulses are presentation effects; movement and resource outcomes come from the actual engine. The current population balance can still lead to decline or collapse. See [the viewer guide](docs/VIEWER_GUIDE.md).
 
 ## Version 1.3: population dynamics
+
+Update (2026-11-03): growth training is now supported using `alive.train
+--population-dynamics`. Evaluation and RL viewer playback require the same flag
+and a matching growth-trained checkpoint. The historical restriction described
+below now applies to checkpoints trained without growth. The Growth toggle stays
+disabled during RL playback to preserve checkpoint compatibility. See the
+[completion plan](docs/FINALIZATION_PLAN.md) for commands and validation limits.
 
 Opt-in, off by default so Version 1 and 1.2 results are unchanged. Enable it with `ResolverConfig.with_population_dynamics()`, or in the viewer:
 

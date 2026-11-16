@@ -26,7 +26,8 @@ def interface_contract(episode, observation):
     from dataclasses import asdict
     import json
     contract = {
-        "version": 1, "feature_names": list(observation.names),
+        "version": 2 if episode.resolver.config.population_dynamics_enabled else 1,
+        "feature_names": list(observation.names),
         "action_labels": list(episode.instance.world.action_catalog.labels),
         "world_config": asdict(episode.scenario.world_config),
         "technology_graph": asdict(episode.instance.world.technology_graph),

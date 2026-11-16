@@ -25,7 +25,11 @@ class Episode:
     def reset(self, seed: int = 0) -> Observation:
         self.instance = self.scenario.generate(seed)
         self.state = self.instance.initial_state
-        return observe(self.instance.world, self.state)
+        return self.observe()
+
+    def observe(self):
+        return observe(self.instance.world, self.state,
+                       population_dynamics=self.resolver.config.population_dynamics_enabled)
 
     def step(self, index: int):
         if self.instance is None:
@@ -33,7 +37,7 @@ class Episode:
         world = self.instance.world
         if world.is_terminal(self.state):
             raise RuntimeError("episode is complete; call reset")
-        observation = observe(world, self.state)
+        observation = self.observe()
         action = world.action_catalog.require_legal(index, world.legal_action_mask(self.state))
         outcome = self.resolver.resolve(world, self.state, action)
         before = self.state
@@ -82,7 +86,7 @@ class Episode:
                       - getattr(self.state.community.resources, name))
             for name in ("food", "wood", "stone")
         }
-        return observe(world, self.state), sum(components.values()), terminated, truncated, info
+        return self.observe(), sum(components.values()), terminated, truncated, info
 
 
 def run_episode(agent: Agent, scenario: ScenarioDefinition, seed: int,

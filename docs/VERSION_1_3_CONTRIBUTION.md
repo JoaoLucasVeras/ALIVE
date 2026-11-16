@@ -1,5 +1,10 @@
 # Version 1.3: population dynamics (births, deaths, labour)
 
+Historical contribution record. The subsequent 2026-11-03 integration adds
+growth-aware observation fields and training/checkpoint support; see
+[the completion plan](FINALIZATION_PLAN.md). Statements below about unavailable
+growth RL describe the original 1.3 contribution, not the current integration.
+
 ## Release naming
 
 | Version | What it is | Owner |

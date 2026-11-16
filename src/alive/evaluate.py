@@ -32,8 +32,6 @@ def evaluate(scenario="stable", episodes=20, seed_start=10000,
         }}
     resolver = None
     if population_dynamics:
-        if checkpoint:
-            raise ValueError("RL checkpoints were trained without population dynamics")
         resolver = ActionResolver(ResolverConfig.with_population_dynamics())
         agents["rules_growth_aware"] = GrowthAwareRuleAgent(research_strategy=research_strategy)
     if technology_ablation:
@@ -46,7 +44,7 @@ def evaluate(scenario="stable", episodes=20, seed_start=10000,
         first, last = payload["training_seeds"]
         if max(first, seed_start) <= min(last, seed_start + episodes - 1):
             raise ValueError("evaluation seeds overlap training seeds")
-        agents["rl"] = PolicyAgent(checkpoint, Episode(definition))
+        agents["rl"] = PolicyAgent(checkpoint, Episode(definition, resolver))
     path = Path(output)
     path.mkdir(parents=True, exist_ok=True)
     run_path = path / "runs"
