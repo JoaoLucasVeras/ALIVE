@@ -1,0 +1,295 @@
+<title>ALIVE Tech Tree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a pannable graph of technologies, eras as vertical bands left to right, branches as horizontal lanes; details in a side panel. */
+:root {
+  --bg: #f1f4f2; --surface: #ffffff; --ink: #1c2421; --muted: #5a6661; --line: #c3ccc7; --edge: #9aa6a0;
+  --band-a: #e7ece9; --band-b: #eef2ef;
+  --land-bg: #dbead3; --land-fg: #2e5821; --land-bd: #8db37b;
+  --craft-bg: #f3e1c9; --craft-fg: #774213; --craft-bd: #cf975a;
+  --soc-bg: #dce2f3; --soc-fg: #2e3d78; --soc-bd: #8c9dd4;
+  --path: #b8226a; --desc: #0c6f8a; --focus: #1c2421;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111614; --surface: #19201d; --ink: #e3eae6; --muted: #98a69f; --line: #34403a; --edge: #56635d;
+  --band-a: #151b18; --band-b: #1a211e;
+  --land-bg: #23351e; --land-fg: #b8dba6; --land-bd: #4e7a3f;
+  --craft-bg: #3b2b18; --craft-fg: #efc38d; --craft-bd: #8a5a2a;
+  --soc-bg: #222a44; --soc-fg: #b8c4ef; --soc-bd: #4c5b95;
+  --path: #f06aae; --desc: #3fc6e6; --focus: #e3eae6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111614; --surface: #19201d; --ink: #e3eae6; --muted: #98a69f; --line: #34403a; --edge: #56635d;
+  --band-a: #151b18; --band-b: #1a211e;
+  --land-bg: #23351e; --land-fg: #b8dba6; --land-bd: #4e7a3f;
+  --craft-bg: #3b2b18; --craft-fg: #efc38d; --craft-bd: #8a5a2a;
+  --soc-bg: #222a44; --soc-fg: #b8c4ef; --soc-bd: #4c5b95;
+  --path: #f06aae; --desc: #3fc6e6; --focus: #e3eae6; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); }
+.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-bottom: 1px solid var(--line); background: var(--surface); }
+h1 { font: 600 18px/1.2 var(--display); margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--muted); font-size: 12.5px; }
+.eras { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.eras .grp { display: flex; gap: 4px; padding: 3px; border: 1px dashed var(--line); border-radius: 10px; align-items: center; }
+.eras .grp span { font-size: 11px; color: var(--muted); padding: 0 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+button, input { font: inherit; color: inherit; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; }
+.chip:hover { border-color: var(--muted); }
+.chip:focus-visible, .tool:focus-visible, input:focus-visible, .ref:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.right { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.legend { display: flex; gap: 10px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid; }
+#search { width: 190px; max-width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; background: var(--bg); }
+.tool { width: 30px; height: 30px; border: 1px solid var(--line); background: var(--surface); border-radius: 7px; cursor: pointer; font-size: 15px; line-height: 1; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; min-height: 0; }
+#stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; min-height: 0; }
+#stage.drag { cursor: grabbing; }
+#cv { width: 100%; height: 100%; display: block; }
+aside { border-left: 1px solid var(--line); background: var(--surface); overflow-y: auto; padding-block: 18px;
+  padding-left: 18px; padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+aside h2 { font: 600 20px/1.2 var(--display); margin: 0 0 4px; text-wrap: balance; }
+.meta { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+.sec { margin: 0 0 14px; }
+.lab { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.effect { font-size: 15px; line-height: 1.45; }
+.ref { display: inline-block; border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; margin: 0 4px 4px 0; font-size: 12.5px; cursor: pointer; background: var(--bg); }
+.ref small { color: var(--muted); }
+.ref.p { border-color: var(--path); color: var(--path); }
+.ref.d { border-color: var(--desc); color: var(--desc); }
+ul.goods { list-style: none; margin: 0; padding: 0; }
+ul.goods li { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+ul.goods li:last-child { border-bottom: 0; }
+ul.goods b { font-weight: 600; }
+ul.goods span { color: var(--muted); }
+.note { color: var(--muted); font-size: 12.5px; }
+.key { display: grid; grid-template-columns: 22px 1fr; gap: 6px 8px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.key svg { display: block; }
+/* graph */
+.band-a { fill: var(--band-a); } .band-b { fill: var(--band-b); }
+.era-name { font: 600 22px var(--display); fill: var(--ink); }
+.era-sub { font: 12px var(--body); fill: var(--muted); }
+.lane-name { font: 500 11px var(--body); fill: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.lane-rule { stroke: var(--line); stroke-dasharray: 2 4; }
+.april { fill: none; stroke: var(--muted); stroke-dasharray: 6 5; }
+.april-t { font: 500 12px var(--body); fill: var(--muted); }
+.e { fill: none; stroke: var(--edge); stroke-width: 1.2; transition: opacity .15s; }
+.n rect { stroke-width: 1.2; transition: opacity .15s; }
+.n text { font: 500 12.5px var(--body); pointer-events: none; }
+.n { cursor: pointer; }
+.n.Land rect { fill: var(--land-bg); stroke: var(--land-bd); } .n.Land text { fill: var(--land-fg); }
+.n.Craft rect { fill: var(--craft-bg); stroke: var(--craft-bd); } .n.Craft text { fill: var(--craft-fg); }
+.n.Society rect { fill: var(--soc-bg); stroke: var(--soc-bd); } .n.Society text { fill: var(--soc-fg); }
+.n.sig rect { stroke-width: 2.4; }
+.n:hover rect { stroke: var(--ink); }
+.has-sel .n, .has-sel .e { opacity: 0.22; }
+.has-sel .n.on, .has-sel .e.on { opacity: 1; }
+.n.sel rect { stroke: var(--ink); stroke-width: 3; }
+.n.anc rect { stroke: var(--path); stroke-width: 2.2; }
+.n.desc rect { stroke: var(--desc); stroke-width: 2.2; }
+.e.anc { stroke: var(--path); stroke-width: 2; }
+.e.desc { stroke: var(--desc); stroke-width: 2; }
+#ah-p path { fill: var(--path); } #ah-d path { fill: var(--desc); } #ah path { fill: var(--edge); }
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 58vh auto; }
+  .app { height: auto; min-height: 100%; }
+  aside { border-left: 0; border-top: 1px solid var(--line); overflow: visible;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .right { margin-left: 0; }
+  #search { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .e, .n rect { transition: none; } }
+</style>
+
+<div class="app">
+  <header>
+    <div>
+      <h1>ALIVE tech tree</h1>
+      <div class="sub" id="counts"></div>
+    </div>
+    <nav class="eras" id="eras" aria-label="Jump to era"></nav>
+    <div class="right">
+      <div class="legend">
+        <span><i style="background:var(--land-bg);border-color:var(--land-bd)"></i>Land</span>
+        <span><i style="background:var(--craft-bg);border-color:var(--craft-bd)"></i>Craft</span>
+        <span><i style="background:var(--soc-bg);border-color:var(--soc-bd)"></i>Society</span>
+      </div>
+      <input id="search" list="names" placeholder="Find a technology" aria-label="Find a technology">
+      <datalist id="names"></datalist>
+      <button class="tool" id="zout" aria-label="Zoom out">−</button>
+      <button class="tool" id="zin" aria-label="Zoom in">+</button>
+      <button class="tool" id="fit" aria-label="Show whole tree" title="Show whole tree">⤢</button>
+    </div>
+  </header>
+  <main>
+    <div id="stage"><svg id="cv" role="img" aria-label="Technology graph"><defs>
+      <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+      <marker id="ah-p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+      <marker id="ah-d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+    </defs><g id="vp"><g id="bands"></g><g id="edges"></g><g id="nodes"></g></g></svg></div>
+    <aside id="panel" aria-live="polite"></aside>
+  </main>
+</div>
+
+<script>
+const D = {"eras":["Stone","Bronze","Iron","Medieval","Renaissance","Industrial","Modern"],"tech":{"foraging":{"n":"Foraging lore","e":0,"b":"Land","p":[],"nd":[],"f":"Fruit and berry yield +50%","s":0,"c":30,"q":10},"hunting":{"n":"Hunting traps","e":0,"b":"Land","p":[],"nd":["wood"],"f":"Game yield +50%","s":0,"c":30,"q":10},"fishing":{"n":"Fishing nets","e":0,"b":"Land","p":[],"nd":["reeds"],"f":"Fish from coasts, rivers and lakes","s":0,"c":30,"q":10},"baskets":{"n":"Basket weaving","e":0,"b":"Craft","p":[],"nd":["reeds"],"f":"Baskets: food stores +50%","s":0,"c":30,"q":10},"flint":{"n":"Flint knapping","e":0,"b":"Craft","p":[],"nd":["stone","wood"],"f":"Flint tools (tools tier 1)","s":0,"c":30,"q":10},"fire":{"n":"Fire keeping","e":0,"b":"Craft","p":[],"nd":["wood"],"f":"Smoked food; food spoils more slowly","s":0,"c":30,"q":10},"hides":{"n":"Hide working","e":0,"b":"Craft","p":["hunting"],"nd":["hides"],"f":"Hide clothing; cold regions can be settled","s":0,"c":35,"q":10},"story":{"n":"Storytelling","e":0,"b":"Society","p":[],"nd":[],"f":"Teaching 50% faster; first influence","s":0,"c":30,"q":10},"agri":{"n":"Agriculture","e":0,"b":"Land","p":["foraging","flint"],"nd":["wild grain"],"f":"Grain farms on plains","s":0,"c":35,"q":10},"slash":{"n":"Slash-and-burn","e":0,"b":"Land","p":["agri"],"nd":["flint tools"],"f":"Forest cleared into farmland quickly; the forest is lost","s":0,"c":35,"q":10},"prospect":{"n":"Prospecting","e":0,"b":"Craft","p":["flint"],"nd":["flint tools"],"f":"Copper, tin, gold and iron ore appear on the map","s":0,"c":35,"q":10},"charcoal":{"n":"Charcoal burning","e":0,"b":"Craft","p":["fire"],"nd":["wood"],"f":"Charcoal kilns","s":0,"c":35,"q":10},"bronze":{"n":"Bronze working","e":1,"b":"Craft","p":["prospect","charcoal"],"nd":["copper ore","tin ore","charcoal"],"f":"Bronze and bronze tools (tools tier 2)","s":1,"c":120,"q":20},"pottery":{"n":"Pottery","e":1,"b":"Craft","p":["charcoal"],"nd":["clay","charcoal"],"f":"Food stores x2, spoilage halved","s":0,"c":80,"q":20},"bricks":{"n":"Brickmaking","e":1,"b":"Craft","p":["pottery"],"nd":["clay","charcoal"],"f":"Bricks; town markets can be built","s":0,"c":90,"q":20},"milling":{"n":"Milling","e":1,"b":"Land","p":["agri"],"nd":["grain"],"f":"Flour and bread","s":0,"c":80,"q":20},"domestic":{"n":"Animal domestication","e":1,"b":"Land","p":["agri","hunting"],"nd":["grain"],"f":"Pastures: meat, milk, wool and hides","s":0,"c":80,"q":20},"irrig":{"n":"Irrigation","e":1,"b":"Land","p":["agri"],"nd":["grain","flint tools"],"f":"Farms on dry land; droughts hurt less","s":0,"c":80,"q":20},"goldsmith":{"n":"Goldsmithing","e":1,"b":"Society","p":["bronze"],"nd":["gold","bronze"],"f":"Jewellery: luxury, trade and influence","s":0,"c":90,"q":20},"wheel":{"n":"The wheel","e":1,"b":"Society","p":["bronze"],"nd":["wood","bronze"],"f":"Carts: roads 50% faster; stores shared over longer roads","s":0,"c":90,"q":20},"writing":{"n":"Writing","e":1,"b":"Society","p":["story","pottery"],"nd":["clay"],"f":"Clay tablets; research +50%","s":0,"c":90,"q":20},"sailing":{"n":"Sailing","e":1,"b":"Society","p":["fishing"],"nd":["wood","reeds"],"f":"Coastal travel; nearby islands can be settled","s":0,"c":80,"q":20},"iron":{"n":"Iron working","e":2,"b":"Craft","p":["bronze"],"nd":["iron ore","bronze tools","charcoal"],"f":"Iron and iron tools (tools tier 3)","s":1,"c":240,"q":30},"sawmill":{"n":"Sawmills","e":2,"b":"Craft","p":["iron"],"nd":["iron tools"],"f":"Planks","s":0,"c":175,"q":30},"masonry":{"n":"Masonry","e":2,"b":"Craft","p":["iron","bricks"],"nd":["stone","iron tools"],"f":"Cut stone","s":0,"c":175,"q":30},"weaving":{"n":"Weaving","e":2,"b":"Craft","p":["domestic"],"nd":["wool"],"f":"Cloth","s":0,"c":160,"q":30},"dyeing":{"n":"Dyeing","e":2,"b":"Craft","p":["weaving"],"nd":["dye plants"],"f":"Dye and dyed cloth","s":0,"c":175,"q":30},"presses":{"n":"Presses","e":2,"b":"Land","p":["pottery"],"nd":["olives","grapes","pottery"],"f":"Olive oil and wine","s":0,"c":160,"q":30},"salt":{"n":"Salt panning","e":2,"b":"Land","p":["pottery","fire"],"nd":["pottery"],"f":"Salt from coasts and deserts; salted food","s":0,"c":160,"q":30},"coinage":{"n":"Coinage","e":2,"b":"Society","p":["goldsmith"],"nd":["gold"],"f":"Coins; trade earns influence in contested regions","s":0,"c":160,"q":30},"roads":{"n":"Paved roads","e":2,"b":"Society","p":["masonry","wheel"],"nd":["cut stone"],"f":"Roads twice as fast; stores shared further","s":0,"c":190,"q":30},"scholarship":{"n":"Scholarship","e":2,"b":"Society","p":["writing"],"nd":["reeds","clay tablets"],"f":"Scrolls and schools; Learning role +50%","s":0,"c":160,"q":30},"ship":{"n":"Shipbuilding","e":2,"b":"Society","p":["sailing","sawmill"],"nd":["planks"],"f":"Sea crossings between continents","s":0,"c":190,"q":30},"steel":{"n":"Steelmaking","e":3,"b":"Craft","p":["iron"],"nd":["iron","charcoal"],"f":"Steel and steel tools (tools tier 4)","s":1,"c":450,"q":40},"plough":{"n":"Heavy plough","e":3,"b":"Land","p":["iron","sawmill"],"nd":["iron","planks"],"f":"Ploughs: grain yield x2 on plains","s":0,"c":300,"q":40},"rotation":{"n":"Crop rotation","e":3,"b":"Land","p":["domestic","plough"],"nd":["grain","meat"],"f":"Farmland recovers instead of wearing out","s":0,"c":330,"q":40},"watermill":{"n":"Water mills","e":3,"b":"Land","p":["milling","masonry","sawmill"],"nd":["planks","cut stone"],"f":"Milling and sawing on rivers without workers","s":0,"c":300,"q":40},"dairy":{"n":"Dairy and brewing","e":3,"b":"Land","p":["domestic","salt"],"nd":["milk","salt","grain"],"f":"Cheese and beer","s":0,"c":300,"q":40},"glass":{"n":"Glassmaking","e":3,"b":"Craft","p":["bricks"],"nd":["sand","charcoal"],"f":"Glass; city landmarks","s":0,"c":300,"q":40},"carpentry":{"n":"Carpentry","e":3,"b":"Craft","p":["sawmill","weaving"],"nd":["planks","cloth"],"f":"Furniture: happier settlements","s":0,"c":300,"q":40},"guilds":{"n":"Guilds","e":3,"b":"Craft","p":["coinage"],"nd":["coins"],"f":"Made goods need 25% fewer inputs","s":0,"c":300,"q":40},"bookmaking":{"n":"Bookmaking","e":3,"b":"Society","p":["scholarship","dyeing"],"nd":["hides","dye"],"f":"Parchment and books","s":0,"c":300,"q":40},"papermaking":{"n":"Papermaking","e":3,"b":"Craft","p":["watermill","weaving"],"nd":["wood","cloth"],"f":"Paper","s":0,"c":330,"q":40},"univ":{"n":"Universities","e":3,"b":"Society","p":["bookmaking","glass"],"nd":["books","glass"],"f":"Research x2; teaching between civilisations faster","s":0,"c":330,"q":40},"carto":{"n":"Cartography","e":3,"b":"Society","p":["bookmaking","ship"],"nd":["books"],"f":"Reveals regions along trade routes and coasts","s":0,"c":330,"q":40},"printing":{"n":"Printing","e":4,"b":"Society","p":["papermaking","univ","steel"],"nd":["paper","dye","steel"],"f":"Printed books; research x2; influence travels with books","s":1,"c":750,"q":50},"banking":{"n":"Banking","e":4,"b":"Society","p":["guilds"],"nd":["coins"],"f":"Trade earns 50% more; treaties cost less","s":0,"c":500,"q":50},"optics":{"n":"Optics","e":4,"b":"Craft","p":["glass","univ"],"nd":["glass"],"f":"Lenses","s":0,"c":500,"q":50},"navigation":{"n":"Ocean navigation","e":4,"b":"Society","p":["carto","optics"],"nd":["planks","lenses"],"f":"Ocean crossings to distant continents","s":0,"c":550,"q":50},"newcrops":{"n":"New crops","e":4,"b":"Land","p":["navigation"],"nd":["a region on another continent"],"f":"Potatoes and maize: staples that grow on poor land","s":0,"c":600,"q":50},"plantations":{"n":"Plantations","e":4,"b":"Land","p":["navigation"],"nd":["a warm region on another continent"],"f":"Sugar, cotton and coffee","s":0,"c":600,"q":50},"precision":{"n":"Precision tools","e":4,"b":"Craft","p":["optics","steel"],"nd":["steel","lenses"],"f":"Precision tools (tools tier 5)","s":0,"c":550,"q":50},"patronage":{"n":"Patronage","e":4,"b":"Society","p":["banking","dyeing"],"nd":["dyed cloth","coins"],"f":"Art; Culture role +50%; landmarks give more influence","s":0,"c":550,"q":50},"geology":{"n":"Geology","e":4,"b":"Craft","p":["univ","masonry"],"nd":["books"],"f":"Coal appears on the map","s":0,"c":500,"q":50},"coal":{"n":"Coal mining","e":4,"b":"Craft","p":["geology","steel"],"nd":["steel tools"],"f":"Coal mines","s":0,"c":550,"q":50},"coke":{"n":"Coking","e":4,"b":"Craft","p":["coal"],"nd":["coal"],"f":"Coke replaces charcoal; forests are spared","s":0,"c":600,"q":50},"steam":{"n":"Steam power","e":5,"b":"Craft","p":["coke","precision"],"nd":["steel","coal","precision tools"],"f":"Steam engines: mines and mills need half the workers; pollution begins","s":1,"c":1200,"q":60},"machinetools":{"n":"Machine tools","e":5,"b":"Craft","p":["steam"],"nd":["steel","precision tools"],"f":"Machines","s":0,"c":880,"q":60},"factories":{"n":"Factories","e":5,"b":"Craft","p":["machinetools"],"nd":["machines","coal"],"f":"Chosen recipes run without workers; pollution","s":0,"c":960,"q":60},"textile":{"n":"Textile mills","e":5,"b":"Craft","p":["factories","plantations"],"nd":["cotton","machines"],"f":"Mass textiles","s":0,"c":1040,"q":60},"construction":{"n":"Modern construction","e":5,"b":"Craft","p":["coke"],"nd":["stone","coal","steel"],"f":"Cement and steel beams","s":0,"c":800,"q":60},"railways":{"n":"Railways","e":5,"b":"Society","p":["steam","construction","roads"],"nd":["steel beams","coal"],"f":"Stores shared across the whole connected map","s":0,"c":880,"q":60},"canning":{"n":"Canning","e":5,"b":"Land","p":["steam"],"nd":["tin ore","steel"],"f":"Canned food that never spoils","s":0,"c":880,"q":60},"sanitation":{"n":"Sanitation","e":5,"b":"Society","p":["construction"],"nd":["cement"],"f":"Cities grow faster; crowding harms less","s":0,"c":880,"q":60},"journals":{"n":"Journals","e":5,"b":"Society","p":["printing","steam"],"nd":["paper","printed books"],"f":"Research +50%; influence spreads faster","s":0,"c":880,"q":60},"electricity":{"n":"Electricity","e":6,"b":"Craft","p":["factories"],"nd":["copper ore","coal","machines"],"f":"Power plants and copper wire","s":1,"c":1800,"q":80},"oil":{"n":"Oil drilling","e":6,"b":"Craft","p":["geology","machinetools"],"nd":["steel","machines"],"f":"Oil appears on the map; fuel","s":0,"c":1200,"q":80},"plastics":{"n":"Plastics","e":6,"b":"Craft","p":["oil"],"nd":["oil"],"f":"Plastics","s":0,"c":1320,"q":80},"fertiliser":{"n":"Fertiliser","e":6,"b":"Land","p":["oil","rotation"],"nd":["oil"],"f":"Farm yields x2; runoff harms rivers","s":0,"c":1320,"q":80},"electronics":{"n":"Electronics","e":6,"b":"Craft","p":["electricity","plastics"],"nd":["copper wire","plastics"],"f":"Silicon and electronics (tools tier 6)","s":0,"c":1440,"q":80},"concrete":{"n":"Concrete","e":6,"b":"Craft","p":["construction"],"nd":["cement","sand"],"f":"Dense cities hold more people per region","s":0,"c":1200,"q":80},"renewables":{"n":"Renewable power","e":6,"b":"Land","p":["electricity"],"nd":["steel","glass"],"f":"Wind, water and solar power without fuel or pollution","s":0,"c":1320,"q":80},"massmedia":{"n":"Mass media","e":6,"b":"Society","p":["electronics","journals"],"nd":["electronics","paper"],"f":"Consumer goods; influence x2","s":0,"c":1560,"q":80},"networks":{"n":"Global networks","e":6,"b":"Society","p":["electronics"],"nd":["electronics","copper wire"],"f":"Teaching is instant between connected civilisations","s":0,"c":1560,"q":80},"datacentres":{"n":"Data centres","e":6,"b":"Society","p":["networks"],"nd":["electronics","electricity"],"f":"Data; research x2","s":0,"c":1680,"q":80},"worldproject":{"n":"World knowledge project","e":6,"b":"Society","p":["datacentres","concrete"],"nd":["data","electronics","concrete"],"f":"Completing it wins the Knowledge victory","s":0,"c":1800,"q":80}},"goods":{"flint tools":{"i":"stone, wood","b":"Knapper's hut","by":"flint"},"baskets":{"i":"reeds","b":"Weaver hut","by":"baskets"},"hide clothing":{"i":"hides","b":"Tannery","by":"hides"},"smoked food":{"i":"game or fish, wood","b":"Smokehouse","by":"fire"},"charcoal":{"i":"wood x3","b":"Charcoal kiln","by":"charcoal"},"bronze":{"i":"copper ore x2, tin ore, charcoal","b":"Smelter","by":"bronze"},"bronze tools":{"i":"bronze, wood","b":"Smithy","by":"bronze"},"pottery":{"i":"clay x2, charcoal","b":"Kiln","by":"pottery"},"bricks":{"i":"clay x2, charcoal","b":"Brickworks","by":"bricks"},"flour":{"i":"grain x2","b":"Quern, later mill","by":"milling"},"bread":{"i":"flour x2, wood","b":"Bakery","by":"milling"},"jewellery":{"i":"gold, bronze","b":"Goldsmith","by":"goldsmith"},"clay tablets":{"i":"clay","b":"Scribe house","by":"writing"},"iron":{"i":"iron ore x2, charcoal x2","b":"Bloomery","by":"iron"},"iron tools":{"i":"iron, wood","b":"Smithy","by":"iron"},"planks":{"i":"wood x2","b":"Sawmill","by":"sawmill"},"cut stone":{"i":"stone x2","b":"Mason's yard","by":"masonry"},"cloth":{"i":"wool x2","b":"Weaver","by":"weaving"},"dye":{"i":"dye plants x2","b":"Dyer","by":"dyeing"},"dyed cloth":{"i":"cloth, dye","b":"Dyer","by":"dyeing"},"olive oil":{"i":"olives x3, pottery","b":"Press","by":"presses"},"wine":{"i":"grapes x3, pottery","b":"Press","by":"presses"},"salted food":{"i":"meat or fish x2, salt","b":"Curing house","by":"salt"},"coins":{"i":"gold, or bronze x2","b":"Mint","by":"coinage"},"scrolls":{"i":"reeds x2","b":"School","by":"scholarship"},"steel":{"i":"iron x2, charcoal x2","b":"Furnace","by":"steel"},"steel tools":{"i":"steel, wood","b":"Smithy","by":"steel"},"ploughs":{"i":"iron, planks","b":"Smithy","by":"plough"},"glass":{"i":"sand x2, charcoal","b":"Glassworks","by":"glass"},"cheese":{"i":"milk x2, salt","b":"Dairy","by":"dairy"},"beer":{"i":"grain x2","b":"Brewery","by":"dairy"},"furniture":{"i":"planks x2, cloth","b":"Carpenter","by":"carpentry"},"parchment":{"i":"hides x2","b":"Parchment maker","by":"bookmaking"},"books":{"i":"parchment x2, dye","b":"Scriptorium","by":"bookmaking"},"paper":{"i":"wood x2, cloth","b":"Paper mill","by":"papermaking"},"printed books":{"i":"paper x2, dye","b":"Printing press","by":"printing"},"lenses":{"i":"glass","b":"Lens grinder","by":"optics"},"precision tools":{"i":"steel, lenses","b":"Instrument maker","by":"precision"},"art":{"i":"dyed cloth, coins","b":"Studio","by":"patronage"},"coke":{"i":"coal x2","b":"Coke oven","by":"coke"},"machines":{"i":"steel x2, precision tools","b":"Machine shop","by":"machinetools"},"textiles":{"i":"cotton or wool x2, machines (wear)","b":"Textile mill","by":"textile"},"cement":{"i":"stone x2, coal","b":"Cement works","by":"construction"},"steel beams":{"i":"steel x2, coke","b":"Steel mill","by":"construction"},"canned food":{"i":"any food x2, tin ore","b":"Cannery","by":"canning"},"journals":{"i":"paper, printed books","b":"Print works","by":"journals"},"copper wire":{"i":"copper ore x2","b":"Wire mill","by":"electricity"},"electricity":{"i":"coal or oil, or none with renewables","b":"Power plant","by":"electricity"},"fuel":{"i":"oil x2","b":"Refinery","by":"oil"},"plastics":{"i":"oil x2","b":"Chemical plant","by":"plastics"},"fertiliser":{"i":"oil","b":"Chemical plant","by":"fertiliser"},"silicon":{"i":"sand x2, electricity","b":"Silicon works","by":"electronics"},"electronics":{"i":"copper wire, plastics, silicon","b":"Electronics factory","by":"electronics"},"concrete":{"i":"cement x2, sand","b":"Concrete plant","by":"concrete"},"consumer goods":{"i":"plastics, electronics","b":"Factory","by":"massmedia"},"data":{"i":"electronics, electricity","b":"Data centre","by":"datacentres"}},"raw":{"wood":{"g":"Material","w":"Forest","by":null,"y":1.0},"stone":{"g":"Material","w":"Hills, mountains","by":null,"y":0.6},"clay":{"g":"Material","w":"Rivers, wetlands","by":null,"y":0.8},"reeds":{"g":"Material","w":"Wetlands, rivers","by":null,"y":1.0},"hides":{"g":"Material","w":"By-product of game and livestock","by":null,"y":0.2},"sand":{"g":"Material","w":"Coasts, deserts","by":null,"y":1.0},"dye plants":{"g":"Material","w":"Forest, warm lands","by":null,"y":0.5},"berries":{"g":"Food: extras","w":"Forest, plains","by":null,"y":1.2},"game":{"g":"Food: protein","w":"Forest, hills","by":null,"y":0.8},"wild grain":{"g":"Food: staple","w":"Plains","by":null,"y":0.6},"olives":{"g":"Food: extras","w":"Warm hills","by":null,"y":1.0},"grapes":{"g":"Food: extras","w":"Warm hills","by":null,"y":1.0},"fish":{"g":"Food: protein","w":"Coasts, rivers, lakes","by":"fishing","y":1.0},"grain":{"g":"Food: staple","w":"Farms on plains","by":"agri","y":2.0},"copper ore":{"g":"Material","w":"Hills","by":"prospect","y":0.5},"tin ore":{"g":"Material","w":"Mountains (rare)","by":"prospect","y":0.3},"gold":{"g":"Luxury","w":"Mountains, rivers","by":"prospect","y":0.2},"iron ore":{"g":"Material","w":"Hills","by":"prospect","y":0.5},"meat":{"g":"Food: protein","w":"Pastures","by":"domestic","y":1.0},"milk":{"g":"Food: protein","w":"Pastures","by":"domestic","y":1.0},"wool":{"g":"Material","w":"Pastures","by":"domestic","y":0.6},"salt":{"g":"Material","w":"Coasts, deserts","by":"salt","y":0.6},"coal":{"g":"Fuel","w":"Hills (hidden until Geology)","by":"coal","y":0.8},"potatoes and maize":{"g":"Food: staple","w":"Poor land, once brought from abroad","by":"newcrops","y":2.5},"sugar":{"g":"Food: extras","w":"Tropical lands","by":"plantations","y":0.8},"cotton":{"g":"Material","w":"Warm plains","by":"plantations","y":0.8},"coffee":{"g":"Food: extras","w":"Tropical hills","by":"plantations","y":0.6},"oil":{"g":"Fuel","w":"Deserts, seabeds (hidden until Oil drilling)","by":"oil","y":1.0}}};
+const T = D.tech, IDS = Object.keys(T), ERAS = D.eras, LANES = ['Land', 'Craft', 'Society'];
+const NW = 178, NH = 36, CG = 46, RG = 10, EP = 40, LG = 34, TOP = 92;
+const svgNS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const kids = {}; IDS.forEach(id => kids[id] = []); IDS.forEach(id => T[id].p.forEach(p => kids[p].push(id)));
+
+// depth inside its era
+const depthMemo = {};
+function depth(id) {
+  if (id in depthMemo) return depthMemo[id];
+  const same = T[id].p.filter(p => T[p].e === T[id].e);
+  return depthMemo[id] = same.length ? 1 + Math.max(...same.map(depth)) : 0;
+}
+const maxD = ERAS.map((_, e) => Math.max(0, ...IDS.filter(id => T[id].e === e).map(depth)));
+const groups = {};
+IDS.forEach(id => { const k = T[id].e + '|' + T[id].b + '|' + depth(id); (groups[k] = groups[k] || []).push(id); });
+const laneRows = LANES.map(b => Math.max(1, ...Object.entries(groups).filter(([k]) => k.split('|')[1] === b).map(([, v]) => v.length)));
+const laneY = []; let yy = TOP;
+LANES.forEach((b, i) => { laneY[i] = yy; yy += laneRows[i] * (NH + RG) - RG + LG; });
+const H = yy - LG + 40;
+const eraX = []; let xx = 0;
+ERAS.forEach((_, e) => { eraX[e] = xx; xx += 2 * EP + (maxD[e] + 1) * (NW + CG) - CG; });
+const W = xx;
+const pos = {};
+ERAS.forEach((_, e) => { for (let d = 0; d <= maxD[e]; d++) LANES.forEach((b, li) => {
+  const g = groups[e + '|' + b + '|' + d]; if (!g) return;
+  const bary = id => { const ps = T[id].p.filter(p => pos[p]); return ps.length ? ps.reduce((s, p) => s + pos[p].y, 0) / ps.length : laneY[li]; };
+  g.sort((a, c) => bary(a) - bary(c));
+  const off = (laneRows[li] - g.length) * (NH + RG) / 2;
+  g.forEach((id, i) => pos[id] = { x: eraX[e] + EP + d * (NW + CG), y: laneY[li] + off + i * (NH + RG) });
+}); });
+
+// draw bands
+const bands = document.getElementById('bands');
+ERAS.forEach((name, e) => {
+  const w = (e + 1 < ERAS.length ? eraX[e + 1] : W) - eraX[e];
+  el('rect', { x: eraX[e], y: 0, width: w, height: H, class: e % 2 ? 'band-b' : 'band-a' }, bands);
+  const t = el('text', { x: eraX[e] + EP, y: 40, class: 'era-name' }, bands); t.textContent = name;
+  const n = IDS.filter(id => T[id].e === e).length;
+  const s = el('text', { x: eraX[e] + EP, y: 60, class: 'era-sub' }, bands);
+  const sig = IDS.find(id => T[id].e === e && T[id].s);
+  s.textContent = n + ' technologies' + (sig ? ' · opened by ' + T[sig].n : ' · the start');
+});
+LANES.forEach((b, i) => {
+  const y = laneY[i] - 14;
+  if (i) el('line', { x1: 0, x2: W, y1: laneY[i] - LG / 2, y2: laneY[i] - LG / 2, class: 'lane-rule' }, bands);
+  ERAS.forEach((_, e) => { const t = el('text', { x: eraX[e] + EP, y, class: 'lane-name' }, bands); t.textContent = b; });
+});
+const aprilW = eraX[4] - 8;
+el('rect', { x: 6, y: 6, width: aprilW - 6, height: H - 12, rx: 14, class: 'april' }, bands);
+const at = el('text', { x: aprilW - 14, y: 26, 'text-anchor': 'end', class: 'april-t' }, bands); at.textContent = 'April 2027 target';
+
+// edges
+const edgeG = document.getElementById('edges'), edgeEls = [];
+IDS.forEach(id => T[id].p.forEach(p => {
+  const a = pos[p], b = pos[id];
+  const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x - 2, y2 = b.y + NH / 2, dx = Math.max(28, (x2 - x1) * 0.45);
+  const path = el('path', { d: `M${x1} ${y1}C${x1 + dx} ${y1},${x2 - dx} ${y2},${x2} ${y2}`, class: 'e', 'marker-end': 'url(#ah)' }, edgeG);
+  edgeEls.push({ p, t: id, path });
+}));
+
+// nodes
+const nodeG = document.getElementById('nodes'), nodeEls = {};
+IDS.forEach(id => {
+  const t = T[id], g = el('g', { class: 'n ' + t.b + (t.s ? ' sig' : ''), transform: `translate(${pos[id].x},${pos[id].y})`, tabindex: 0, role: 'button', 'aria-label': t.n }, nodeG);
+  el('rect', { width: NW, height: NH, rx: 8 }, g);
+  const tx = el('text', { x: 11, y: NH / 2 + 4.5 }, g); tx.textContent = (t.s ? '★ ' : '') + t.n;
+  g.dataset.id = id; nodeEls[id] = g;
+  g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(id, true); } });
+});
+
+// selection
+const closure = (id, next) => { const out = new Set(), todo = [...next(id)]; while (todo.length) { const x = todo.pop(); if (!out.has(x)) { out.add(x); todo.push(...next(x)); } } return out; };
+let sel = null;
+const goodsBy = id => Object.entries(D.goods).filter(([, v]) => v.by === id);
+const ref = (id, cls = '') => `<button class="ref ${cls}" data-go="${id}">${T[id].n}${T[id].e !== T[sel].e ? ' <small>' + ERAS[T[id].e] + '</small>' : ''}</button>`;
+function needText(n) {
+  const q = T[sel].q;
+  if (D.raw && D.raw[n]) { const r = D.raw[n]; return `<li><b>${q} ${n}</b> <span>raw · ${r.w}${r.by ? ' · from ' + T[r.by].n : ''} · ${r.y} per worker per day</span></li>`; }
+  if (D.goods[n]) return `<li><b>${q} ${n}</b> <span>made from ${D.goods[n].i}</span></li>`;
+  return `<li><b>${n}</b> <span>a condition, not a good</span></li>`;
+}
+function select(id, center) {
+  sel = id;
+  const anc = closure(id, x => T[x].p), desc = closure(id, x => kids[x]);
+  document.getElementById('stage').classList.add('has-sel');
+  IDS.forEach(k => { const g = nodeEls[k]; g.classList.toggle('sel', k === id); g.classList.toggle('anc', anc.has(k)); g.classList.toggle('desc', desc.has(k)); g.classList.toggle('on', k === id || anc.has(k) || desc.has(k)); });
+  edgeEls.forEach(({ p, t, path }) => {
+    const a = (t === id || anc.has(t)) && anc.has(p), d = (p === id || desc.has(p)) && desc.has(t);
+    path.classList.toggle('anc', a); path.classList.toggle('desc', d && !a); path.classList.toggle('on', a || d);
+    path.setAttribute('marker-end', a ? 'url(#ah-p)' : d ? 'url(#ah-d)' : 'url(#ah)');
+  });
+  const t = T[id], gs = goodsBy(id);
+  document.getElementById('panel').innerHTML = `
+    <h2>${t.s ? '★ ' : ''}${t.n}</h2>
+    <div class="meta">${ERAS[t.e]} era · ${t.b}${t.s ? ' · opens the era' : ''}</div>
+    <div class="sec"><div class="lab">Effect</div><div class="effect">${t.f}</div></div>
+    <div class="sec"><div class="lab">Research cost</div><div class="effect">${t.c} <span class="note">research points (default)</span></div></div>
+    <div class="sec"><div class="lab">Requires</div>${t.p.map(p => ref(p, 'p')).join('') || '<span class="note">Nothing; available from the start</span>'}
+      ${t.s ? '<div class="note">and six technologies of the previous era</div>' : ''}</div>
+    <div class="sec"><div class="lab">Needs in your stores (used up)</div>${t.nd.length ? '<ul class="goods">' + t.nd.map(needText).join('') + '</ul>' : '<span class="note">Research only</span>'}</div>
+    ${gs.length ? `<div class="sec"><div class="lab">Unlocks</div><ul class="goods">${gs.map(([n, v]) => `<li><b>${n}</b> <span>${v.i}${v.b ? ' · ' + v.b : ''}</span></li>`).join('')}</ul></div>` : ''}
+    <div class="sec"><div class="lab">Leads to</div>${kids[id].map(k => ref(k, 'd')).join('') || '<span class="note">End of its line</span>'}</div>
+    <div class="sec note">${anc.size} technologies on the path here · opens ${desc.size} more later</div>
+    <div class="key"><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="var(--path)" stroke-width="2.5"/></svg><span>Path to this technology</span>
+      <svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="var(--desc)" stroke-width="2.5"/></svg><span>What it opens up</span></div>`;
+  if (center) centerOn(id);
+}
+document.getElementById('panel').addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) select(b.dataset.go, true); });
+
+// pan and zoom
+const stage = document.getElementById('stage'), vp = document.getElementById('vp');
+let k = 1, tx = 0, ty = 0;
+const apply = () => vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`);
+const clampK = v => Math.min(2, Math.max(0.12, v));
+function zoomAt(f, px, py) { const nk = clampK(k * f); tx = px - (px - tx) * nk / k; ty = py - (py - ty) * nk / k; k = nk; apply(); }
+function fitAll() { const r = stage.getBoundingClientRect(); k = clampK(Math.min(r.width / W, r.height / H)); tx = (r.width - W * k) / 2; ty = (r.height - H * k) / 2; apply(); }
+function showEra(e) { const r = stage.getBoundingClientRect(); k = clampK(Math.min(1, r.height / H)); tx = -eraX[e] * k; ty = Math.max(0, (r.height - H * k) / 2); apply(); }
+function centerOn(id) { const r = stage.getBoundingClientRect(); if (k < 0.6) k = Math.min(1, Math.max(0.6, r.height / H)); tx = r.width / 2 - (pos[id].x + NW / 2) * k; ty = r.height / 2 - (pos[id].y + NH / 2) * k; apply(); }
+stage.addEventListener('wheel', ev => { ev.preventDefault(); const r = stage.getBoundingClientRect();
+  if (ev.ctrlKey || Math.abs(ev.deltaY) > Math.abs(ev.deltaX) && !ev.shiftKey) zoomAt(Math.exp(-ev.deltaY * 0.0016), ev.clientX - r.left, ev.clientY - r.top);
+  else { tx -= ev.deltaX || ev.deltaY; apply(); } }, { passive: false });
+const ptrs = new Map(); let moved = 0, pinch = null;
+stage.addEventListener('pointerdown', ev => { stage.setPointerCapture(ev.pointerId); ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); moved = 0; stage.classList.add('drag');
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; } });
+stage.addEventListener('pointermove', ev => { if (!ptrs.has(ev.pointerId)) return; const prev = ptrs.get(ev.pointerId), cur = { x: ev.clientX, y: ev.clientY };
+  ptrs.set(ev.pointerId, cur);
+  if (ptrs.size === 2 && pinch) { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), r = stage.getBoundingClientRect();
+    zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pinch.d = d; moved += 10; return; }
+  tx += cur.x - prev.x; ty += cur.y - prev.y; moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y); apply(); });
+const up = ev => { ptrs.delete(ev.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) stage.classList.remove('drag');
+  if (ev.type === 'pointerup' && moved < 5) { const n = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.n'); if (n) select(n.dataset.id, false); } };
+stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+document.getElementById('zin').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(1.25, r.width / 2, r.height / 2); };
+document.getElementById('zout').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(0.8, r.width / 2, r.height / 2); };
+document.getElementById('fit').onclick = fitAll;
+
+// header
+const nav = document.getElementById('eras');
+const grp = document.createElement('div'); grp.className = 'grp'; grp.innerHTML = '<span>April</span>'; nav.appendChild(grp);
+ERAS.forEach((name, e) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = name; b.onclick = () => showEra(e); (e < 4 ? grp : nav).appendChild(b); });
+document.getElementById('counts').textContent = `${IDS.length} technologies · ${Object.keys(D.goods).length} goods · ${Object.keys(D.raw || {}).length} raw resources · draft values`;
+const dl = document.getElementById('names'); IDS.forEach(id => { const o = document.createElement('option'); o.value = T[id].n; dl.appendChild(o); });
+const search = document.getElementById('search');
+search.addEventListener('change', () => { const q = search.value.trim().toLowerCase(); const id = IDS.find(i => T[i].n.toLowerCase() === q) || IDS.find(i => T[i].n.toLowerCase().includes(q)); if (id) select(id, true); });
+
+let touched = false;
+['pointerdown', 'wheel'].forEach(t => stage.addEventListener(t, () => touched = true, { passive: true }));
+const initial = () => { if (!touched) centerOn('bronze'); };
+select('bronze', false);
+requestAnimationFrame(() => requestAnimationFrame(initial));
+window.addEventListener('load', initial);
+window.addEventListener('resize', initial);
+</script>

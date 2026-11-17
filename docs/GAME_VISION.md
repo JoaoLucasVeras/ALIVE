@@ -1,0 +1,714 @@
+# ALIVE: game vision
+
+Status: working draft for the team to edit. Started 2026-11-16.
+Target: playable release by the end of April 2027.
+
+This document describes where ALIVE is going next: from an AI settlement
+sandbox to a real-time civilization-building game. It supersedes the product
+direction in [PROJECT_VISION.md](PROJECT_VISION.md) where the two disagree
+(see [What changed](#what-changed-from-the-original-vision)). The current
+sandbox is documented in [SETTLEMENT_RELEASE.md](SETTLEMENT_RELEASE.md).
+
+How to edit: change anything, but record settled choices in the
+[decision log](#decision-log) and move answered items out of
+[open questions](#open-questions).
+
+## Pitch
+
+A real-time civilization-building game where you guide a people rather than
+micromanage it. You set your civilisation's direction from the stone age
+through the eras of history; its own AI carries that direction out in a living
+world shared with AI-run and human-led neighbours. You win by out-building,
+out-trading, out-learning and out-influencing them, never by fighting.
+
+## Pillars
+
+1. **Guide one people.** You decide where your civilisation is heading:
+   expansion, exploration, trade, diplomacy, technology, culture. It works out
+   how to get there.
+2. **A world that keeps moving.** Time flows in real time and can be paused.
+   Rivals act in parallel; seasons and events reshape conditions.
+3. **Many paths to prosperity.** Terrain, technology and trade push each
+   civilisation toward its own specialisation.
+4. **Pressure without war.** Rivalry plays out through land, trade, knowledge
+   and influence. There is no combat.
+
+## The world
+
+### One living map
+
+The world is a single map that combines the structure of Civilization with the
+life of Age of Empires:
+
+- **Structure: hexagon regions.** The world is divided into hex regions, such
+  as a river valley, a forest or a stretch of coast. Regions are the unit for
+  territory, borders, resources, fog of war and the simulation itself.
+- **Life: a continuous landscape inside each hex.** Fields, forests, rivers,
+  buildings, roads and villagers are drawn freely within each region. As a
+  civilisation grows, its AI places buildings in sensible spots (sawmills by
+  the forest, farms on the plains), villagers carry goods along roads, and
+  forests shrink where they are cut.
+- **Zoom changes detail, not screens.** Zoomed out, the map becomes a
+  strategic view with borders, region icons, key numbers and trade routes.
+  Zoomed in, it shows the living detail of the same place.
+
+Everything drawn reflects the simulation. Buildings exist because the region
+has them; villagers are shown in proportion to the workforce but are not
+simulated one by one.
+
+### Layers
+
+| Layer | What it covers |
+| --- | --- |
+| Geography | Land, water, terrain (plains, forest, hills, mountains, desert, wetlands, tundra), rivers, coasts |
+| Climate | Temperature and rainfall zones that decide what grows where; seasons |
+| Resources | Food, wood, stone, ores, clay, luxury goods; some only become visible with the right technology |
+| Living world | Regrowth, droughts, floods, depletion from overuse, other natural events |
+| Human layer | Settlements, borders, roads, trade routes, worked and claimed land |
+| Knowledge | Fog of war: what each civilisation has discovered |
+
+### What a region holds
+
+Each region has:
+
+- **A terrain mix:** a main terrain plus patches of others, for example a
+  plains region with a small forest and a river.
+- **Resource deposits:** forests, quarries, ore veins, fishing grounds. Some
+  regrow and some run out, as deposits do in today's sandbox.
+- **Special sites:** rare features such as a fertile delta, a sacred grove or a
+  mountain pass, with unique bonuses or wonders.
+- **Wildlife and independent peoples:** animals to hunt or tame, and small
+  groups that can be traded with or persuaded to join.
+
+### How settlements grow
+
+Settlement growth combines three ideas: **tiers** set a settlement's size and
+what it can do, **steady growth** inside each tier keeps the map changing, and
+**specialised roles** give each settlement a character.
+
+#### Tiers
+
+| Tier | Roughly | Unlocks | Looks like |
+| --- | --- | --- | --- |
+| Camp | Just founded, one region | Gathering, huts, a fire pit | A few huts around a fire |
+| Village | ~50 people | Farms, storehouse, settlers, a first role | Houses, fields, a well |
+| Town | ~150 people | Market, workshops, trade routes, a second role | A market square, workshops, edge of a wall |
+| City | ~400 people | Landmarks and wonders, strong influence; grows across 2–3 regions | A dense centre spreading into neighbouring regions |
+
+Moving up a tier needs more than people. This ties settlement growth to the
+economy and the technology eras. Each settlement shows what it still needs
+("Town: 30 more people and a market").
+
+**Default values** (a starting point for balancing):
+
+| Tier | Population | Also needs | Claim reach | Can send settlers |
+| --- | --- | --- | --- | --- |
+| Camp | Starts with 10 | Founded by settlers | Its own region | No |
+| Village | 50 | A storehouse; food stores for one season | Neighbouring regions (1 ring) | Yes, 10 people each |
+| Town | 150 | A market; one claimed neighbouring region; a technology from the second era | 2 rings | Yes |
+| City | 400 | A landmark; buildings for two roles; a technology from the fourth era | 2 rings, plus the regions it spans | Yes |
+
+Default rules:
+
+- **Same thresholds for every game length.** Short games are faster through
+  game speed and growth rates, not lower thresholds.
+- **Fewer eras:** in a game with fewer eras than a tier needs, that tier uses
+  the latest era available.
+- **No demotion:** a settlement never drops a tier. If its population falls,
+  its buildings stand partly unused and it stops growing until it recovers.
+
+#### Steady growth inside a tier
+
+Between tiers, buildings and houses keep appearing as population and stores
+grow, so something is always changing on the map. A progress bar shows how
+close the settlement is to its next tier.
+
+#### Specialised roles
+
+From the village tier on, a settlement takes a role; towns and cities can take
+a second. Its civilisation's AI picks the role from the player's focus
+priorities and the land around it. The player can steer it with a directive
+("make this a mining town").
+
+| Role | Strength | Prefers |
+| --- | --- | --- |
+| Farming | Food, faster population growth | Plains, rivers |
+| Timber | Wood, building speed | Forest |
+| Mining | Stone and ores | Hills, mountains |
+| Trade port | Trade routes, wealth | Coasts, rivers, crossroads |
+| Learning | Research and teaching | Settled, well-fed towns |
+| Culture | Influence | Special sites such as a sacred grove |
+
+Roles show on the map (fields, quarries, docks, schools) and change slowly:
+switching role takes time, so it is a commitment, not a toggle.
+
+### How territory spreads
+
+Territory combines two ideas: **claiming and founding** for growth, and
+**influence** for settling disputes. Every region goes through the same
+stages:
+
+1. **Hidden:** under fog of war.
+2. **Known:** scouted, seen from a border, or shared by a trade partner.
+3. **Worked:** villagers gather or farm there. Working a region builds a claim
+   over time.
+4. **Claimed:** inside the border. Its resources count fully for its owner.
+5. **Contested:** two civilisations' claims overlap.
+
+#### Claiming
+
+A settlement's reach grows with its tier: a camp works only its own region, a
+village reaches neighbouring regions, a town and a city reach further. Claims
+grow toward wherever the player's directives point ("expand toward this
+valley").
+
+#### Founding
+
+Villages and larger settlements can send settlers to found a camp in a known,
+unclaimed region beyond the border. The player chooses the direction; the AI
+picks the exact spot. Founding is how a civilisation jumps forward, and each
+new settlement starts its own growth.
+
+#### Contested regions and influence
+
+Where claims overlap, both sides can use the region but at reduced yield,
+sharing its deposits the way today's sandbox splits shared deposits.
+Each side's influence over the region builds from:
+
+- Its nearest settlement's distance and tier.
+- How much it works the region.
+- Culture: culture-role settlements, landmarks, special sites.
+- Trade: routes through the region and deals with its neighbours.
+
+The region slowly tips to whoever has more influence, shown as a meter on the
+map. Non-violent pressure acts here: trade deals, cultural projects, border
+claims and embargoes all push the meter. Two civilisations can also settle a
+border by treaty at any time.
+
+**Protected core:** by default, a region with a settlement in it never
+changes hands this way, so players cannot lose their towns. Only the land
+between settlements moves.
+
+**Optional setting: settlements can change sides.** A game setup option,
+off by default, lets a town vote to join a more influential neighbour. Its
+details are still to be designed.
+
+### Map types
+
+- One continent: shared land, so border pressure and overland trade dominate.
+- Several continents: separated by sea, so sea travel is a technology to unlock.
+- Islands: sea trade and exploration matter from the start.
+- Hand-made maps: designed for the campaign and scenarios.
+
+### Fog of war
+
+Unexplored regions are hidden. They are revealed by your own territory, your
+scouts, trade partners, allies who share their maps, and technologies such as
+cartography.
+
+### View
+
+Top-down 2D for now, in a clean illustrated style: flat, softly shaded shapes
+like today's web interface, readable when zoomed out, working in light and
+dark mode, and drawable without a dedicated artist. Drawing is kept
+completely separate from the simulation so an isometric or 3D view can
+replace it later if time allows.
+
+## How you play
+
+### You guide; your civilisation acts
+
+You never place a building or move a worker. Your civilisation's own AI turns
+your guidance into action: where to build, who works where, when to send
+scouts, settlers or caravans. The same AI runs rival civilisations; the only
+difference between you and an AI rival is who sets the direction. In
+multiplayer this means players compete on strategy, not click speed.
+
+### Four ways to give guidance
+
+| Tool | What it does | Example |
+| --- | --- | --- |
+| Focus priorities | Split your civilisation's attention across areas | More expansion and trade, less technology for now |
+| Directives on the map | Point at a place or a neighbour | Expand toward this valley; explore that coast; open trade with this civilisation |
+| Standing policies | Rules followed until you change them | Open borders; share knowledge; embargo a rival; ration food |
+| Decisions at key moments | Events pause for your call | The harvest failed: ration food, or trade timber for grain? |
+
+### Following what happens
+
+- **Advisors** for areas such as the economy, diplomacy and science report what
+  they are doing and why, in plain language.
+- **The living map** shows the result: scouts heading out, fields being dug,
+  caravans on the road, borders growing.
+
+### Making indirect control feel like playing
+
+Indirect-control games succeed or fail on three things, so they are design
+requirements:
+
+1. **Fast, visible response.** A change of guidance is acted on within seconds
+   and can be seen on the map.
+2. **Meaningful decisions.** Regular moments where the player's call clearly
+   changes the outcome.
+3. **Clear cause and effect.** Advisors explain what they did because of the
+   player's guidance.
+
+### Guidance limits (defaults)
+
+| Tool | Default limit |
+| --- | --- |
+| Focus priorities | Six areas: expansion, exploration, trade, diplomacy, technology, culture. Each is Low, Normal or High; at most two can be High |
+| Directives on the map | Up to 3 active at once; each lasts until done or cancelled |
+| Standing policies | 2 policy slots in the Stone era, +1 per era |
+| Decisions at key moments | See [Decisions](#decisions) |
+
+A change of guidance shows on the map within 5 game days (10 seconds at
+normal speed), and the relevant advisor says what changed.
+
+### Advisors
+
+Four advisors cover the six focus areas:
+
+| Advisor | Covers | Reports on |
+| --- | --- | --- |
+| Steward | Economy | Food and diet, stores, tools, buildings, shortages |
+| Pathfinder | Expansion and exploration | Claims, settlers, scouts, new regions and resources |
+| Scholar | Technology | Research, knowledge goods, teaching |
+| Envoy | Trade, diplomacy and culture | Trust, deals, influence, contested regions |
+
+- Each advisor shows a one-line status ("Food is steady; tools run out in 12
+  days").
+- Advisors explain actions as consequences of the player's guidance
+  ("Because trade is High, I sent a caravan to the Reed People").
+- Warnings have three levels (note, warning, urgent). Urgent ones appear at
+  once; others are limited to one message per advisor per minute so the feed
+  stays readable.
+- Advisors suggest; they never act beyond the player's guidance.
+
+### Decisions
+
+- **How often:** about one every 3–5 minutes, more often around era changes
+  and disasters.
+- **What they look like:** two or three options, each with its consequence
+  stated plainly, and the relevant advisor's recommendation marked.
+- **Pausing:** in single player the game pauses for a decision (this can be
+  turned off). In multiplayer it does not pause; a 30-second timer runs, and
+  if no choice is made the advisor's recommendation is taken.
+- **What triggers them:**
+
+| Trigger | Example |
+| --- | --- |
+| Hardship | The harvest failed: ration food, or trade timber for grain? |
+| Discovery | Scouts found tin in the hills: claim it now, or open trade with its neighbours? |
+| Offer | The river people offer 10 tin a season for 20 grain: accept, counter, or decline? |
+| Newcomers | An independent group wants to join: welcome them, or ask them to settle nearby as partners? |
+| Depletion | The quarry is nearly empty: open a new one further out, or switch to bricks? |
+| New era | The Bronze era begins: favour metalwork or writing first? |
+
+## Core systems
+
+| System | What it includes |
+| --- | --- |
+| World | Generated maps with terrain and climate, exploration, founding new settlements, borders, migration |
+| Economy | More resources, production chains (for example wood to planks to houses), buildings, storage, trade routes that take time to travel |
+| Technology | A branching tree spread across historical eras, with real trade-offs so players take different routes |
+| Diplomacy | Trade deals, alliances, knowledge agreements, trust and reputation |
+| Non-violent pressure | Embargoes, border claims, competing for shared resources, cultural and economic influence, disrupting rivals' trade |
+
+## Diplomacy and pressure
+
+### Trust between civilisations
+
+Each pair of civilisations has a trust score from −100 to +100, starting at
+0 when they first meet. Trust sets what they can agree:
+
+| Level | Trust | Deals available |
+| --- | --- | --- |
+| Rivals | Below −30 | None; embargoes likely |
+| Strangers | −30 to 9 | One-off trades |
+| Contacts | 10 to 39 | Trade agreements, knowledge agreements |
+| Partners | 40 to 69 | Border treaties, open borders, shared maps |
+| Allies | 70 and above | Alliances: joint embargoes, shared fog of war, council votes |
+
+**What changes trust (defaults):**
+
+| Event | Trust |
+| --- | --- |
+| Each season a trade agreement runs | +1 |
+| Teaching a technology | +5 |
+| A gift (per 20 units of goods) | +1 |
+| Each year a treaty is kept | +3 |
+| Joining their embargo of a third civilisation | +5 |
+| Taking a contested region from them by influence | −3 |
+| Claiming a region they also claim | −5 |
+| Embargoing them | −15 |
+| Breaking a deal | −25 |
+
+Trust drifts 1 point per year toward each AI's personality baseline (a trader
+starts warmer than an expansionist).
+
+### Deals
+
+| Deal | What it does | Needs |
+| --- | --- | --- |
+| Trade agreement | A one-off exchange, or a standing route such as 10 tin a season for 20 grain. Goods travel by road or sea and take time to arrive | Strangers (one-off) or Contacts (standing) |
+| Knowledge agreement | Each side teaches technologies the other lacks, at half the research cost | Contacts |
+| Border treaty | Settles who owns contested regions; the influence contest there stops | Partners |
+| Alliance | Shared maps and fog of war, joint embargoes, and support in council votes | Allies |
+
+AI civilisations judge a deal by its value to them, their trust in you and
+their personality: a trader values goods, a scholar values knowledge, an
+expansionist values land.
+
+### Non-violent pressure
+
+| Tool | Effect | Trust cost |
+| --- | --- | --- |
+| Embargo | Their trade routes cannot cross your land or reach your partners | −15 |
+| Border claim | Your influence grows twice as fast in one contested region for a season | −5 |
+| Cultural projects | Landmarks, art and Culture-role settlements raise your influence in nearby regions | None |
+| Outbidding | Offer their trade partner a better deal and win the route | −3 if they lose a route |
+| Withholding knowledge | Refuse to teach, slowing a rival's research | None |
+
+## Eras, economy and technology
+
+This is the heart of the game. Resources are combined into better goods,
+better goods unlock technology, and technology makes gathering and making
+better, which opens the next resources. Each turn of that loop pushes a
+civilisation forward.
+
+### Design rules
+
+1. **Combination drives progress.** Better goods are made by combining
+   simpler ones (copper and tin make bronze; bronze and wood make bronze
+   tools).
+2. **Technology needs goods, not only research.** A technology costs research
+   and needs certain goods in your stores to experiment with. You cannot
+   discover bronze working without copper and tin. Where your land lacks
+   something, you must find it, trade for it or expand toward it.
+3. **Every technology is felt.** Each one changes something you can see on the
+   map or in a number that matters: a bigger yield, a new recipe, new land, a
+   new building. No technology is a small hidden percentage.
+4. **Choices diverge.** Research cannot cover everything quickly, so focus
+   priorities and the land a civilisation has make each one take its own route.
+5. **Some technologies have costs.** A few bring a downside alongside their
+   benefit, such as faster farmland that clears forest.
+
+### Eras
+
+All seven eras are planned now. They are built in order, aiming for four by
+April and adding more if time permits. Each era after Stone opens with a
+signature technology, which becomes available once six technologies of the
+previous era are known.
+
+| Era | Theme | Settlements reach | Opened by |
+| --- | --- | --- | --- |
+| Stone | Gathering, hunting, first farming | Camp, village | The start |
+| Bronze | Metal, pottery, writing | Village, town | Bronze working |
+| Iron | Iron tools, crafts, coinage | Town | Iron working |
+| Medieval | Mills, guilds, steel, learning | City | Steelmaking |
+| Renaissance | Printing, banking, ocean trade | City | Printing |
+| Industrial | Coal, steam, factories, railways | City | Steam power |
+| Modern | Electricity, oil, electronics, data | City | Electricity |
+
+Each era has 9–12 technologies in three branches:
+
+- **Land:** food, gathering and the environment.
+- **Craft:** materials, tools and buildings.
+- **Society:** knowledge, trade, culture and travel.
+
+### Resources
+
+**Several foods.** Foods come in three groups. A settlement eating from more
+groups grows faster and is happier, which rewards farming different land and
+trading for what you lack.
+
+| Food group | Foods (first four eras) |
+| --- | --- |
+| Staples | Grain, flour, bread |
+| Protein | Game, fish, livestock, cheese, salted meat and fish |
+| Extras | Fruit and berries, olive oil, wine, beer |
+
+**Raw resources:** 28 across all eras, from wood, stone and clay at the start
+to coal and oil later. Some only appear on the map once a technology such as
+prospecting or geology reveals them. The full list is in
+[TECH_TREE.md](TECH_TREE.md#raw-resources).
+
+**Stores shared by roads.** Settlements joined by roads share one store; a
+settlement with no road connection keeps its own until it is connected. The
+civilisation's AI builds roads as part of carrying out guidance, and carts on
+them show goods moving.
+
+### Goods and recipes
+
+56 goods across all seven eras, 35 of them in the first four. Each is
+made from simpler goods in a building, for example bronze from copper ore, tin
+ore and charcoal in a smelter. The full list, with buildings and what unlocks
+each good, is in [TECH_TREE.md](TECH_TREE.md#goods-by-era).
+
+Charcoal is a deliberate pressure: metal needs fuel, fuel needs forest, and
+forest regrows slowly, until coking spares the forests in the Renaissance.
+
+### Tools: one good that multiplies every job
+
+Tools are the clearest way technology improves gathering. Workers with tools
+gather and make more; tools wear out, so a civilisation keeps making them.
+
+| Tool tier | Unlocked by | Work rate (default) |
+| --- | --- | --- |
+| No tools | Start | ×1.0 |
+| Flint | Flint knapping | ×1.25 |
+| Bronze | Bronze working | ×1.5 |
+| Iron | Iron working | ×1.8 |
+| Steel | Steelmaking | ×2.1 |
+| Precision | Precision tools (Renaissance) | ×2.4 |
+| Machines | Factories (Industrial) | Recipes run without workers |
+| Electronics | Electronics (Modern) | ×3 |
+
+Running out of tools is visible and serious: work slows across the whole
+settlement, and the economy advisor says why.
+
+### Building materials tie tiers to goods
+
+Settlement tiers need buildings, and buildings need goods, so growth depends
+on the economy:
+
+- Village storehouse: wood.
+- Town market: bricks or planks.
+- City landmark: cut stone and glass.
+
+### What technology can do
+
+Every technology uses one or two of these effects. Keeping the list short
+makes technologies easy to define as data and easy to explain.
+
+| Effect | Example |
+| --- | --- |
+| Raise a yield | Fishing nets: more fish from coasts and rivers |
+| Unlock a recipe | Bronze working: bronze and bronze tools |
+| Unlock a building | Milling: the mill |
+| Use fewer inputs | Better kilns: less charcoal per brick |
+| Store more, waste less | Pottery: larger food stores, slower spoilage |
+| Move faster | The wheel: carts; stores shared over longer roads |
+| Reveal resources | Prospecting: hidden ores appear on the map |
+| Open new land | Hide working: tundra; sailing: coasts and islands |
+| Grow faster | Irrigation: farms on dry land |
+| Learn faster | Writing: more research and faster teaching |
+| Spread influence | Coinage: trade adds influence in contested regions |
+| Change the environment | Crop rotation: farmland recovers; slash-and-burn: quick fields, lost forest |
+
+### The technology tree
+
+76 technologies across seven eras, each with its prerequisites, the goods it
+needs and its effect, are in [TECH_TREE.md](TECH_TREE.md). That file is
+generated from `docs/design/tech_tree.py`, which also checks that every
+technology can actually be reached with the goods available at that point.
+
+### Built as data
+
+Goods, recipes, buildings, technologies and their effects are defined in data
+files, not code. The engine only needs to understand the dozen effect types
+above. Adding a later era then means adding data and art, not rewriting the
+engine, which is what makes "four by April, more if time permits" realistic.
+
+## Ways to win
+
+There is no conquest victory. The host chooses which victory counts at game
+setup; the others are off for that game. Scenarios set their own.
+
+| Victory | How it is won (defaults) | Short | Medium | Long |
+| --- | --- | --- | --- | --- |
+| Prosperity | Reach the population target while every settlement eats from all three food groups, and hold it for one year | 600 people | 1,500 | 4,000 |
+| Knowledge | Complete the knowledge project of the game's final era (in a full game, the World knowledge project); it costs 3x that era's base research | Final era of the game | Final era | Modern |
+| Influence | Win a council vote: from the Iron era a council meets every 5 years, votes are weighted by population, and allies vote together | 50% of votes | 60% | 66% |
+| Score | Highest score when time runs out | 30 minutes | 90 minutes | Era limit |
+
+**Score (defaults):** 1 per person, 20 per technology, 10 per claimed region,
+50 per landmark, 5 per active trade agreement, and 2 per point of trust
+above 40 with each civilisation.
+
+## Modes
+
+- **Campaign:** progresses era by era. Each chapter teaches one system and
+  unlocks the next, so the campaign is also the tutorial.
+- **Scenarios and challenges:** standalone scored missions with set goals and
+  conditions, for example "survive a ten-year drought" or "become the region's
+  trading capital".
+- **Multiplayer:** several players, each guiding their own people, alongside
+  AI settlements on one shared world, testing strategies against each other.
+
+## Flexible game length
+
+One game, configured at setup (like Civilization's game settings):
+
+| Length | Typical setup |
+| --- | --- |
+| Short, 20–40 minutes | Small map, a few eras, fast speed, timed score |
+| Medium, 1–2 hours | Standard map, full victory conditions |
+| Long, many sessions | Large map, every era, saved games |
+
+## The AI's role
+
+One AI system does two jobs:
+
+- **It carries out the player's guidance** for the player's own civilisation.
+- **It runs rival civilisations,** each with a distinct personality (for
+  example a trader, a scholar, an expansionist) that sets its direction the
+  way a player would.
+
+Building it once serves both. Its job is to make the world feel alive and to
+be interesting to play with and against.
+
+Scripted, personality-driven decision-making comes first because it is
+predictable and tunable. Reinforcement learning is used where it helps, as an
+experiment for one role, not as the main point.
+
+## What carries over from today's ALIVE
+
+- Settlements with their own people, resources and knowledge.
+- Knowledge spreading between settlements through teaching.
+- AI-run settlements, now acting on guidance instead of fixed scripts.
+- Today's work plans (balanced, food, wood, stone), which become focus priorities.
+- The browser interface and its visual style.
+- The game design data (technology tree, recipes, default numbers) in
+  `docs/design/tech_tree.py`, which the new engine loads.
+- Recorded runs and replays, useful for sharing and debugging.
+- The reinforcement-learning work, kept in Python as an offline experiment
+  that can drive the new engine from outside.
+
+## What changed from the original vision
+
+| Topic | Original ([PROJECT_VISION.md](PROJECT_VISION.md)) | Now |
+| --- | --- | --- |
+| Purpose | Research sandbox; claims about AI behaviour must be validated | Game first; fun, clarity and pacing come before research claims |
+| Player | Observer who can take over any settlement and give it orders | Guides one civilisation through priorities, directives, policies and decisions; never micromanages |
+| Map | Fixed points on a plain grid | Hex regions with a living, continuous landscape inside |
+| Time | Discrete turns | Real time with pause |
+| Conflict | No combat | Still no combat, but non-violent pressure between rivals |
+| Scale | Three fixed settlements, three resources, four technologies | Generated world, expansion, production chains, multi-era technology |
+| Players | Single user | Single player and multiplayer |
+| AI | Reinforcement learning is a core outcome | Personality-driven AI first; reinforcement learning is optional |
+
+## Technical direction
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| Language | TypeScript, client and server | One simulation runs on the multiplayer server and in the browser, so single player needs no install and there is one set of rules |
+| Simulation | One deterministic simulation, shared by client and server | The server is the authority in multiplayer; browsers run ahead to feel instant |
+| Networking | WebSockets | The server sends changes about 10 times a second; guidance is sent instantly |
+| Drawing | Fast 2D rendering in the browser, separate from the simulation | Smooth on integrated graphics; the view can be replaced later |
+| Art | Clean illustrated | Readable, theme-aware and producible without a dedicated artist |
+| Platform | Browser only for April | A desktop app can wrap it later |
+| Design data | Generated from `docs/design/tech_tree.py` | Eras, goods and technologies are data, not code |
+
+Today's Python engine is replaced rather than ported line by line; its ideas
+(settlements, teaching, shared deposits, replays) carry over. How the engine
+is built is in [ENGINE_DESIGN.md](ENGINE_DESIGN.md).
+The step-by-step plan for a team of three is in
+[BUILD_PLAN.md](BUILD_PLAN.md), and the target look is the
+[concept mockup](mockups/alive_game_concept.html).
+
+## Scope for April 2027
+
+Everything above is several years of work for a commercial studio, so the
+April release is a focused, polished core built to grow:
+
+- **Eras:** all seven eras are designed, then built in order. The target is
+  four well-made eras (Stone, Bronze, Iron, Medieval) by April, with
+  Renaissance and beyond added if time permits or after release.
+- **Multiplayer:** designed in from the start, because it decides how the
+  engine is built (one shared simulation on a server that players connect to),
+  but shipped as a small version for 2–4 players late in the schedule.
+- **AI:** scripted personalities first; reinforcement learning stays an
+  experiment. Training a learner to play a game this large well in five months
+  is unlikely, and today's learner does not yet beat the simple rules.
+- **Content:** a short campaign of 3–4 chapters and about 6 scenarios.
+- **Living map:** building layouts inside regions are generated automatically
+  from the simulation, so there is no placement interface to build. Villagers
+  are illustrated, not simulated individually.
+
+### Not in the April release
+
+- Eras beyond the first four, unless time permits.
+- Large multiplayer games or matchmaking.
+- Playing as an individual villager.
+- Any form of combat.
+
+## Roadmap
+
+| When | Focus |
+| --- | --- |
+| Late Nov – Dec 2026 | Design document; real-time engine built for multiplayer; generated map and new map view |
+| January 2027 | Data-driven economy (goods, recipes, tools); buildings and founding settlements; the AI that carries out guidance; Stone and Bronze eras |
+| February 2027 | Diplomacy and non-violent pressure; AI personalities; decisions and advisors; scenario system |
+| March 2027 | Campaign; multiplayer; Iron and Medieval eras (Renaissance if ahead of schedule) |
+| April 2027 | Balancing, playtesting with real players, polish and release |
+
+## Open questions
+
+To settle in the design document:
+
+- **Beyond top-down 2D:** whether to move to an isometric or 3D view after
+  April.
+- **Guidance and diplomacy balance:** tuning the default limits, trust
+  values and decision frequency through playtesting.
+- **Region size:** confirm the defaults in
+  [ENGINE_DESIGN.md](ENGINE_DESIGN.md#regions-defaults) (about 15 km; 80, 200
+  and 450 land regions) in the first playable map.
+- **Tier balance:** tuning the default tier values through playtesting.
+- **Settlements changing sides:** the details of the optional setting below
+  (what makes a town vote to join, and how it links to the Influence victory).
+- **Team:** who owns which systems.
+- **Economy numbers:** tuning the default numbers in
+  [TECH_TREE.md](TECH_TREE.md#default-numbers) through playtesting.
+- **Victory balance:** tuning the default thresholds so each victory is
+  fair across short, medium and long games.
+- **Knowledge projects:** the tree only has the Modern one (World knowledge
+  project); games that end earlier need a project for each era, such as a
+  Great Library for the Medieval era.
+
+## Decision log
+
+| Date | Decision | Notes |
+| --- | --- | --- |
+| 2026-11-16 | ALIVE becomes a game first | Research claims become secondary |
+| 2026-11-16 | Player guides one civilisation | Other settlements are AI-run or other players |
+| 2026-11-16 | Add world and expansion, economy and buildings, deep technology, diplomacy | All four systems in scope |
+| 2026-11-16 | Conflict through non-violent pressure only | No combat |
+| 2026-11-16 | Setting spans the eras of history | April release covers the first 3–4 eras |
+| 2026-11-16 | Scenarios and challenges plus a campaign | Campaign doubles as the tutorial |
+| 2026-11-16 | Multiplayer on a shared world | Small version shipped late; engine designed for it from the start |
+| 2026-11-16 | Flexible game length: short, medium or long | Chosen at setup |
+| 2026-11-16 | Target the end of April 2027 | |
+| 2026-11-16 | One living map: hex regions with a continuous landscape inside | Civilization structure, Age of Empires feel; zoom changes detail |
+| 2026-11-16 | Top-down 2D view for now | Revisit isometric or 3D if time allows; drawing kept separate from simulation |
+| 2026-11-16 | Fog of war | Lifted by territory, scouts, trade, allies and technology |
+| 2026-11-16 | Map types: one continent, several continents, islands, hand-made | |
+| 2026-11-16 | Pure management: player guides, civilisation's AI acts | No building placement or unit control |
+| 2026-11-16 | Guidance through focus priorities, map directives, standing policies and decisions | |
+| 2026-11-16 | Feedback through advisors and the living map | |
+| 2026-11-16 | Large settlements can span two or three regions | |
+| 2026-11-16 | Regions hold a terrain mix, resource deposits, special sites, wildlife and independent peoples | |
+| 2026-11-16 | Settlement growth: tiers, steady growth within a tier, and specialised roles | Camp, village, town, city; roles from focus priorities and terrain |
+| 2026-11-16 | Territory: claim worked land and found settlements; influence settles contested regions | Regions with a settlement are protected; treaties can settle borders |
+| 2026-11-16 | Default tier values set (10 / 50 / 150 / 400 people plus requirements) | To be tuned in playtesting; no demotion; same thresholds for every game length |
+| 2026-11-16 | Six settlement roles: Farming, Timber, Mining, Trade port, Learning, Culture | |
+| 2026-11-16 | Settlements changing sides is an optional setup setting, off by default | Details later |
+| 2026-11-16 | Several foods, with a varied-diet bonus | |
+| 2026-11-16 | Settlements joined by roads share one store | Unconnected settlements keep their own |
+| 2026-11-16 | Seven eras planned, Stone to Modern; built in order, aiming for four by April | More if time permits |
+| 2026-11-16 | Better goods come from combining resources; technologies need goods as well as research | Missing resources must be found, traded for or reached |
+| 2026-11-16 | Every technology has a visible effect, drawn from a short list of effect types | Tools as a multiplier good with four tiers |
+| 2026-11-16 | Economy and technology defined as data | Later eras added as data and art |
+| 2026-11-16 | Full tree for all seven eras: 76 technologies, 56 goods, 28 raw resources | In TECH_TREE.md, generated and checked by docs/design/tech_tree.py |
+| 2026-11-16 | Each era opens with a signature technology after six technologies of the previous era | |
+| 2026-11-16 | Default numbers set for time, people, gathering, deposits, buildings, spoilage, tools and research | In TECH_TREE.md; 1 game day = 2 seconds at normal speed |
+| 2026-11-16 | Trust between each pair of civilisations, with levels Rivals, Strangers, Contacts, Partners, Allies | Levels unlock deals; default trust values set |
+| 2026-11-16 | Deals: trade agreements, knowledge agreements, border treaties, alliances | |
+| 2026-11-16 | Four advisors: Steward, Pathfinder, Scholar, Envoy | Explain actions as results of guidance |
+| 2026-11-16 | A decision about every 3–5 minutes | Pauses in single player; 30-second timer in multiplayer |
+| 2026-11-16 | The host chooses which victory counts at setup | Default thresholds per game length |
+| 2026-11-16 | Default guidance limits: six focus areas (two High at most), 3 directives, policy slots by era | |
+| 2026-11-16 | Browsers connect to the shared game over WebSockets | The server sends changes about 10 times a second; guidance is sent instantly |
+| 2026-11-16 | Browser only for April | A desktop app can wrap it later |
+| 2026-11-16 | The new engine is written in TypeScript for client and server | Today's Python engine is replaced; reinforcement learning stays a Python experiment |
+| 2026-11-16 | Clean illustrated art style | Flat, softly shaded, theme-aware |

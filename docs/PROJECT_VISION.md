@@ -1,5 +1,9 @@
 # ALIVE: release vision and long-term component catalog
 
+> **2026-11-16:** the team is turning ALIVE into a real-time civilization-building
+> game. Where this document and [GAME_VISION.md](GAME_VISION.md) disagree, the game
+> vision takes precedence.
+
 Implementation update: the first-release settlement sandbox is available for
 acceptance testing via `python -m alive.settlement_viewer`. See
 [release guide and measured limitations](SETTLEMENT_RELEASE.md). Functional

@@ -1,4 +1,8 @@
-# ALIVE handoff — read first
+# ALIVE handoff — old sandbox notes
+
+> **Working on the new game?** Start with [AGENTS.md](../AGENTS.md) at the
+> repository root and your role brief in `docs/roles/`. This handoff mainly
+> records the history and state of the old Python sandbox.
 
 Updated 2026-11-09. The user is switching models after receiving the settlement
 release for testing. No further expansion has been requested. Continue from
@@ -45,6 +49,25 @@ allows deployments from `main` and `ui/settlement-viewer-redesign`. Work was
 pushed to `origin/ui/settlement-viewer-redesign`; `main` is unchanged. The first
 CI run failed on one legacy test, `test_defaults_and_legacy_switch_preserve_complete_traces`,
 whose golden trace hash differs on Linux; it passes on Windows and is not yet fixed.
+
+## New direction (2026-11-16)
+
+ALIVE is becoming a real-time civilization-building game: one player-led
+civilisation, AI and human neighbours, eras of history, no combat, campaign,
+scenarios and multiplayer, targeting the end of April 2027. Read
+`docs/GAME_VISION.md` first; it supersedes the product direction in
+`docs/PROJECT_VISION.md`. The full technology and resource tree is in
+`docs/TECH_TREE.md`, generated and checked by `python docs/design/tech_tree.py`
+(edit the data there, not the Markdown). These documents are local only; the
+user is still fine-tuning and has asked not to push them yet. Settled technical
+direction: TypeScript engine shared by browser and server, WebSockets,
+browser only, clean illustrated art. The engine design is in `docs/ENGINE_DESIGN.md`
+(lockstep multiplayer, Web Worker single player, fixed-point determinism,
+PixiJS + Preact, new code in a `game/` folder). The target look is
+`docs/mockups/alive_game_concept.html` (published privately as an artifact).
+`docs/BUILD_PLAN.md` splits the work into tasks for three people (A simulation,
+B world and visuals, C player experience and AI). Next step: Milestone 0 in
+that plan.
 
 ## Reading order
 

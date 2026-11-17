@@ -1,5 +1,9 @@
 # ALIVE
 
+> **New game in development:** read [AGENTS.md](AGENTS.md) for the plan, the
+> design documents and how the three-person team (and their AI agents) work.
+
+
 Continuing development or switching assistants? Read [the current handoff](docs/HANDOFF.md) first.
 
 ## Settlement sandbox — new testable release

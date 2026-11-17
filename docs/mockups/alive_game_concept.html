@@ -1,0 +1,439 @@
+<title>ALIVE Game Concept</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: full-screen living map with floating glass panels: top bar, guidance left, settlement right, advisors and decision along the bottom, minimap bottom right. */
+:root {
+  --ui: rgba(255,255,255,.92); --ui-solid: #ffffff; --ink: #1d2622; --muted: #5d6a64; --line: rgba(29,38,34,.14);
+  --accent: #1d9e75; --accent-ink: #0f6e56; --accent-soft: #dff3eb; --warn: #b7791f; --warn-soft: #fbefd9; --danger: #c2412d;
+  --rival: #d85a30; --rival2: #7f77dd;
+  --t-plains: #cfdfa6; --t-plains2: #c3d697; --t-forest: #9cc27a; --t-tree: #5e9145; --t-tree2: #79ad58; --t-hills: #dccb98; --t-hills2: #c9b37b;
+  --t-mount: #b4aea2; --t-snow: #f4f2ec; --t-water: #93bfe0; --t-water2: #b5d6ec; --t-wet: #b9d3a8;
+  --wall: #efe3cd; --roof: #b5653f; --roof2: #8f4d2f; --field: #e7c665; --field2: #d4ae4e; --road: #d9c69c; --shadow: rgba(0,0,0,.14);
+  --fog: #e8ebe8; --fog2: #dfe3df; --label: #1d2622; --label-halo: rgba(255,255,255,.85);
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ui: rgba(24,30,27,.92); --ui-solid: #18201c; --ink: #e4ece8; --muted: #9eaca5; --line: rgba(228,236,232,.14);
+  --accent: #3cc497; --accent-ink: #7fe0bd; --accent-soft: #163a2e; --warn: #e3a645; --warn-soft: #3a2c14; --danger: #f07a63;
+  --t-plains: #5f7246; --t-plains2: #56683f; --t-forest: #4d6a3a; --t-tree: #2f4f26; --t-tree2: #42683a; --t-hills: #7a6c4c; --t-hills2: #6a5c3e;
+  --t-mount: #6c6860; --t-snow: #c9c6bd; --t-water: #2f5878; --t-water2: #44729a; --t-wet: #4f6847;
+  --wall: #cfc2a9; --roof: #9b5435; --roof2: #7a4027; --field: #a88f45; --field2: #8f7638; --road: #8d7d5c; --shadow: rgba(0,0,0,.3);
+  --fog: #1e2421; --fog2: #232a26; --label: #eef4f0; --label-halo: rgba(0,0,0,.6); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ui: rgba(24,30,27,.92); --ui-solid: #18201c; --ink: #e4ece8; --muted: #9eaca5; --line: rgba(228,236,232,.14);
+  --accent: #3cc497; --accent-ink: #7fe0bd; --accent-soft: #163a2e; --warn: #e3a645; --warn-soft: #3a2c14; --danger: #f07a63;
+  --t-plains: #5f7246; --t-plains2: #56683f; --t-forest: #4d6a3a; --t-tree: #2f4f26; --t-tree2: #42683a; --t-hills: #7a6c4c; --t-hills2: #6a5c3e;
+  --t-mount: #6c6860; --t-snow: #c9c6bd; --t-water: #2f5878; --t-water2: #44729a; --t-wet: #4f6847;
+  --wall: #cfc2a9; --roof: #9b5435; --roof2: #7a4027; --field: #a88f45; --field2: #8f7638; --road: #8d7d5c; --shadow: rgba(0,0,0,.3);
+  --fog: #1e2421; --fog2: #232a26; --label: #eef4f0; --label-halo: rgba(0,0,0,.6); color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--fog); color: var(--ink); font: 13px/1.45 var(--body); overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.game { position: relative; height: 100%; overflow: hidden; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#map.drag { cursor: grabbing; }
+.panel { position: absolute; background: var(--ui); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.top { top: calc(10px + env(safe-area-inset-top, 0px)); left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 14px; padding: 8px 12px; flex-wrap: nowrap; min-width: 0; }
+.top > * { flex: none; }
+.civ { display: flex; align-items: center; gap: 9px; }
+.emblem { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; color: #fff; font: 600 15px var(--display); }
+.civ b { font: 600 15px/1.1 var(--display); display: block; }
+.civ span { color: var(--muted); font-size: 12px; }
+.era { padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 12px; }
+.top > .res { flex: 1 1 auto; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.res { display: flex; gap: 6px; flex-wrap: nowrap; font-variant-numeric: tabular-nums; }
+.res div { flex: none; white-space: nowrap; display: flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--ui-solid); }
+.res i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.res small { color: var(--muted); }
+.res .low { border-color: var(--warn); }
+.diet { display: inline-flex; gap: 2px; }
+.diet em { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.diet em.off { background: var(--line); }
+.clock { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.clock .date { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 4px 9px; font-size: 12px; }
+.seg button.on { background: var(--accent); color: #fff; }
+.left { top: 74px; left: max(10px, env(safe-area-inset-left, 0px)); width: 268px; padding: 12px; max-height: calc(100% - 290px); overflow-y: auto; }
+.right { top: 74px; right: max(10px, env(safe-area-inset-right, 0px)); width: 290px; padding: 14px; max-height: calc(100% - 250px); overflow-y: auto; }
+h2 { font: 600 13px var(--display); margin: 0 0 8px; letter-spacing: .02em; }
+h3 { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 14px 0 6px; }
+.focus { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; align-items: center; }
+.focus .seg button { padding: 2px 7px; font-size: 11px; }
+.note { color: var(--muted); font-size: 11.5px; }
+.note.warn { color: var(--warn); }
+.dir, .pol { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 5px; background: var(--ui-solid); }
+.dir i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.dir span, .pol span { flex: 1; min-width: 0; }
+.dir small { color: var(--muted); }
+.add { width: 100%; border: 1px dashed var(--line); background: transparent; border-radius: 8px; padding: 5px; color: var(--muted); font-size: 12px; }
+.title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.title b { font: 600 20px/1.1 var(--display); }
+.tier { padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 11.5px; }
+.tier.rv { background: var(--warn-soft); color: var(--warn); }
+.prog { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 6px 0 3px; }
+.prog > div { height: 100%; background: var(--accent); }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.chip { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); font-size: 12px; background: var(--ui-solid); }
+.jobs { display: grid; grid-template-columns: 70px 1fr 26px; gap: 4px 8px; align-items: center; font-variant-numeric: tabular-nums; font-size: 12px; }
+.jobs .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.jobs .bar div { height: 100%; background: var(--accent); }
+.jobs span:last-child { text-align: right; color: var(--muted); }
+.stores { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; font-variant-numeric: tabular-nums; }
+.stores div { border: 1px solid var(--line); border-radius: 7px; padding: 4px 6px; background: var(--ui-solid); }
+.stores small { display: block; color: var(--muted); font-size: 10.5px; }
+.advisors { left: max(10px, env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: 360px; padding: 10px 12px; }
+.feed { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+.msg { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; font-size: 12.5px; }
+.av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 11px var(--display); color: #fff; }
+.msg b { font-weight: 600; }
+.msg.warn .text b { color: var(--warn); }
+.decision { left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100% - 820px)); min-width: 320px; padding: 14px; border: 1.5px solid var(--warn); }
+.decision .kicker { color: var(--warn); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
+.decision b { font: 600 16px/1.25 var(--display); display: block; margin: 3px 0 4px; }
+.opts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--ui-solid); border-radius: 9px; padding: 7px 10px; }
+.opt:hover { border-color: var(--accent); }
+.opt small { display: block; color: var(--muted); }
+.opt .rec { float: right; font-size: 10.5px; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; }
+.mini { right: max(10px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 8px; }
+#minimap { display: block; width: 200px; height: 140px; border-radius: 7px; cursor: pointer; }
+.zoombar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+.zoombar .seg button { padding: 3px 8px; font-size: 11.5px; }
+.feed { max-height: 120px; }
+@media (max-height: 720px) { .advisors .feed { max-height: 64px; } .left, .right { max-height: calc(100% - 210px); } .decision .note { display: none; } }
+.toggles { display: none; }
+@media (max-width: 1100px) { .decision { width: 340px; min-width: 0; left: auto; right: 230px; transform: none; } .advisors { width: 300px; } }
+@media (max-width: 860px) {
+  .left, .right { display: none; top: 118px; max-height: calc(100% - 300px); }
+  .left.open, .right.open { display: block; }
+  .right { width: min(290px, calc(100% - 20px)); }
+  .left { width: min(268px, calc(100% - 20px)); }
+  .toggles { display: flex; gap: 6px; position: absolute; top: auto; bottom: calc(168px + env(safe-area-inset-bottom, 0px)); left: max(10px, env(safe-area-inset-left, 0px)); }
+  .toggles button { background: var(--ui); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
+  .advisors { width: calc(100% - 20px); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .advisors .feed { max-height: 92px; }
+  .decision { left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); width: auto; bottom: calc(210px + env(safe-area-inset-bottom, 0px)); transform: none; }
+  .mini { display: none; }
+  .clock { margin-left: 0; }
+  .res { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="game">
+  <canvas id="map" aria-label="Map of Ashvale and its neighbours"></canvas>
+
+  <div class="panel top">
+    <div class="civ"><div class="emblem">A</div><div><b>Ashvale</b><span>Concept mockup · numbers and art are illustrative</span></div></div>
+    <span class="era">Bronze era</span>
+    <div class="res" aria-label="Stores">
+      <div title="Food: staples, protein, extras"><i style="background:var(--field)"></i>Food 412 <span class="diet"><em></em><em></em><em class="off"></em></span></div>
+      <div><i style="background:var(--t-tree)"></i>Wood 236</div>
+      <div><i style="background:var(--t-mount)"></i>Stone 118</div>
+      <div><i style="background:var(--roof)"></i>Bronze 34</div>
+      <div class="low" title="Tools run out in 18 days"><i style="background:var(--warn)"></i>Tools 22 <small>18 days</small></div>
+      <div><i style="background:var(--rival2)"></i>Research: The wheel <small>62%</small></div>
+    </div>
+    <div class="clock">
+      <span class="date" id="date">Year 14 · Spring · day 3</span>
+      <div class="seg" role="group" aria-label="Game speed">
+        <button id="sp0" aria-label="Pause">❚❚</button><button id="sp1" class="on">1×</button><button id="sp2">2×</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel left" id="left">
+    <h2>Guidance</h2>
+    <h3 style="margin-top:4px">Focus priorities</h3>
+    <div class="focus" id="focus"></div>
+    <div class="note" id="focusNote">Up to two areas can be High.</div>
+    <h3>Directives on the map</h3>
+    <div class="dir"><i></i><span>Expand toward the Tin Hills <small>· 2 regions to go</small></span></div>
+    <div class="dir"><i style="background:var(--rival)"></i><span>Open trade with Korran <small>· trust 24, Contacts</small></span></div>
+    <button class="add">+ Point at the map to add a directive (1 left)</button>
+    <h3>Standing policies <span style="text-transform:none;letter-spacing:0">· 2 of 3 slots</span></h3>
+    <div class="pol"><span>Share knowledge with partners</span><span class="note">on</span></div>
+    <div class="pol"><span>Ration food in hard seasons</span><span class="note">on</span></div>
+    <button class="add">+ Choose a policy</button>
+  </div>
+
+  <div class="panel right" id="right"></div>
+
+  <div class="panel advisors">
+    <h2>Advisors</h2>
+    <div class="feed" id="feed"></div>
+  </div>
+
+  <div class="panel decision" id="decision"></div>
+
+  <div class="panel mini">
+    <canvas id="minimap" width="400" height="280" aria-label="Minimap"></canvas>
+    <div class="zoombar">
+      <span class="note" id="zoomName">Regional view</span>
+      <div class="seg" role="group" aria-label="Zoom">
+        <button data-z="0.42">Strategic</button><button data-z="0.9" class="on">Regional</button><button data-z="1.8">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toggles"><button id="tgLeft">Guidance</button><button id="tgRight">Settlement</button></div>
+</div>
+
+<script>
+(() => {
+const S3 = Math.sqrt(3), R = 56, COLS = 18, ROWS = 12;
+const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+const mm = document.getElementById('minimap'), mctx = mm.getContext('2d');
+let P = {};
+function readPalette() { const cs = getComputedStyle(document.documentElement); const g = n => cs.getPropertyValue(n).trim();
+  ['t-plains','t-plains2','t-forest','t-tree','t-tree2','t-hills','t-hills2','t-mount','t-snow','t-water','t-water2','t-wet','wall','roof','roof2','field','field2','road','shadow','fog','fog2','label','label-halo','accent','rival','rival2','warn'].forEach(k => P[k] = g('--' + k)); }
+readPalette();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readPalette(); });
+new MutationObserver(readPalette).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function rng(seed) { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; }
+const center = (c, r) => [S3 * R * (c + 0.5 * (r & 1)), 1.5 * R * r];
+const cube = (c, r) => { const q = c - (r - (r & 1)) / 2; return [q, r, -q - r]; };
+const dist = (a, b) => { const A = cube(...a), B = cube(...b); return Math.max(Math.abs(A[0]-B[0]), Math.abs(A[1]-B[1]), Math.abs(A[2]-B[2])); };
+const NB = [[[1,0],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1]], [[1,0],[1,1],[0,1],[-1,0],[0,-1],[1,-1]]];
+const corner = (x, y, i, rr = R) => { const a = Math.PI / 180 * (60 * i - 30); return [x + rr * Math.cos(a), y + rr * Math.sin(a)]; };
+
+// world
+const T = [];
+const MOUNT = new Set(['9,0','10,0','10,1','11,1','9,1','12,2','15,3','16,4']), HILLS = new Set(['8,1','11,2','7,2','12,3','8,0','13,2','14,4','16,5']);
+for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  const rnd = rng(c * 131 + r * 977 + 7)();
+  let t = 'plains';
+  if (c === 0 || (r >= 9 && c <= 3) || (r === 8 && c <= 1) || (c >= 16 && r <= 1) || (r === 11 && c <= 6)) t = 'water';
+  else if (MOUNT.has(c + ',' + r)) t = 'mount';
+  else if (HILLS.has(c + ',' + r)) t = 'hills';
+  else if ((Math.sin(c * 0.9) + Math.cos(r * 1.3) + rnd) > 1.35 || (c >= 13 && r <= 1)) t = 'forest';
+  else if ((c === 3 && r === 7) || (c === 4 && r === 8)) t = 'wet';
+  T.push({ c, r, t, x: center(c, r)[0], y: center(c, r)[1] });
+}
+const at = (c, r) => (c < 0 || r < 0 || c >= COLS || r >= ROWS) ? null : T[r * COLS + c];
+['5,2','6,2','4,3','5,3','3,4','13,6','14,7','12,8','13,8'].forEach(k => { const [c, r] = k.split(',').map(Number); at(c, r).t = 'forest'; });
+at(9, 3).tin = true; at(10, 3).t = 'hills'; at(9, 3).t = 'hills';
+
+const S = [
+  { id: 'riverbend', name: 'Riverbend', civ: 0, c: 5, r: 6, tier: 'Town', pop: 162, reach: 2, houses: 18, span: [6, 6], capital: true },
+  { id: 'oakridge', name: 'Oakridge', civ: 0, c: 4, r: 4, tier: 'Village', pop: 58, reach: 1, houses: 10 },
+  { id: 'stonegate', name: 'Stonegate', civ: 0, c: 7, r: 3, tier: 'Camp', pop: 14, reach: 0, houses: 4 },
+  { id: 'korrhold', name: 'Korr Hold', civ: 1, c: 12, r: 6, tier: 'Town', pop: 171, reach: 2, houses: 18 },
+  { id: 'embervale', name: 'Embervale', civ: 1, c: 11, r: 9, tier: 'Village', pop: 63, reach: 1, houses: 10 },
+  { id: 'sunhold', name: 'Sunhold', civ: 2, c: 16, r: 9, tier: 'Village', pop: 70, reach: 1, houses: 10 },
+];
+const CIVC = () => [P.accent, P.rival, P.rival2];
+T.forEach(h => {
+  const claims = [0, 0, 0];
+  S.forEach(s => { if (h.t === 'water' && dist([h.c, h.r], [s.c, s.r]) > 0) return; const d = dist([h.c, h.r], [s.c, s.r]); if (d <= s.reach) claims[s.civ] = Math.max(claims[s.civ], 3 - d); });
+  const n = claims.filter(v => v > 0).length;
+  h.owner = n === 0 ? -1 : n > 1 ? 'x' : claims.findIndex(v => v > 0);
+  h.cl = claims;
+});
+[[8,5],[8,6],[9,6],[8,7],[9,7]].forEach(([c, r]) => { const h = at(c, r); if (h) h.owner = 'x'; });
+at(6, 6).owner = 0;
+const known = T.filter(h => h.owner === 0);
+T.forEach(h => { const d = Math.min(...known.map(k => dist([h.c, h.r], [k.c, k.r]))); h.fog = d >= 5 ? 2 : d === 4 ? 1 : 0; });
+
+const river = [[10,1],[9,2],[8,3],[7,4],[6,5],[5,7],[4,8],[3,9],[2,10]].map(([c, r]) => center(c, r));
+river[4] = [river[4][0] - 18, river[4][1] + 10];
+const roads = [[[5,6],[4,5],[4,4]], [[4,4],[5,3],[6,3],[7,3]], [[5,6],[6,6],[7,6],[8,6],[9,6],[10,6],[11,6],[12,6]], [[12,6],[12,7],[11,8],[11,9]]].map(p => p.map(([c, r]) => center(c, r)));
+function lerpPath(pts, t) { const segs = pts.length - 1, f = Math.min(segs - 1e-6, Math.max(0, t * segs)), i = Math.floor(f), u = f - i;
+  return [pts[i][0] + (pts[i+1][0] - pts[i][0]) * u, pts[i][1] + (pts[i+1][1] - pts[i][1]) * u]; }
+
+// detail cache per hex
+T.forEach(h => {
+  const rd = rng(h.c * 7919 + h.r * 104729 + 3); h.trees = []; h.fields = []; h.tufts = []; h.peaks = [];
+  if (h.t === 'forest') for (let i = 0; i < 22; i++) { const a = rd() * 6.283, d = Math.sqrt(rd()) * R * 0.78; h.trees.push([h.x + Math.cos(a) * d, h.y + Math.sin(a) * d * 0.9, 5 + rd() * 3]); }
+  if (h.t === 'plains' || h.t === 'wet') for (let i = 0; i < 3; i++) if (rd() > 0.4) { const a = rd() * 6.283, d = Math.sqrt(rd()) * R * 0.7; h.trees.push([h.x + Math.cos(a) * d, h.y + Math.sin(a) * d, 4 + rd() * 2]); }
+  for (let i = 0; i < 10; i++) { const a = rd() * 6.283, d = Math.sqrt(rd()) * R * 0.8; h.tufts.push([h.x + Math.cos(a) * d, h.y + Math.sin(a) * d]); }
+  if (h.t === 'mount') for (let i = 0; i < 3; i++) h.peaks.push([h.x - 20 + i * 18 + rd() * 6, h.y + 8 - rd() * 10, 16 + rd() * 8]);
+  if (h.t === 'hills') for (let i = 0; i < 3; i++) h.peaks.push([h.x - 22 + i * 20 + rd() * 6, h.y + 6 + rd() * 8, 12 + rd() * 5]);
+  h.trees.sort((a, b) => a[1] - b[1]);
+});
+S.forEach(s => {
+  const rd = rng(s.c * 31 + s.r * 17 + 11); s.hs = [];
+  const place = (cx, cy, n, spread) => { for (let i = 0; i < n; i++) { const a = i * 2.39996 + rd() * 0.4, d = 8 + Math.sqrt(i) * spread; s.hs.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.85]); } };
+  const [cx, cy] = center(s.c, s.r); place(cx, cy, s.houses, 9);
+  if (s.span) { const [sx, sy] = center(...s.span); place(sx - 8, sy, 8, 9); }
+  s.hs.sort((a, b) => a[1] - b[1]);
+  // fields in neighbouring plains
+  NB[s.r & 1].forEach(([dc, dr], i) => { const h = at(s.c + dc, s.r + dr); if (h && h.t === 'plains' && s.tier !== 'Camp' && i % 2 === 0) for (let k = 0; k < 3; k++) h.fields.push([h.x - 26 + k * 18 + rd() * 4, h.y - 10 + (k % 2) * 16, 16, 12, rd() * 0.4 - 0.2]); });
+  s.walkers = []; const nw = Math.min(14, Math.round(s.pop / 12) + 2);
+  for (let i = 0; i < nw; i++) { const tgt = NB[s.r & 1][i % 6], h = at(s.c + tgt[0], s.r + tgt[1]) || at(s.c, s.r); s.walkers.push({ ph: rd() * 6.28, sp: 0.25 + rd() * 0.3, a: [cx + (rd() - .5) * 20, cy + (rd() - .5) * 16], b: [h.x + (rd() - .5) * 30, h.y + (rd() - .5) * 24] }); }
+});
+
+// camera
+const world = { w: S3 * R * (COLS + 0.5), h: 1.5 * R * (ROWS - 1) + 2 * R };
+let cam = { x: center(7, 6)[0], y: center(7, 6)[1], z: 0.9 }, W = 0, H = 0, dpr = 1;
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; }
+addEventListener('resize', resize); resize();
+const toScreen = (x, y) => [(x - cam.x) * cam.z + W / 2, (y - cam.y) * cam.z + H / 2];
+
+function hexPath(c, x, y, rr = R) { c.beginPath(); for (let i = 0; i < 6; i++) { const [px, py] = corner(x, y, i, rr); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); }
+function tree(x, y, s) { ctx.fillStyle = P.shadow; ctx.beginPath(); ctx.ellipse(x + s * .4, y + s * .7, s, s * .5, 0, 0, 6.283); ctx.fill();
+  ctx.fillStyle = P['t-tree']; ctx.beginPath(); ctx.arc(x, y, s, 0, 6.283); ctx.fill(); ctx.fillStyle = P['t-tree2']; ctx.beginPath(); ctx.arc(x - s * .3, y - s * .3, s * .55, 0, 6.283); ctx.fill(); }
+function house(x, y, k = 1) { const w = 11 * k, h = 8 * k; ctx.fillStyle = P.shadow; ctx.fillRect(x - w / 2 + 2, y - h / 2 + 3, w, h);
+  ctx.fillStyle = P.wall; ctx.fillRect(x - w / 2, y - h / 2, w, h); ctx.fillStyle = P.roof; ctx.beginPath(); ctx.moveTo(x - w / 2 - 2, y - h / 2 + 1); ctx.lineTo(x, y - h / 2 - 6 * k); ctx.lineTo(x + w / 2 + 2, y - h / 2 + 1); ctx.closePath(); ctx.fill(); }
+
+let time = 0, speed = 1, last = performance.now();
+function draw(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt * speed;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = P.fog; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(dpr * cam.z, 0, 0, dpr * cam.z, dpr * (W / 2 - cam.x * cam.z), dpr * (H / 2 - cam.y * cam.z));
+  const z = cam.z, strategic = z < 0.6, close = z > 1.35;
+  const vis = h => { const [sx, sy] = toScreen(h.x, h.y); return sx > -R * z * 2 && sx < W + R * z * 2 && sy > -R * z * 2 && sy < H + R * z * 2; };
+  const V = T.filter(vis);
+  // terrain
+  V.forEach(h => { hexPath(ctx, h.x, h.y, R + .6); ctx.fillStyle = h.t === 'water' ? P['t-water'] : h.t === 'forest' ? P['t-forest'] : h.t === 'hills' ? P['t-hills'] : h.t === 'mount' ? P['t-mount'] : h.t === 'wet' ? P['t-wet'] : ((h.c + h.r) % 3 ? P['t-plains'] : P['t-plains2']); ctx.fill(); });
+  // river
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = P['t-water']; ctx.lineWidth = 12; ctx.beginPath(); river.forEach(([x, y], i) => { if (!i) ctx.moveTo(x, y); else { const [px, py] = river[i - 1]; ctx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2); } }); ctx.lineTo(...river[river.length - 1]); ctx.stroke();
+  if (!strategic) { ctx.strokeStyle = P['t-water2']; ctx.lineWidth = 3; ctx.stroke(); }
+  // roads
+  roads.forEach(p => { ctx.strokeStyle = P.road; ctx.lineWidth = strategic ? 3 : 5; ctx.setLineDash(strategic ? [] : []); ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); });
+  if (!strategic) {
+    V.forEach(h => {
+      if (h.t === 'water' && close) { ctx.strokeStyle = P['t-water2']; ctx.lineWidth = 1.2; for (let i = 0; i < 3; i++) { const x = h.x - 20 + i * 16, y = h.y - 14 + i * 12 + Math.sin(time * 1.5 + i + h.c) * 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 5, y - 3, x + 10, y); ctx.stroke(); } }
+      if (close && h.t === 'plains') { ctx.strokeStyle = P['t-plains2']; ctx.lineWidth = 1; h.tufts.forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 1.5, y - 4); ctx.moveTo(x, y); ctx.lineTo(x + 1.5, y - 4); ctx.stroke(); }); }
+      h.fields.forEach(([x, y, w, hh, a]) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = P.field; ctx.fillRect(-w / 2, -hh / 2, w, hh); ctx.strokeStyle = P.field2; ctx.lineWidth = 1; for (let k = -hh / 2 + 3; k < hh / 2; k += 3.5) { ctx.beginPath(); ctx.moveTo(-w / 2 + 1, k); ctx.lineTo(w / 2 - 1, k); ctx.stroke(); } ctx.restore(); });
+      h.peaks.forEach(([x, y, s]) => { const m = h.t === 'mount'; ctx.fillStyle = m ? P['t-mount'] : P['t-hills2']; ctx.beginPath(); ctx.moveTo(x - s, y + s * .5); ctx.lineTo(x, y - s * (m ? 1 : .55)); ctx.lineTo(x + s, y + s * .5); ctx.closePath(); ctx.fill(); ctx.fillStyle = P.shadow; ctx.beginPath(); ctx.moveTo(x, y - s * (m ? 1 : .55)); ctx.lineTo(x + s, y + s * .5); ctx.lineTo(x + s * .2, y + s * .5); ctx.closePath(); ctx.fill(); if (m) { ctx.fillStyle = P['t-snow']; ctx.beginPath(); ctx.moveTo(x - s * .28, y - s * .45); ctx.lineTo(x, y - s); ctx.lineTo(x + s * .28, y - s * .45); ctx.closePath(); ctx.fill(); } });
+      h.trees.forEach(([x, y, s]) => tree(x, y, s));
+      if (h.tin) { ctx.fillStyle = P.warn; ctx.beginPath(); ctx.arc(h.x + 18, h.y - 14, 5, 0, 6.283); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '600 7px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Sn', h.x + 18, h.y - 11.5); }
+    });
+    S.forEach(s => s.hs.forEach(([x, y], i) => house(x, y, s.capital && i === 0 ? 1.5 : 1)));
+    if (close) S.forEach(s => s.walkers.forEach(w => { const u = (Math.sin(time * w.sp + w.ph) + 1) / 2; const x = w.a[0] + (w.b[0] - w.a[0]) * u, y = w.a[1] + (w.b[1] - w.a[1]) * u; ctx.fillStyle = '#3d2f22'; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.283); ctx.fill(); }));
+    if (close) S.forEach(s => { if (s.tier === 'Camp') return; const [cx, cy] = center(s.c, s.r); for (let i = 0; i < 3; i++) { const k = ((time * 0.4 + i / 3) % 1); ctx.fillStyle = `rgba(160,160,160,${0.35 * (1 - k)})`; ctx.beginPath(); ctx.arc(cx + 6 + k * 6, cy - 18 - k * 22, 2 + k * 4, 0, 6.283); ctx.fill(); } });
+  }
+  // caravans
+  [[roads[2], 0.09, 0], [roads[2], 0.09, 0.5], [roads[0], 0.15, 0.2], [roads[1], 0.12, 0.6]].forEach(([p, sp, off]) => { const t = (time * sp + off) % 2, u = t < 1 ? t : 2 - t; const [x, y] = lerpPath(p, u);
+    ctx.fillStyle = P.shadow; ctx.fillRect(x - 5, y - 1, 12, 6); ctx.fillStyle = P.roof2; ctx.fillRect(x - 6, y - 4, 12, 7); ctx.fillStyle = P.field; ctx.fillRect(x - 5, y - 6, 10, 3); });
+  // ownership
+  V.forEach(h => {
+    if (h.owner === -1) return;
+    if (h.owner === 'x') { ctx.save(); hexPath(ctx, h.x, h.y); ctx.clip(); ctx.lineWidth = 6; for (let k = -R * 2; k < R * 2; k += 14) { ctx.strokeStyle = (k / 14) % 2 ? P.accent : P.rival; ctx.globalAlpha = strategic ? .45 : .22; ctx.beginPath(); ctx.moveTo(h.x + k, h.y - R); ctx.lineTo(h.x + k + R * 2, h.y + R); ctx.stroke(); } ctx.restore(); ctx.globalAlpha = 1; return; }
+    hexPath(ctx, h.x, h.y); ctx.fillStyle = CIVC()[h.owner]; ctx.globalAlpha = strategic ? .38 : .1; ctx.fill(); ctx.globalAlpha = 1;
+    NB[h.r & 1].forEach(([dc, dr], e) => { const n = at(h.c + dc, h.r + dr); if (n && n.owner === h.owner) return; const a = corner(h.x, h.y, e, R - 2), b = corner(h.x, h.y, (e + 1) % 6, R - 2);
+      ctx.strokeStyle = CIVC()[h.owner]; ctx.lineWidth = strategic ? 5 : 3; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); });
+  });
+  // influence meter on contested region
+  const ch = at(8, 6), [mx, my] = [ch.x, ch.y + 30]; ctx.fillStyle = P['label-halo']; ctx.fillRect(mx - 26, my - 4, 52, 8); ctx.fillStyle = P.accent; ctx.fillRect(mx - 25, my - 3, 29, 6); ctx.fillStyle = P.rival; ctx.fillRect(mx + 4, my - 3, 21, 6);
+  // fog
+  V.forEach(h => { if (!h.fog) return; hexPath(ctx, h.x, h.y, R + .8); ctx.fillStyle = P.fog; ctx.globalAlpha = h.fog === 2 ? 1 : .62; ctx.fill(); ctx.globalAlpha = 1;
+    if (h.fog === 2) { ctx.strokeStyle = P.fog2; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(h.x - 14, h.y + 6, 14, 3.4, 5.6); ctx.arc(h.x + 10, h.y, 16, 3.6, 6); ctx.stroke(); } });
+  // selection
+  const sel = S.find(s => s.id === selected); if (sel) { const [x, y] = center(sel.c, sel.r); hexPath(ctx, x, y, R - 5); ctx.strokeStyle = P.label; ctx.lineWidth = 2 / z; ctx.setLineDash([6 / z, 4 / z]); ctx.stroke(); ctx.setLineDash([]); }
+  // labels in screen space
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  S.forEach(s => { const h = at(s.c, s.r); if (h.fog === 2) return; const [x, y] = toScreen(...center(s.c, s.r)); if (x < -80 || x > W + 80 || y < -40 || y > H + 40) return;
+    if (strategic) { ctx.fillStyle = CIVC()[s.civ]; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill(); ctx.strokeStyle = P['label-halo']; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = '600 10px "Space Grotesk", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(s.tier[0], x, y + 3.5); }
+    const ly = y + (strategic ? 24 : R * z * .62 + 14); ctx.font = '600 13px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
+    const label = s.name + (strategic ? '  ' + s.pop : ''); ctx.lineWidth = 4; ctx.strokeStyle = P['label-halo']; ctx.strokeText(label, x, ly); ctx.fillStyle = P.label; ctx.fillText(label, x, ly);
+    if (!strategic) { ctx.font = '500 11px Inter, sans-serif'; const sub = s.tier + ' · ' + s.pop; ctx.lineWidth = 3; ctx.strokeText(sub, x, ly + 14); ctx.fillStyle = P.label; ctx.globalAlpha = .75; ctx.fillText(sub, x, ly + 14); ctx.globalAlpha = 1; } });
+  if (strategic) { const [x, y] = toScreen(...center(9, 3)); ctx.font = '500 11px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = P['label-halo']; ctx.strokeText('Tin Hills', x, y + 4); ctx.fillStyle = P.warn; ctx.fillText('Tin Hills', x, y + 4); }
+  drawMini(); requestAnimationFrame(draw);
+}
+
+function drawMini() {
+  const sx = mm.width / world.w, sy = mm.height / world.h; mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.fillStyle = P.fog; mctx.fillRect(0, 0, mm.width, mm.height);
+  T.forEach(h => { const col = h.fog === 2 ? P.fog2 : h.owner === 'x' ? P.warn : h.owner >= 0 ? CIVC()[h.owner] : h.t === 'water' ? P['t-water'] : h.t === 'forest' ? P['t-forest'] : P['t-plains'];
+    mctx.fillStyle = col; mctx.beginPath(); mctx.arc((h.x + S3 * R / 2) * sx, (h.y + R) * sy, R * sx * 0.95, 0, 6.283); mctx.fill(); });
+  mctx.strokeStyle = P.label; mctx.lineWidth = 2; mctx.strokeRect((cam.x - W / 2 / cam.z + S3 * R / 2) * sx, (cam.y - H / 2 / cam.z + R) * sy, W / cam.z * sx, H / cam.z * sy);
+}
+mm.addEventListener('click', e => { const r = mm.getBoundingClientRect(); cam.x = (e.clientX - r.left) / r.width * world.w - S3 * R / 2; cam.y = (e.clientY - r.top) / r.height * world.h - R; });
+
+// pan, zoom, select
+const zoomTo = (z, px = W / 2, py = H / 2) => { z = Math.min(2.6, Math.max(0.32, z)); const wx = (px - W / 2) / cam.z + cam.x, wy = (py - H / 2) / cam.z + cam.y; cam.z = z; cam.x = wx - (px - W / 2) / z; cam.y = wy - (py - H / 2) / z; syncZoom(); };
+function syncZoom() { const name = cam.z < 0.6 ? 'Strategic' : cam.z > 1.35 ? 'Close' : 'Regional'; document.getElementById('zoomName').textContent = name + ' view';
+  document.querySelectorAll('[data-z]').forEach(b => b.classList.toggle('on', b.textContent === name)); }
+cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomTo(cam.z * Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+const ptr = new Map(); let moved = 0, pinch = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; cv.classList.add('drag'); if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+cv.addEventListener('pointermove', e => { if (!ptr.has(e.pointerId)) return; const p = ptr.get(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomTo(cam.z * d / pinch); pinch = d; moved += 10; return; }
+  cam.x -= (e.clientX - p[0]) / cam.z; cam.y -= (e.clientY - p[1]) / cam.z; moved += Math.abs(e.clientX - p[0]) + Math.abs(e.clientY - p[1]); });
+const up = e => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = 0; if (!ptr.size) cv.classList.remove('drag');
+  if (e.type === 'pointerup' && moved < 5) { const r = cv.getBoundingClientRect(); const wx = (e.clientX - r.left - W / 2) / cam.z + cam.x, wy = (e.clientY - r.top - H / 2) / cam.z + cam.y;
+    let best = null, bd = 1e9; S.forEach(s => { const [x, y] = center(s.c, s.r), d = Math.hypot(x - wx, y - wy); if (d < bd) { bd = d; best = s; } }); if (best && bd < R * 1.1 && at(best.c, best.r).fog < 2) select(best.id); } };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => zoomTo(+b.dataset.z));
+
+// speed and date
+let day = 3, season = 0, year = 14; const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
+setInterval(() => { if (!speed) return; day += speed; while (day > 15) { day -= 15; season = (season + 1) % 4; if (!season) year++; } document.getElementById('date').textContent = `Year ${year} · ${SEASONS[season]} · day ${day}`; }, 2000);
+[[0, 'sp0'], [1, 'sp1'], [2, 'sp2']].forEach(([v, id]) => document.getElementById(id).onclick = () => { speed = v; ['sp0', 'sp1', 'sp2'].forEach(i => document.getElementById(i).classList.toggle('on', i === id)); });
+
+// focus priorities
+const AREAS = [['Expansion', 2], ['Exploration', 1], ['Trade', 2], ['Diplomacy', 1], ['Technology', 0], ['Culture', 1]];
+const LV = ['Low', 'Normal', 'High'];
+function drawFocus() { document.getElementById('focus').innerHTML = AREAS.map(([n, v], i) => `<span>${n}</span><div class="seg" role="group" aria-label="${n} focus">${LV.map((l, j) => `<button data-a="${i}" data-l="${j}" class="${v === j ? 'on' : ''}">${l}</button>`).join('')}</div>`).join(''); }
+document.getElementById('focus').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.a, l = +b.dataset.l, note = document.getElementById('focusNote');
+  if (l === 2 && AREAS[i][1] !== 2 && AREAS.filter(a => a[1] === 2).length >= 2) { note.textContent = 'Two areas are already High. Lower one first.'; note.className = 'note warn'; return; }
+  AREAS[i][1] = l; note.textContent = 'Up to two areas can be High.'; note.className = 'note'; drawFocus();
+  say('S', 'Steward', `${AREAS[i][0]} is now ${LV[l]}. I will shift workers within 5 days.`); });
+drawFocus();
+
+// settlement panel
+const DETAIL = {
+  riverbend: { roles: ['Farming', 'Trade port'], next: ['City', 400, 'a landmark (150 cut stone, 40 glass) and a Medieval technology'], diet: [1, 1, 0],
+    jobs: [['Farming', 38], ['Fishing', 14], ['Crafting', 21], ['Building', 9], ['Hauling', 8], ['Learning', 7]], stores: 'Shared with Oakridge and Stonegate by road' },
+  oakridge: { roles: ['Timber'], next: ['Town', 150, 'a market (30 bricks) and a Bronze technology'], diet: [1, 1, 0], jobs: [['Woodcutting', 16], ['Farming', 10], ['Charcoal', 6], ['Hauling', 3]], stores: 'Shared with Riverbend and Stonegate by road' },
+  stonegate: { roles: [], next: ['Village', 50, 'a storehouse (20 wood) and food for one season'], diet: [1, 0, 0], jobs: [['Quarrying', 5], ['Gathering', 3]], stores: 'Shared with Riverbend and Oakridge by road' },
+  korrhold: { roles: ['Mining', 'Farming'], rival: 'Korran · expansionist · trust 24 (Contacts)', next: ['City', 400, 'unknown'], diet: [1, 1, 1], jobs: [], stores: 'Rival stores are hidden' },
+  embervale: { roles: ['Farming'], rival: 'Korran · expansionist · trust 24 (Contacts)', next: ['Town', 150, 'unknown'], diet: [1, 0, 1], jobs: [], stores: 'Rival stores are hidden' },
+  sunhold: { roles: [], rival: 'Sunhold · scholar · not yet met', next: ['Town', 150, 'unknown'], diet: [0, 0, 0], jobs: [], stores: 'Not yet met' },
+};
+let selected = 'riverbend';
+function select(id) { selected = id; const s = S.find(x => x.id === id), d = DETAIL[id], rv = s.civ !== 0; const tot = d.jobs.reduce((a, j) => a + j[1], 0) || 1;
+  document.getElementById('right').innerHTML = `
+    <div class="title"><b>${s.name}</b><span class="tier ${rv ? 'rv' : ''}">${s.tier}${s.capital ? ' · capital' : ''}</span></div>
+    <div class="note">${rv ? d.rival : s.pop + ' people · ' + (s.span ? 'spans 2 regions' : '1 region')}</div>
+    ${rv ? '' : `<h3>Next tier: ${d.next[0]}</h3><div class="prog"><div style="width:${Math.round(s.pop / d.next[1] * 100)}%"></div></div>
+    <div class="note">${s.pop} of ${d.next[1]} people · also needs ${d.next[2]}</div>`}
+    <h3>Roles</h3><div class="chips">${d.roles.map(r => `<span class="chip">${r}</span>`).join('') || '<span class="note">None until it becomes a village</span>'}</div>
+    <h3>Diet</h3><div class="chips">${['Staples', 'Protein', 'Extras'].map((g, i) => `<span class="chip" style="${d.diet[i] ? '' : 'opacity:.45'}">${g}</span>`).join('')}</div>
+    ${d.jobs.length ? `<h3>Workers</h3><div class="jobs">${d.jobs.map(([n, v]) => `<span>${n}</span><div class="bar"><div style="width:${v / tot * 100}%"></div></div><span>${v}</span>`).join('')}</div>` : ''}
+    ${rv ? '' : `<h3>Stores</h3><div class="stores"><div><small>Grain</small>188</div><div><small>Fish</small>96</div><div><small>Bread</small>128</div><div><small>Charcoal</small>41</div><div><small>Pottery</small>57</div><div><small>Copper ore</small>63</div></div>`}
+    <div class="note" style="margin-top:8px">${d.stores}</div>`; }
+select('riverbend');
+
+// advisors
+const COLORS = { S: 'var(--accent)', P: '#3f8fc4', R: 'var(--rival2)', E: 'var(--rival)' };
+const feed = document.getElementById('feed');
+function say(k, who, text, warn) { const el = document.createElement('div'); el.className = 'msg' + (warn ? ' warn' : ''); el.innerHTML = `<div class="av" style="background:${COLORS[k]}">${k}</div><div class="text"><b>${who}</b> ${text}</div>`; feed.prepend(el); }
+say('R', 'Scholar', 'The wheel is 62% done. We need 20 more bronze to finish experimenting.');
+say('E', 'Envoy', 'Korran claims the river crossing too. Our influence there is ahead, 58 to 42.');
+say('P', 'Pathfinder', 'Because expansion is High, settlers left Riverbend for the Tin Hills.');
+say('S', 'Steward', 'Tools run out in 18 days. I asked the smithy for 12 bronze tools.', true);
+
+// decisions
+const DECISIONS = [
+  { k: 'Discovery', t: 'Scouts found tin in the Tin Hills', d: 'Tin is rare. Bronze working needs it, and Korran is two regions away.',
+    o: [['Claim it now', 'Settlers go first; Korran trust −5', 1, 'P', 'Pathfinder', 'Settlers are on their way to the tin. Korran will not be pleased.'],
+        ['Trade for it with Korran', '10 tin a season for 20 grain; trust +1 each season', 0, 'E', 'Envoy', 'I proposed 10 tin a season for 20 grain to Korran.']] },
+  { k: 'Hardship', t: 'The spring rains are late', d: 'Grain yields will fall by a third this season.',
+    o: [['Ration food', 'Growth slows; no hunger', 1, 'S', 'Steward', 'Rationing has begun. Growth will slow until the rains come.'],
+        ['Buy grain from Korran', 'Costs 30 wood; trust +1', 0, 'E', 'Envoy', 'Korran will send grain in exchange for 30 wood.']] },
+  { k: 'Newcomers', t: 'The Reed People ask to join Ashvale', d: 'Twenty people from the wetlands want to settle with us.',
+    o: [['Welcome them to Riverbend', '+20 people; more food needed', 1, 'S', 'Steward', 'Twenty newcomers arrived in Riverbend. We will need more fish.'],
+        ['Ask them to stay as partners', 'They keep their land; trade route opens', 0, 'E', 'Envoy', 'The Reed People remain neighbours and will trade reeds and fish.']] },
+];
+let di = 0; const dec = document.getElementById('decision');
+function showDecision() { const D = DECISIONS[di % DECISIONS.length];
+  dec.hidden = false; dec.innerHTML = `<div class="kicker">${D.k} · decide in 0:30</div><b>${D.t}</b><div class="note">${D.d}</div><div class="opts">${D.o.map((o, i) => `<button class="opt" data-o="${i}">${o[2] ? '<span class="rec">Pathfinder suggests</span>' : ''}${o[0]}<small>${o[1]}</small></button>`).join('')}</div>`; }
+dec.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; const o = DECISIONS[di % DECISIONS.length].o[+b.dataset.o]; say(o[3], o[4], o[5]); di++; dec.hidden = true; setTimeout(showDecision, 9000); });
+showDecision();
+
+// phone toggles
+document.getElementById('tgLeft').onclick = () => { document.getElementById('left').classList.toggle('open'); document.getElementById('right').classList.remove('open'); };
+document.getElementById('tgRight').onclick = () => { document.getElementById('right').classList.toggle('open'); document.getElementById('left').classList.remove('open'); };
+
+syncZoom(); requestAnimationFrame(draw);
+})();
+</script>
