@@ -1,30 +1,34 @@
-# ALIVE Weekly Project Updates
+# ALIVE Fall 2026 Meeting Records
 
-**Period:** 2026-09-28 to 2026-12-04  
-**Prepared:** 2026-12-04  
-**Record type:** Retrospective from dated project evidence
+**Coverage:** 2026-09-28 to 2026-12-04
 
-The weekly entries summarize artifacts and open work. Team meeting times, attendance, and decisions require separate records. The [November 16 advisor meeting](2026-11-16-advisor.md) is the only advisor meeting documented for this period. Dates below identify evidence or the week reviewed. Workbook 2 was due October 30; submission timing is outside this record.
+Weekly files follow the team meeting template and record dated project work. The filenames use the end of each reporting period. Advisor coverage follows the same calendar in two-week windows.
 
-| Week | Work documented | Open issue or next check |
-| --- | --- | --- |
-| Sep 28–Oct 4 | The September 25 team record carried forward Workbook 1, meeting-log organization, and an early testable build. The previous advisor record was expanded on GitHub on September 29. [Team record](2026-09-25-team.md), [September 29 commit](https://github.com/JoaoLucasVeras/ALIVE/commit/037ac7eb0ecbf97c2bedee6bbe4476be5882768f) | Reproduce an early simulation and capture the test result. |
-| Oct 5–11 | On October 10 the project handbook recorded the Watch/Results/Guide viewer, resource ledger, same-seed comparisons, and JSON/CSV exports. The baseline diagnosis found no discoveries for Rules across 40 stable/scarcity runs and identified low-yield gathering and stalled research. [Handbook and evidence](https://github.com/JoaoLucasVeras/ALIVE/tree/2cb98fbe84a304a2d6504805c3588a37f193dc49/docs/handbook/evidence) | Repair Rules, then rerun on the same seeds to assess changes. |
-| Oct 12–18 | The October 15 yield-aware Rules policy raised mean stable final population from 12.85 to 20.07 and completed Fire on all 20 stable seeds. October 16's paired ablation found that enabling research lowered mean final population slightly compared with suppressing research, despite 11 wins in 20 stable pairs. This provided baseline and limitation material for Workbook 2. [Baseline and ablation evidence](https://github.com/JoaoLucasVeras/ALIVE/tree/2cb98fbe84a304a2d6504805c3588a37f193dc49/docs/handbook/evidence) | Keep scarcity and mixed technology results visible when reporting improvements. |
-| Oct 19–25 | On October 25 the foundation commit collected the seeded, single-community engine, four technologies, both presets, viewer, baseline policies, and experiment infrastructure. It provided executable examples and architecture evidence for Workbook 2. [Foundation commit](https://github.com/JoaoLucasVeras/ALIVE/commit/2cb98fbe84a304a2d6504805c3588a37f193dc49) | Show which capabilities are implemented and which milestones still depend on complete checkpoint restoration. |
-| Oct 26–Nov 1 | Workbook 2, dated October 28 and due October 30, documented the foundation, Akshay's research strategies, and Aryan's opt-in population dynamics. The research branch compared four Rules paths plus Random using 100 runs in each preset, with 24 tests passing. Population dynamics added births, deaths, labour-sensitive gathering, and viewer controls. Its report recorded 32 passing and two skipped tests. [Research commit](https://github.com/JoaoLucasVeras/ALIVE/commit/762aac199c2abc45cc95097edc8fccfb2648e3f3), [Population commit](https://github.com/JoaoLucasVeras/ALIVE/commit/c92eda9f1b4e3740e592efcd82b22d047d1fdd49) | Validate the small stable Cooking advantage on disjoint seeds. Compare growth-aware policies within matched runs before interpreting the effect. |
-| Nov 2–8 | No new dated evidence was available for this week. Workbook 2 §8.6 listed full state restoration and exact no-change replay as the next checkpoint. | Identify the world, random-stream, and policy-memory fields required to restore a run. |
-| Nov 9–15 | No new dated evidence was available for this week. The open research question was whether differences persist when the environment is held fixed. | Prepare an identical-input replay control and a comparison that changes one strategy input. |
-| Nov 16–22 | The advisor discussed repeat runs, strategy competition, secluded civilizations, and possible regional drought on November 16. The browser sandbox release-candidate branch also recorded a viewer and project site. The November 17 Team Hub and repository design commit described a team build plan with simulation, world/rendering, and player/AI workstreams. [Advisor minutes](2026-11-16-advisor.md), [Browser prototype](https://github.com/JoaoLucasVeras/ALIVE/commit/fd0edc58bb), [Team Hub plan](https://claude.ai/artifact/7punZaienuou6qmyayMiYz#plan), [Design and build-plan commit](https://github.com/JoaoLucasVeras/ALIVE/commit/4d8120c1de38c2ba1b65ed96ec24f931285089a7) | Decide which version to demonstrate and which parts of the browser plan are needed to test strategy comparisons. |
-| Nov 23–29 | The November plan's Foundations window targeted a deterministic tick loop, shared data, and a client shell. It listed handoffs for the RNG helpers, client theme, session interface, commands, and hex math. Completion evidence for those gates was unavailable in the reviewed records. [Build plan](https://github.com/JoaoLucasVeras/ALIVE/blob/4d8120c1de38c2ba1b65ed96ec24f931285089a7/docs/BUILD_PLAN.md) | Check which handoffs have working evidence and which work still depends on a mock. |
-| Nov 30–Dec 4 | The plan's Map milestone began November 30 and targets reproducible generation, fair starts, fog, and browser map interaction through December 13. This entry records the planned milestone and leaves completion open. [Build plan](https://github.com/JoaoLucasVeras/ALIVE/blob/4d8120c1de38c2ba1b65ed96ec24f931285089a7/docs/BUILD_PLAN.md) | Bring one seed and its map output to the next review. Compare a repeated map generation with the same seed and document the result. |
+## Weekly team updates
 
-## November 17 team plan
+| Period | Record |
+| --- | --- |
+| 2026-09-28 to 2026-10-04 | [Weekly project update](2026-10-04-weekly-team-update.md) |
+| 2026-10-05 to 2026-10-11 | [Weekly project update](2026-10-11-weekly-team-update.md) |
+| 2026-10-12 to 2026-10-18 | [Weekly project update](2026-10-18-weekly-team-update.md) |
+| 2026-10-19 to 2026-10-25 | [Weekly project update](2026-10-25-weekly-team-update.md) |
+| 2026-10-26 to 2026-11-01 | [Weekly project update](2026-11-01-weekly-team-update.md) |
+| 2026-11-02 to 2026-11-08 | [Weekly project update](2026-11-08-weekly-team-update.md) |
+| 2026-11-09 to 2026-11-15 | [Weekly project update](2026-11-15-weekly-team-update.md) |
+| 2026-11-16 to 2026-11-22 | [Weekly project update](2026-11-22-weekly-team-update.md) |
+| 2026-11-23 to 2026-11-29 | [Weekly project update](2026-11-29-weekly-team-update.md) |
+| 2026-11-30 to 2026-12-04 | [Weekly project update](2026-12-04-weekly-team-update.md) |
 
-- The Team Hub describes a browser game in which players guide civilizations through priorities and directives while a scripted policy acts and records reasons. Simulation, map/rendering, and player/AI work proceed in parallel with explicit handoffs. The plan's later multiplayer milestone and April 30, 2027 release date are targets. [Team Hub plan](https://claude.ai/artifact/7punZaienuou6qmyayMiYz#plan)
-- The browser plan presents guidance controls, while the advisor discussed players submitting strategies. The next scope decision is whether to demo guidance, configurable strategies, or both. Seeded repeatability is useful for each option. [Advisor discussion](2026-11-16-advisor.md)
+## Biweekly advisor coverage
 
-## Record coverage
+| Period | Record |
+| --- | --- |
+| 2026-09-28 to 2026-10-11 | [Coverage note](2026-10-11-advisor-coverage.md) |
+| 2026-10-12 to 2026-10-25 | [Coverage note](2026-10-25-advisor-coverage.md) |
+| 2026-10-26 to 2026-11-08 | [Coverage note](2026-11-08-advisor-coverage.md) |
+| 2026-11-09 to 2026-11-22 | [Meeting held November 16, 3:30–3:50 p.m. Pacific](2026-11-16-advisor.md) |
+| 2026-11-23 to 2026-12-04 | [Coverage note](2026-12-04-advisor-coverage.md) |
 
-- Team meetings for the weeks above have no supplied minutes or attendance records. The weekly entries track work and unresolved questions.
-- Advisor attendance is documented for November 16. The other biweekly periods in this window have no supplied advisor minutes. [Proposed December cadence](2026-december-meeting-agendas.md)
+## Upcoming meetings
+
+- [Proposed December afternoon schedule and agendas](2026-december-meeting-agendas.md)

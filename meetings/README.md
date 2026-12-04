@@ -5,7 +5,7 @@ This folder contains the official meeting notes for the ALIVE project and suppor
 ## Fall 2026 records
 
 - [November 16 advisor meeting](2026-11-16-advisor.md)
-- [Weekly project updates, September 28–December 4](2026-fall-weekly-project-updates.md) — retrospective assembled from dated project evidence. Weeks without meeting records are identified here.
+- [Weekly project updates, September 28–December 4](2026-fall-weekly-project-updates.md) — one retrospective file per week and a two-week advisor coverage index.
 - [Proposed December meeting cadence and agendas](2026-december-meeting-agendas.md) — afternoon slots for weekly team meetings and biweekly advisor meetings, pending confirmation.
 
 ## Required cadence
@@ -19,6 +19,8 @@ Create one Markdown file per meeting:
 
 - `YYYY-MM-DD-team.md`
 - `YYYY-MM-DD-advisor.md`
+
+Retrospectives use `YYYY-MM-DD-weekly-team-update.md`, and advisor coverage notes use `YYYY-MM-DD-advisor-coverage.md`. These dates identify the end of the reporting window.
 
 If two meetings of the same type occur on the same date, add a short distinguishing suffix, such as `YYYY-MM-DD-team-planning.md`.
 
