@@ -1,6 +1,12 @@
 # ALIVE Meeting Records
 
-This folder contains the official meeting notes for the ALIVE project.
+This folder contains the official meeting notes for the ALIVE project and supporting project records.
+
+## Fall 2026 records
+
+- [November 16 advisor meeting](2026-11-16-advisor.md)
+- [Weekly project updates, September 28–December 4](2026-fall-weekly-project-updates.md) — retrospective assembled from dated project evidence. Weeks without meeting records are identified here.
+- [Proposed December meeting cadence and agendas](2026-december-meeting-agendas.md) — afternoon slots for weekly team meetings and biweekly advisor meetings, pending confirmation.
 
 ## Required cadence
 
