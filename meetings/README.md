@@ -22,6 +22,10 @@ For confirmed minutes, the date is the meeting date. For a weekly project update
 
 If two meetings of the same type occur on the same date, add a short distinguishing suffix, such as `YYYY-MM-DD-team-planning.md`.
 
+## Schedule fields
+
+Linked times and venues are scheduling defaults. The weekly team updates use 6:00–7:00 p.m. Pacific on Zoom. The advisor coverage notes use Zoom as the venue default. The November 16 advisor minutes record the actual time. The venue for that meeting was unrecorded in the supplied minutes.
+
 ## Required content
 
 Every note must identify:
