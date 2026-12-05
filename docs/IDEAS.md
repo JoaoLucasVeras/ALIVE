@@ -21,3 +21,20 @@ Start with one settlement and a scheduled drought. Run the same seed twice with 
 ### Reveal more about neighbors through diplomacy
 
 A player might see that Korran has tin after exploring the region. Sending an envoy could reveal how much Korran is willing to trade and what they want in return. Building trust could unlock more information over time. This would give players a reason to scout, make contact, and build relationships before committing to a trade.
+
+
+### Add ruins and discoveries that reward exploring
+
+Scattered across the map, a few places hold something a village could not make for itself: an abandoned settlement, a buried cache, an old caravan wreck. When a village sends workers there, they bring back a find. A find might be a skill the village has not researched yet, a rare resource, or a clue that points to a second site. Each map would hide a different set, so no two runs explore the same way.
+
+How it could play out in Ashvale: a scouting party reports ruins in the hills to the east. The Steward warns that sending four workers means less grain gathered for about ten days. The player decides whether to go now or wait for a better harvest. If they go, the party returns with half of a toolmaking technique, and a carved marker pointing toward a second ruin near Korran's territory. The player now has a reason to explore further and to talk to Korran.
+
+Ways to make it interesting:
+
+- **Some finds need a skill first.** A sealed cave might open only with Tools, or a long trek needs Storage. This gives players a concrete reason to research something.
+- **Expeditions cost something.** The workers sent out are not gathering, so exploring competes with feeding the village.
+- **Clues instead of markers.** Fog hides most of the map, so villages share vague hints ("the old people say there is tin past the red hills") and the player decides which to check.
+- **Finds feed the existing systems.** A discovered skill can be taught to neighbours, and a rare resource can be traded, so a single find can change the whole valley.
+- **A collection page.** A list of everything found across runs, with a few silhouettes still unknown, gives players a reason to replay with new seeds.
+
+This would depend on fog of war and regions (task A10) and on the map generator placing sites (B05, B06). A good first version is one ruin type that gives one skill, so we can check the loop (scout, pay the cost, return, benefit) before adding clues and chains.
