@@ -32,6 +32,7 @@ How it could play out in Ashvale: a scouting party reports ruins in the hills to
 Ways to make it interesting:
 
 - **Some finds need a skill first.** A sealed cave might open only with Tools, or a long trek needs Storage. This gives players a concrete reason to research something.
+- **Ruins can give research a head start.** A recovered toolmaking technique could give a one-time boost to a related technology once its prerequisites are met. The usual era requirements still apply.
 - **Expeditions cost something.** The workers sent out are not gathering, so exploring competes with feeding the village.
 - **Clues instead of markers.** Fog hides most of the map, so villages share vague hints ("the old people say there is tin past the red hills") and the player decides which to check.
 - **Finds feed the existing systems.** A discovered skill can be taught to neighbours, and a rare resource can be traded, so a single find can change the whole valley.
