@@ -3,8 +3,10 @@ import { HEX_HALF_WIDTH } from '@alive/hex';
 import { Container, Graphics, Sprite } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Bounds, Camera, ZoomLevel } from './camera.ts';
+import { CampView } from './camp-view.ts';
 import type { Walker } from './decoration.ts';
-import { decorate } from './decoration.ts';
+import { decorate, TOWN_SCALE } from './decoration.ts';
+import { FarSmoke } from './far-smoke.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, corners, HEX_UNITS, RADIUS } from './map-units.ts';
 import { drawOverlay } from './overlay.ts';
@@ -12,6 +14,7 @@ import type { SampleMap, SampleRegion } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
+import { personAt } from './sprites/people.ts';
 
 /** Carts going back and forth: which road, how fast, and where they start. */
 const CARTS = [
@@ -31,6 +34,8 @@ export class MapView {
   #land = { near: new Graphics(), far: new Graphics() };
   #overlay = { near: new Graphics(), far: new Graphics() };
   #standing = new Container();
+  /** Homes and the people among them, sorted so that people pass behind and in front. */
+  #streets = new Container({ sortableChildren: true });
   #life = new Container();
   #closeOnly: Sprite[] = [];
   #waves: { sprite: Sprite; y: number; start: number }[] = [];
@@ -38,19 +43,26 @@ export class MapView {
   #smoke: { sprite: Sprite; x: number; y: number; start: number }[] = [];
   #carts: { sprite: Sprite; road: Point[]; speed: number; start: number }[] = [];
   #tin = new Sprite();
+  #camp: CampView | undefined;
+  #smokeFar: FarSmoke | undefined;
+  #atlas: Atlas;
   #labels: MapLabels;
   #seconds = 0;
 
   constructor(map: SampleMap, atlas: Atlas, theme: Theme, sharpness: number) {
     this.#map = map;
+    this.#atlas = atlas;
     this.#labels = new MapLabels(map);
     const carts = new Container();
+    const campLayer = new Container();
     this.#world.addChild(
       this.#land.near,
       this.#land.far,
       this.#standing,
+      this.#streets,
       this.#life,
       carts,
+      campLayer,
       this.#overlay.near,
       this.#overlay.far,
     );
@@ -78,30 +90,47 @@ export class MapView {
         this.#waves.push({ sprite, y: at.y, start: i + cell.col });
       }
     }
-    const { placed, walkers } = decorate(map);
+    const { placed, houses, walkers } = decorate(map);
     for (const { name, x, y, size, turn, close } of placed) {
       const sprite = add(this.#standing, name, { x, y }, size, turn);
       if (close) this.#closeOnly.push(sprite);
     }
-    const tin = centre(map.tin);
-    this.#tin.position.set(tin.x + 18, tin.y - 14);
-    this.#tin.anchor.copyFrom(TIN_ORIGIN);
-    this.#standing.addChild(this.#tin);
+    for (const { name, x, y, size } of houses) {
+      add(this.#streets, name, { x, y }, size).zIndex = y + 10 * size;
+    }
+    if (map.tin) {
+      const { x, y } = centre(map.tin);
+      this.#tin.position.set(x + 18, y - 14);
+      this.#tin.anchor.copyFrom(TIN_ORIGIN);
+      this.#standing.addChild(this.#tin);
+    }
+    if (map.camp) {
+      this.#camp = new CampView(map.camp.cell, atlas);
+      campLayer.addChild(this.#camp.root);
+    }
+    if (map.smoke) {
+      this.#smokeFar = new FarSmoke(map.smoke, atlas);
+      this.root.addChild(this.#smokeFar.root);
+    }
 
     for (const walk of walkers) {
-      this.#walkers.push({ sprite: add(this.#life, 'villager', walk.from), walk });
+      const sprite = add(this.#streets, personAt(walk.look, undefined), walk.from, TOWN_SCALE);
+      this.#closeOnly.push(sprite);
+      this.#walkers.push({ sprite, walk });
     }
     for (const { cell, tier } of map.settlements) {
       if (tier === 'Camp') continue;
       const { x, y } = centre(cell);
       for (let i = 0; i < PUFFS; i++) {
-        const sprite = add(this.#life, 'smoke', { x, y });
+        const sprite = add(this.#life, 'haze', { x, y });
         this.#smoke.push({ sprite, x: x + 6, y: y - 18, start: i / PUFFS });
       }
     }
     for (const { road, speed, start } of CARTS) {
       const points = (map.roads[road] ?? []).map(centre);
-      this.#carts.push({ sprite: add(carts, 'cart', { x: 0, y: 0 }), road: points, speed, start });
+      if (points.length < 2) continue;
+      const sprite = add(carts, 'cart', { x: 0, y: 0 }, TOWN_SCALE);
+      this.#carts.push({ sprite, road: points, speed, start });
     }
     this.paint(theme, sharpness);
     this.animate(0);
@@ -133,6 +162,7 @@ export class MapView {
       layer.far.visible = far;
     }
     this.#standing.visible = !far;
+    this.#streets.visible = !far;
     this.#life.visible = close;
     for (const sprite of this.#closeOnly) sprite.visible = close;
   }
@@ -142,14 +172,20 @@ export class MapView {
     const { x, y } = camera.toScreen(0, 0);
     this.#world.position.set(x, y);
     this.#labels.follow(camera);
+    this.#smokeFar?.follow(camera);
   }
 
   /** Moves people, carts, smoke and waves on. */
   animate(seconds: number): void {
     const time = (this.#seconds += seconds);
+    this.#camp?.animate(time, seconds);
+    this.#smokeFar?.animate(time);
     for (const { sprite, road, speed, start } of this.#carts) {
       const along = (time * speed + start) % 2;
       const at = pointOn(road, along < 1 ? along : 2 - along);
+      // The shafts point the way it goes.
+      const ahead = pointOn(road, along < 1 ? along + 0.01 : 2 - along - 0.01);
+      sprite.scale.x = Math.abs(sprite.scale.y) * (ahead.x < at.x ? -1 : 1);
       sprite.position.set(at.x, at.y);
     }
     if (!this.#life.visible) return;
@@ -159,13 +195,18 @@ export class MapView {
     for (const { sprite, walk } of this.#walkers) {
       const { from, to, speed, start } = walk;
       const along = (Math.sin(time * speed + start) + 1) / 2;
+      const pace = Math.abs(Math.cos(time * speed + start)) * speed;
+      // Near the ends of the walk people stand still for a moment.
+      const phase = seconds > 0 && pace > 0.04 ? time * 5 + start : undefined;
+      sprite.texture = this.#atlas.textures[personAt(walk.look, phase)];
       sprite.position.set(from.x + (to.x - from.x) * along, from.y + (to.y - from.y) * along);
+      sprite.zIndex = sprite.y + 5 * TOWN_SCALE;
     }
     for (const { sprite, x, y, start } of this.#smoke) {
       const age = (time * 0.4 + start) % 1;
       sprite.position.set(x + age * 6, y - age * 22);
-      sprite.scale.set((2 + age * 4) / 6 / ATLAS_SCALE);
-      sprite.alpha = 0.35 * (1 - age);
+      sprite.scale.set((3 + age * 7) / 10 / ATLAS_SCALE);
+      sprite.alpha = 0.5 * (1 - age);
     }
   }
 }

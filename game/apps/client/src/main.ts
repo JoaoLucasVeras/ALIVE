@@ -6,15 +6,17 @@ import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
 import { MapView } from './render/map-view.ts';
-import { sampleMap } from './render/sample-map.ts';
+import type { SampleMap } from './render/sample-map.ts';
+import { campMap, townsMap } from './render/sample-map.ts';
 import { createAtlas } from './render/sprites/atlas.ts';
 import { currentThemeName, onThemeChange, THEMES } from './theme.ts';
 
-/** `?grid=25x18` shows a larger test map. */
-function testGrid(): { cols: number; rows: number } | undefined {
-  const [, cols, rows] =
-    /^(\d{1,2})x(\d{1,2})$/.exec(new URLSearchParams(location.search).get('grid') ?? '') ?? [];
-  return Number(cols) && Number(rows) ? { cols: Number(cols), rows: Number(rows) } : undefined;
+/** The camp, unless the address asks for `?towns`, or for a larger test map with `?grid=25x18`. */
+function chosenMap(): SampleMap {
+  const asked = new URLSearchParams(location.search);
+  const [, cols, rows] = /^(\d{1,2})x(\d{1,2})$/.exec(asked.get('grid') ?? '') ?? [];
+  if (Number(cols) && Number(rows)) return townsMap({ cols: Number(cols), rows: Number(rows) });
+  return asked.has('towns') ? townsMap() : campMap();
 }
 
 /** Above 2, sharper pixels cost a lot and are hard to see. */
@@ -41,13 +43,15 @@ async function start(place: HTMLElement): Promise<void> {
   place.append(app.canvas);
 
   const atlas = createAtlas(theme);
-  const view = new MapView(sampleMap(testGrid()), atlas, theme, sharpness());
+  const map = chosenMap();
+  const view = new MapView(map, atlas, theme, sharpness());
   app.stage.addChild(view.root);
 
   const camera = new Camera(view.bounds);
   const fit = (): void => camera.resize(app.screen.width, app.screen.height);
   fit();
-  camera.lookAt(727, 504); // where the mockup starts
+  camera.zoomTo(map.start.zoom);
+  camera.lookAt(map.start.x, map.start.y);
   view.showLevel(camera.level);
   camera.onLevelChange((level) => view.showLevel(level));
   app.renderer.on('resize', fit);

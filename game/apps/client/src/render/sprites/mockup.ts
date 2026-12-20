@@ -1,14 +1,40 @@
+import type { Pen } from './pen.ts';
 import type { Sprite } from './sprite.ts';
 
-/** The mockup's own drawings, shape for shape. These are the only ones on the map for now. */
+const BERRY = '#b8433a';
+const DOOR = '#3d2a1c';
+
+function tree(pen: Pen): void {
+  pen.ellipse(pen.t.shadow, 3.2, 5.6, 8, 4);
+  pen.circle(pen.t.tree, 0, 0, 8);
+  pen.circle(pen.t.tree2, -2.4, -2.4, 4.4);
+}
+
+/** The drawings of the mockup's Stone era camp, shape for shape. */
 export const FROM_MOCKUP = {
   /** Drawn with a radius of 8, and shrunk on the map. */
-  tree: {
+  tree: { box: [-9, -9, 13, 11], draw: tree },
+  berryBush: {
     box: [-9, -9, 13, 11],
     draw(pen) {
-      pen.ellipse(pen.t.shadow, 3.2, 5.6, 8, 4);
-      pen.circle(pen.t.tree, 0, 0, 8);
-      pen.circle(pen.t.tree2, -2.4, -2.4, 4.4);
+      pen.c.save();
+      pen.c.scale(7 / 8, 7 / 8);
+      tree(pen);
+      pen.c.restore();
+      const berries = [
+        [-3, -1],
+        [2, 2],
+        [3, -3],
+        [-1, 3],
+      ] as const;
+      for (const [x, y] of berries) pen.circle(BERRY, x, y, 1.1);
+    },
+  },
+  stump: {
+    box: [-5, -5, 5, 5],
+    draw(pen) {
+      pen.rect(pen.t.roof2, -3, -2, 6, 5);
+      pen.ellipse(pen.t.wall, 0, -2, 3.2, 1.7);
     },
   },
   /** Hills and mountains are drawn with a size of 20. */
@@ -39,40 +65,67 @@ export const FROM_MOCKUP = {
       pen.line(pen.t.plains2, 1, -1.5, -4, 0, 0, 1.5, -4);
     },
   },
-  house: {
-    box: [-9, -12, 10, 9],
+  tent: {
+    box: [-16, -27, 23, 9],
     draw(pen) {
-      pen.rect(pen.t.shadow, -3.5, -1, 11, 8);
-      pen.rect(pen.t.wall, -5.5, -4, 11, 8);
-      pen.shape(pen.t.roof, -7.5, -3, 0, -10, 7.5, -3);
+      pen.ellipse(pen.t.shadow, 4, 2, 15, 4.5);
+      pen.shape(pen.t.wall, -13, 0, 0, -19, 13, 0);
+      pen.shape(pen.t.shadow, 0, -19, 13, 0, 4, 0);
+      pen.shape(pen.t.roof2, -4, 0, 0, -10, 4, 0);
+      pen.line(pen.t.roof2, 1.2, -2, -23, 0, -19, 2, -23);
     },
   },
-  field: {
-    box: [-10, -8, 10, 8],
+  hut: {
+    box: [-23, -29, 28, 20],
     draw(pen) {
-      pen.rect(pen.t.field, -8, -6, 16, 12);
-      for (let y = -3; y < 6; y += 3.5) pen.line(pen.t.field2, 1, -7, y, 7, y);
+      pen.ellipse(pen.t.shadow, 4, 11, 21, 6);
+      pen.rect(pen.t.roof2, -14, -2, 28, 12);
+      pen.rect(DOOR, -4, 1, 8, 9);
+      pen.path(pen.t.field2, 'M-20 1Q-9 -12 0 -26Q9 -12 20 1Z');
+      for (const x of [-11, -4, 4, 11]) pen.line(pen.t.shadow, 1.2, x * 0.25, -20, x, 0);
     },
   },
-  cart: {
-    box: [-8, -8, 9, 7],
+  houseFrame: {
+    box: [-13, -23, 13, 3],
     draw(pen) {
-      pen.rect(pen.t.shadow, -5, -1, 12, 6);
-      pen.rect(pen.t.roof2, -6, -4, 12, 7);
-      pen.rect(pen.t.field, -5, -6, 10, 3);
+      pen.line(pen.t.roof2, 1.8, -10, 0, -10, -11, 0, -20, 10, -11, 10, 0);
+      pen.line(pen.t.roof2, 1.8, -10, -11, 10, -11);
     },
   },
-  villager: {
-    box: [-3, -3, 3, 3],
+  basket: {
+    box: [-7, -7, 9, 7],
     draw(pen) {
-      pen.circle('#3d2f22', 0, 0, 1.8);
+      pen.ellipse(pen.t.shadow, 1.5, 3, 5.5, 2);
+      pen.shape(pen.t.field2, -5, -2, 5, -2, 3.6, 3.4, -3.6, 3.4);
+      pen.ellipse(BERRY, 0, -2.4, 4.6, 2.1);
     },
   },
-  /** The map shrinks this and makes it see-through. */
-  smoke: {
-    box: [-7, -7, 7, 7],
+  firewood: {
+    box: [-8, 1, 8, 10],
     draw(pen) {
-      pen.circle('rgb(160,160,160)', 0, 0, 6);
+      pen.line('#4d3524', 2.4, -5, 7, 5, 4);
+      pen.line('#4d3524', 2.4, 5, 7, -5, 4);
+    },
+  },
+  /** 0,0 is the foot of the flame, so it can stretch upward as it flickers. */
+  flame: {
+    box: [-6, -15, 6, 2],
+    draw(pen) {
+      pen.path('#f08a32', 'M-4 0Q-4 -7 0 -13Q4 -7 4 0Z');
+      pen.ellipse('#ffd873', 0, -3, 1.9, 3.6);
+    },
+  },
+  fireGlow: {
+    box: [-47, -47, 47, 47],
+    draw(pen) {
+      pen.glow('255,170,70', 0.55, 46, 1);
+    },
+  },
+  /** One puff of the smoke seen far off. The map grows it and makes it see-through. */
+  haze: {
+    box: [-11, -11, 11, 11],
+    draw(pen) {
+      pen.glow('112,120,117', 1, 10);
     },
   },
 } satisfies Record<string, Sprite>;

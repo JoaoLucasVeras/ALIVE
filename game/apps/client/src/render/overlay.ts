@@ -37,10 +37,12 @@ export function drawOverlay(draw: Graphics, map: SampleMap, theme: Theme, far: b
       });
     }
   }
-  const meter = centre(map.meter);
-  draw.rect(meter.x - 26, meter.y + 26, 52, 8).fill(theme.labelHalo);
-  draw.rect(meter.x - 25, meter.y + 27, 29, 6).fill(theme.accent);
-  draw.rect(meter.x + 4, meter.y + 27, 21, 6).fill(theme.rival);
+  if (map.meter) {
+    const meter = centre(map.meter);
+    draw.rect(meter.x - 26, meter.y + 26, 52, 8).fill(theme.labelHalo);
+    draw.rect(meter.x - 25, meter.y + 27, 29, 6).fill(theme.accent);
+    draw.rect(meter.x + 4, meter.y + 27, 21, 6).fill(theme.rival);
+  }
 
   for (const { cell, fog } of map.regions) {
     if (fog === 'clear') continue;

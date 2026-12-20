@@ -1,9 +1,11 @@
 import { BUILDINGS } from './buildings.ts';
 import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
+import { LOOKS, PEOPLE, personAt } from './people.ts';
 import { RESOURCE_ICONS } from './resource-icons.ts';
 import { ROLE_ICONS, TIER_ICONS } from './settlement-icons.ts';
 import type { Sprite } from './sprite.ts';
+import { TOWNS } from './towns.ts';
 
 /** Icons get a prefix, so the stone icon can never be mixed up with something on the map. */
 function prefixed<P extends string, K extends string>(
@@ -16,8 +18,12 @@ function prefixed<P extends string, K extends string>(
 }
 
 export const SPRITE_GROUPS = {
-  'On the map, from the mockup': FROM_MOCKUP,
-  'New, for later steps': { ...NATURE, ...BUILDINGS },
+  'Stone era camp, from mockup 0.1': FROM_MOCKUP,
+  'People, from mockup 0.1': Object.fromEntries(
+    LOOKS.map((_, i) => [`person ${i + 1}`, PEOPLE[personAt(i, undefined)]]),
+  ),
+  'New: villages and towns': TOWNS,
+  'New: for later steps': { ...NATURE, ...BUILDINGS },
   Resources: prefixed('resource', RESOURCE_ICONS),
   'Settlement tiers': prefixed('tier', TIER_ICONS),
   'Settlement roles': prefixed('role', ROLE_ICONS),
@@ -25,6 +31,8 @@ export const SPRITE_GROUPS = {
 
 export const SPRITES = {
   ...FROM_MOCKUP,
+  ...PEOPLE,
+  ...TOWNS,
   ...NATURE,
   ...BUILDINGS,
   ...SPRITE_GROUPS.Resources,

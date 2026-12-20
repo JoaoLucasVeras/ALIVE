@@ -54,6 +54,23 @@ export class Pen {
     this.#stroke(ink, width);
   }
 
+  /** A filled shape with curves, written as SVG path data. */
+  path(ink: string, data: string): void {
+    this.c.fillStyle = ink;
+    this.c.fill(new Path2D(data));
+  }
+
+  /** Light that fades out from 0,0. The colour is three numbers, as in `255,170,70`. */
+  glow(colour: string, strength: number, radius: number, inner = 0): void {
+    const light = this.c.createRadialGradient(0, 0, inner, 0, 0, radius);
+    light.addColorStop(0, `rgba(${colour},${strength})`);
+    light.addColorStop(1, `rgba(${colour},0)`);
+    this.c.fillStyle = light;
+    this.c.beginPath();
+    this.c.arc(0, 0, radius, 0, Math.PI * 2);
+    this.c.fill();
+  }
+
   #path(points: number[]): void {
     this.c.beginPath();
     for (let i = 0; i + 1 < points.length; i += 2) {

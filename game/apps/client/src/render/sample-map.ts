@@ -1,4 +1,4 @@
-import type { Cell, GridSize } from '@alive/hex';
+import type { Cell, GridSize, Point } from '@alive/hex';
 import { distance, idToCell } from '@alive/hex';
 
 /**
@@ -29,14 +29,22 @@ export interface SampleSettlement {
 
 export interface SampleMap {
   size: GridSize;
+  /** Where the view starts, and how close. */
+  start: Point & { zoom: number };
   regions: SampleRegion[];
   settlements: SampleSettlement[];
   /** Cells the river and the roads pass through. */
   river: Cell[];
   roads: Cell[][];
-  tin: Cell;
+  tin?: Cell;
   /** Where the influence meter is shown. */
-  meter: Cell;
+  meter?: Cell;
+  /** The first camp, with its ten people. */
+  camp?: { cell: Cell; name: string };
+  /** Where smoke from an unknown camp rises out of the fog. */
+  smoke?: Cell;
+  /** Names of places, which may lie between cells. */
+  places: { name: string; col: number; row: number }[];
 }
 
 const COLS = 18;
@@ -100,8 +108,41 @@ function ownerOf(cell: Cell, terrain: Terrain): SampleRegion['owner'] {
   return claims.size > 1 ? 'contested' : [...claims][0];
 }
 
-/** The mockup's map. A larger size repeats its land, for speed tests. */
-export function sampleMap(size: GridSize = { cols: COLS, rows: ROWS }): SampleMap {
+const RIVER = cells([10, 1], [9, 2], [8, 3], [7, 4], [6, 5], [5, 7], [4, 8], [3, 9], [2, 10]);
+const HOME = { col: 5, row: 6 };
+
+/** The Stone era camp the mockup starts with, once both huts are built. */
+export function campMap(): SampleMap {
+  const size = { cols: COLS, rows: ROWS };
+  return {
+    size,
+    start: { x: 563.5, y: 534, zoom: 1.45 },
+    regions: Array.from({ length: COLS * ROWS }, (_, id): SampleRegion => {
+      const cell = idToCell(size, id);
+      const away = distance(cell, HOME);
+      return {
+        cell,
+        terrain: terrainAt(cell.col, cell.row),
+        owner: away === 0 ? 0 : undefined,
+        fog: away > 4 ? 'hidden' : away === 4 ? 'dimmed' : 'clear',
+      };
+    }),
+    settlements: [],
+    river: RIVER,
+    roads: [],
+    camp: { cell: HOME, name: 'Ashvale' },
+    smoke: { col: 12, row: 6 },
+    places: [
+      { name: 'Woods', col: 4.5, row: 3 },
+      { name: 'River', col: 6.35, row: 4.6 },
+      { name: 'Marsh', col: 3, row: 7 },
+      { name: 'Lake', col: 2.6, row: 8.9 },
+    ],
+  };
+}
+
+/** The land of the mockup's mid game. A larger size repeats it, for speed tests. */
+export function townsMap(size: GridSize = { cols: COLS, rows: ROWS }): SampleMap {
   const land = Array.from({ length: size.cols * size.rows }, (_, id) => {
     const cell = idToCell(size, id);
     const terrain = terrainAt(cell.col % COLS, cell.row % ROWS);
@@ -114,9 +155,11 @@ export function sampleMap(size: GridSize = { cols: COLS, rows: ROWS }): SampleMa
   });
   return {
     size,
+    start: { x: 727, y: 504, zoom: 0.9 },
     regions,
+    places: [],
     settlements: SETTLEMENTS,
-    river: cells([10, 1], [9, 2], [8, 3], [7, 4], [6, 5], [5, 7], [4, 8], [3, 9], [2, 10]),
+    river: RIVER,
     roads: [
       cells([5, 6], [4, 5], [4, 4]),
       cells([4, 4], [5, 3], [6, 3], [7, 3]),

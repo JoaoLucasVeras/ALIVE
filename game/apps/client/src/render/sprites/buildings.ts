@@ -5,50 +5,19 @@ const DOOR = '#5b3d29';
 const STONE = '#a9a49a';
 const FIRE = '#f2a33c';
 
-/** The mockup's house: a wall with a pointed roof. 0,0 is the middle of the wall. */
+/** A wall with a pointed roof, shaded like the mockup's tents. 0,0 is the middle of the wall. */
 function house(pen: Pen, x: number, y: number, width: number, height: number, roof: number): void {
   const left = x - width / 2;
   const top = y - height / 2;
-  pen.rect(pen.t.shadow, left + 2, top + 3, width, height);
+  pen.ellipse(pen.t.shadow, x + 2, y + height / 2, width * 0.62, 3);
   pen.rect(pen.t.wall, left, top, width, height);
+  pen.rect(pen.t.shadow, x + width * 0.15, top, width * 0.35, height);
   pen.shape(pen.t.roof, left - 2, top + 1, x, top - roof, left + width + 2, top + 1);
-}
-
-function door(pen: Pen, x: number, bottom: number, width = 2, height = 3.4): void {
-  pen.rect(DOOR, x - width / 2, bottom - height, width, height);
+  pen.shape(pen.t.shadow, x, top - roof, left + width + 2, top + 1, x + width * 0.2, top + 1);
 }
 
 /** Not in the mockup, and not on the map yet. */
 export const BUILDINGS = {
-  hut: {
-    box: [-9, -11, 10, 8],
-    draw(pen) {
-      pen.rect(pen.t.shadow, -3, 0, 9, 6);
-      pen.rect(pen.t.wall, -4.5, -1, 9, 5);
-      pen.shape(pen.t.field2, -7, 0, 0, -9, 7, 0);
-    },
-  },
-  townHouse: {
-    box: [-10, -19, 12, 10],
-    draw(pen) {
-      house(pen, 0, -1, 13, 13, 7);
-      pen.rect(DOOR, -3.8, -4.4, 2, 2.4);
-      pen.rect(DOOR, 1.8, -4.4, 2, 2.4);
-      door(pen, 0, 5.5, 2.6, 4);
-    },
-  },
-  cityHouse: {
-    box: [-14, -24, 15, 12],
-    draw(pen) {
-      house(pen, 4, 0, 14, 14, 7);
-      house(pen, -4, -2, 13, 18, 7);
-      for (const y of [-7.6, -3]) {
-        for (const x of [-7.4, -2.6]) pen.rect(DOOR, x, y, 2, 2.6);
-      }
-      for (const x of [4.6, 7.8]) pen.rect(DOOR, x, -2.6, 1.8, 2.4);
-      door(pen, -4, 7, 3, 4.4);
-    },
-  },
   storehouse: {
     box: [-14, -15, 16, 10],
     draw(pen) {
@@ -101,7 +70,7 @@ export const BUILDINGS = {
       pen.shape(pen.t.wall, -6.4, 5, -4.2, -9, 4.2, -9, 6.4, 5);
       pen.shape(pen.t.shadow, 1, -9, 4.2, -9, 6.4, 5, 2.4, 5);
       pen.shape(pen.t.roof, -5.6, -8.6, 0, -15, 5.6, -8.6);
-      door(pen, -0.6, 5, 3, 4.4);
+      pen.rect(DOOR, -2.1, 0.6, 3, 4.4);
       const sails = [
         [8, 8],
         [-8, 8],

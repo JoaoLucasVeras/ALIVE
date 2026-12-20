@@ -13,32 +13,65 @@ export interface Placed extends Point {
   close?: boolean;
 }
 
+/** How homes look and how close together they stand. Towns are drawn smaller, to fit. */
+const HOMES: Record<
+  SampleSettlement['tier'],
+  { names: SpriteName[]; size: number; spread: number }
+> = {
+  Camp: { names: ['hut', 'tent'], size: 0.62, spread: 20 },
+  Village: { names: ['villageHouse', 'villageCottage'], size: 0.55, spread: 14 },
+  Town: { names: ['townHouse', 'townRow', 'villageHouse', 'townHouse'], size: 0.5, spread: 10.5 },
+};
+/** People and carts fit the homes around them. */
+export const TOWN_SCALE = 0.62;
+
 export interface Walker {
   from: Point;
   to: Point;
   start: number;
   speed: number;
+  look: number;
 }
 
 /**
- * Everything that stands on the land, from back to front. The sizes, places and order of random
- * numbers are the mockup's, so a tree stands exactly where the mockup has it.
+ * Everything that stands on the land, from back to front. For the land itself, the sizes, places and
+ * order of random numbers are the mockup's, so a tree stands exactly where the mockup has it.
  */
-export function decorate(map: SampleMap): { placed: Placed[]; walkers: Walker[] } {
+export function decorate(map: SampleMap): {
+  placed: Placed[];
+  houses: Placed[];
+  walkers: Walker[];
+} {
   const plains = new Set(
     map.regions.filter((r) => r.terrain === 'plains').map((r) => cellKey(r.cell)),
   );
   const towns = map.settlements.map((settlement) => townOf(settlement, plains));
-  const fields = towns.flatMap((town) => town.fields);
+  const houses = towns.flatMap((town) => town.houses);
+  // Nothing grows through a home.
+  const open = ({ x, y }: Point, room: number): boolean =>
+    houses.every((house) => Math.hypot(house.x - x, house.y - y) > room);
+  const fields = towns.flatMap((town) => town.fields).filter(({ field }) => open(field, 20));
+  // Trees keep away from the camp and its baskets.
+  const home = map.camp && centre(map.camp.cell);
+  const clear = ({ name, x, y }: Placed): boolean =>
+    name !== 'tree' ||
+    (open({ x, y }, 13) &&
+      (!home ||
+        (Math.hypot(x - home.x, y - home.y) > 46 &&
+          Math.hypot(x - home.x - 62, y - home.y - 8) > 26)));
   return {
     placed: [
       ...map.regions.flatMap((region) => {
         const nature = natureOf(region);
         const here = fields.filter(({ cell }) => cellKey(cell) === cellKey(region.cell));
-        return [...nature.grass, ...here.map(({ field }) => field), ...nature.standing];
+        return [
+          ...nature.grass,
+          ...here.map(({ field }) => field),
+          ...nature.standing.filter(clear),
+        ];
       }),
-      ...towns.flatMap((town) => town.houses),
     ],
+    houses,
     walkers: towns.flatMap((town) => town.walkers),
   };
 }
@@ -84,13 +117,15 @@ function townOf(town: SampleSettlement, plains: ReadonlySet<string>) {
   const random = cosmeticRandom(town.cell.col * 31 + town.cell.row * 17 + 11);
   const middle = centre(town.cell);
   const houses: Placed[] = [];
+  const kinds = HOMES[town.tier];
   const build = ({ x, y }: Point, count: number): void => {
     for (let i = 0; i < count; i++) {
       // Turning by the golden angle spreads houses evenly around the middle.
       const angle = i * 2.39996 + random() * 0.4;
-      const away = 8 + Math.sqrt(i) * 9;
+      const away = 4 + Math.sqrt(i) * kinds.spread;
       const at = { x: x + Math.cos(angle) * away, y: y + Math.sin(angle) * away * 0.85 };
-      houses.push({ name: 'house', ...at, size: 1 });
+      const name = kinds.names[Math.floor(random() * kinds.names.length)] ?? 'hut';
+      houses.push({ name, ...at, size: kinds.size });
     }
   };
   build(middle, town.houses);
@@ -99,7 +134,8 @@ function townOf(town: SampleSettlement, plains: ReadonlySet<string>) {
     build({ x: x - 8, y }, 8);
   }
   houses.sort((a, b) => a.y - b.y);
-  if (town.capital && houses[0]) houses[0].size = 1.5;
+  // The hall stands at the back, where it does not hide the homes.
+  if (town.capital && houses[0]) houses[0].name = 'townHall';
 
   const around = neighbours(town.cell);
   const fields: { cell: Cell; field: Placed }[] = [];
@@ -108,7 +144,10 @@ function townOf(town: SampleSettlement, plains: ReadonlySet<string>) {
     const { x, y } = centre(cell);
     for (let i = 0; i < 3; i++) {
       const at = { x: x - 26 + i * 18 + random() * 4, y: y - 10 + (i % 2) * 16 };
-      fields.push({ cell, field: { name: 'field', ...at, size: 1, turn: random() * 0.4 - 0.2 } });
+      fields.push({
+        cell,
+        field: { name: 'field', ...at, size: 0.46, turn: random() * 0.4 - 0.2 },
+      });
     }
   });
 
@@ -119,7 +158,8 @@ function townOf(town: SampleSettlement, plains: ReadonlySet<string>) {
   const count = Math.min(14, Math.round(town.people / 12) + 2);
   const walkers = Array.from({ length: count }, (_, i): Walker => ({
     start: random() * 6.28,
-    speed: 0.25 + random() * 0.3,
+    speed: 0.12 + random() * 0.14,
+    look: i % 10,
     from: near(middle, 20, 16),
     to: near(centre(around[i % 6] ?? town.cell), 30, 24),
   }));
