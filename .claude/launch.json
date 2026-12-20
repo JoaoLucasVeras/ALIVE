@@ -2,6 +2,19 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "alive-game",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "game",
+        "run",
+        "dev",
+        "--",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
       "name": "alive-web",
       "runtimeExecutable": ".venv-viewer/Scripts/python.exe",
       "runtimeArgs": [
