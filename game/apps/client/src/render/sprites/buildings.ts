@@ -12,36 +12,25 @@ function house(pen: Pen, x: number, y: number, width: number, height: number, ro
   pen.rect(pen.t.shadow, left + 2, top + 3, width, height);
   pen.rect(pen.t.wall, left, top, width, height);
   pen.shape(pen.t.roof, left - 2, top + 1, x, top - roof, left + width + 2, top + 1);
-  pen.shape(pen.t.roof2, x, top - roof, left + width + 2, top + 1, x + width * 0.12, top + 1);
 }
 
 function door(pen: Pen, x: number, bottom: number, width = 2, height = 3.4): void {
   pen.rect(DOOR, x - width / 2, bottom - height, width, height);
 }
 
+/** Not in the mockup, and not on the map yet. */
 export const BUILDINGS = {
   hut: {
-    box: [-9, -12, 12, 9],
+    box: [-9, -11, 10, 8],
     draw(pen) {
-      pen.ellipse(pen.t.shadow, 2, 4.4, 8, 3);
-      pen.shape(pen.t.field2, -7, 4.5, -2.4, -6, 2.4, -6, 7, 4.5);
-      pen.shape(pen.t.shadow, 1, -6, 2.4, -6, 7, 4.5, 2.6, 4.5);
-      pen.line(pen.t.roof2, 1, -2.6, -9, 1, -5.4);
-      pen.line(pen.t.roof2, 1, 2.6, -9, -1, -5.4);
-      pen.shape(DOOR, -1.8, 4.5, 0, 0, 1.8, 4.5);
-    },
-  },
-  villageHouse: {
-    box: [-9, -12, 10, 9],
-    draw(pen) {
-      house(pen, 0, 0, 11, 8, 6);
-      door(pen, -1.6, 4);
+      pen.rect(pen.t.shadow, -3, 0, 9, 6);
+      pen.rect(pen.t.wall, -4.5, -1, 9, 5);
+      pen.shape(pen.t.field2, -7, 0, 0, -9, 7, 0);
     },
   },
   townHouse: {
     box: [-10, -19, 12, 10],
     draw(pen) {
-      pen.rect(pen.t.roof2, 3, -14.5, 2.4, 6);
       house(pen, 0, -1, 13, 13, 7);
       pen.rect(DOOR, -3.8, -4.4, 2, 2.4);
       pen.rect(DOOR, 1.8, -4.4, 2, 2.4);
@@ -151,25 +140,6 @@ export const BUILDINGS = {
       pen.circle(pen.t.field, 0, -16, 2);
     },
   },
-  field: {
-    box: [-10, -8, 10, 8],
-    draw(pen) {
-      pen.rect(pen.t.field, -8, -6, 16, 12);
-      for (let y = -3; y < 6; y += 3.5) pen.line(pen.t.field2, 1, -6.6, y, 6.6, y);
-    },
-  },
-  cart: {
-    box: [-9, -9, 10, 8],
-    draw(pen) {
-      pen.rect(pen.t.shadow, -5, -1, 13, 6);
-      pen.rect(pen.t.field, -5, -6.4, 10, 4);
-      pen.rect(pen.t.roof2, -6, -4, 12, 6);
-      for (const x of [-3.4, 3.4]) {
-        pen.circle(DOOR, x, 2.6, 2.2);
-        pen.circle(pen.t.road, x, 2.6, 0.9);
-      }
-    },
-  },
   boat: {
     box: [-11, -16, 12, 8],
     draw(pen) {
@@ -178,15 +148,6 @@ export const BUILDINGS = {
       pen.shape(pen.t.snow, 1, -13, 1, -2, 8.4, -2);
       pen.shape(pen.t.wall, -1, -11, -1, -2, -6, -2);
       pen.shape(pen.t.roof2, -9, 0, 9.6, 0, 6, 4.8, -6, 4.8);
-    },
-  },
-  villager: {
-    box: [-4, -9, 5, 4],
-    draw(pen) {
-      pen.ellipse(pen.t.shadow, 0.8, 2, 2.8, 1.1);
-      pen.shape('#8a5a3c', -2.1, 2, -1.2, -3.4, 1.2, -3.4, 2.1, 2);
-      pen.circle('#3d2f22', 0, -5.4, 1.9);
-      pen.circle('#c99468', 0, -4.8, 1.5);
     },
   },
 } satisfies Record<string, Sprite>;

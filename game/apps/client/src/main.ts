@@ -20,6 +20,13 @@ function testGrid(): { cols: number; rows: number } | undefined {
 /** Above 2, sharper pixels cost a lot and are hard to see. */
 const sharpness = (): number => Math.min(2, devicePixelRatio || 1);
 
+const loadFonts = (): Promise<unknown> =>
+  Promise.allSettled(
+    ['600 13px "Space Grotesk"', '500 11px Inter', '600 7px Inter'].map((font) =>
+      document.fonts.load(font),
+    ),
+  );
+
 async function start(place: HTMLElement): Promise<void> {
   let theme = THEMES[currentThemeName()];
   const app = new Application<WebGLRenderer<HTMLCanvasElement>>();
@@ -34,7 +41,7 @@ async function start(place: HTMLElement): Promise<void> {
   place.append(app.canvas);
 
   const atlas = createAtlas(theme);
-  const view = new MapView(sampleMap(testGrid()), atlas, theme);
+  const view = new MapView(sampleMap(testGrid()), atlas, theme, sharpness());
   app.stage.addChild(view.root);
 
   const camera = new Camera(view.bounds);
@@ -49,6 +56,7 @@ async function start(place: HTMLElement): Promise<void> {
     if (app.renderer.resolution === sharpness()) return;
     app.renderer.resolution = sharpness();
     app.resize();
+    view.paint(theme, sharpness());
   });
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,12 +68,15 @@ async function start(place: HTMLElement): Promise<void> {
     theme = THEMES[name];
     app.renderer.background.color = theme.fog;
     atlas.paint(theme);
-    view.paint(theme);
+    view.paint(theme, sharpness());
   });
+  // The names are drawn again once their letters have arrived.
+  void loadFonts().then(() => view.paint(theme, sharpness()));
 
   const moveCamera = connectCameraInput(place, camera);
   app.ticker.add((ticker) => {
     moveCamera(ticker.elapsedMS / 1000);
+    if (camera.smooth) view.animate(Math.min(0.05, ticker.elapsedMS / 1000));
     view.follow(camera);
   });
   addFrameStats(app, () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}`);

@@ -1,4 +1,5 @@
 import { BUILDINGS } from './buildings.ts';
+import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
 import { RESOURCE_ICONS } from './resource-icons.ts';
 import { ROLE_ICONS, TIER_ICONS } from './settlement-icons.ts';
@@ -15,16 +16,17 @@ function prefixed<P extends string, K extends string>(
 }
 
 export const SPRITE_GROUPS = {
-  Nature: NATURE,
-  'Buildings and people': BUILDINGS,
+  'On the map, from the mockup': FROM_MOCKUP,
+  'New, for later steps': { ...NATURE, ...BUILDINGS },
   Resources: prefixed('resource', RESOURCE_ICONS),
   'Settlement tiers': prefixed('tier', TIER_ICONS),
   'Settlement roles': prefixed('role', ROLE_ICONS),
 };
 
 export const SPRITES = {
-  ...SPRITE_GROUPS.Nature,
-  ...SPRITE_GROUPS['Buildings and people'],
+  ...FROM_MOCKUP,
+  ...NATURE,
+  ...BUILDINGS,
   ...SPRITE_GROUPS.Resources,
   ...SPRITE_GROUPS['Settlement tiers'],
   ...SPRITE_GROUPS['Settlement roles'],

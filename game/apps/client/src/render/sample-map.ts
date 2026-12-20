@@ -1,5 +1,5 @@
 import type { Cell, GridSize } from '@alive/hex';
-import { idToCell, neighbours, sameCell } from '@alive/hex';
+import { distance, idToCell } from '@alive/hex';
 
 /**
  * The mockup's map, as a stand-in until the map generator (B05) and the real world state exist.
@@ -10,12 +10,21 @@ export type Terrain = 'plains' | 'forest' | 'hills' | 'mountain' | 'water' | 'we
 export interface SampleRegion {
   cell: Cell;
   terrain: Terrain;
+  /** Which civilisation holds it, if any. */
+  owner: number | 'contested' | undefined;
+  fog: 'clear' | 'dimmed' | 'hidden';
 }
 
 export interface SampleSettlement {
+  name: string;
+  civ: number;
   cell: Cell;
-  house: 'hut' | 'villageHouse' | 'townHouse';
+  tier: 'Camp' | 'Village' | 'Town';
+  people: number;
   houses: number;
+  /** A second region the town has grown into. */
+  span?: Cell;
+  capital?: boolean;
 }
 
 export interface SampleMap {
@@ -25,17 +34,21 @@ export interface SampleMap {
   /** Cells the river and the roads pass through. */
   river: Cell[];
   roads: Cell[][];
-  fields: Cell[];
+  tin: Cell;
+  /** Where the influence meter is shown. */
+  meter: Cell;
 }
 
 const COLS = 18;
 const ROWS = 12;
+export const cellKey = ({ col, row }: Cell): string => `${col},${row}`;
 const set = (text: string): ReadonlySet<string> => new Set(text.split(' '));
 const MOUNTAINS = set('9,0 10,0 10,1 11,1 9,1 12,2 15,3 16,4');
 const HILLS = set('8,1 11,2 7,2 12,3 8,0 13,2 14,4 16,5 9,3 10,3');
 const FORESTS = set('5,2 6,2 4,3 5,3 3,4 13,6 14,7 12,8 13,8');
+const CONTESTED = set('8,5 8,6 9,6 8,7 9,7');
 
-/** The mockup's small random number generator, so the forests land in the same places. */
+/** The mockup's small random number generator, so everything lands in the same places. */
 export function cosmeticRandom(seed: number): () => number {
   let state = seed % 2147483647;
   if (state <= 0) state += 2147483646;
@@ -43,12 +56,12 @@ export function cosmeticRandom(seed: number): () => number {
 }
 
 function terrainAt(col: number, row: number): Terrain {
-  const key = `${col},${row}`;
+  const key = cellKey({ col, row });
   if (FORESTS.has(key)) return 'forest';
+  if (HILLS.has(key)) return 'hills';
   if (col === 0 || (row >= 9 && col <= 3) || (row === 8 && col <= 1)) return 'water';
   if ((col >= 16 && row <= 1) || (row === 11 && col <= 6)) return 'water';
   if (MOUNTAINS.has(key)) return 'mountain';
-  if (HILLS.has(key)) return 'hills';
   const chance = cosmeticRandom(col * 131 + row * 977 + 7)();
   if (Math.sin(col * 0.9) + Math.cos(row * 1.3) + chance > 1.35) return 'forest';
   if (col >= 13 && row <= 1) return 'forest';
@@ -57,43 +70,60 @@ function terrainAt(col: number, row: number): Terrain {
 
 const cells = (...pairs: [number, number][]): Cell[] => pairs.map(([col, row]) => ({ col, row }));
 
+const town = { tier: 'Town', houses: 18 } as const;
+const village = { tier: 'Village', houses: 10 } as const;
 const SETTLEMENTS: SampleSettlement[] = [
-  { cell: { col: 5, row: 6 }, house: 'townHouse', houses: 18 },
-  { cell: { col: 4, row: 4 }, house: 'villageHouse', houses: 10 },
-  { cell: { col: 7, row: 3 }, house: 'hut', houses: 4 },
-  { cell: { col: 12, row: 6 }, house: 'townHouse', houses: 18 },
-  { cell: { col: 11, row: 9 }, house: 'villageHouse', houses: 10 },
-  { cell: { col: 16, row: 9 }, house: 'villageHouse', houses: 10 },
+  {
+    ...town,
+    name: 'Riverbend',
+    civ: 0,
+    cell: { col: 5, row: 6 },
+    people: 162,
+    span: { col: 6, row: 6 },
+    capital: true,
+  },
+  { ...village, name: 'Oakridge', civ: 0, cell: { col: 4, row: 4 }, people: 58 },
+  { name: 'Stonegate', civ: 0, cell: { col: 7, row: 3 }, tier: 'Camp', people: 14, houses: 4 },
+  { ...town, name: 'Korr Hold', civ: 1, cell: { col: 12, row: 6 }, people: 171 },
+  { ...village, name: 'Embervale', civ: 1, cell: { col: 11, row: 9 }, people: 63 },
+  { ...village, name: 'Sunhold', civ: 2, cell: { col: 16, row: 9 }, people: 70 },
 ];
+const REACH = { Camp: 0, Village: 1, Town: 2 };
+
+function ownerOf(cell: Cell, terrain: Terrain): SampleRegion['owner'] {
+  if (CONTESTED.has(cellKey(cell))) return 'contested';
+  if (cellKey(cell) === '6,6') return 0;
+  if (terrain === 'water') return undefined;
+  const claims = new Set(
+    SETTLEMENTS.filter((s) => distance(cell, s.cell) <= REACH[s.tier]).map((s) => s.civ),
+  );
+  return claims.size > 1 ? 'contested' : [...claims][0];
+}
 
 /** The mockup's map. A larger size repeats its land, for speed tests. */
 export function sampleMap(size: GridSize = { cols: COLS, rows: ROWS }): SampleMap {
-  const regions = Array.from({ length: size.cols * size.rows }, (_, id) => {
+  const land = Array.from({ length: size.cols * size.rows }, (_, id) => {
     const cell = idToCell(size, id);
-    return { cell, terrain: terrainAt(cell.col % COLS, cell.row % ROWS) };
+    const terrain = terrainAt(cell.col % COLS, cell.row % ROWS);
+    return { cell, terrain, owner: ownerOf(cell, terrain) };
   });
-  const terrain = new Map(regions.map((r) => [`${r.cell.col},${r.cell.row}`, r.terrain]));
-  const river = cells([10, 1], [9, 2], [8, 3], [7, 4], [6, 5], [5, 7], [4, 8], [3, 9]);
-  const fields = SETTLEMENTS.filter(({ house }) => house !== 'hut').flatMap(({ cell }) =>
-    neighbours(cell).filter(
-      (next, edge) =>
-        (edge % 2 === 0 || edge === 3) &&
-        terrain.get(`${next.col},${next.row}`) === 'plains' &&
-        !river.some((wet) => sameCell(wet, next)) &&
-        !(next.col === 6 && next.row === 6), // the river runs between this one's neighbours
-    ),
-  );
+  const ours = land.filter(({ owner }) => owner === 0);
+  const regions = land.map((region): SampleRegion => {
+    const away = Math.min(...ours.map(({ cell }) => distance(cell, region.cell)));
+    return { ...region, fog: away >= 5 ? 'hidden' : away === 4 ? 'dimmed' : 'clear' };
+  });
   return {
     size,
     regions,
     settlements: SETTLEMENTS,
-    fields,
-    river,
+    river: cells([10, 1], [9, 2], [8, 3], [7, 4], [6, 5], [5, 7], [4, 8], [3, 9], [2, 10]),
     roads: [
       cells([5, 6], [4, 5], [4, 4]),
       cells([4, 4], [5, 3], [6, 3], [7, 3]),
       cells([5, 6], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [11, 6], [12, 6]),
       cells([12, 6], [12, 7], [11, 8], [11, 9]),
     ],
+    tin: { col: 9, row: 3 },
+    meter: { col: 8, row: 6 },
   };
 }

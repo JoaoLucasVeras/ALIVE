@@ -54,6 +54,10 @@ shows frames per second, time per frame and draw calls. `/?grid=25x18` opens a l
 Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
 all in both themes. Colours are in `apps/client/src/theme.ts`.
 
+The map copies the mockup's drawing rules: shapes in `sprites/mockup.ts`, places in
+`decoration.ts`, borders and fog in `overlay.ts`, names in `labels.ts`. Its fonts come from Google
+Fonts, as in the mockup, with a system font when offline.
+
 `sample-map.ts` is the mockup's map, used until the map generator and the simulation supply a
 real one.
 
