@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 004</title>
+<meta name="claude:search" content="Approval report for the first order in the Stone era of the ALIVE browser game: building huts, gathering food, scouts meeting the strangers, and slower orders. Has a clip, a playable copy, order tables, screenshots, test results, known problems and a decision record. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/16}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 004 · Revision 2</div>
+<h1>Your first order, and a short tour</h1>
+<p>You are asked to approve the start of play in the Stone era: the first orders a player can give, a tour that introduces the screen one piece at a time, and slower orders.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd class="ok">13 of 13 passed</dd></div><div><dt>Known problems</dt><dd>4, none blocking</dd></div><div><dt>Date</dt><dd>December 18, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div></dl>
+<h2 style="margin-top:28px">What changed since revision 1</h2>
+<ul><li><b>The screen starts almost empty.</b> Only the map and the order box are there.</li><li><b>Each panel arrives on its own,</b> with a short explanation beside it.</li><li><b>The tour can be skipped,</b> and a ? button next to the game speed plays it again.</li></ul>
+<h2>Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>74 seconds, starting as the fog lifts. The orange ring marks the clicks and is only in the clip, not in the game.</figcaption></figure>
+<h2>Play it yourself</h2>
+<div class="play" id="play"><button id="go">Start the opening</button></div>
+<p class="soft" style="margin-top:8px">Press Skip story to get there faster.</p>
+<h2>The tour</h2>
+<p>It plays at the start of every run. The game keeps going, so nothing is lost by reading.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Piece</th><th>When it arrives</th><th>What it explains</th></tr></thead><tbody><tr><td>1</td><td><b>Your orders</b></td><td>Right after the first order</td><td>Where orders are, how many you can have, how to cancel</td></tr><tr><td>2</td><td><b>Time and stores</b></td><td>After Next</td><td>The date, what you have, pausing and speeding up</td></tr><tr><td>3</td><td><b>Your camp</b></td><td>After Next</td><td>Who lives here, their work, what a village needs</td></tr><tr><td></td><td><b><i>A quiet moment</i></b></td><td></td><td>Nothing new appears while people work</td></tr><tr><td>4</td><td><b>Your advisors</b></td><td>When an advisor first has news</td><td>They say what happened and why, and suggest orders</td></tr><tr><td>5</td><td><b>The map</b></td><td>After Next</td><td>Moving, zooming, and what fog is</td></tr><tr><td>6</td><td><b>Your priorities</b></td><td>After Next</td><td>The big goals, and how they shape suggestions</td></tr><tr><td>7</td><td><b>Way of life</b></td><td>After Next</td><td>Change one and watch the camp</td></tr></tbody></table></div>
+<h2>The first three orders</h2>
+<div class="scroll"><table><thead><tr><th>Order</th><th>Takes</th><th>Costs</th><th>Brings</th><th>On the map</th></tr></thead><tbody>
+<tr><td><b>Build two huts</b></td><td>18 days (36 s)</td><td>Up to 4 workers, and 20 wood they cut</td><td>Homes for 10 people</td><td>Workers cut wood, then two huts go up</td></tr>
+<tr><td><b>Gather food for winter</b></td><td>15 days (30 s)</td><td>Most of your workers</td><td>54 food</td><td>Workers carry berries from the bushes</td></tr>
+<tr><td><b>Follow the smoke in the east</b></td><td>18 days (36 s)</td><td>2 workers away</td><td>The land to the east, and who lives there</td><td>Two scouts walk east, the fog opens, and they meet the Korran, the rivals from the mid game</td></tr></tbody></table></div>
+<h2>Slower orders</h2>
+<p>You said orders felt slightly too fast. Each one now takes half as long again. Days, seasons and everything else keep their speed.</p>
+<div class="scroll"><table><thead><tr><th>Mid game order</th><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>Expand toward the Tin Hills</td><td>20 days (40 s)</td><td>30 days (60 s)</td></tr><tr><td>Get tin from Korran</td><td>12 days (24 s)</td><td>18 days (36 s)</td></tr><tr><td>Finish the wheel</td><td>10 days (20 s)</td><td>15 days (30 s)</td></tr><tr><td>Grow more food</td><td>10 days (20 s)</td><td>15 days (30 s)</td></tr><tr><td>Explore the north</td><td>8 days (16 s)</td><td>12 days (24 s)</td></tr><tr><td>Move workers</td><td>2 days (4 s)</td><td>3 days (6 s)</td></tr></tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Does it still feel like too much at once?</b> The second half shows four pieces in a row. They could be spread out further.</li><li><b>Are the explanations clear</b> to someone who has never seen the game?</li><li><b>Should the tour play on every run,</b> as now, or only until a player has finished it once?</li><li><b>Is the order speed right?</b></li></ol>
+<h2>How it looks</h2>
+<div class="shots"><figure><img src="tour1.jpg" alt="First piece: your orders"><figcaption>First piece: your orders</figcaption></figure><figure><img src="tour2.jpg" alt="Third piece: your camp"><figcaption>Third piece: your camp</figcaption></figure><figure><img src="tour3.jpg" alt="Fourth piece: an advisor has news"><figcaption>Fourth piece: an advisor has news</figcaption></figure><figure><img src="tour4.jpg" alt="Last piece: way of life"><figcaption>Last piece: way of life</figcaption></figure><figure><img src="look3.jpg" alt="After the tour: huts built, scouts with the strangers"><figcaption>After the tour: huts built, scouts with the strangers</figcaption></figure><figure><img src="look4.jpg" alt="The strangers have a name and a border"><figcaption>The strangers have a name and a border</figcaption></figure></div>
+<div class="pair"><figure><img src="dark.jpg" alt="The tour in the dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="The tour at phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>Start</td><td>Opens on the first order, paused, in the Stone era, year 1, with its own stores</td><td class="ok">Passed</td></tr><tr><td>The tour</td><td>Panels arrive one at a time and in order, the card never covers the panel it explains, and skip and replay work (17 checks in each of 7 setups)</td><td class="ok">Passed</td></tr><tr><td>Suggestions</td><td>With Exploration at High, following the smoke comes first and says why</td><td class="ok">Passed</td></tr><tr><td>Typing an order</td><td>Four typed orders were understood; war is refused; Bronze era orders are not offered</td><td class="ok">Passed</td></tr><tr><td>Time</td><td>A day still takes 2 seconds, and the date keeps its pace while orders take longer</td><td class="ok">Passed</td></tr><tr><td>Three at once</td><td>The six workers are shared out, and a fourth order is not possible</td><td class="ok">Passed</td></tr><tr><td>Cancelling</td><td>Cancelled scouts walk home, and cannot leave again until they are back</td><td class="ok">Passed</td></tr><tr><td>Results</td><td>Two huts stand, 54 food arrives, and the strangers get a name and a border</td><td class="ok">Passed</td></tr><tr><td>First order done</td><td>A card says so once, and Keep playing closes it</td><td class="ok">Passed</td></tr><tr><td>Mid game</td><td>Comes back complete, with none of the Stone era left in it</td><td class="ok">Passed</td></tr><tr><td>Screen sizes, dark theme, reduced motion</td><td>The orders were checked in 7 setups in revision 1, then again at 3 sizes with the tour added</td><td class="ok">Passed</td></tr><tr><td>Earlier steps</td><td>Story, way of life, priorities and all 10 order checks passed again</td><td class="ok">Passed</td></tr><tr><td>Smoothness and errors</td><td>About 60 frames a second in desktop Chrome; no errors</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Two test runs stopped early because a button was not there yet. Both passed on two more runs each. The likely cause is the test browser running slowly, but I have not proved it.</p>
+<p class="soft">Not tested: Firefox, Safari or a real phone.</p>
+<h2>A problem in our default numbers</h2>
+<p><b>A new camp would starve.</b> In our documents, 10 people eat 10 food a day. Only 6 of them work, and a berry gatherer brings in 1.2 a day, so the most they can gather is 7.2. The mockup avoids this by not showing daily eating. The team needs to fix the numbers before the real economy is built.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>From our documents:</b> a camp starts with 10 people and 6 workers, a hut costs 10 wood and holds 5, and 3 extra gatherers bring 54 food in 15 days.</li><li><b>New, and your idea:</b> introducing the screen one piece at a time. The order and the wording are my proposal.</li><li><b>New, and my proposal:</b> the three orders, how long they take, the starting stores (60 food, 10 wood, 5 stone), and meeting the Korran this early.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>People do not eat, grow or have children yet</td><td>Food only goes up, and the camp stays at 10 people</td><td>The real game’s economy, after the numbers are fixed</td></tr>
+<tr><td>The Stone era stops after these orders</td><td>Only gathering food can be repeated</td><td>The real game</td></tr>
+<tr><td>Typed orders match keywords</td><td>Unusual wording may not be understood</td><td>The real game, with a language model</td></tr>
+<tr><td>On tablet-size windows, the strangers’ camp can sit behind the right panel</td><td>You may need to drag the map to see it (seen at 900×700)</td><td>The real game’s layout</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 004</kbd> The opening is complete.</li><li><kbd>Approve 004 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 004</kbd> Say what is wrong. It is reworked and comes back as revision 3.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td>Changes requested: “This looks really good. The one thing I want to do is essentially provide a simple tutorial for the beginning of each run”</td></tr><tr><th>Revision 2</th><td class="ok">Approved, December 18, 2026</td></tr><tr><th>Your exact words</th><td>“this looks great, I approve”</td></tr><tr><th>Version covered</th><td><code>alive_game_concept.html</code>, fingerprint <code>1df28ddb</code></td></tr><tr><th>Next if approved</th><td>Share the mockup and the plan with your team, so they can agree on the new rules before the real game is built</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision. Changes to the game’s rules also need the team’s agreement.</p></section>
+</main><script>{
+document.getElementById('go').onclick=()=>{const f=document.createElement('iframe');f.src='play.html';f.title='Playable opening';document.getElementById('play').replaceChildren(f)};
+}</script></body></html>

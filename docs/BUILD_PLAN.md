@@ -5,8 +5,8 @@ Status: first draft for the team to edit. Started 2026-11-16.
 This is the step-by-step plan for building the game described in
 [GAME_VISION.md](GAME_VISION.md), using the architecture in
 [ENGINE_DESIGN.md](ENGINE_DESIGN.md) and the data in
-[TECH_TREE.md](TECH_TREE.md). It splits the work between three people who
-work at the same time.
+[TECH_TREE.md](TECH_TREE.md). It was first written for three people working
+at the same time; one person now builds it, in the [build order](#build-order).
 
 **The target:** the [concept mockup](mockups/alive_game_concept.html)
 (published privately at https://claude.ai/artifact/AAbgC9SAXTv8TkoeUoZdCb)
@@ -29,16 +29,14 @@ How to use this plan:
    [A](roles/A_SIMULATION.md), [B](roles/B_WORLD.md) or
    [C](roles/C_PLAYER.md). If you do not know your role letter, ask your
    human.
-2. **Your next task** is the first task in your role brief's table whose
-   heading below has no ✅ and whose **Needs** tasks all have ✅.
+2. **Your next task** is the first task in the [build order](#build-order)
+   whose heading below has no ✅ and whose **Needs** tasks all have ✅.
 3. **Task status** is recorded only in this file:
    - not started: no ticks;
    - in progress: some step boxes ticked;
    - done: every box ticked and ✅ at the end of the heading, for example
      `#### B05 · Map generator ✅`.
-4. If a **Needs** task belongs to someone else and is not done, use the mock
-   listed in [Hand-offs between people](#hand-offs-between-people). Never do
-   another role's task.
+4. If a **Needs** task is not done, do that task first.
 5. Follow each task's steps in order. If a step is ambiguous or conflicts
    with another document, stop and ask your human; do not guess.
 6. When the **Done when** test passes, show your human the evidence, tick
@@ -46,6 +44,7 @@ How to use this plan:
 
 ## Contents
 
+- [Build order](#build-order) (start here)
 - [The team](#the-team)
 - [Who owns which files](#who-owns-which-files)
 - [Ways of working](#ways-of-working)
@@ -60,6 +59,38 @@ How to use this plan:
 - [Hand-offs between people](#hand-offs-between-people)
 - [Concept parity](#concept-parity)
 - [If ahead of schedule](#if-ahead-of-schedule)
+
+## Build order
+
+Decided 2026-12-19. **This section replaces the calendar, the milestone dates and the
+hand-off dates below.** One person builds every task, with AI help. Teammates
+playtest each version and send feedback. The task steps and their "Done when"
+tests have not changed. A, B and C in a task ID now name the area of work, not
+a person.
+
+Nothing is cut. The work is delivered as versions, in this order:
+
+| Version | Target dates | What a player gets | Tasks | In order |
+| --- | --- | --- | --- | --- |
+| **0.2** Foundations | Dec 20 – Jan 2 | An empty game that looks like the mockup, and a simulation that always gives the same result | 15 | A01, A05, A06, A02, A07, A03, A04, B01, B03, B02, B04, C03, C01, C02, C04 |
+| **0.3** The opening on a real map | Jan 3 – 17 | The story, your choices, and a camp on a newly generated map each time | 16 | A08, B05, B06, A09, A10, A34, A11, A19, C12, B07, B08, B09, C05, C08, C06, C25 |
+| **0.4** A living camp | Jan 18 – Feb 3 | People eat, work, build and grow. Compare the three food settings here | 16 | A12, A13, A14, A15, A16, A17, A18, B14, B11, B13, B12, B10, C07, C09, C10, C11 |
+| **0.5** Orders: the base game | Feb 4 – 9 | Give, follow and cancel orders. The Stone era is playable from start to end | 2 | A35, C26 |
+| **0.6** Stone to Bronze, with a rival | Feb 10 – Mar 3 | The whole mockup, for real | 19 | A20, A21, A22, A23, A24, B15, B16, B17, C13, A25, A26, A27, C14, C15, C16, C17, B19, C18, B18 |
+| **0.7** More eras and multiplayer | Mar 4 – 22 | Iron and Medieval eras, victory, and 2–4 players online | 11 | A28, C19, A32, B22, C24, A30, A31, C21, A33, B23, B24 |
+| **0.8** More ways to play | Mar 23 – Apr 8 | Sea travel, map editor, scenarios, campaign, and the model that reads typed orders | 7 | A29, B20, B21, C20, C23, C22, C27 |
+| **1.0** Release | Apr 9 – 30 | Balanced, polished and released | 8 | R01–R08 |
+
+- **Pace:** 86 tasks in 110 days, or about 5 to 6 a week, every week. No task
+  has been built yet, so this is a target, not a forecast.
+- **Check the pace on January 2,** when 0.2 is due. If it is late, choose then:
+  move the release date, or ask teammates to take tasks.
+- **Each version** is played and approved by the builder first, then shared
+  with notes on what changed.
+- **Multiplayer rules from day one:** the determinism rules apply to every
+  task, although multiplayer arrives in 0.7.
+- **New tasks** A34, A35, C25, C26 and C27 are described in
+  [MOCKUP_TO_GAME_PLAN.md](MOCKUP_TO_GAME_PLAN.md#new-tasks).
 
 ## The team
 
@@ -349,11 +380,11 @@ concept's panels at 1440×860 and at phone width.
 switched to a real session by changing one line.
 
 #### C03 · Command types
-1. [ ] Write `packages/sim/src/commands.ts`: `SetFocus`, `AddDirective`,
-   `CancelDirective`, `SetPolicy`, `AnswerDecision`, `ProposeDeal`,
+1. [ ] Write `packages/sim/src/commands.ts`: `SetFocus`, `GiveOrder`,
+   `CancelOrder`, `SetWayOfLife`, `AnswerDecision`, `ProposeDeal`,
    `RespondDeal`, `SetSpeed`.
 2. [ ] For each, list the validation rules (for example, at most two High
-   focus areas; a directive needs a known region).
+   focus areas; an order about a place needs a known region).
 3. [ ] A reviews and owns the validation code; C owns the list.
 
 **Needs:** A06. **Done when:** types are merged and every rule is written
@@ -679,9 +710,9 @@ and grows for 10 years on 20 seeds, and changing focus changes its work.
 #### C10 · Guidance panel
 1. [ ] Focus priorities (Low, Normal, High; at most two High) sending
    `SetFocus`.
-2. [ ] Directives: choose a type, point at the map, see it marked; limit of
-   3.
-3. [ ] Policy slots by era.
+2. [ ] Orders list: up to three, with progress and cancel (the order box and
+   cards come in C26).
+3. [ ] Way of life: six areas, three choices each, as in the mockup.
 4. [ ] Show that a change was received ("Workers will shift within 5 days").
 
 **Needs:** C03, A19. **Done when:** every control sends a valid command and
@@ -809,7 +840,7 @@ clearly without opening any panel.
 
 #### C13 · Civilisation AI v2
 1. [ ] Research choice by focus, needs and era gateway.
-2. [ ] Expansion: follow directives, send settlers, choose camp sites.
+2. [ ] Expansion: follow orders, send settlers, choose camp sites.
 3. [ ] Roles and tier pursuit.
 
 **Needs:** C09, A20–A24. **Done when:** the harness shows the Bronze era in
@@ -1101,7 +1132,7 @@ Every feature in the concept mockup and the task that delivers it:
 | Fog of war | A10, B09 |
 | Minimap with view rectangle | B09 |
 | Top bar: era, date, stores, tool warning, research, speed | C08 |
-| Guidance: focus (two High), directives, policies | C10 |
+| Guidance: focus (two High), orders, way of life | C10, C26 |
 | Settlement panel: tier progress, roles, diet, workers, stores | C07, C15 |
 | Advisors feed | C11 |
 | Decision card with recommendation and timer | C14, C19 |
@@ -1120,3 +1151,4 @@ an isometric view prototype.
 | Date | Change | By |
 | --- | --- | --- |
 | 2026-11-16 | First draft | — |
+| 2026-12-19 | One builder instead of three; build order by version; orders replace directives; way of life replaces policies | A |

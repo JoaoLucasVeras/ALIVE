@@ -8,7 +8,7 @@ their AI agent) exactly what C builds.
 You build everything that lets a player steer the game and understand it:
 the civilisation AI that turns the player's guidance into actions (and runs
 rivals with personalities), the guidance controls (focus priorities,
-directives, policies), every interface panel, the advisors, decisions, the
+orders, way of life), every interface panel, the advisors, decisions, the
 diplomacy screen, the new game screen, onboarding hints, scenarios, the
 campaign and the multiplayer lobby. The interface must look like the
 [concept mockup](../mockups/alive_game_concept.html). The AI lives inside the

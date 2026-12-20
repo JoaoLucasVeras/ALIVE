@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 003</title>
+<meta name="claude:search" content="Approval report for setting priorities, pressing Begin and lifting the fog around the camp in the ALIVE browser game. Has a clip, a playable copy, the table of priorities, screenshots, test results, known problems and a decision record. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/16}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 003 · Revision 1</div>
+<h1>Priorities, then Begin</h1>
+<p>You are asked to approve the last part of the opening: the player sets their priorities, presses Begin, and the fog lifts around their camp.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd class="ok">12 of 12 passed</dd></div><div><dt>Known problems</dt><dd>3, none blocking</dd></div><div><dt>Date</dt><dd>December 18, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>39 seconds, starting at the end of Way of life. The black labels and the orange ring are only in the clip, not in the game.</figcaption></figure>
+<h2>Play it yourself</h2>
+<div class="play" id="play"><button id="go">Start the opening</button></div>
+<p class="soft" style="margin-top:8px">Press Skip story to get there faster.</p>
+<h2>How it works</h2>
+<ol><li><b>Everything starts at Normal.</b> A player can press Begin straight away.</li><li><b>Up to two can be High.</b> A third is refused until one is lowered.</li><li><b>An advisor answers every change,</b> so players meet their advisors before the game starts.</li><li><b>Begin lifts the fog.</b> The view pulls back and the land appears, with the names of what is nearby.</li></ol>
+<div class="scroll"><table><thead><tr><th>Priority</th><th>What it covers</th><th>Advisor</th><th>What they say at High</th></tr></thead><tbody><tr><td><b>Expansion</b></td><td>New settlements and more land</td><td>Pathfinder</td><td>“I will look for our next home first.”</td></tr><tr><td><b>Exploration</b></td><td>What lies beyond the fog</td><td>Pathfinder</td><td>“Our scouts leave at first light.”</td></tr><tr><td><b>Trade</b></td><td>Swapping goods with others</td><td>Envoy</td><td>“I will look for people to trade with.”</td></tr><tr><td><b>Diplomacy</b></td><td>Trust and agreements</td><td>Envoy</td><td>“I will visit the strangers in the east.”</td></tr><tr><td><b>Technology</b></td><td>New tools and ideas</td><td>Scholar</td><td>“More of us will work on new ideas.”</td></tr><tr><td><b>Culture</b></td><td>Stories, festivals and influence</td><td>Envoy</td><td>“Others will come to know our songs.”</td></tr></tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Is it clear how this differs from Way of life?</b> Way of life is how people live each day; priorities are the big goals.</li><li><b>Are two setup screens in a row too many</b> before the game begins?</li><li><b>Does the fog lifting feel like a proper start?</b> It can be slower or faster.</li></ol>
+<h2>How it looks</h2>
+<div class="shots"><figure><img src="look1.jpg" alt="The priorities screen with everything at Normal"><figcaption>How it starts: everything at Normal</figcaption></figure><figure><img src="look2.jpg" alt="A message refusing a third High"><figcaption>A third High is refused</figcaption></figure><figure><img src="look3.jpg" alt="Fog partly lifted around the camp"><figcaption>Just after Begin: the fog lifting</figcaption></figure><figure><img src="look4.jpg" alt="The valley revealed around the camp"><figcaption>The valley, with the fog lifted</figcaption></figure></div>
+<div class="pair"><figure><img src="dark.jpg" alt="The revealed valley in the dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="The revealed valley at phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>Opens after Way of life</td><td>Uses the civilization’s name; all six start at Normal</td><td class="ok">Passed</td></tr><tr><td>All 18 settings</td><td>Each reaches the game’s left panel, and each has its own advisor line</td><td class="ok">Passed</td></tr><tr><td>Two High at most</td><td>A third is refused and the Steward says which two are already High</td><td class="ok">Passed</td></tr><tr><td>Lowering one</td><td>Frees the place, and the next High works</td><td class="ok">Passed</td></tr><tr><td>Back</td><td>Returns to Way of life without losing any choice</td><td class="ok">Passed</td></tr><tr><td>Begin</td><td>The fog lifts outward over 6.5 seconds and the story ends by itself</td><td class="ok">Passed</td></tr><tr><td>Into the game</td><td>The same priorities show in the mid game, where the limit still holds</td><td class="ok">Passed</td></tr><tr><td>Screen sizes</td><td>Six sizes, from 320×568 to 1440×860: Begin and the advisor are always visible</td><td class="ok">Passed</td></tr><tr><td>Dark theme and reduced motion</td><td>Both passed every check; with reduced motion the fog clears at once</td><td class="ok">Passed</td></tr><tr><td>Earlier steps</td><td>Story and naming (17 checks), way of life (13) and orders (10) all passed again</td><td class="ok">Passed</td></tr><tr><td>Smoothness</td><td>About 60 frames a second while the fog lifts, in desktop Chrome</td><td class="ok">Passed</td></tr><tr><td>No errors</td><td>None in any run</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: Firefox, Safari or a real phone.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches our documents:</b> the six priorities, Low, Normal and High, at most two High, and which advisor covers each.</li><li><b>Matches the mockup:</b> the fog clears three regions around the camp and thins on the fourth, the same rule as the mid game.</li><li><b>New, and my proposal:</b> everything starting at Normal, and the advisors’ lines.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>The mid game does not react to your priorities</td><td>For example, the Pathfinder says “because expansion is High” even if you left it at Normal</td><td>The real game, where the AI follows them</td></tr>
+<tr><td>Small screens need scrolling</td><td>On phones and short laptop screens, the last priorities are below the fold</td><td>Leave it, unless it bothers you</td></tr>
+<tr><td>The story stops after the fog lifts</td><td>You can jump to the mid game, but there is no Stone era game to play yet</td><td>Report 004, with the first order</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 003</kbd> The step is finished and the next one starts.</li><li><kbd>Approve 003 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 003</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 18, 2026</td></tr><tr><th>Your exact words</th><td>“Approve 003”</td></tr><tr><th>Version covered</th><td><code>alive_game_concept.html</code>, fingerprint <code>23171718</code></td></tr><tr><th>Next if approved</th><td>Report 004: your first order in the Stone era, with orders that take longer</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision. Changes to the game’s rules also need the team’s agreement.</p></section>
+</main><script>{
+document.getElementById('go').onclick=()=>{const f=document.createElement('iframe');f.src='play.html';f.title='Playable opening';document.getElementById('play').replaceChildren(f)};
+}</script></body></html>

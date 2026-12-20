@@ -104,7 +104,7 @@ Plain data, easy to save and compare:
 | --- | --- |
 | Map | Hex regions (axial coordinates): terrain mix, climate, rivers, special sites, owner, claim strengths, fog per civilisation |
 | Deposits | Per region: forests, game, fish, quarries, ore veins, farmland fertility, with remaining amounts |
-| Civilisations | Guidance (focus, directives, policies), known technologies, research progress, trust with others, advisor messages |
+| Civilisations | Guidance (focus, orders, way of life), known technologies, research progress, trust with others, advisor messages |
 | Settlements | Region(s), tier, population, role(s), buildings, workers by job, stores link |
 | Stores | One store per road-connected group of settlements: amounts of every good |
 | Movers | Caravans, settlers, scouts: route, cargo, arrival tick |
@@ -154,8 +154,8 @@ world, which keeps single player, multiplayer and replays identical.
 | Command | Example |
 | --- | --- |
 | Set focus | Trade to High, technology to Low |
-| Add or cancel a directive | Expand toward region 4,7 |
-| Set a policy | Open borders with the Reed People |
+| Give or cancel an order | Expand toward region 4,7 |
+| Change the way of life | Food: save for winter |
 | Answer a decision | Ration food |
 | Propose, accept or reject a deal | 10 tin a season for 20 grain |
 | Set speed or pause | Fast (host only in multiplayer) |
@@ -173,7 +173,7 @@ a personality layer that sets their guidance the way a player would.
   score each from needs (shortages, growth, tier requirements) × focus
   priorities × personality, then take the best ones within a budget of
   workers and goods.
-- **Directives** add a large bonus to actions that serve them.
+- **Orders** add a large bonus to actions that serve them.
 - **Every chosen action keeps its reason,** which is what advisors show
   ("Because trade is High, I sent a caravan to the Reed People").
 - **Personalities** (trader, scholar, expansionist and others) set rivals'
@@ -281,7 +281,7 @@ Panels are built with Preact and the light and dark colour tokens from the
 current web interface:
 
 - **Top bar:** era, date, speed, pause.
-- **Guidance panel:** focus priorities, directives, policies.
+- **Guidance panel:** focus priorities, orders, way of life.
 - **Advisors feed** and **decision cards**.
 - **Settlement panel:** tier and what the next tier needs, roles, stores,
   workers.

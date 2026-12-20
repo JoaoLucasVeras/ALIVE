@@ -127,7 +127,7 @@ close the settlement is to its next tier.
 
 From the village tier on, a settlement takes a role; towns and cities can take
 a second. Its civilisation's AI picks the role from the player's focus
-priorities and the land around it. The player can steer it with a directive
+priorities and the land around it. The player can steer it with an order
 ("make this a mining town").
 
 | Role | Strength | Prefers |
@@ -159,7 +159,7 @@ stages:
 
 A settlement's reach grows with its tier: a camp works only its own region, a
 village reaches neighbouring regions, a town and a city reach further. Claims
-grow toward wherever the player's directives point ("expand toward this
+grow toward wherever the player's orders point ("expand toward this
 valley").
 
 #### Founding
@@ -229,8 +229,8 @@ multiplayer this means players compete on strategy, not click speed.
 | Tool | What it does | Example |
 | --- | --- | --- |
 | Focus priorities | Split your civilisation's attention across areas | More expansion and trade, less technology for now |
-| Directives on the map | Point at a place or a neighbour | Expand toward this valley; explore that coast; open trade with this civilisation |
-| Standing policies | Rules followed until you change them | Open borders; share knowledge; embargo a rival; ration food |
+| Orders | Pick a suggestion, type your own, or point at the map; the civilisation carries it out over time | Expand toward this valley; gather food for winter; open trade with this civilisation |
+| Way of life | How your people live each day, until you change it | Save food for winter; let forests regrow; share what we know |
 | Decisions at key moments | Events pause for your call | The harvest failed: ration food, or trade timber for grain? |
 
 ### Following what happens
@@ -257,8 +257,8 @@ requirements:
 | Tool | Default limit |
 | --- | --- |
 | Focus priorities | Six areas: expansion, exploration, trade, diplomacy, technology, culture. Each is Low, Normal or High; at most two can be High |
-| Directives on the map | Up to 3 active at once; each lasts until done or cancelled |
-| Standing policies | 2 policy slots in the Stone era, +1 per era |
+| Orders | Up to 3 active at once; each lasts until done or cancelled. An order sets a goal and never moves individual workers |
+| Way of life | Six areas (daily work, food, land, learning, newcomers, neighbours) with three choices each, all from the start; later eras add choices. A change takes one season (15 days) to settle in |
 | Decisions at key moments | See [Decisions](#decisions) |
 
 A change of guidance shows on the map within 5 game days (10 seconds at
@@ -580,7 +580,7 @@ experiment for one role, not as the main point.
 | Topic | Original ([PROJECT_VISION.md](PROJECT_VISION.md)) | Now |
 | --- | --- | --- |
 | Purpose | Research sandbox; claims about AI behaviour must be validated | Game first; fun, clarity and pacing come before research claims |
-| Player | Observer who can take over any settlement and give it orders | Guides one civilisation through priorities, directives, policies and decisions; never micromanages |
+| Player | Observer who can take over any settlement and give it orders | Guides one civilisation through priorities, orders, way of life and decisions; never micromanages |
 | Map | Fixed points on a plain grid | Hex regions with a living, continuous landscape inside |
 | Time | Discrete turns | Real time with pause |
 | Conflict | No combat | Still no combat, but non-violent pressure between rivals |
@@ -603,7 +603,7 @@ experiment for one role, not as the main point.
 Today's Python engine is replaced rather than ported line by line; its ideas
 (settlements, teaching, shared deposits, replays) carry over. How the engine
 is built is in [ENGINE_DESIGN.md](ENGINE_DESIGN.md).
-The step-by-step plan for a team of three is in
+The step-by-step plan, built by one person and tested by the team, is in
 [BUILD_PLAN.md](BUILD_PLAN.md), and the target look is the
 [concept mockup](mockups/alive_game_concept.html).
 
@@ -657,7 +657,6 @@ To settle in the design document:
 - **Tier balance:** tuning the default tier values through playtesting.
 - **Settlements changing sides:** the details of the optional setting below
   (what makes a town vote to join, and how it links to the Influence victory).
-- **Team:** who owns which systems.
 - **Economy numbers:** tuning the default numbers in
   [TECH_TREE.md](TECH_TREE.md#default-numbers) through playtesting.
 - **Victory balance:** tuning the default thresholds so each victory is
@@ -712,3 +711,12 @@ To settle in the design document:
 | 2026-11-16 | Browser only for April | A desktop app can wrap it later |
 | 2026-11-16 | The new engine is written in TypeScript for client and server | Today's Python engine is replaced; reinforcement learning stays a Python experiment |
 | 2026-11-16 | Clean illustrated art style | Flat, softly shaded, theme-aware |
+| 2026-12-19 | The release stays a complete version: nothing is cut | Four eras, multiplayer, sea travel, map editor, scenarios and campaign all stay. Built in versions, so each one is playable |
+| 2026-12-19 | One person builds the game; teammates playtest each version and give feedback | Replaces three people building in parallel. See the build order in BUILD_PLAN.md |
+| 2026-12-19 | Food numbers are chosen by playtesting | The first default starves a new camp: 10 people eat 10 a day and 6 workers gather 7.2. Compare three settings: each person eats 0.4, each eats 0.5, or all food work brings in 2.5 times as much. Start with 0.4 |
+| 2026-12-19 | Orders replace map directives: up to three at once | Picked from suggestions, typed, or started by pointing at the map. Details are worked out as we build |
+| 2026-12-19 | Pointing at the map is a shortcut to start an order | Opens the same order card |
+| 2026-12-19 | Orders do not move individual workers, for now | A request such as “move 3 workers to farming” is answered with a goal, “Grow more food”. May change after playtesting |
+| 2026-12-19 | Way of life replaces policy slots | Six areas, three choices each, all from the start; later eras add choices. A change takes one season to settle in. Open borders and embargoes become part of diplomacy |
+| 2026-12-19 | Typed orders will be read by an open-source model on our server | After the base game works. Until then, suggestions and key words. The game must always work without the model |
+| 2026-12-19 | Multiplayer comes after the base game | The same-start, same-result rule applies from the first task, so it can be added |

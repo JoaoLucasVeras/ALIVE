@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 002</title>
+<meta name="claude:search" content="Approval report for setting a civilization’s way of life in the ALIVE browser game: six areas of daily life with three choices each, and a camp that reacts. Has a clip, a playable copy, the table of choices, screenshots, test results, known problems and a decision record. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/16}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 002 · Revision 2</div>
+<h1>How will your people live?</h1>
+<p>You are asked to approve how players set their civilization’s way of life before the game begins: six areas of daily life on one screen, with the camp acting out each choice.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd class="ok">11 of 11 passed</dd></div><div><dt>Known problems</dt><dd>3, none blocking</dd></div><div><dt>Date</dt><dd>December 18, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div></dl>
+<h2 style="margin-top:28px">What changed since revision 1</h2>
+<ul><li><b>Six areas instead of two policies.</b> You wanted more control over what your people do.</li><li><b>You can see each choice.</b> People, stores, trees and huts in the camp change as you pick.</li><li><b>It can be changed during the game,</b> in the left panel. Revision 1 could not do this.</li></ul>
+<h2>Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>57 seconds, starting at naming. The black labels and the orange ring are only in the clip, not in the game.</figcaption></figure>
+<h2>Play it yourself</h2>
+<div class="play" id="play"><button id="go">Start the opening</button></div>
+<p class="soft" style="margin-top:8px">Press Skip story to get there faster.</p>
+<h2>The six areas</h2>
+<p>The middle choice in each area is the starting one.</p>
+<div class="scroll"><table><thead><tr><th>Choice</th><th>Gives</th><th>Costs</th><th>In the camp</th></tr></thead><tbody><tr><td colspan="4"><b>Daily work</b></td></tr><tr><td>Mostly gather food</td><td>More food in store</td><td>Huts and tools come slowly</td><td>More people walk to the berry bushes</td></tr><tr><td>Balanced</td><td>Steady food and building</td><td>Neither comes quickly</td><td>A hut frame goes up</td></tr><tr><td>Mostly build and craft</td><td>Huts and tools come sooner</td><td>Less food in store</td><td>Two finished huts</td></tr><tr><td colspan="4"><b>Food</b></td></tr><tr><td>Save for winter</td><td>Stores last through winter</td><td>Your people grow slowly</td><td>Six full baskets</td></tr><tr><td>Eat as needed</td><td>Steady growth</td><td>Little spare for a bad year</td><td>Three baskets</td></tr><tr><td>Full meals always</td><td>Your people grow fast</td><td>A bad harvest hits hard</td><td>One basket, and plates by the fire</td></tr><tr><td colspan="4"><b>Land</b></td></tr><tr><td>Let forests regrow</td><td>Wood and game never run out</td><td>Less of both now</td><td>The trees stand and young ones grow</td></tr><tr><td>Use what we need</td><td>Enough for now</td><td>Forests shrink slowly</td><td>One tree is cut</td></tr><tr><td>Take all we can</td><td>Plenty of wood now</td><td>Forests shrink fast</td><td>Mostly stumps, with a log pile</td></tr><tr><td colspan="4"><b>Learning</b></td></tr><tr><td>Elders teach the young</td><td>Nothing learned is lost</td><td>New ideas come slowly</td><td>An elder sits with two children</td></tr><tr><td>Learn by doing</td><td>People get better at their work</td><td>Few new ideas</td><td>Children help at the bushes</td></tr><tr><td>Everyone tries new ideas</td><td>New ideas come fast</td><td>Less work gets done</td><td>People try things at a bench</td></tr><tr><td colspan="4"><b>Newcomers</b></td></tr><tr><td>Welcome all</td><td>New people arrive often</td><td>More mouths to feed</td><td>Three people walk in</td></tr><tr><td>Only those with skills</td><td>Newcomers bring useful skills</td><td>Few arrive</td><td>One person walks in</td></tr><tr><td>Keep to ourselves</td><td>No extra mouths to feed</td><td>You grow only by births</td><td>A fence goes up</td></tr><tr><td colspan="4"><b>Neighbours</b></td></tr><tr><td>Share what we know</td><td>They trust you sooner</td><td>They catch up with you</td><td>Someone carries a torch to the river</td></tr><tr><td>Trade for it</td><td>You get something back</td><td>Deals take time</td><td>Someone carries a basket to the river</td></tr><tr><td>Keep it secret</td><td>You stay ahead for longer</td><td>They stay wary of you</td><td>Nobody goes to the river</td></tr></tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Is six the right number?</b> It should feel like control, not a form to fill in.</li><li><b>Are the choices fair?</b> No choice should look like the obvious one.</li><li><b>Can you tell what changed</b> in the camp when you pick something?</li></ol>
+<h2>How it looks</h2>
+<div class="shots"><figure><img src="look1.jpg" alt="The way of life screen with every middle choice selected"><figcaption>How it starts: the middle choice everywhere</figcaption></figure><figure><img src="look2.jpg" alt="The camp with full baskets, trees and newcomers"><figcaption>First choice in every area</figcaption></figure><figure><img src="look3.jpg" alt="The camp with huts, stumps and a fence"><figcaption>Last choice in every area</figcaption></figure><figure><img src="look4.jpg" alt="The game with Way of life in the left panel"><figcaption>In the game: Way of life, bottom of the left panel</figcaption></figure></div>
+<div class="pair"><figure><img src="dark.jpg" alt="The screen in the dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="The screen at phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>Story moment</td><td>Smoke rises in the east; it can be paused, and the screen opens by itself</td><td class="ok">Passed</td></tr><tr><td>Six areas</td><td>Each has three choices, with the middle one already chosen</td><td class="ok">Passed</td></tr><tr><td>All 18 choices</td><td>Each shows what it gives and costs, and reaches the game’s left panel</td><td class="ok">Passed</td></tr><tr><td>Set all to the middle</td><td>Resets all six areas</td><td class="ok">Passed</td></tr><tr><td>Into the game</td><td>Choices made in the opening appear under Way of life</td><td class="ok">Passed</td></tr><tr><td>Changing one in the game</td><td>It changes, and an advisor says what it means</td><td class="ok">Passed</td></tr><tr><td>Screen sizes</td><td>Six sizes, from 320×568 to 1440×860: Continue is always visible and no text is cut off</td><td class="ok">Passed</td></tr><tr><td>Dark theme and reduced motion</td><td>Both passed every check</td><td class="ok">Passed</td></tr><tr><td>Earlier steps</td><td>All 17 story and naming checks and all 10 order checks passed. Only the left panel’s column widths changed after that</td><td class="ok">Passed</td></tr><tr><td>Smoothness</td><td>About 60 frames a second in desktop Chrome, also at phone sizes</td><td class="ok">Passed</td></tr><tr><td>No errors</td><td>None in any run</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: Firefox, Safari or a real phone.</p>
+<h2>What differs from the plan</h2>
+<ul><li><b>It replaces policy slots.</b> Our documents give players two policy slots in the Stone era and one more each era. The team has to agree to this change.</li><li><b>The choices, and what they give and cost, are my proposal.</b> The team has to agree on those too.</li><li><b>Priorities stay separate.</b> Way of life is how people live every day; priorities are the big goals, and come next.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>Choices do not change the game’s numbers yet</td><td>The camp in the opening reacts, but food, growth and trust in the mid game stay the same</td><td>The real game, once the team agrees the rules</td></tr><tr><td>Small screens need scrolling</td><td>On phones and short laptop screens, the last areas are below the fold</td><td>Leave it, unless it bothers you</td></tr><tr><td>Orders still feel slightly too fast</td><td>Not changed in this step</td><td>Report 004, with the first order</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 002</kbd> The step is finished and the next one starts.</li><li><kbd>Approve 002 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 002</kbd> Say what is wrong. It is reworked and comes back as revision 3.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td>Changes requested: “i want the player to have some control over what they have their people doing and this seems to limit that”</td></tr><tr><th>Design agreed in chat</th><td>“ok i like that lets proceed with what you mentioned”</td></tr><tr><th>Revision 2</th><td class="ok">Approved, December 18, 2026</td></tr><tr><th>Your exact words</th><td>“Approve 002”</td></tr><tr><th>Version covered</th><td><code>alive_game_concept.html</code>, fingerprint <code>cc224b12</code></td></tr><tr><th>Next if approved</th><td>Report 003: setting priorities, then Begin, with the fog lifting around your camp</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision. Changes to the game’s rules also need the team’s agreement.</p></section>
+</main><script>{
+document.getElementById('go').onclick=()=>{const f=document.createElement('iframe');f.src='play.html';f.title='Playable opening';document.getElementById('play').replaceChildren(f)};
+}</script></body></html>

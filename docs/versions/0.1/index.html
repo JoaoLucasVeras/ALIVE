@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE game versions</title>
+<meta name="claude:search" content="Version page for the ALIVE browser game: version 0.1 playable in the page, what has been done, what is real and what is only an example, known problems, and how to send feedback. White memo with green accents; also called release notes or changelog for the team.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/16}}
+
+:root { --edge: light-dark(#7b8982, #74877e); --field: light-dark(#fff, #1b2420); }
+.q textarea::placeholder { color: var(--soft); opacity: 1; }
+.q { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 12px; min-width: 0; }
+.q legend { font-weight: 600; font-size: 17px; padding: 0 6px; margin-left: -6px; }
+.q p { margin: 4px 0 10px; }
+.q .rec { background: var(--tint); border-radius: 8px; padding: 8px 11px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick label { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--edge); border-radius: 8px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+.pick label:has(:checked) { border-color: var(--green); background: var(--green); color: var(--bg); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+.pick input { accent-color: var(--bg); margin: 0; }
+.q textarea, .who input, #out { font: inherit; width: 100%; box-sizing: border-box; border: 1px solid var(--edge); border-radius: 8px; padding: 9px 11px; background: var(--field); color: var(--ink); }
+.q textarea { margin-top: 10px; min-height: 44px; resize: vertical; } .who { display: block; margin: 0 0 14px; font-weight: 600; } .who input { margin-top: 5px; font-weight: 400; max-width: 320px; display: block; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .send button { font: 600 16px/1 inherit; font-family: inherit; background: var(--green); color: var(--bg); border: 0; border-radius: 9px; padding: 13px 18px; cursor: pointer; } .send button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+#out { margin-top: 12px; min-height: 190px; } #out[hidden] { display: none; }
+#stage { background: var(--bg); }
+.bar { display: flex; justify-content: flex-end; gap: 8px; padding: 0 0 8px; } .bar[hidden] { display: none; }
+.bar button { font: 600 14px/1 Inter, system-ui, sans-serif; background: var(--bg); color: var(--green); border: 1px solid var(--edge); border-radius: 8px; padding: 0 14px; min-height: 40px; cursor: pointer; }
+.bar button:hover { background: var(--tint); } .bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+#stage.big { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; width: 100%; height: 100%; }
+#stage.big .bar { padding: 6px 10px; flex: none; }
+#stage.big .play { flex: 1; min-height: 0; width: 100%; height: auto; max-width: none; max-height: none; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; }
+#stage.big iframe { width: 100%; height: 100%; border: 0; border-radius: 0; }
+body.locked { overflow: hidden; }
+h3{font:600 17px/1.3 Inter,"Segoe UI",system-ui,sans-serif;margin:22px 0 6px}
+.q table{margin:4px 0 12px}.q td:first-child{min-width:170px}
+.q h3{font-size:15px;margin:14px 0 2px}.q ul{margin-bottom:12px}.q legend{font-size:19px}
+.scroll{overflow-x:auto}@media(max-width:600px){.scroll thead{display:none}.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}.scroll tr{border-bottom:1px solid var(--line);padding:10px 0}.scroll td{border:0;padding:2px 0}.scroll td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}.scroll td:first-child{font-weight:600}}
+</style></head><body><main>
+<div class="soft">ALIVE · Game versions</div>
+<h1>Version 0.1: the opening</h1>
+<p>The first version you can play. It takes you from the story to your first orders in the Stone era. It is a prototype: it shows how the game should look and feel, and the real game will be built to match it.</p>
+<dl class="facts"><div><dt>Version</dt><dd>0.1, prototype</dd></div><div><dt>Date</dt><dd>December 19, 2026</dd></div><div><dt>Runs in</dt><dd>A browser, nothing to install</dd></div></dl>
+<h2 style="margin-top:28px">Play it</h2>
+<div id="stage"><div class="bar" id="bar" hidden><button type="button" id="again">Restart game</button><button type="button" id="full" aria-pressed="false">Full screen</button></div>
+<div class="play" id="play"><button id="go">Play version 0.1</button></div></div>
+<p class="soft" style="margin-top:8px">Progress is not saved. Best on a computer; it also fits a phone.</p>
+<h3>What to try</h3>
+<ol><li>Watch the story and name your people.</li><li>Choose how they live and what matters first.</li><li>Give your first order. Then follow the short tour.</li><li>Type an order in your own words, such as “build huts”.</li><li>Press <b>Jump to mid game</b> to see the Bronze era, with rivals, trade and decisions.</li></ol>
+<h3>Or watch the first order</h3>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>74 seconds. The orange ring marks the clicks and is not in the game.</figcaption></figure>
+<h2>What has been done</h2>
+<div class="shots"><figure><img src="life.jpg" alt="Six areas of daily life beside the camp"><figcaption><b>Way of life.</b> Six areas of daily life. The camp acts out each choice.</figcaption></figure><figure><img src="goals.jpg" alt="Six priorities beside the camp"><figcaption><b>Priorities.</b> The six from our documents, with at most two High.</figcaption></figure><figure><img src="start.jpg" alt="The first tour card beside the orders panel"><figcaption><b>A short tour.</b> The screen arrives one piece at a time.</figcaption></figure><figure><img src="orders.jpg" alt="Huts built and scouts meeting strangers"><figcaption><b>Orders.</b> Up to three at once, picked or typed. Each takes time.</figcaption></figure></div>
+
+<div class="scroll"><table><thead><tr><th>Part</th><th>What you can do</th></tr></thead><tbody><tr><td data-l="Part"><b>Story and name</b></td><td data-l="What you can do">Follow your people through the fog to their valley and name your civilization. You can skip it.</td></tr><tr><td data-l="Part"><b>Way of life</b></td><td data-l="What you can do">Choose how they live in six areas, such as food, land and neighbours. Each choice has a gain and a cost, and the camp acts it out.</td></tr><tr><td data-l="Part"><b>Priorities</b></td><td data-l="What you can do">Set six areas to Low, Normal or High, with at most two High. Advisors suggest orders that fit.</td></tr><tr><td data-l="Part"><b>Orders</b></td><td data-l="What you can do">Give up to three at once, picked or typed. Each shows what it needs and how long it takes, and you can cancel it.</td></tr><tr><td data-l="Part"><b>Stone era</b></td><td data-l="What you can do">Build huts, gather food, or send scouts to find out who lit the fires in the east.</td></tr><tr><td data-l="Part"><b>Short tour</b></td><td data-l="What you can do">The screen arrives one piece at a time. Press ? to see the tour again.</td></tr><tr><td data-l="Part"><b>Mid game preview</b></td><td data-l="What you can do">A Bronze era map with rivals, a tin trade, a caravan, decisions and three zoom levels.</td></tr></tbody></table></div>
+<h2>What is real and what is not yet</h2>
+<div class="scroll"><table><thead><tr><th>Works now</th><th>Only an example for now</th></tr></thead><tbody><tr><td data-l="Works now">The opening, the panels and the tour</td><td data-l="Only an example for now">The map is drawn by hand. The real game will create a new one each time</td></tr><tr><td data-l="Works now">Giving, following and cancelling orders</td><td data-l="Only an example for now">Costs, times and stores are example numbers</td></tr><tr><td data-l="Works now">Advisors explain choices and suggest orders</td><td data-l="Only an example for now">Advisor messages are written in advance. There is no AI yet</td></tr><tr><td data-l="Works now">Typed orders</td><td data-l="Only an example for now">They match key words, so unusual wording may not be understood</td></tr></tbody></table></div>
+<h2>Known problems</h2>
+<ul><li>The camp does not eat or grow yet.</li><li>The Stone era has only three orders.</li><li>The mid game does not react much to your priorities.</li><li>In a small window, the side panel can cover the strangers’ camp. Drag the map to see it.</li><li>Tested only in desktop Chrome, at computer and phone sizes. Firefox, Safari and real phones are not tested.</li></ul>
+<h2>What we would like to know</h2>
+<ol><li>Did you know what to do at every moment? Where did you stop and wonder?</li><li>Was there too much to read?</li><li>Did your choices feel like they mattered?</li><li>What did you want to do that the game did not let you?</li></ol>
+<p>When you report a problem, say <b>version 0.1</b>, what you did, what happened, and your browser. A screenshot helps.</p>
+<h2>What comes next</h2>
+<p>Work starts on the real game. The first steps set up the project and the simulation underneath, so the next version may look simpler than this one. This prototype stays the target for how it should look.</p>
+<h2>All versions</h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>What it added</th></tr></thead><tbody><tr><td data-l="Version"><b>0.1</b></td><td data-l="Date">December 19, 2026</td><td data-l="What it added">Story, naming, way of life, priorities, first orders, short tour, mid game preview</td></tr></tbody></table></div>
+</main><script>
+const stage=document.getElementById('stage'),play=document.getElementById('play'),full=document.getElementById('full');
+function load(){const f=document.createElement('iframe');f.src='play.html';f.title='Playable mockup';f.onload=()=>f.focus();play.replaceChildren(f);document.getElementById('bar').hidden=false}
+function big(on){stage.classList.toggle('big',on);document.body.classList.toggle('locked',on);full.textContent=on?'Exit full screen':'Full screen';full.setAttribute('aria-pressed',on)}
+document.getElementById('go').onclick=load;document.getElementById('again').onclick=load;
+// fill the page first, then ask for true full screen; where that is blocked, the page view stays
+full.onclick=async()=>{if(stage.classList.contains('big')){big(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});return}big(true);try{await stage.requestFullscreen()}catch{}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)big(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('big')&&!document.fullscreenElement)big(false)});
+</script></body></html>

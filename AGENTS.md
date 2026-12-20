@@ -49,6 +49,11 @@ You do not need to read `docs/HANDOFF.md`, `docs/PROJECT_VISION.md` or
 
 ## 3. How to find your work
 
+0. **Since 2026-12-19 one person builds every task** and teammates playtest. If
+   your human is the builder, follow the
+   [build order](docs/BUILD_PLAN.md#build-order): you may edit files of every
+   role, and steps 1 to 3 below do not apply. Anyone else: ask your human
+   before changing game code.
 1. **Know your role letter (A, B or C).** If your human has not told you,
    ask them before doing anything else.
 2. Open [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) and find the **first task
@@ -158,10 +163,10 @@ Before task A01 is merged, `game/` does not exist yet.
 | Region | One hex on the map, about 15 km across. Unit for territory, resources and fog |
 | Settlement | A town that grows through tiers: camp, village, town, city. A city can span 2–3 regions |
 | Role | A settlement's speciality: Farming, Timber, Mining, Trade port, Learning, Culture |
-| Guidance | What the player controls: focus priorities, directives, policies, decisions |
+| Guidance | What the player controls: focus priorities, orders, way of life, decisions |
 | Focus priorities | Six areas (expansion, exploration, trade, diplomacy, technology, culture), each Low/Normal/High, at most two High |
-| Directive | A pointer on the map ("expand toward this valley"); up to 3 at once |
-| Policy | A standing rule ("share knowledge"); slots grow by era |
+| Order | A goal the civilisation carries out over time ("expand toward this valley"); picked, typed or started on the map; up to 3 at once |
+| Way of life | Six areas of daily life with three choices each; replaces policies |
 | Decision | An event card with 2–3 options; about one every 3–5 minutes |
 | Advisor | Steward (economy), Pathfinder (expansion), Scholar (technology), Envoy (trade, diplomacy, culture); explains what the AI did and why |
 | Claim, contested, influence | How territory spreads; overlapping claims are contested and influence decides the owner |
