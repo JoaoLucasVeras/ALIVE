@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Same start, same game</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--red:light-dark(#b0392a,#ff9a86);--rt:light-dark(#fbe9e5,#40211c)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:auto;padding:24px}body.clip main{padding-top:126px}body.clip form{display:none}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px}label{font-size:14px;color:var(--soft)}input{display:block;width:150px;font:600 18px Inter,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.c{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+h2{font:600 21px "Space Grotesk",sans-serif;margin:0}.s{color:var(--soft);font-size:14.5px}.h{font:600 clamp(13px,2.4vw,22px) Consolas,monospace;margin:8px 0 12px;overflow-wrap:anywhere}
+.d{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}.d i{aspect-ratio:1;border-radius:3px;background:var(--line)}.d i.ok{background:var(--green)}.d i.no{background:var(--red)}
+#r{margin-top:18px;border-radius:10px;padding:14px 18px;font-weight:600;min-height:54px;background:var(--tint);color:var(--green)}#r.no{background:var(--rt);color:var(--red)}
+@media(max-width:560px){main{padding:14px}.c{padding:12px}#g{gap:10px}.d{grid-template-columns:repeat(10,1fr)}}
+</style></head><body><main><form id="f"><label>Starting number, left<input id="a" inputmode="numeric" value="2027"></label><label>Starting number, right<input id="b" inputmode="numeric" value="2027"></label><button>Play 100 days</button></form>
+<div id="g"><div class="c"><h2 id="ta"></h2><div class="s" id="na"></div><div class="h" id="ha"></div><div class="d" id="da"></div></div><div class="c"><h2 id="tb"></h2><div class="s" id="nb"></div><div class="h" id="hb"></div><div class="d" id="db"></div></div></div><div id="r" role="status"></div></main>
+<script>(() => {
+  var __defProp = Object.defineProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+
+  // packages/sim/src/fx.ts
+  var SCALE = 1e3;
+  function checked(value) {
+    if (!Number.isSafeInteger(value)) {
+      throw new RangeError(`Fixed-point result out of range: ${value}`);
+    }
+    return value + 0;
+  }
+  function wholeDivide(a, b) {
+    return (a - a % b) / b;
+  }
+  function fx(value) {
+    const scaled = Math.round(value * SCALE);
+    if (scaled / SCALE !== value) {
+      throw new RangeError(`Fixed-point numbers have at most three decimals: ${value}`);
+    }
+    return checked(scaled);
+  }
+  function add(a, b) {
+    return checked(a + b);
+  }
+  function mul(a, b) {
+    const [large, small] = Math.abs(a) >= Math.abs(b) ? [a, b] : [b, a];
+    const rest = large % SCALE;
+    const whole = (large - rest) / SCALE;
+    return checked(checked(whole * small) + wholeDivide(checked(rest * small), SCALE));
+  }
+  function div(a, b) {
+    if (b === 0) throw new RangeError("Fixed-point division by zero");
+    const rest = a % b;
+    const whole = (a - rest) / b;
+    return checked(checked(whole * SCALE) + wholeDivide(checked(rest * SCALE), b));
+  }
+  function percent(value, percentage) {
+    if (!Number.isInteger(percentage)) {
+      throw new RangeError(`Percentages are whole numbers: ${percentage}`);
+    }
+    return mul(value, checked(percentage * (SCALE / 100)));
+  }
+  function toNumber(value) {
+    return value / SCALE;
+  }
+
+  // packages/sim/src/canonical.ts
+  function canonical(value, path = "world") {
+    switch (typeof value) {
+      case "number":
+        if (!Number.isSafeInteger(value))
+          throw new TypeError(`${path} is not a whole number: ${value}`);
+        return String(value);
+      case "boolean":
+        return String(value);
+      case "string":
+        return asciiString(value);
+      case "object":
+        if (value === null) return "null";
+        if (Array.isArray(value)) return canonicalArray(value, path);
+        if (Object.getPrototypeOf(value) === Object.prototype) {
+          return canonicalObject(value, path);
+        }
+    }
+    throw new TypeError(`${path} is not plain data`);
+  }
+  function canonicalObject(value, path) {
+    const fields = Object.keys(value).sort().map((key) => `${asciiString(key)}:${canonical(value[key], `${path}.${key}`)}`);
+    return `{${fields.join(",")}}`;
+  }
+  function canonicalArray(value, path) {
+    let previous;
+    const items = Array.from(value, (item, index) => {
+      const id = rowId(item);
+      if (id !== void 0 && previous !== void 0 && !(previous < id)) {
+        throw new TypeError(`${path} is not sorted by id at position ${index}`);
+      }
+      previous = id;
+      return canonical(item, `${path}[${index}]`);
+    });
+    return `[${items.join(",")}]`;
+  }
+  function rowId(item) {
+    if (typeof item !== "object" || item === null || !("id" in item)) return void 0;
+    return typeof item.id === "number" || typeof item.id === "string" ? item.id : void 0;
+  }
+  function asciiString(text) {
+    return JSON.stringify(text).replace(
+      /[\u007f-\uffff]/g,
+      (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`
+    );
+  }
+
+  // packages/sim/src/hash.ts
+  function fnv1a64(text) {
+    let high = 3421674724;
+    let low = 2216829733;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      if (code > 127) throw new RangeError(`fnv1a64 needs ASCII text, found code ${code}`);
+      low = (low ^ code) >>> 0;
+      const product = low * 435;
+      const carry = (product - (product >>> 0)) / 2 ** 32;
+      high = high * 435 + carry + low * 256 >>> 0;
+      low = product >>> 0;
+    }
+    return high.toString(16).padStart(8, "0") + low.toString(16).padStart(8, "0");
+  }
+
+  // packages/sim/src/hash-world.ts
+  function hashWorld(world) {
+    return fnv1a64(canonical(world));
+  }
+
+  // packages/sim/src/rng.ts
+  var rng_exports = {};
+  __export(rng_exports, {
+    STREAM_NAMES: () => STREAM_NAMES,
+    chance: () => chance,
+    createStream: () => createStream,
+    createStreams: () => createStreams,
+    int: () => int,
+    next: () => next,
+    pick: () => pick,
+    shuffle: () => shuffle
+  });
+  var STREAM_NAMES = ["ai", "events", "map"];
+  function createStream(seed, name) {
+    if (!Number.isSafeInteger(seed) || seed < 0) {
+      throw new RangeError(`A seed is a whole number from 0: ${seed}`);
+    }
+    const start = fnv1a64(`${seed}:${name}`);
+    const stream = [0, parseInt(start.slice(8), 16), parseInt(start.slice(0, 8), 16), 1];
+    for (let i = 0; i < 12; i++) next(stream);
+    return stream;
+  }
+  function createStreams(seed) {
+    return {
+      ai: createStream(seed, "ai"),
+      events: createStream(seed, "events"),
+      map: createStream(seed, "map")
+    };
+  }
+  function next(stream) {
+    const [a, b, c, counter] = stream;
+    const result = a + b + counter >>> 0;
+    stream[0] = (b ^ b >>> 9) >>> 0;
+    stream[1] = c + (c << 3) >>> 0;
+    stream[2] = (c << 21 | c >>> 11) + result >>> 0;
+    stream[3] = counter + 1 >>> 0;
+    return result;
+  }
+  function int(stream, max) {
+    if (!Number.isInteger(max) || max < 1 || max > 2 ** 32) {
+      throw new RangeError(`int needs a whole number from 1 to 2^32: ${max}`);
+    }
+    const fair = 2 ** 32 - 2 ** 32 % max;
+    let value = next(stream);
+    while (value >= fair) value = next(stream);
+    return value % max;
+  }
+  function chance(stream, probability) {
+    return int(stream, SCALE) < probability;
+  }
+  function pick(stream, items) {
+    if (items.length === 0) throw new RangeError("pick needs at least one item");
+    return items[int(stream, items.length)];
+  }
+  function shuffle(stream, items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = int(stream, i + 1);
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  // packages/sim/src/systems/apply-commands.ts
+  function applyCommands(world, commands) {
+    for (const command of commands) {
+      const current = world.dummy[command.slot];
+      if (current === void 0 || !Number.isSafeInteger(command.amount)) continue;
+      if (Math.abs(command.amount) > 1e6) continue;
+      world.dummy[command.slot] = add(current, command.amount);
+    }
+  }
+
+  // packages/sim/src/systems/dummy.ts
+  function runDummy(world) {
+    const stream = world.rng.events;
+    world.dummy = world.dummy.map((value, slot) => {
+      const decayed = mul(value, fx(0.997));
+      const grown = add(decayed, div(fx(int(stream, 50)), fx(slot + 3)));
+      return chance(stream, fx(0.05)) ? percent(grown, 90) : grown;
+    });
+    if (chance(stream, fx(0.1))) world.dummy = shuffle(stream, world.dummy);
+  }
+
+  // packages/sim/src/systems/index.ts
+  var notBuiltYet = () => void 0;
+  var SYSTEMS = [
+    { name: "commands", every: "tick", run: applyCommands },
+    { name: "movers", every: "tick", run: notBuiltYet },
+    {
+      name: "civilisation AI",
+      every: "day, in slices",
+      rows: (world) => world.civilisations,
+      run: notBuiltYet
+    },
+    { name: "labour", every: "day", run: notBuiltYet },
+    { name: "gathering", every: "day", run: notBuiltYet },
+    { name: "crafting", every: "day", run: notBuiltYet },
+    { name: "stores", every: "day", run: notBuiltYet },
+    { name: "eating", every: "day", run: notBuiltYet },
+    { name: "population", every: "day", run: notBuiltYet },
+    { name: "research", every: "day", run: notBuiltYet },
+    { name: "territory", every: "day", run: notBuiltYet },
+    { name: "diplomacy", every: "day", run: notBuiltYet },
+    { name: "environment", every: "day", run: notBuiltYet },
+    { name: "decisions", every: "day", run: notBuiltYet },
+    { name: "victory", every: "day", run: notBuiltYet },
+    // Only for testing. Remove it once real systems change the world.
+    { name: "dummy", every: "tick", run: runDummy }
+  ];
+
+  // packages/sim/src/step.ts
+  var TICKS_PER_DAY = 20;
+  function step(world, commands = [], systems = SYSTEMS) {
+    const tickOfDay = world.tick % TICKS_PER_DAY;
+    for (const system of systems) {
+      switch (system.every) {
+        case "tick":
+          system.run(world, commands);
+          break;
+        case "day":
+          if (tickOfDay === 0) system.run(world);
+          break;
+        case "day, in slices":
+          for (const row of system.rows(world)) {
+            if (row.id % TICKS_PER_DAY === tickOfDay) system.run(world, row);
+          }
+          break;
+      }
+    }
+    world.tick += 1;
+  }
+
+  // packages/sim/src/world.ts
+  function createWorld(settings, data) {
+    return {
+      dataVersion: data.schemaVersion,
+      seed: settings.seed,
+      tick: 0,
+      rng: createStreams(settings.seed),
+      regions: [],
+      deposits: [],
+      civilisations: [],
+      settlements: [],
+      stores: [],
+      movers: [],
+      deals: [],
+      events: [],
+      dummy: [fx(100), fx(100), fx(100), fx(100)]
+    };
+  }
+
+  // tools/src/fixed-game.ts
+  function playFixedGame(seed = 2027, ticks = 2e3) {
+    const world = createWorld({ seed }, { schemaVersion: 1 });
+    const commandLuck = rng_exports.createStream(seed, "test commands");
+    const days = [];
+    for (let i = 0; i < ticks; i++) {
+      step(world, randomCommands(commandLuck));
+      if (world.tick % TICKS_PER_DAY === 0) days.push(hashWorld(world));
+    }
+    return { seed, ticks, days, final: hashWorld(world) };
+  }
+  function randomCommands(stream) {
+    if (!rng_exports.chance(stream, fx(0.1))) return [];
+    return Array.from({ length: 1 + rng_exports.int(stream, 2) }, () => ({
+      type: "Dummy",
+      slot: rng_exports.int(stream, 5),
+      amount: fx(rng_exports.int(stream, 41) - 20)
+    }));
+  }
+
+  // ../tmp/clip/lab.ts
+  Object.assign(window, { S: { createWorld, fx, hashWorld, rng: rng_exports, step, add, toNumber, playFixedGame } });
+})();
+</script><script>{
+const $=i=>document.getElementById(i);let run=0;
+for(const k of'ab')$('d'+k).innerHTML='<i></i>'.repeat(100);
+window.play=async(sa,sb,ms=45,save=false)=>{const me=++run,W={a:S.createWorld({seed:sa},{schemaVersion:1}),b:S.createWorld({seed:sb},{schemaVersion:1})};
+ for(const k of'ab'){$('t'+k).textContent='Starting number '+(k==='a'?sa:sb);for(const i of $('d'+k).children)i.className=''}$('r').textContent='Playing…';$('r').className='';let same=0;
+ for(let d=0;d<100;d++){for(const k of'ab')for(let t=0;t<20;t++)S.step(W[k]);
+  if(save&&d===49){W.b=JSON.parse(JSON.stringify(W.b));$('r').textContent='Right side: saved, closed and loaded again at day 50';await new Promise(r=>setTimeout(r,1500))}
+  const h={a:S.hashWorld(W.a),b:S.hashWorld(W.b)},ok=h.a===h.b;same+=ok;
+  for(const k of'ab'){$('n'+k).textContent='Day '+(d+1)+' of 100. Fingerprint of the whole world:';$('h'+k).textContent=h[k];$('d'+k).children[d].className=ok?'ok':'no'}
+  await new Promise(r=>setTimeout(r,ms));if(me!==run)return}
+ $('r').textContent=same===100?'Identical on all 100 days'+(save?', even after saving and loading':''):'Different on '+(100-same)+' of 100 days';$('r').className=same===100?'':'no';return same};
+const n=i=>{const v=Number($(i).value.trim());return $(i).value.trim()&&Number.isSafeInteger(v)&&v>=0?v:null};
+$('f').onsubmit=e=>{e.preventDefault();const a=n('a'),b=n('b');if(a===null||b===null){run++;$('r').textContent='Use whole numbers from 0 up';$('r').className='no';return}play(a,b)};
+if(!location.hash)play(2027,2027);}
+</script></body></html>

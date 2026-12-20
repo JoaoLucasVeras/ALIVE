@@ -229,12 +229,15 @@ and the tree generator.
 clone on Windows.
 
 #### A02 · Continuous integration
-1. [ ] Add `.github/workflows/game.yml` running on pushes and pull requests
+1. [x] Add `.github/workflows/game.yml` running on pushes and pull requests
    that touch `game/**` or `docs/design/**`.
-2. [ ] Matrix: `ubuntu-latest` and `windows-latest`, Node 22.
+2. [x] Matrix: `ubuntu-latest` and `windows-latest`, Node 22.
 3. [ ] Steps: install, lint, type check, test, data freshness check (A03),
    determinism test (A07).
 4. [ ] Protect `main`: require the workflow to pass before merging.
+
+Left open: the data check in step 3 waits for A03; step 4 waits for the builder
+to agree to the GitHub setting.
 
 **Needs:** A01. **Done when:** a pull request shows green checks on both
 operating systems.
@@ -268,39 +271,39 @@ edits the tree without regenerating, and every recipe parses.
 **Needs:** A03, A05. **Done when:** the real data loads and every broken
 fixture is rejected with a clear message.
 
-#### A05 · Fixed-point numbers and random numbers
-1. [ ] `fx.ts`: values are integers in thousandths. Functions `fx(1.5)`,
+#### A05 · Fixed-point numbers and random numbers ✅
+1. [x] `fx.ts`: values are integers in thousandths. Functions `fx(1.5)`,
    `add`, `sub`, `mul`, `div` (rounding toward zero, documented),
    `percent`, `min`, `max`, `toNumber` (for display only).
-2. [ ] `rng.ts`: a small seeded generator (for example sfc32) with
+2. [x] `rng.ts`: a small seeded generator (for example sfc32) with
    `int(max)`, `chance(fx)`, `pick(array)`, `shuffle(array)` and named,
    independent streams (`map`, `events`, `ai`).
-3. [ ] Tests: known sequences for a known seed; `mul`/`div` edge cases;
+3. [x] Tests: known sequences for a known seed; `mul`/`div` edge cases;
    overflow guard (values stay below 2^53).
 
 **Needs:** A01. **Done when:** tests pass and the same seed gives the same
 sequence on Windows and Linux CI.
 
-#### A06 · World state and tick loop
-1. [ ] `createWorld(settings, data)` returns plain data: tick, seed, tables
+#### A06 · World state and tick loop ✅
+1. [x] `createWorld(settings, data)` returns plain data: tick, seed, tables
    (empty for now).
-2. [ ] `step(world, commands)` advances one tick and runs systems in the
+2. [x] `step(world, commands)` advances one tick and runs systems in the
    order from ENGINE_DESIGN, each marked "every tick" or "daily".
-3. [ ] Daily systems run in slices: civilisation *n* plans on tick
+3. [x] Daily systems run in slices: civilisation *n* plans on tick
    `n mod 20`, so work is spread across the day.
-4. [ ] `hashWorld(world)`: canonical serialisation (sorted keys, arrays in
+4. [x] `hashWorld(world)`: canonical serialisation (sorted keys, arrays in
    id order) hashed with FNV-1a 64-bit.
-5. [ ] A dummy system that changes state using the RNG, for testing.
+5. [x] A dummy system that changes state using the RNG, for testing.
 
 **Needs:** A05. **Done when:** two runs of 10,000 ticks with the same seed
 give the same hash, and a different seed gives a different one.
 
-#### A07 · Determinism test in CI
-1. [ ] `tools/determinism.ts`: create a world, apply a seeded random stream
+#### A07 · Determinism test in CI ✅
+1. [x] `tools/determinism.ts`: create a world, apply a seeded random stream
    of commands for 2,000 ticks, print the hash.
-2. [ ] Commit the expected hash as a golden file.
-3. [ ] Run it on both operating systems in CI; fail on any difference.
-4. [ ] Document how to update the golden hash on purpose.
+2. [x] Commit the expected hash as a golden file.
+3. [x] Run it on both operating systems in CI; fail on any difference.
+4. [x] Document how to update the golden hash on purpose.
 
 **Needs:** A06, A02. **Done when:** CI runs it on Windows and Linux and
 both match.
