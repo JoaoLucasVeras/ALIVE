@@ -18,7 +18,8 @@
     "test:watch": "vitest",
     "lint": "eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit && npm run typecheck --workspaces"
+    "typecheck": "tsc --noEmit && npm run typecheck --workspaces",
+    "determinism": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/determinism.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

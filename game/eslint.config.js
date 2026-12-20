@@ -8,6 +8,14 @@ const OUTSIDE_INPUT =
   'The simulation must not read outside input. See "Determinism rules" in docs/ENGINE_DESIGN.md.';
 const USE_SEEDED = 'Use the seeded random streams, so the same seed always gives the same world.';
 
+// The language lets each browser round these differently.
+const INEXACT_MATH = [
+  ...['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'sinh', 'cosh', 'tanh'],
+  ...['asinh', 'acosh', 'atanh', 'exp', 'expm1', 'log', 'log1p', 'log2', 'log10'],
+  ...['pow', 'cbrt', 'hypot'],
+];
+const NOT_EXACT = 'Browsers may round this differently. Use fixed-point arithmetic.';
+
 export default tseslint.config(
   { ignores: ['**/node_modules/', '**/dist/', '**/coverage/'] },
   js.configs.recommended,
@@ -23,6 +31,7 @@ export default tseslint.config(
       'no-restricted-properties': [
         'error',
         { object: 'Math', property: 'random', message: USE_SEEDED },
+        ...INEXACT_MATH.map((property) => ({ object: 'Math', property, message: NOT_EXACT })),
       ],
       'no-restricted-globals': [
         'error',

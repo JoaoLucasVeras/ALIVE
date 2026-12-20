@@ -1,2 +1,1 @@
-// Headless runner, balance harness and replay checker.
-export {};
+export * from './fixed-game.ts';

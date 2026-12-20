@@ -1,0 +1,31 @@
+import type { System } from '../system.ts';
+import { applyCommands } from './apply-commands.ts';
+import { runDummy } from './dummy.ts';
+
+const notBuiltYet = (): void => undefined;
+
+/** Every system, in the order it runs. The order comes from docs/ENGINE_DESIGN.md. */
+export const SYSTEMS: readonly System[] = [
+  { name: 'commands', every: 'tick', run: applyCommands },
+  { name: 'movers', every: 'tick', run: notBuiltYet },
+  {
+    name: 'civilisation AI',
+    every: 'day, in slices',
+    rows: (world) => world.civilisations,
+    run: notBuiltYet,
+  },
+  { name: 'labour', every: 'day', run: notBuiltYet },
+  { name: 'gathering', every: 'day', run: notBuiltYet },
+  { name: 'crafting', every: 'day', run: notBuiltYet },
+  { name: 'stores', every: 'day', run: notBuiltYet },
+  { name: 'eating', every: 'day', run: notBuiltYet },
+  { name: 'population', every: 'day', run: notBuiltYet },
+  { name: 'research', every: 'day', run: notBuiltYet },
+  { name: 'territory', every: 'day', run: notBuiltYet },
+  { name: 'diplomacy', every: 'day', run: notBuiltYet },
+  { name: 'environment', every: 'day', run: notBuiltYet },
+  { name: 'decisions', every: 'day', run: notBuiltYet },
+  { name: 'victory', every: 'day', run: notBuiltYet },
+  // Only for testing. Remove it once real systems change the world.
+  { name: 'dummy', every: 'tick', run: runDummy },
+];

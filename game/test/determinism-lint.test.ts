@@ -27,6 +27,7 @@ describe('outside input is banned where results must repeat', () => {
     expect(await brokenRules(file, 'export const a = new Date();\n')).toEqual([global]);
     expect(await brokenRules(file, 'export const a = performance.now();\n')).toEqual([global]);
     expect(await brokenRules(file, 'export const a = globalThis.Date;\n')).toEqual([global]);
+    expect(await brokenRules(file, 'export const a = Math.sin(1);\n')).toEqual([random]);
     expect(await brokenRules(file, 'export const a = Math.max(1, 2);\n')).toEqual([]);
   });
 
