@@ -1,0 +1,11 @@
+{
+  "name": "@alive/client",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "dev": "node -e \"console.log('The client has no page yet. Task B01 adds it.')\"",
+    "typecheck": "tsc --noEmit"
+  }
+}
