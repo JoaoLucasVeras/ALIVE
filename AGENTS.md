@@ -41,8 +41,13 @@ not instructions for you.
    design decision (the decision log at the end is the source of truth).
 6. [docs/TECH_TREE.md](docs/TECH_TREE.md): eras, resources, goods, recipes,
    technologies and **default numbers**. Generated; see rule 4.
-7. The target look: [docs/mockups/alive_game_concept.html](docs/mockups/alive_game_concept.html)
-   (open it in a browser). Match its layout, colours and feel.
+7. The target look: [docs/mockups/ALIVE-mockup-0.1.html](docs/mockups/ALIVE-mockup-0.1.html)
+   (open it in a browser). Match its layout, colours and feel. Copy the art of
+   its **Stone era start**, not its mid game view: see
+   [which part to copy](docs/mockups/README.md).
+
+[docs/START_HERE.md](docs/START_HERE.md) lists the newest version of everything.
+Never use files in `docs/archive/`.
 
 You do not need to read `docs/HANDOFF.md`, `docs/PROJECT_VISION.md` or
 `docs/SETTLEMENT_RELEASE.md` for game work; they describe the old sandbox.

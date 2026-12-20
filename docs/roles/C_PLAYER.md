@@ -11,7 +11,7 @@ rivals with personalities), the guidance controls (focus priorities,
 orders, way of life), every interface panel, the advisors, decisions, the
 diplomacy screen, the new game screen, onboarding hints, scenarios, the
 campaign and the multiplayer lobby. The interface must look like the
-[concept mockup](../mockups/alive_game_concept.html). The AI lives inside the
+[concept mockup](../mockups/ALIVE-mockup-0.1.html). The AI lives inside the
 simulation, so it must be deterministic; the interface is ordinary web code.
 
 ## You own
@@ -101,7 +101,7 @@ against fake numbers in tests.
   "Modes", "The AI's role".
 - [ENGINE_DESIGN.md](../ENGINE_DESIGN.md): "Commands", "The civilisation
   AI", "The interface", "Multiplayer" (rooms, decisions do not pause).
-- The [concept mockup](../mockups/alive_game_concept.html): the layout,
+- The [concept mockup](../mockups/ALIVE-mockup-0.1.html): the layout,
   panel contents, wording style of advisors and decisions, and responsive
   behaviour. Reuse its CSS variables.
 - [TECH_TREE.md](../TECH_TREE.md): what the AI can build and research.

@@ -6,7 +6,7 @@ and dates below. Still in use here: what the player experiences, how we stay
 close to the mockup, and the new tasks.
 
 **The idea:** build the game in the order a player meets it, and compare every
-step with the [mockup](mockups/alive_game_concept.html). The task IDs are the
+step with the [mockup](mockups/ALIVE-mockup-0.1.html). The task IDs are the
 ones in BUILD_PLAN, where each has its own steps and "Done when" test. Tasks
 marked **new** are described [below](#new-tasks).
 

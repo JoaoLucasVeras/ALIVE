@@ -605,7 +605,7 @@ Today's Python engine is replaced rather than ported line by line; its ideas
 is built is in [ENGINE_DESIGN.md](ENGINE_DESIGN.md).
 The step-by-step plan, built by one person and tested by the team, is in
 [BUILD_PLAN.md](BUILD_PLAN.md), and the target look is the
-[concept mockup](mockups/alive_game_concept.html).
+[concept mockup](mockups/ALIVE-mockup-0.1.html).
 
 ## Scope for April 2027
 

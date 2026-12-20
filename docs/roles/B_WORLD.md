@@ -10,7 +10,7 @@ generator (terrain, climate, rivers, resources, fair starts), the renderer
 with semantic zoom (Strategic, Regional, Close), sprites drawn by code in the
 clean illustrated style, settlement layouts, villagers, carts and boats,
 borders, fog, the minimap, the technology tree screen and the map editor.
-The map must look like the [concept mockup](../mockups/alive_game_concept.html)
+The map must look like the [concept mockup](../mockups/ALIVE-mockup-0.1.html)
 and run at 60 frames per second on a Ryzen 7 5825U laptop with integrated
 graphics. The map generator runs inside the simulation, so it must be
 deterministic; everything else you draw is cosmetic and may use its own
@@ -99,7 +99,7 @@ ready.
 - [GAME_VISION.md](../GAME_VISION.md): "The world" (one living map, layers,
   map types, fog, view), "How settlements grow" (tiers and how they look),
   "How territory spreads".
-- The [concept mockup](../mockups/alive_game_concept.html): open it in a
+- The [concept mockup](../mockups/ALIVE-mockup-0.1.html): open it in a
   browser and read its source for colours (CSS variables at the top), zoom
   thresholds (0.6 and 1.35) and drawing order.
 - [TECH_TREE.md](../TECH_TREE.md): which buildings exist in which era.

@@ -1,6 +1,7 @@
 # ALIVE
 
-> **New game in development:** read [AGENTS.md](AGENTS.md) for the plan, the
+> **New game in development:** [start here](docs/START_HERE.md) for the newest version of
+> everything. Read [AGENTS.md](AGENTS.md) for the plan, the
 > design documents and how the three-person team (and their AI agents) work.
 
 

@@ -8,10 +8,12 @@ This is the step-by-step plan for building the game described in
 [TECH_TREE.md](TECH_TREE.md). It was first written for three people working
 at the same time; one person now builds it, in the [build order](#build-order).
 
-**The target:** the [concept mockup](mockups/alive_game_concept.html)
-(published privately at https://claude.ai/artifact/AAbgC9SAXTv8TkoeUoZdCb)
+**The target:** the [concept mockup](mockups/ALIVE-mockup-0.1.html)
+(also on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j))
 shows what the finished game should look and feel like. Every Friday demo is
 compared against it; see [Concept parity](#concept-parity).
+The art style comes from its Stone era start, not its mid game view: see
+[which part to copy](mockups/README.md).
 
 How to use this plan:
 

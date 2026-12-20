@@ -1,4 +1,4 @@
-/** Colours copied from docs/mockups/alive_game_concept.html. */
+/** Colours copied from docs/mockups/ALIVE-mockup-0.1.html. */
 const light = {
   ui: 'rgba(255,255,255,0.92)',
   uiSolid: '#ffffff',

@@ -1,0 +1,33 @@
+# Start here: the newest version of everything
+
+Updated 2026-12-19. If another file disagrees with this page, this page is right.
+
+| What | Newest | Where |
+| --- | --- | --- |
+| **The mockup** (how the game must look) | **0.1**, approved 2026-12-18 | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
+| **The version teammates play** | **0.1** | [versions/0.1](versions/0.1/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
+| **The real game** | Building **0.2** | [`game/`](../game/README.md), started with `npm run dev` |
+| **The plan** | Build order of 2026-12-19 | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
+| **The design** | Decision log | [GAME_VISION.md](GAME_VISION.md), [TECH_TREE.md](TECH_TREE.md), [ENGINE_DESIGN.md](ENGINE_DESIGN.md) |
+
+## Approval reports
+
+| Report | About | Status |
+| --- | --- | --- |
+| [001](approvals/001-story/index.html) | Opening story and naming | Approved, now in mockup 0.1 |
+| [002](approvals/002-policies/index.html) | Way of life | Approved, now in mockup 0.1 |
+| [003](approvals/003-priorities/index.html) | Priorities and lifting the fog | Approved, now in mockup 0.1 |
+| [004](approvals/004-first-order/index.html) | First order, Stone era camp, tutorial | Approved. **This is mockup 0.1** |
+| [007](approvals/007-project-setup/index.html) | Project setup | Approved |
+| [008](approvals/008-simulation-foundation/index.html) | The simulation's foundation | Approved |
+| [009](approvals/009-visible-map/index.html) | The visible map | Waiting |
+
+`000` was the example report. `005` was an early team page, replaced by the versions page.
+`006` was the decision guide. Each report keeps the game as it was on that day; do not build
+from those copies.
+
+## Out of date
+
+- [archive/mockups](archive/mockups/README.md): the two November mockups.
+- The old Python sandbox: `src/alive/`, `tests/` and the files at the top of the repository. It is
+  finished, and is not part of the new game.

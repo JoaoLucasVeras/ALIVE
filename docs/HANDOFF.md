@@ -64,7 +64,7 @@ direction: TypeScript engine shared by browser and server, WebSockets,
 browser only, clean illustrated art. The engine design is in `docs/ENGINE_DESIGN.md`
 (lockstep multiplayer, Web Worker single player, fixed-point determinism,
 PixiJS + Preact, new code in a `game/` folder). The target look is
-`docs/mockups/alive_game_concept.html` (published privately as an artifact).
+`docs/mockups/ALIVE-mockup-0.1.html` (see `docs/START_HERE.md`).
 `docs/BUILD_PLAN.md` splits the work into tasks for three people (A simulation,
 B world and visuals, C player experience and AI). Next step: Milestone 0 in
 that plan.

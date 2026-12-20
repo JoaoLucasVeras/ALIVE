@@ -95,7 +95,7 @@ copied assets; everything is drawn with shapes and system fonts.
 
 After trying stages 0-2 the user found the pygame interface cluttered and dated,
 and approved a browser interface from a clickable mockup
-(`docs/mockups/alive_web_mockup.html`, which replays a recorded run). The web
+(`docs/archive/mockups/2026-11-09-web-mockup.html`, which replays a recorded run). The web
 interface is now the primary front end; the pygame viewer remains as a fallback
 and stages 3-5 of the pygame plan are on hold.
 
