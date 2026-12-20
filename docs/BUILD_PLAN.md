@@ -213,17 +213,17 @@ and the tree generator.
 
 ### A · Simulation
 
-#### A01 · Create the workspace
-1. [ ] Create `game/package.json` with npm workspaces for
+#### A01 · Create the workspace ✅
+1. [x] Create `game/package.json` with npm workspaces for
    `packages/*`, `apps/*` and `tools`.
-2. [ ] Add `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`,
+2. [x] Add `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`,
    ES2022 target, module resolution `bundler`).
-3. [ ] Create empty packages `data`, `sim`, `net`, `hex` (handed to B),
+3. [x] Create empty packages `data`, `sim`, `net`, `hex` (handed to B),
    `mapgen` (handed to B), and apps `client`, `server`, plus `tools`.
-4. [ ] Add ESLint (with a rule banning `Math.random` and `Date` in
+4. [x] Add ESLint (with a rule banning `Math.random` and `Date` in
    `sim`, `mapgen` and `ai`), Prettier and Vitest.
-5. [ ] Root scripts: `npm run build`, `test`, `lint`, `typecheck`, `dev`.
-6. [ ] Write `game/README.md`: how to install and run everything.
+5. [x] Root scripts: `npm run build`, `test`, `lint`, `typecheck`, `dev`.
+6. [x] Write `game/README.md`: how to install and run everything.
 
 **Needs:** S01. **Done when:** `npm install && npm test` passes on a fresh
 clone on Windows.

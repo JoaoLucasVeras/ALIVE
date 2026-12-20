@@ -16,7 +16,7 @@ The repository contains two things:
 
 | Part | Where | Status | What you do with it |
 | --- | --- | --- | --- |
-| **The new game** | `game/` (created by task A01), plus the design docs in `docs/` | Being built now | This is your work |
+| **The new game** | `game/` (workspace created by task A01), plus the design docs in `docs/` | Being built now | This is your work |
 | **The old Python sandbox** | `src/alive/`, `tests/`, `Start_ALIVE_*.ps1`, root `.docx` and `.md` files | Finished prototype | Do not modify unless your human asks. Read only for ideas |
 
 Files at the repository root such as `ALIVE_Agent_Design.md` describe the
@@ -146,12 +146,12 @@ Blocked by: <task id or question, or "nothing">
 
 ## 8. Commands
 
-Before task A01 is merged, `game/` does not exist yet.
+Run the `npm` commands inside `game/`. Details: [game/README.md](game/README.md).
 
 | Command | What it does |
 | --- | --- |
 | `python docs/design/tech_tree.py` | Checks the design data and regenerates TECH_TREE.md and the tree graph |
-| `cd game && npm install` | Installs the game workspace (after A01) |
+| `cd game && npm install` | Installs the game workspace |
 | `npm run dev` | Runs the client in a browser (after B01) |
 | `npm test` | Runs all tests |
 | `npm run lint` / `npm run typecheck` | Style and type checks |
