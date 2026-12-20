@@ -17,16 +17,16 @@ npm install
 
 Run these inside `game/`.
 
-| Command               | What it does                                                                        |
-| --------------------- | ----------------------------------------------------------------------------------- |
-| `npm test`            | Runs every test once                                                                |
-| `npm run test:watch`  | Runs tests again as you edit                                                        |
-| `npm run lint`        | Checks code rules and formatting                                                    |
-| `npm run format`      | Fixes formatting                                                                    |
-| `npm run typecheck`   | Checks types in every package                                                       |
-| `npm run determinism` | Plays a fixed game and checks it ends exactly as expected                           |
-| `npm run build`       | Builds every package that has a build step (none yet)                               |
-| `npm run dev`         | Will open the game in a browser. Only prints a message until task B01 adds the page |
+| Command               | What it does                                              |
+| --------------------- | --------------------------------------------------------- |
+| `npm test`            | Runs every test once                                      |
+| `npm run test:watch`  | Runs tests again as you edit                              |
+| `npm run lint`        | Checks code rules and formatting                          |
+| `npm run format`      | Fixes formatting                                          |
+| `npm run typecheck`   | Checks types in every package                             |
+| `npm run determinism` | Plays a fixed game and checks it ends exactly as expected |
+| `npm run build`       | Builds the client into `apps/client/dist`                 |
+| `npm run dev`         | Runs the game at http://localhost:5173                    |
 
 Lint, type check and tests must all pass before a task is done.
 
@@ -45,6 +45,17 @@ Lint, type check and tests must all pass before a task is done.
 | `test`            | Tests of the workspace itself                    |
 
 Import a package by name, for example `import { ... } from '@alive/hex'`.
+
+## The map
+
+`npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
+shows frames per second, time per frame and draw calls. `/?grid=25x18` opens a larger test map.
+
+Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
+all in both themes. Colours are in `apps/client/src/theme.ts`.
+
+`sample-map.ts` is the mockup's map, used until the map generator and the simulation supply a
+real one.
 
 ## Code that must repeat exactly
 

@@ -3,9 +3,14 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts",
   "scripts": {
-    "dev": "node -e \"console.log('The client has no page yet. Task B01 adds it.')\"",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@alive/hex": "0.2.0",
+    "pixi.js": "8.24.0"
   }
 }

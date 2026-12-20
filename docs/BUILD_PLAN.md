@@ -310,49 +310,49 @@ both match.
 
 ### B · World and visuals
 
-#### B01 · Client app
-1. [ ] Create `apps/client` with Vite and TypeScript; install PixiJS (pin
+#### B01 · Client app ✅
+1. [x] Create `apps/client` with Vite and TypeScript; install PixiJS (pin
    an exact version).
-2. [ ] Full-screen canvas that resizes with the window and handles device
+2. [x] Full-screen canvas that resizes with the window and handles device
    pixel ratio.
-3. [ ] `theme.ts`: copy the colour tokens from the concept mockup (light and
+3. [x] `theme.ts`: copy the colour tokens from the concept mockup (light and
    dark), follow `prefers-color-scheme`, expose a change event.
-4. [ ] A frame-time overlay (toggle with F3): fps, frame ms, draw calls.
+4. [x] A frame-time overlay (toggle with F3): fps, frame ms, draw calls.
 
 **Needs:** A01. **Done when:** `npm run dev` opens a themed, full-screen
 canvas that switches with the system theme.
 
-#### B02 · Camera
-1. [ ] Pan by drag, zoom by wheel (around the cursor), pinch on touch,
+#### B02 · Camera ✅
+1. [x] Pan by drag, zoom by wheel (around the cursor), pinch on touch,
    and keyboard (arrows, + and −).
-2. [ ] Limits: zoom 0.3–2.6; keep the map partly on screen.
-3. [ ] Semantic zoom levels: Strategic below 0.6, Regional 0.6–1.35, Close
+2. [x] Limits: zoom 0.3–2.6; keep the map partly on screen.
+3. [x] Semantic zoom levels: Strategic below 0.6, Regional 0.6–1.35, Close
    above 1.35 (as in the concept); emit an event when the level changes.
-4. [ ] Smooth zoom (ease over 150 ms) that respects reduced motion.
+4. [x] Smooth zoom (ease over 150 ms) that respects reduced motion.
 
 **Needs:** B01. **Done when:** panning and zooming a test grid of 450 hexes
 holds 60 fps on the target laptop.
 
-#### B03 · Hex maths
-1. [ ] `packages/hex`: offset (odd-row), axial and cube coordinates and
+#### B03 · Hex maths ✅
+1. [x] `packages/hex`: offset (odd-row), axial and cube coordinates and
    conversions.
-2. [ ] Neighbours, distance, rings, spirals, lines, region-to-pixel and
+2. [x] Neighbours, distance, rings, spirals, lines, region-to-pixel and
    pixel-to-region, corners and edges (edge index to neighbour direction).
-3. [ ] Integer-only so the simulation can use it.
-4. [ ] Tests for every function, including wrap-free map edges.
+3. [x] Integer-only so the simulation can use it.
+4. [x] Tests for every function, including wrap-free map edges.
 
 **Needs:** A01. **Done when:** 100% of functions are tested and A has
 reviewed it for use inside the simulation.
 
-#### B04 · Sprite atlas drawn by code
-1. [ ] Draw each sprite with Canvas 2D in the clean illustrated style of the
+#### B04 · Sprite atlas drawn by code ✅
+1. [x] Draw each sprite with Canvas 2D in the clean illustrated style of the
    concept: 4 tree variants, hills, mountains with snow, waves, reeds,
    fields, houses for each tier (camp hut, village house, town house, city
    house), storehouse, market, kiln, smithy, mill, dock, landmark, cart,
    boat, villager, smoke puff, resource icons (one per raw resource), tier
    and role icons.
-2. [ ] Pack into a texture atlas at load; one atlas per theme.
-3. [ ] A sprite gallery page (`/gallery.html`) showing all sprites in both
+2. [x] Pack into a texture atlas at load; one atlas per theme.
+3. [x] A sprite gallery page (`/gallery.html`) showing all sprites in both
    themes.
 
 **Needs:** B01. **Done when:** the gallery matches the concept's look in

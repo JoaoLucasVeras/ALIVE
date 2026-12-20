@@ -6,7 +6,6 @@ const packages = {
   '@alive/hex': () => import('@alive/hex'),
   '@alive/mapgen': () => import('@alive/mapgen'),
   '@alive/net': () => import('@alive/net'),
-  '@alive/client': () => import('@alive/client'),
   '@alive/server': () => import('@alive/server'),
   '@alive/tools': () => import('@alive/tools'),
 };
