@@ -20,7 +20,7 @@ Updated 2026-12-19. If another file disagrees with this page, this page is right
 | [004](approvals/004-first-order/index.html) | First order, Stone era camp, tutorial | Approved. **This is mockup 0.1** |
 | [007](approvals/007-project-setup/index.html) | Project setup | Approved |
 | [008](approvals/008-simulation-foundation/index.html) | The simulation's foundation | Approved |
-| [009](approvals/009-visible-map/index.html) | The visible map | Waiting |
+| [009](approvals/009-visible-map/index.html) | The visible map | Revision 3 waiting for approval |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
