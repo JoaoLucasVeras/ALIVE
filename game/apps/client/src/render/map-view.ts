@@ -25,7 +25,7 @@ const PUFFS = 3;
 
 /**
  * The sample map on screen, drawn as in the mockup. From back to front: land, what stands on it,
- * people and smoke, carts, borders and fog, names.
+ * homes with people and carts, smoke, borders and fog, names.
  */
 export class MapView {
   readonly root = new Container();
@@ -34,9 +34,10 @@ export class MapView {
   #land = { near: new Graphics(), far: new Graphics() };
   #overlay = { near: new Graphics(), far: new Graphics() };
   #standing = new Container();
-  /** Homes and the people among them, sorted so that people pass behind and in front. */
+  /** Homes, people and carts, sorted so that people and carts pass behind and in front. */
   #streets = new Container({ sortableChildren: true });
   #life = new Container();
+  #homes: Sprite[] = [];
   #closeOnly: Sprite[] = [];
   #waves: { sprite: Sprite; y: number; start: number }[] = [];
   #walkers: { sprite: Sprite; walk: Walker }[] = [];
@@ -53,7 +54,6 @@ export class MapView {
     this.#map = map;
     this.#atlas = atlas;
     this.#labels = new MapLabels(map);
-    const carts = new Container();
     const campLayer = new Container();
     this.#world.addChild(
       this.#land.near,
@@ -61,7 +61,6 @@ export class MapView {
       this.#standing,
       this.#streets,
       this.#life,
-      carts,
       campLayer,
       this.#overlay.near,
       this.#overlay.far,
@@ -96,7 +95,9 @@ export class MapView {
       if (close) this.#closeOnly.push(sprite);
     }
     for (const { name, x, y, size } of houses) {
-      add(this.#streets, name, { x, y }, size).zIndex = y + 10 * size;
+      const sprite = add(this.#streets, name, { x, y }, size);
+      sprite.zIndex = y + 10 * size;
+      this.#homes.push(sprite);
     }
     if (map.tin) {
       const { x, y } = centre(map.tin);
@@ -129,7 +130,7 @@ export class MapView {
     for (const { road, speed, start } of CARTS) {
       const points = (map.roads[road] ?? []).map(centre);
       if (points.length < 2) continue;
-      const sprite = add(carts, 'cart', { x: 0, y: 0 }, TOWN_SCALE);
+      const sprite = add(this.#streets, 'cart', { x: 0, y: 0 }, TOWN_SCALE);
       this.#carts.push({ sprite, road: points, speed, start });
     }
     this.paint(theme, sharpness);
@@ -162,7 +163,7 @@ export class MapView {
       layer.far.visible = far;
     }
     this.#standing.visible = !far;
-    this.#streets.visible = !far;
+    for (const sprite of this.#homes) sprite.visible = !far;
     this.#life.visible = close;
     for (const sprite of this.#closeOnly) sprite.visible = close;
   }
@@ -187,6 +188,7 @@ export class MapView {
       const ahead = pointOn(road, along < 1 ? along + 0.01 : 2 - along - 0.01);
       sprite.scale.x = Math.abs(sprite.scale.y) * (ahead.x < at.x ? -1 : 1);
       sprite.position.set(at.x, at.y);
+      sprite.zIndex = at.y + 5 * TOWN_SCALE;
     }
     if (!this.#life.visible) return;
     for (const { sprite, y, start } of this.#waves) {

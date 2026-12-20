@@ -22,12 +22,22 @@ function chosenMap(): SampleMap {
 /** Above 2, sharper pixels cost a lot and are hard to see. */
 const sharpness = (): number => Math.min(2, devicePixelRatio || 1);
 
-const loadFonts = (): Promise<unknown> =>
-  Promise.allSettled(
-    ['600 13px "Space Grotesk"', '500 11px Inter', '600 7px Inter'].map((font) =>
-      document.fonts.load(font),
-    ),
-  );
+const FONTS =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap';
+
+/** Loads the mockup's fonts. The map does not wait for them, as a slow network can take seconds. */
+async function loadFonts(): Promise<void> {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = FONTS;
+  const loaded = new Promise((resolve) => {
+    link.onload = link.onerror = resolve;
+  });
+  document.head.append(link);
+  await loaded;
+  const needed = ['600 13px "Space Grotesk"', '500 11px Inter', '600 7px Inter'];
+  await Promise.allSettled(needed.map((font) => document.fonts.load(font)));
+}
 
 async function start(place: HTMLElement): Promise<void> {
   let theme = THEMES[currentThemeName()];
@@ -50,8 +60,9 @@ async function start(place: HTMLElement): Promise<void> {
   const camera = new Camera(view.bounds);
   const fit = (): void => camera.resize(app.screen.width, app.screen.height);
   fit();
-  camera.zoomTo(map.start.zoom);
-  camera.lookAt(map.start.x, map.start.y);
+  const start = (innerWidth <= 860 && map.phoneStart) || map.start;
+  camera.zoomTo(start.zoom);
+  camera.lookAt(start.x, start.y);
   view.showLevel(camera.level);
   camera.onLevelChange((level) => view.showLevel(level));
   app.renderer.on('resize', fit);

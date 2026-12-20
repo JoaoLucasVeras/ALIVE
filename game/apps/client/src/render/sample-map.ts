@@ -27,10 +27,14 @@ export interface SampleSettlement {
   capital?: boolean;
 }
 
+type View = Point & { zoom: number };
+
 export interface SampleMap {
   size: GridSize;
   /** Where the view starts, and how close. */
-  start: Point & { zoom: number };
+  start: View;
+  /** The same for a phone, if it differs. */
+  phoneStart?: View;
   regions: SampleRegion[];
   settlements: SampleSettlement[];
   /** Cells the river and the roads pass through. */
@@ -117,6 +121,7 @@ export function campMap(): SampleMap {
   return {
     size,
     start: { x: 563.5, y: 534, zoom: 1.45 },
+    phoneStart: { x: 533.5, y: 544, zoom: 1.2 },
     regions: Array.from({ length: COLS * ROWS }, (_, id): SampleRegion => {
       const cell = idToCell(size, id);
       const away = distance(cell, HOME);

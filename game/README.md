@@ -49,17 +49,20 @@ Import a package by name, for example `import { ... } from '@alive/hex'`.
 ## The map
 
 `npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
-shows frames per second, time per frame and draw calls. `/?grid=25x18` opens a larger test map.
+shows frames per second, time per frame and draw calls. `/?towns` opens the map with
+villages and towns, and `/?grid=25x18` a larger one for speed tests.
 
 Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
 all in both themes. Colours are in `apps/client/src/theme.ts`.
 
-The map copies the mockup's drawing rules: shapes in `sprites/mockup.ts`, places in
-`decoration.ts`, borders and fog in `overlay.ts`, names in `labels.ts`. Its fonts come from Google
-Fonts, as in the mockup, with a system font when offline.
+The look comes from the Stone era camp of [mockup 0.1](../docs/mockups/README.md): shapes in
+`sprites/mockup.ts` and `sprites/people.ts`, the living camp in `camp-view.ts`, places on the land
+in `decoration.ts`, borders and fog in `overlay.ts`, names in `labels.ts`. Homes for villages and
+towns, in `sprites/towns.ts`, are new. The fonts come from Google Fonts, as in the mockup. The map
+does not wait for them, and uses a system font when offline.
 
-`sample-map.ts` is the mockup's map, used until the map generator and the simulation supply a
-real one.
+`sample-map.ts` holds the mockup's two maps, used until the map generator and the simulation
+supply a real one.
 
 ## Code that must repeat exactly
 
