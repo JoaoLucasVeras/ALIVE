@@ -6,8 +6,8 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | --- | --- | --- |
 | **The mockup of the world** (places, peoples, borders, the large map) | **0.2**, approved 2026-12-20 | [mockups/ALIVE-mockup-0.2.html](mockups/ALIVE-mockup-0.2.html) |
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
-| **The version teammates play** | **0.1** | [versions/0.1](versions/0.1/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
-| **The real game** | Building **0.2** | [`game/`](../game/README.md), started with `npm run dev` |
+| **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
+| **The real game** | **0.2** is finished, **0.3** is next | [`game/`](../game/README.md), started with `npm run dev` |
 | **The completion checklist** | Done, Now and Left to do, of 2026-12-21. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-19 | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
@@ -31,6 +31,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [012](approvals/012-design-data/index.html) | The design data in the game | Approved with changes, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/BBS6ZRsAVTEUFdctcfsX9K)) |
 | [013](approvals/013-protect-main/index.html) | Protecting `main` from failing changes | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/685qVq5yHii1nbgVCWceNK)) |
 | [014](approvals/014-ai-design/index.html) | How a civilisation thinks | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/NS57rbAuY8AJ2RhRcxbzrJ)) |
+| [015](approvals/015-version-0-2/index.html) | Version 0.2 for teammates | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/8QpKk8ZecSzDDHc1vrcWjC)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

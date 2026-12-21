@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 18 done, 0 now, 88 left to do (106 items).
+Count on 2026-12-21: 19 done, 0 now, 87 left to do (106 items).
 
 ## Done
 
@@ -72,16 +72,14 @@ Count on 2026-12-21: 18 done, 0 now, 88 left to do (106 items).
 - [x] **15. The AI design note:** how the civilisation's AI plans, scores its choices and gives
   advisors their reasons, worked through three examples. [AI_DESIGN.md](AI_DESIGN.md),
   report 014, approved 2026-12-21. (C04)
+- [x] **16. Version 0.2 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j),
+  with notes on what changed. This finishes version 0.2. Report 015, approved 2026-12-21.
 
 ## Now
 
 Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
-
-### Finish version 0.2, Foundations
-
-- [ ] **16. Share version 0.2 with teammates** on the versions page, with notes on what changed.
 
 ### Design the decisions of 2026-12-20, then fit them into the build order
 
