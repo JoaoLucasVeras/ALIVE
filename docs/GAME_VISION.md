@@ -546,8 +546,8 @@ One game, configured at setup (like Civilization's game settings):
 | Length | Typical setup |
 | --- | --- |
 | Short, 20–40 minutes | Small map, a few eras, fast speed, timed score |
-| Medium, 1–2 hours | Standard map, full victory conditions |
-| Long, many sessions | Large map, every era, saved games |
+| Medium, 1–2 hours | Medium map, full victory conditions |
+| Long, many sessions | Large or huge map, every era, saved games |
 
 ## The AI's role
 
@@ -656,9 +656,7 @@ To settle in the design document:
   the first release.
 - **Guidance and diplomacy balance:** tuning the default limits, trust
   values and decision frequency through playtesting.
-- **Region size:** confirm the defaults in
-  [ENGINE_DESIGN.md](ENGINE_DESIGN.md#regions-defaults) (about 15 km; 80, 200
-  and 450 land regions) in the first playable map.
+- **Region size:** confirm about 15 km for one region in the first playable map.
 - **Tier balance:** tuning the default tier values through playtesting.
 - **Settlements changing sides:** the details of the optional setting below
   (what makes a town vote to join, and how it links to the Influence victory).
@@ -740,3 +738,4 @@ To settle in the design document:
 | 2026-12-21 | Rivals play by the same rules, with no secret help | They see only what they have discovered. Harder rivals plan better |
 | 2026-12-21 | Rivals are true to character, with small surprises | Only close choices can go either way |
 | 2026-12-21 | A trained rival is an optional experiment after version 0.6 | Reinforcement learning sets a rival's guidance; the rule-based AI carries it out. Checklist item 106 |
+| 2026-12-21 | Four world sizes: small 800 land regions with 2 rivals, medium 1,800 with 4, large 3,250 with 6, and an optional huge 8,000 with 15 | Replaces 80, 200 and 450. The huge world is a choice for players with fast computers. Report 016. Can be adjusted once the real rules run |

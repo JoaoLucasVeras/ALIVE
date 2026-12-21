@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 19 done, 0 now, 87 left to do (106 items).
+Count on 2026-12-21: 20 done, 0 now, 88 left to do (108 items).
 
 ## Done
 
@@ -74,6 +74,9 @@ Count on 2026-12-21: 19 done, 0 now, 87 left to do (106 items).
   report 014, approved 2026-12-21. (C04)
 - [x] **16. Version 0.2 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j),
   with notes on what changed. This finishes version 0.2. Report 015, approved 2026-12-21.
+- [x] **17. How large the world is:** small 800 land regions with 2 rivals, medium 1,800 with 4,
+  large 3,250 with 6, and an optional huge 8,000 with 15, after a speed test with stand-ins for the
+  rules. Report 016, approved with changes 2026-12-21.
 
 ## Now
 
@@ -85,8 +88,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **17. How large the world is:** a speed test of the simulation and rival AIs on a large
-  world, then the map sizes.
 - [ ] **18. Settlements over several regions:** the rules for how a place spreads (proposed: camp
   1 region, village 1 to 2, town 2 to 4, city 4 to 7).
 - [ ] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire. What each stage
@@ -239,3 +240,13 @@ which eras.
   coffee, sugar, and potatoes and maize spoil; the food group of canned food; and what farms,
   pastures, plantations and coal mines cost (before item 47); and how the first buildings of the
   Industrial and Modern eras are paid for (after item 22).
+
+### Open items from report 016
+
+- [ ] **107. A faster fingerprint of the world.** Once a game day the game makes a short code of the
+  whole world, to prove that two computers agree. On a large world it takes about 200 ms, a visible
+  hitch. Before item 33.
+- [ ] **108. The huge world runs well enough to offer:** 8,000 land regions with 15 rivals. Test
+  drawing it, speed up the simulation, and tell the player it needs a fast computer when they choose
+  it (item 40). Added 2026-12-21, in Lucas's words: "i want to keep the option for players to have
+  the too large world as well".

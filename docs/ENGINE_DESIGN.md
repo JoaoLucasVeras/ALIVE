@@ -234,9 +234,15 @@ the first release. The host controls speed and pause; decisions do not pause the
 | Setting | Default |
 | --- | --- |
 | One region | Roughly a valley, a forest or a stretch of coast, about 15 km across |
-| Small map (short games) | About 80 land regions, 2–3 civilisations |
-| Standard map (medium games) | About 200 land regions, 4–6 civilisations |
-| Large map (long games) | About 450 land regions, 6–8 civilisations |
+| Small map | About 800 land regions, 2 rivals (up to 5) |
+| Medium map, the standard | About 1,800 land regions, 4 rivals (up to 7) |
+| Large map | About 3,250 land regions, 6 rivals (up to 9) |
+| Huge map, optional | About 8,000 land regions, 15 rivals. For fast computers: the game says so when it is chosen |
+
+Decided 2026-12-21 from the speed test in
+[approval report 016](approvals/016-world-size/index.html). The test used stand-ins for rules that
+are not built, so measure again (`npm run speed`) as each one is. On the target laptop the huge map
+took 11.7 ms an average tick, over the budget below, but under the 50 ms a tick has at fast speed.
 
 ### Generation
 
@@ -295,7 +301,7 @@ current web interface:
 
 | Part | Budget on the target laptop |
 | --- | --- |
-| Simulation, average per tick | Under 4 ms on a standard map |
+| Simulation, average per tick | Under 4 ms on a medium map. A huge map may go over |
 | Simulation, worst daily slice | Under 10 ms |
 | Rendering a frame | Under 8 ms (60 frames per second) |
 | Memory | Under 500 MB in the browser |
@@ -346,7 +352,7 @@ The months below are from the first draft and are no longer targets
 - **Hosting:** where the multiplayer server runs.
 - **Data generator:** keep `tech_tree.py` as the design tool, or move it to
   TypeScript once the engine exists.
-- **Region size:** confirm the defaults above in the first playable map.
+- **Region size:** confirm about 15 km for one region in the first playable map.
 - **Fog of war and cheating:** whether lockstep's trade-off is acceptable
   after the first release.
 
@@ -360,3 +366,4 @@ The months below are from the first draft and are no longer targets
 | 2026-11-16 | PixiJS for the map, Preact for panels, `ws` for WebSockets, Vite and Vitest | |
 | 2026-11-16 | New game in a `game/` folder of this repository | Python sandbox kept |
 | 2026-11-16 | Default region size and map sizes | About 15 km regions; 80 / 200 / 450 land regions |
+| 2026-12-21 | Map sizes: 800, 1,800, 3,250 and an optional 8,000 land regions | Replaces 80 / 200 / 450. After the speed test of report 016 |

@@ -25,6 +25,7 @@ Run these inside `game/`.
 | `npm run format`      | Fixes formatting                                          |
 | `npm run typecheck`   | Checks types in every package                             |
 | `npm run determinism` | Plays a fixed game and checks it ends exactly as expected |
+| `npm run speed`       | Times the simulation on worlds of different sizes         |
 | `npm run build`       | Builds the client into `apps/client/dist`                 |
 | `npm run dev`         | Runs the game at http://localhost:5173                    |
 
