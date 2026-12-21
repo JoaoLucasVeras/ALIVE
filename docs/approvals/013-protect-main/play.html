@@ -21,7 +21,7 @@ const cases=[
  ['A game change that works',P,P,F,1,'Both game checks passed. The old prototype’s red mark does not count.','This happened on pull request 6'],
  ['A game change that breaks a test',F,F,F,0,'Both game checks failed, so the change stays out until it is fixed.','This happened on pull request 5'],
  ['A change that breaks only on Windows',F,P,F,0,'One failed check is enough to block it. Both must pass.','Follows from the rule. Not tried on GitHub'],
- ['A change to documents only',S,S,F,1,'No game files changed, so the checks pass without running the tests.','DOCSRC'],
+ ['A change to documents only',S,S,F,1,'No game files changed, so the checks pass without running the tests.','This happened on pull request 7, which holds this report'],
  ['Documents only, before the fix',N,N,F,0,'The checks never started, so GitHub would wait for them forever.','Follows from the rule. This is the problem pull request 6 fixed'],
 ];
 const $=i=>document.getElementById(i);
