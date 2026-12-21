@@ -1,0 +1,117 @@
+import type { Command, Row, System, World } from '@alive/sim';
+import { hashWorld, step, TICKS_PER_DAY } from '@alive/sim';
+import type { Catalogue } from './catalogue.ts';
+import { quickHash } from './quick-hash.ts';
+import { standIns } from './rules/index.ts';
+import type { TestGame, TestWorld } from './test-world.ts';
+
+export interface Measured {
+  /** Milliseconds. */
+  averageTick: number;
+  /** Only one tick in a hundred is slower. */
+  slowTick: number;
+  worstTick: number;
+  /** Today's `hashWorld` of the whole world, on top of the ticks. The design wants it once a day. */
+  fingerprint: number;
+  /** The same, reading the numbers directly instead of writing the world as text first. */
+  quickFingerprint: number;
+  /** Copying one tick's changes for the screen, on top of the ticks. */
+  sendChanges: number;
+  /** Average milliseconds per tick of each system. */
+  systems: Record<string, number>;
+  /** Size of the world written as text. */
+  saveBytes: number;
+  settlements: number;
+}
+
+export interface MeasureOptions {
+  warmUpDays: number;
+  days: number;
+}
+
+/** Runs a test world and times it with the given clock, in milliseconds. */
+export function measure(
+  game: TestGame,
+  catalogue: Catalogue,
+  clock: () => number,
+  { warmUpDays, days }: MeasureOptions = { warmUpDays: 60, days: 60 },
+): Measured {
+  const { world } = game;
+  const systems = standIns(game, catalogue);
+  for (let i = 0; i < warmUpDays * TICKS_PER_DAY; i++) step(world, [], systems);
+
+  const ticks: number[] = [];
+  for (let i = 0; i < days * TICKS_PER_DAY; i++) {
+    const start = clock();
+    step(world, [], systems);
+    ticks.push(clock() - start);
+  }
+  const total = ticks.reduce((sum, time) => sum + time, 0);
+  const sorted = [...ticks].sort((a, b) => a - b);
+
+  // Timed apart, because the timing itself takes time.
+  const spent: Record<string, number> = {};
+  const timed = systems.map((system) => timedSystem(system, clock, spent));
+  const profileDays = Math.max(1, Math.round(days / 4));
+  for (let i = 0; i < profileDays * TICKS_PER_DAY; i++) step(world, [], timed);
+  for (const name of Object.keys(spent))
+    spent[name] = (spent[name] ?? 0) / (profileDays * TICKS_PER_DAY);
+
+  const hashes = repeat(5, clock, () => hashWorld(world));
+  const quick = repeat(5, clock, () => quickHash(world));
+  const copies = repeat(TICKS_PER_DAY, clock, (tick) => structuredClone(changes(world, tick)));
+  return {
+    averageTick: total / ticks.length,
+    slowTick: sorted[Math.floor(sorted.length * 0.99)] ?? 0,
+    worstTick: sorted[sorted.length - 1] ?? 0,
+    fingerprint: hashes,
+    quickFingerprint: quick,
+    sendChanges: copies,
+    systems: spent,
+    saveBytes: JSON.stringify(world).length,
+    settlements: world.settlements.length,
+  };
+}
+
+/** What the screen would need after one tick: everyone on the move, and the rows just changed. */
+function changes(world: TestWorld, tick: number) {
+  const slice = <T extends { id: number }>(rows: readonly T[]): T[] =>
+    rows.filter((row) => row.id % TICKS_PER_DAY === tick);
+  return {
+    movers: world.movers.map(({ id, route, at, progress }) => ({
+      id,
+      region: route[at],
+      progress,
+    })),
+    regions: slice(world.regions),
+    settlements: slice(world.settlements),
+    stores: slice(world.stores),
+  };
+}
+
+/** The average time of a few runs. */
+function repeat(times: number, clock: () => number, run: (i: number) => unknown): number {
+  const start = clock();
+  for (let i = 0; i < times; i++) run(i);
+  return (clock() - start) / times;
+}
+
+function timedSystem(system: System, clock: () => number, spent: Record<string, number>): System {
+  const time = (run: () => void): void => {
+    const start = clock();
+    run();
+    spent[system.name] = (spent[system.name] ?? 0) + clock() - start;
+  };
+  switch (system.every) {
+    case 'tick':
+      return {
+        ...system,
+        run: (world: World, commands: readonly Command[]) =>
+          time(() => system.run(world, commands)),
+      };
+    case 'day':
+      return { ...system, run: (world: World) => time(() => system.run(world)) };
+    case 'day, in slices':
+      return { ...system, run: (world: World, row: Row) => time(() => system.run(world, row)) };
+  }
+}

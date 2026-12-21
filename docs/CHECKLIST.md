@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 19 done, 0 now, 87 left to do (106 items).
+Count on 2026-12-21: 19 done, 1 now, 87 left to do (107 items).
 
 ## Done
 
@@ -77,7 +77,8 @@ Count on 2026-12-21: 19 done, 0 now, 87 left to do (106 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **17. How large the world is:** a speed test of the simulation and rival AIs on a large
+  world, then the map sizes. Report 016, waiting for Lucas's decision.
 
 ## Left to do
 
@@ -85,8 +86,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **17. How large the world is:** a speed test of the simulation and rival AIs on a large
-  world, then the map sizes.
 - [ ] **18. Settlements over several regions:** the rules for how a place spreads (proposed: camp
   1 region, village 1 to 2, town 2 to 4, city 4 to 7).
 - [ ] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire. What each stage
@@ -239,3 +238,9 @@ which eras.
   coffee, sugar, and potatoes and maize spoil; the food group of canned food; and what farms,
   pastures, plantations and coal mines cost (before item 47); and how the first buildings of the
   Industrial and Modern eras are paid for (after item 22).
+
+### Open items from report 016
+
+- [ ] **107. A faster fingerprint of the world.** Once a game day the game makes a short code of the
+  whole world, to prove that two computers agree. On a large world it takes about 200 ms, a visible
+  hitch. Before item 33.
