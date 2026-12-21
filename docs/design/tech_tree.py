@@ -1,5 +1,8 @@
-"""ALIVE tech and resource tree: data, validation, Markdown and JSON output."""
-import json, sys
+"""ALIVE tech and resource tree: data, validation, Markdown and JSON output.
+
+Run it to check the data and rewrite every generated file. Run it with --check to
+change nothing and fail if a generated file is out of date."""
+import json, re, sys
 from pathlib import Path
 
 HEADER = """# ALIVE: technology and resource tree
@@ -7,8 +10,9 @@ HEADER = """# ALIVE: technology and resource tree
 Status: working draft, started 2026-11-16. Part of [GAME_VISION.md](GAME_VISION.md).
 
 This file is generated. Edit the data in `docs/design/tech_tree.py`, then run
-`python docs/design/tech_tree.py`, which checks the tree and rewrites this file
-and the interactive graph (`docs/design/tech_tree_graph.html`, built from
+`python docs/design/tech_tree.py`, which checks the tree and rewrites this file,
+the data the game loads (`game/packages/data/game_data.json`) and the
+interactive graph (`docs/design/tech_tree_graph.html`, built from
 `tech_tree_graph_template.html`). All numbers are placeholders for playtesting.
 
 ## How it works
@@ -244,16 +248,49 @@ EFFECTS = {'yield': 'Raise a yield', 'recipe': 'Unlock a recipe', 'building': 'U
 # ---------------------------------------------------------------- default numbers
 # Placeholders for playtesting. Times are in game days; 1 day = 2 seconds at
 # normal speed, so a 60-day year lasts 2 minutes.
-TIME = {'day_seconds_normal_speed': 2, 'days_per_season': 15, 'days_per_year': 60,
-        'speeds': 'slow x0.5, normal x1, fast x2'}
+#
+# DEFAULTS holds the numbers, exactly as the game gets them. The sentences below
+# are built from it, so TECH_TREE.md and the game can never disagree.
+DEFAULTS = {
+    'time': {'secondsPerDay': 2, 'daysPerSeason': 15, 'daysPerYear': 60,
+             'speeds': {'slow': 0.5, 'normal': 1, 'fast': 2}},
+    'people': {'foodPerDay': 1, 'workersPercent': 60, 'peoplePerHouse': 5, 'growthPercentPerDay': 0.5,
+               'growthByFoodGroups': [1.0, 1.15, 1.3], 'hungryDaysBeforeLoss': 5, 'hungerLossPercentPerDay': 1},
+    'storage': {'storehouseHoldsOfEachGood': 200, 'potteryFoodMultiplier': 2, 'basketsFoodMultiplier': 1.5,
+                'potterySpoilageMultiplier': 0.5},
+    'farmland': {'fertilityLossPercentPerDay': 0.1},
+    'crafting': {'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
+                 'factory': {'batchDays': 0.5, 'batchesPerMachine': 100, 'coalPerBatch': 1}},
+    'research': {'perPersonPerDay': 0.05, 'learningRoleMultiplier': 1.5, 'knowledgeGoodsPerDay': 1,
+                 'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
+    'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
+    'landmarksPerCity': 1,
+}
+# deposit: (resources, % regrown per day, (smallest, largest) size). None: no number decided
+DEPOSIT = {
+    'Forest': (['wood'], 0.5, None), 'Game': (['game'], 1, None), 'Fishing grounds': (['fish'], 1.5, None),
+    'Quarry': (['stone'], 0, (2000, 2000)),
+    'Ore vein': (['copper ore', 'tin ore', 'gold', 'iron ore'], 0, (600, 1500)),
+    'Coal seam': (['coal'], 0, (3000, 3000)), 'Oil field': (['oil'], 0, (3000, 3000)),
+}
+BATCH_OUTPUT = {'charcoal': 2}                      # every other recipe makes 1
+# Can also be made without their building, slowly, once their technology is known. Without this
+# the first buildings of an era could never be paid for: a brickworks costs bricks.
+BY_HAND = ['bricks', 'planks', 'cut stone', 'iron']
+BATCH_DAYS = [2, 2, 1.5, 1.5, 1, None, None]        # per era; None: no number decided
+KNOWLEDGE = {'clay tablets': 2, 'scrolls': 3, 'books': 5, 'printed books': 8, 'journals': 12, 'data': 20}
+MILL_WORKERS, OTHER_WORKERS = 2, 1
+
+_P, _S, _C, _R = (DEFAULTS[k] for k in ('people', 'storage', 'crafting', 'research'))
+TIME = DEFAULTS['time']
 PEOPLE = [
-    ('Food eaten', '1 food per person per day, from any food group'),
-    ('Workers', '60% of the population works; the rest are children and elders'),
-    ('Housing', 'Each house holds 5 people; growth stops when houses are full'),
-    ('Growth', '0.5% of the population per day when fed and housed (about 5 years from camp to village)'),
-    ('Varied diet', '1 food group: growth x1.0; 2 groups: x1.15 and happier; 3 groups: x1.3 and happier still'),
-    ('Hunger', 'Without food, growth stops at once; after 5 hungry days, 1% of people leave or die each day'),
-    ('Storage', 'A storehouse holds 200 of each good; pottery doubles food storage, baskets add 50%'),
+    ('Food eaten', f"{_P['foodPerDay']} food per person per day, from any food group"),
+    ('Workers', f"{_P['workersPercent']}% of the population works; the rest are children and elders"),
+    ('Housing', f"Each house holds {_P['peoplePerHouse']} people; growth stops when houses are full"),
+    ('Growth', f"{_P['growthPercentPerDay']}% of the population per day when fed and housed (about 5 years from camp to village)"),
+    ('Varied diet', '1 food group: growth x{}; 2 groups: x{} and happier; 3 groups: x{} and happier still'.format(*_P['growthByFoodGroups'])),
+    ('Hunger', f"Without food, growth stops at once; after {_P['hungryDaysBeforeLoss']} hungry days, {_P['hungerLossPercentPerDay']}% of people leave or die each day"),
+    ('Storage', f"A storehouse holds {_S['storehouseHoldsOfEachGood']} of each good; pottery doubles food storage, baskets add {_S['basketsFoodMultiplier'] - 1:.0%}"),
 ]
 # raw resource: units gathered per worker per day, before tools
 YIELD = {
@@ -263,33 +300,43 @@ YIELD = {
  'salt': 0.6, 'coal': 0.8, 'potatoes and maize': 2.5, 'sugar': 0.8, 'cotton': 0.8, 'coffee': 0.6, 'oil': 1.0,
 }
 DEPOSITS = [
-    ('Forest', 'Regrows 0.5% of its size per day; cut faster than that and it shrinks'),
-    ('Game', 'Regrows 1% per day'),
-    ('Fishing grounds', 'Regrow 1.5% per day'),
-    ('Quarry', '2,000 stone, does not regrow'),
-    ('Ore vein', '600–1,500 ore, does not regrow (tin veins are the smallest)'),
-    ('Farmland', 'Loses 0.1% fertility per day farmed; recovers when rested, or stays steady with crop rotation'),
-    ('Coal seam, oil field', '3,000 units, does not regrow'),
+    ('Forest', f"Regrows {DEPOSIT['Forest'][1]}% of its size per day; cut faster than that and it shrinks"),
+    ('Game', f"Regrows {DEPOSIT['Game'][1]}% per day"),
+    ('Fishing grounds', f"Regrow {DEPOSIT['Fishing grounds'][1]}% per day"),
+    ('Quarry', f"{DEPOSIT['Quarry'][2][0]:,} stone, does not regrow"),
+    ('Ore vein', '{:,}–{:,} ore, does not regrow (tin veins are the smallest)'.format(*DEPOSIT['Ore vein'][2])),
+    ('Farmland', f"Loses {DEFAULTS['farmland']['fertilityLossPercentPerDay']}% fertility per day farmed; recovers when rested, or stays steady with crop rotation"),
+    ('Coal seam, oil field', f"{DEPOSIT['Coal seam'][2][0]:,} units, does not regrow"),
 ]
 CRAFT = [
-    ('Batch', 'One worker in a building makes one batch, giving 1 unit (charcoal gives 2)'),
-    ('Batch time', 'Stone and Bronze: 2 days; Iron and Medieval: 1.5 days; Renaissance: 1 day'),
+    ('Batch', f"One worker in a building makes one batch, giving 1 unit (charcoal gives {BATCH_OUTPUT['charcoal']})"),
+    ('Batch time', f'Stone and Bronze: {BATCH_DAYS[0]} days; Iron and Medieval: {BATCH_DAYS[2]} days; Renaissance: {BATCH_DAYS[4]} day'),
+    ('By hand', f"Once their technology is known, {', '.join(BY_HAND[:-1])} and {BY_HAND[-1]} can also be made without the building, from the same materials, but a batch takes {_C['byHandTimeMultiplier']} times as long"),
     ('Water mills, steam', 'Half the workers for the same output'),
-    ('Factories', 'A batch every 0.5 days with no workers, using 1 machine per 100 batches and 1 coal per batch'),
-    ('Guilds', 'Every recipe uses 25% fewer inputs (rounded down, never below 1)'),
+    ('Factories', 'A batch every {batchDays} days with no workers, using 1 machine per {batchesPerMachine} batches and {coalPerBatch} coal per batch'.format(**_C['factory'])),
+    ('Guilds', f"Every recipe uses {1 - _C['guildInputsMultiplier']:.0%} fewer inputs (rounded down, never below 1)"),
 ]
-SPOIL = [  # food, % lost per day
-    ('Meat, game, fish', 3), ('Milk', 4), ('Berries and fruit', 2), ('Bread', 2), ('Grain, flour', 0.5),
-    ('Smoked food', 0.5), ('Cheese', 0.3), ('Salted food, olive oil, wine, beer', 0.1), ('Canned food', 0),
+SPOIL = [  # food, % lost per day, the goods it covers
+    ('Meat, game, fish', 3, ['meat', 'game', 'fish']), ('Milk', 4, ['milk']),
+    ('Berries and fruit', 2, ['berries', 'olives', 'grapes']), ('Bread', 2, ['bread']),
+    ('Grain, flour', 0.5, ['wild grain', 'grain', 'flour']), ('Smoked food', 0.5, ['smoked food']),
+    ('Cheese', 0.3, ['cheese']), ('Salted food, olive oil, wine, beer', 0.1, ['salted food', 'olive oil', 'wine', 'beer']),
+    ('Canned food', 0, ['canned food']),
 ]
+# Made goods that people eat, in the food groups of GAME_VISION.md ("Resources").
+FOOD_GOODS = {
+    'flour': 'staple', 'bread': 'staple', 'smoked food': 'protein', 'cheese': 'protein', 'salted food': 'protein',
+    'olive oil': 'extras', 'wine': 'extras', 'beer': 'extras',
+}
 TOOLS = [  # tier, work multiplier, lifetime in days
     ('None', 1.0, None), ('Flint', 1.25, 30), ('Bronze', 1.5, 45), ('Iron', 1.8, 60), ('Steel', 2.1, 90),
     ('Precision', 2.4, 120), ('Electronics', 3.0, 180),
 ]
+TOOL_GOODS = [None, 'flint tools', 'bronze tools', 'iron tools', 'steel tools', 'precision tools', 'electronics']
 RESEARCH = [
-    ('Base research', '0.05 per person per day'),
-    ('Learning role', '+50% research in that settlement'),
-    ('Knowledge goods', 'A research building uses 1 knowledge good per day (tablets, scrolls, books, printed books, journals or data) for +2, +3, +5, +8, +12 or +20 research'),
+    ('Base research', f"{_R['perPersonPerDay']} per person per day"),
+    ('Learning role', f"+{_R['learningRoleMultiplier'] - 1:.0%} research in that settlement"),
+    ('Knowledge goods', 'A research building uses {} knowledge good per day (tablets, scrolls, books, printed books, journals or data) for +{}, +{}, +{}, +{}, +{} or +{} research'.format(_R['knowledgeGoodsPerDay'], *KNOWLEDGE.values())),
     ('Research boosts', 'Technologies such as Writing (+50%) and Universities (x2) multiply the total'),
     ('Teaching', 'A technology costs half as much research when a neighbour teaches it'),
 ]
@@ -298,14 +345,22 @@ BUILD = [  # era of the building's unlocking technology: materials, days to buil
     ('Medieval', '30 planks, 30 cut stone', 12), ('Renaissance', '30 planks, 30 cut stone, 10 glass', 12),
     ('Industrial', '20 steel beams, 30 cement', 15), ('Modern', '40 concrete, 10 steel beams, 10 electronics', 15),
 ]
+# building: (unlocked by, era it can first be built, [(from era, materials)], days)
+GENERAL_BUILDINGS = {
+    'House': (None, 0, [(0, '10 wood'), (1, '10 bricks')], 3),
+    'Storehouse': (None, 0, [(0, '20 wood')], 5),
+    'Market': ('bricks', 1, [(1, '30 bricks or planks')], 10),
+    'Landmark': ('glass', 3, [(3, '150 cut stone, 40 glass')], 40),
+}
+_G = GENERAL_BUILDINGS
 BUILD_RULES = [
-    ('Workers', 'Each building needs 1 worker to run (2 for mines and mills), except buildings that run without workers'),
+    ('Workers', f'Each building needs {OTHER_WORKERS} worker to run ({MILL_WORKERS} for mines and mills), except buildings that run without workers'),
     ('Upkeep', 'None in the first four eras; from the Industrial era, factories and power plants use their fuel'),
-    ('Houses', '10 wood (bricks from the Bronze era); 3 days; hold 5 people'),
-    ('Storehouse', '20 wood; 5 days; holds 200 of each good'),
-    ('Market', '30 bricks or planks; 10 days'),
-    ('Landmark', '150 cut stone, 40 glass; 40 days; one per city'),
-    ('Roads', '2 stone per region crossed; paved roads 5 cut stone per region'),
+    ('Houses', f"{_G['House'][2][0][1]} (bricks from the Bronze era); {_G['House'][3]} days; hold {_P['peoplePerHouse']} people"),
+    ('Storehouse', f"{_G['Storehouse'][2][0][1]}; {_G['Storehouse'][3]} days; holds {_S['storehouseHoldsOfEachGood']} of each good"),
+    ('Market', f"{_G['Market'][2][0][1]}; {_G['Market'][3]} days"),
+    ('Landmark', f"{_G['Landmark'][2][0][1]}; {_G['Landmark'][3]} days; one per city"),
+    ('Roads', f"{DEFAULTS['roads']['stonePerRegion']} stone per region crossed; paved roads {DEFAULTS['roads']['pavedCutStonePerRegion']} cut stone per region"),
 ]
 ERA_COST = [30, 80, 160, 300, 500, 800, 1200]   # research for a first-column technology
 NEED_QTY = [10, 20, 30, 40, 50, 60, 80]          # units of each listed good to experiment
@@ -360,6 +415,8 @@ def validate():
     for r, v in RAW.items():
         if r not in YIELD: errs.append(f'raw {r}: no default yield')
         if v[2] and v[2] not in TECH: errs.append(f'raw {r}: unknown tech {v[2]}')
+    for g in BY_HAND:
+        if g not in GOODS: errs.append(f'by hand: unknown good {g}')
     # every good is used by something (input, need) or has a purpose
     for e in range(len(ERAS)):
         sig = [t for t, v in TECH.items() if v[1] == e and v[7]]
@@ -371,11 +428,136 @@ def validate():
     return errs
 
 
+# ---------------------------------------------------------------- data for the game
+SCHEMA_VERSION = 1
+# Needs that are a place, not a good.
+LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
+
+
+def slug(name):
+    """The id of a name: "Knapper's hut" is knappers_hut. Renaming something changes its id."""
+    return re.sub(r'[^a-z0-9]+', '_', name.lower().replace("'", '')).strip('_')
+
+
+def building_id(name):
+    return slug(name.split(',')[0])
+
+
+def foods():
+    return [r for r, v in RAW.items() if v[0].startswith('Food')] + list(FOOD_GOODS)
+
+
+def material(name):
+    if name not in RAW and name not in GOODS:
+        raise ValueError(f'unknown good "{name}"')
+    return slug(name)
+
+
+def parse_ingredient(text):
+    """'cotton or wool x2' is 2 of either; 'machines (wear)' is used up slowly."""
+    m = re.fullmatch(r'(.+?)(?: x([1-9]\d*))?( \(wear\))?', text.strip())
+    if not m: raise ValueError(f'cannot read "{text}"')
+    names = foods() if m[1] == 'any food' else m[1].split(' or ')
+    return {'goods': sorted(material(n) for n in names), 'qty': int(m[2] or 1), 'wears': bool(m[3])}
+
+
+def parse_recipe(text):
+    """The ways to make one batch. ', or ' starts another way; 'none with X' needs no goods once X is known."""
+    ways = []
+    for part in text.split(', or '):
+        free = re.fullmatch(r'none with (\w+)', part)
+        if free:
+            if free[1] not in TECH: raise ValueError(f'unknown technology "{free[1]}"')
+            ways.append({'technology': slug(TECH[free[1]][0]), 'inputs': []})
+        else:
+            ways.append({'technology': None, 'inputs': [parse_ingredient(i) for i in part.split(',')]})
+    return ways
+
+
+def parse_cost(text):
+    """'30 wood, 15 bricks', or '30 bricks or planks' for 30 of either."""
+    out = []
+    for part in text.split(', '):
+        m = re.fullmatch(r'([1-9]\d*) (.+)', part)
+        if not m: raise ValueError(f'cannot read "{part}"')
+        out.append({'goods': sorted(material(n) for n in m[2].split(' or ')), 'qty': int(m[1])})
+    return out
+
+
+def by_id(rows):
+    rows = sorted(rows, key=lambda r: r['id'])
+    for a, b in zip(rows, rows[1:]):
+        if a['id'] == b['id']: raise ValueError(f"two rows share the id {a['id']}")
+    return rows
+
+
+def export_buildings(era_ids):
+    rows = []
+    for name in dict.fromkeys(v[1] for v in GOODS.values()):
+        made = [g for g, v in GOODS.items() if v[1] == name]
+        first = min((GOODS[g][2] for g in made), key=lambda t: TECH[t][1])
+        era = TECH[first][1]
+        _, cost_text, days = BUILD[era]
+        rows.append({'id': building_id(name), 'name': name, 'era': era_ids[era], 'technology': slug(TECH[first][0]),
+                     'costs': [{'fromEra': era_ids[era], 'materials': parse_cost(cost_text)}], 'days': days,
+                     'workers': MILL_WORKERS if re.search(r'mill\b', name.lower()) else OTHER_WORKERS,
+                     'recipes': sorted(slug(g) for g in made)})
+    for name, (tech, era, costs, days) in GENERAL_BUILDINGS.items():
+        rows.append({'id': building_id(name), 'name': name, 'era': era_ids[era],
+                     'technology': slug(TECH[tech][0]) if tech else None,
+                     'costs': [{'fromEra': era_ids[e], 'materials': parse_cost(c)} for e, c in costs], 'days': days,
+                     'workers': None, 'recipes': []})
+    return by_id(rows)
+
+
+def export_technologies(era_ids):
+    rows = []
+    for t, (name, era, branch, pre, needs, effect, types, sig) in TECH.items():
+        land = [n for n in needs if n.startswith('*')]
+        rows.append({'id': slug(name), 'name': name, 'era': era_ids[era], 'branch': slug(branch), 'signature': bool(sig),
+                     'requires': sorted(slug(TECH[p][0]) for p in pre), 'research': cost(t),
+                     'needs': [{'good': material(n), 'qty': NEED_QTY[era]} for n in needs if n not in land],
+                     'needsRegion': {'continent': 'another', 'climate': LAND_NEEDS[land[0]]} if land else None,
+                     'effectTypes': types, 'effect': effect})
+    return by_id(rows)
+
+
+def game_data():
+    """Everything the game loads. Tables are sorted by id, except eras and tools, which keep their order."""
+    era_ids = [slug(e) for e in ERAS]
+    spoils = {g: pct for _, pct, goods in SPOIL for g in goods}
+    kind = lambda group: slug(group.split(':')[0])
+    food = lambda group: slug(group.split(':')[1]) if ':' in group else None
+    signature = lambda e: next((slug(v[0]) for v in TECH.values() if v[1] == e and v[7]), None)
+    return {
+        'schemaVersion': SCHEMA_VERSION,
+        'eras': [{'id': era_ids[e], 'name': name, 'order': e, 'signature': signature(e), 'researchCost': ERA_COST[e],
+                  'neededGoodQty': NEED_QTY[e], 'batchDays': BATCH_DAYS[e]} for e, name in enumerate(ERAS)],
+        'resources': by_id({'id': slug(r), 'name': r.capitalize(), 'group': kind(g), 'food': food(g), 'found': where,
+                            'technology': slug(TECH[by][0]) if by else None, 'perWorkerPerDay': YIELD[r],
+                            'spoilsPercentPerDay': spoils.get(r)} for r, (g, where, by) in RAW.items()),
+        'goods': by_id({'id': slug(g), 'name': g.capitalize(), 'food': FOOD_GOODS.get(g), 'purpose': v[3],
+                        'spoilsPercentPerDay': spoils.get(g)} for g, v in GOODS.items()),
+        'recipes': by_id({'id': slug(g), 'makes': slug(g), 'qty': BATCH_OUTPUT.get(g, 1), 'building': building_id(b),
+                          'technology': slug(TECH[by][0]), 'byHand': g in BY_HAND, 'ways': parse_recipe(inp)} for g, (inp, b, by, _) in GOODS.items()),
+        'buildings': export_buildings(era_ids),
+        'technologies': export_technologies(era_ids),
+        'effectTypes': by_id({'id': e, 'name': name} for e, name in EFFECTS.items()),
+        'deposits': by_id({'id': slug(d), 'name': d, 'resources': sorted(material(r) for r in res), 'regrowsPercentPerDay': grow,
+                           'size': {'min': size[0], 'max': size[1]} if size else None}
+                          for d, (res, grow, size) in DEPOSIT.items()),
+        'tools': [{'id': slug(tier), 'good': slug(good) if good else None, 'workMultiplier': mult, 'lifetimeDays': days}
+                  for (tier, mult, days), good in zip(TOOLS, TOOL_GOODS, strict=True)],
+        'knowledgeGoods': by_id({'id': material(g), 'researchPerDay': r} for g, r in KNOWLEDGE.items()),
+        'defaults': DEFAULTS,
+    }
+
+
 def numbers_md():
     o = ['## Default numbers\n',
          'Starting values for balancing. Time is in game days: one day lasts '
-         f"{TIME['day_seconds_normal_speed']} seconds at normal speed, a season is {TIME['days_per_season']} days "
-         f"and a year is {TIME['days_per_year']} days (2 minutes). Game speeds: {TIME['speeds']}.\n",
+         f"{TIME['secondsPerDay']} seconds at normal speed, a season is {TIME['daysPerSeason']} days "
+         f"and a year is {TIME['daysPerYear']} days (2 minutes). Game speeds: {', '.join(f'{k} x{v}' for k, v in TIME['speeds'].items())}.\n",
          '### People\n', '| Rule | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in PEOPLE]
     o += ['', '### Gathering\n', 'Units gathered per worker per day, before the tool multiplier.\n',
@@ -392,7 +574,7 @@ def numbers_md():
     o += ['', '| Building | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in BUILD_RULES]
     o += ['', '### Spoilage\n', 'Share of stored food lost per day. Pottery halves it.\n', '| Food | Lost per day |\n| --- | --- |']
-    o += [f'| {a} | {b}% |' for a, b in SPOIL]
+    o += [f'| {a} | {b}% |' for a, b, _ in SPOIL]
     o += ['', '### Tools\n', 'Each worker uses one tool at a time; it wears out after its lifetime.\n',
           '| Tier | Work rate | Lasts |\n| --- | --- | --- |']
     o += [f'| {a} | x{m} | {str(d) + " days" if d else "—"} |' for a, m, d in TOOLS]
@@ -445,19 +627,25 @@ if __name__ == '__main__':
     unused = [g for g in GOODS if not any(g in v[0] for v in GOODS.values()) and not any(g in v[4] for v in TECH.values())]
     print('goods not used as input or need (end products):', unused)
     if errs: sys.exit(1)
+    unknown = [a for a in sys.argv[1:] if a != '--check']
+    if unknown: sys.exit(f"unknown option {' '.join(unknown)}; the only one is --check")
     here = Path(__file__).resolve().parent
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / 'TECH_TREE.md'
-    out.write_text(md(), encoding='utf-8')
     graph = {'eras': ERAS,
              'tech': {t: {'n': v[0], 'e': v[1], 'b': v[2], 'p': v[3], 'nd': [x.lstrip('*') for x in v[4]], 'f': v[5], 's': v[7],
                           'c': cost(t), 'q': NEED_QTY[v[1]]} for t, v in TECH.items()},
              'goods': {g: {'i': v[0], 'b': v[1], 'by': v[2]} for g, v in GOODS.items()},
              'raw': {r: {'g': v[0], 'w': v[1], 'by': v[2], 'y': YIELD[r]} for r, v in RAW.items()}}
-    tpl = here / 'tech_tree_graph_template.html'
-    if tpl.exists():
-        (here / 'tech_tree_graph.html').write_text(
-            tpl.read_text(encoding='utf-8').replace('/*DATA*/null', json.dumps(graph, separators=(',', ':'))), encoding='utf-8')
-    if len(sys.argv) < 3: sys.exit(0)
-    data = {'eras': ERAS, 'tech': {t: {'n': v[0], 'e': v[1], 'b': v[2], 'p': v[3], 'nd': [x.lstrip('*') for x in v[4]], 'f': v[5], 's': v[7]} for t, v in TECH.items()},
-            'goods': {g: {'i': v[0], 'by': v[2]} for g, v in GOODS.items()}}
-    Path(sys.argv[2]).write_text(json.dumps(data, separators=(',', ':')), encoding='utf-8')
+    try: data = game_data()
+    except ValueError as e: sys.exit(f'ERROR {e}')
+    template = (here / 'tech_tree_graph_template.html').read_text(encoding='utf-8')
+    files = {
+        here.parent / 'TECH_TREE.md': md(),
+        here / 'tech_tree_graph.html': template.replace('/*DATA*/null', json.dumps(graph, separators=(',', ':'))),
+        here.parent.parent / 'game/packages/data/game_data.json': json.dumps(data, indent=2, ensure_ascii=False) + '\n',
+    }
+    if '--check' in sys.argv:
+        old = [f.name for f, text in files.items() if not f.exists() or f.read_text(encoding='utf-8') != text]
+        if old: sys.exit(f"OUT OF DATE: {', '.join(old)}. Run python docs/design/tech_tree.py and commit the result.")
+        print('every generated file is up to date')
+    else:
+        for f, text in files.items(): f.write_text(text, encoding='utf-8', newline='\n')

@@ -1,0 +1,210 @@
+import type { Fx } from './fx.ts';
+
+/**
+ * The design data as the game uses it, one type per table of `game_data.json`.
+ *
+ * `Fx` values are fixed point, in thousandths. A plain `number` is a whole count, such as days
+ * in a year. Fields named `...Percent...` hold percentages: 0.5% is `fx(0.5)`. `null` means there
+ * is none, or, where the comment says so, that the design has not decided it yet.
+ *
+ * Tables are sorted by id. `eras` and `tools` are in the order the player meets them.
+ */
+export interface GameData {
+  schemaVersion: number;
+  eras: Era[];
+  resources: Resource[];
+  goods: Good[];
+  recipes: Recipe[];
+  buildings: Building[];
+  technologies: Technology[];
+  effectTypes: EffectType[];
+  deposits: Deposit[];
+  tools: ToolTier[];
+  knowledgeGoods: KnowledgeGood[];
+  defaults: Defaults;
+}
+
+export const RESOURCE_GROUPS = ['food', 'fuel', 'luxury', 'material'] as const;
+export const FOOD_GROUPS = ['staple', 'protein', 'extras'] as const;
+export const BRANCHES = ['land', 'craft', 'society'] as const;
+export type ResourceGroup = (typeof RESOURCE_GROUPS)[number];
+export type FoodGroup = (typeof FOOD_GROUPS)[number];
+export type Branch = (typeof BRANCHES)[number];
+
+export interface Era {
+  id: string;
+  name: string;
+  /** 0 for the first era. */
+  order: number;
+  /** The technology that opens this era. The first era has none. */
+  signature: string | null;
+  /** Research for a technology in the era's first column. */
+  researchCost: Fx;
+  /** How much of each needed good a technology uses up. */
+  neededGoodQty: Fx;
+  /** Days for one batch of a recipe. Null: not decided. */
+  batchDays: Fx | null;
+}
+
+/** What gathered resources and made goods have in common. Both are kept in stores. */
+interface Storable {
+  id: string;
+  name: string;
+  /** The food group, if people eat it. Null for canned food too: its group is not decided. */
+  food: FoodGroup | null;
+  /** Null if it does not spoil, or, for a food, if the rate is not decided. */
+  spoilsPercentPerDay: Fx | null;
+}
+
+/** Something gathered from the land. */
+export interface Resource extends Storable {
+  group: ResourceGroup;
+  /** Where it is found, in words. */
+  found: string;
+  /** The technology that makes it available. Null: from the start. */
+  technology: string | null;
+  /** Gathered by one worker in a day, before tools. */
+  perWorkerPerDay: Fx;
+}
+
+/** Something made in a building. */
+export interface Good extends Storable {
+  purpose: string;
+}
+
+/** An amount of any one of these resources or goods, or a mix of them. */
+export interface Ingredient {
+  goods: string[];
+  qty: Fx;
+}
+
+export interface RecipeInput extends Ingredient {
+  /** Wears out slowly instead of being used up in one batch. */
+  wears: boolean;
+}
+
+/** One way to make a batch. */
+export interface RecipeWay {
+  /** This way also needs a technology. */
+  technology: string | null;
+  inputs: RecipeInput[];
+}
+
+export interface Recipe {
+  id: string;
+  makes: string;
+  /** Made per batch. */
+  qty: Fx;
+  building: string;
+  technology: string;
+  /** Can also be made without the building, in `byHandTimeMultiplier` times the days. */
+  byHand: boolean;
+  ways: RecipeWay[];
+}
+
+export interface Building {
+  id: string;
+  name: string;
+  era: string;
+  /** The technology that unlocks it. Null: from the start. */
+  technology: string | null;
+  /** What it costs. The last entry whose era has been reached counts. */
+  costs: { fromEra: string; materials: Ingredient[] }[];
+  /** Days to build. */
+  days: Fx;
+  /** Workers needed to run it. Null: not decided. */
+  workers: number | null;
+  recipes: string[];
+}
+
+export interface Technology {
+  id: string;
+  name: string;
+  era: string;
+  branch: Branch;
+  /** Opens its era. */
+  signature: boolean;
+  requires: string[];
+  research: Fx;
+  /** Used up from the stores. */
+  needs: { good: string; qty: Fx }[];
+  /** A region the civilisation must hold. */
+  needsRegion: { continent: 'another'; climate: 'warm' | null } | null;
+  effectTypes: string[];
+  /** What it does, in words. Task A21 adds the numbers. */
+  effect: string;
+}
+
+export interface EffectType {
+  id: string;
+  name: string;
+}
+
+export interface Deposit {
+  id: string;
+  name: string;
+  resources: string[];
+  /** Regrown per day, as a share of its size. 0: never. */
+  regrowsPercentPerDay: Fx;
+  /** Null: not decided. */
+  size: { min: Fx; max: Fx } | null;
+}
+
+export interface ToolTier {
+  id: string;
+  /** Null for working without tools. */
+  good: string | null;
+  workMultiplier: Fx;
+  /** Null for working without tools. */
+  lifetimeDays: Fx | null;
+}
+
+/** A good that a research building turns into research. The id is the good's. */
+export interface KnowledgeGood {
+  id: string;
+  researchPerDay: Fx;
+}
+
+export interface Defaults {
+  time: {
+    secondsPerDay: number;
+    daysPerSeason: number;
+    daysPerYear: number;
+    speeds: { slow: Fx; normal: Fx; fast: Fx };
+  };
+  people: {
+    foodPerDay: Fx;
+    workersPercent: Fx;
+    peoplePerHouse: number;
+    growthPercentPerDay: Fx;
+    /** For eating from 1, 2 and 3 food groups. */
+    growthByFoodGroups: Fx[];
+    hungryDaysBeforeLoss: number;
+    hungerLossPercentPerDay: Fx;
+  };
+  storage: {
+    storehouseHoldsOfEachGood: Fx;
+    potteryFoodMultiplier: Fx;
+    basketsFoodMultiplier: Fx;
+    potterySpoilageMultiplier: Fx;
+  };
+  farmland: { fertilityLossPercentPerDay: Fx };
+  crafting: {
+    byHandTimeMultiplier: Fx;
+    /** Workers in mills on water, and in mines and mills with steam. */
+    halvedWorkersMultiplier: Fx;
+    guildInputsMultiplier: Fx;
+    factory: { batchDays: Fx; batchesPerMachine: number; coalPerBatch: Fx };
+  };
+  research: {
+    perPersonPerDay: Fx;
+    learningRoleMultiplier: Fx;
+    knowledgeGoodsPerDay: Fx;
+    /** For a technology that a neighbour teaches. */
+    taughtCostMultiplier: Fx;
+    /** Technologies of one era that make the next era's signature technology available. */
+    signatureAfterTechnologies: number;
+  };
+  roads: { stonePerRegion: Fx; pavedCutStonePerRegion: Fx };
+  landmarksPerCity: number;
+}

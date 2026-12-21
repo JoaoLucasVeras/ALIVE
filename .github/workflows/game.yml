@@ -1,9 +1,9 @@
 name: Game checks
 on:
   push:
-    paths: ['game/**', 'docs/design/**', '.github/workflows/game.yml']
+    paths: ['game/**', 'docs/design/**', 'docs/TECH_TREE.md', '.github/workflows/game.yml']
   pull_request:
-    paths: ['game/**', 'docs/design/**', '.github/workflows/game.yml']
+    paths: ['game/**', 'docs/design/**', 'docs/TECH_TREE.md', '.github/workflows/game.yml']
 permissions:
   contents: read
 jobs:
@@ -30,4 +30,6 @@ jobs:
       - run: npm test
       - name: Same result on every computer
         run: npm run determinism
-      # Task A03 adds the check that the design data is up to date.
+      # Needs no packages, so it runs with the Python that is already on the computer.
+      - name: Design data is up to date
+        run: python ../docs/design/tech_tree.py --check

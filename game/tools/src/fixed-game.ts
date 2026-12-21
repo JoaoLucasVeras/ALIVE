@@ -1,3 +1,5 @@
+import { loadGameData } from '@alive/data';
+import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import type { Command } from '@alive/sim';
 import { createWorld, fx, hashWorld, rng, step, TICKS_PER_DAY } from '@alive/sim';
 
@@ -11,7 +13,7 @@ export interface FixedGame {
 
 /** Plays a whole game from a seed. The commands come from the seed too. */
 export function playFixedGame(seed = 2027, ticks = 2000): FixedGame {
-  const world = createWorld({ seed }, { schemaVersion: 1 });
+  const world = createWorld({ seed }, loadGameData(gameData));
   const commandLuck = rng.createStream(seed, 'test commands');
   const days: string[] = [];
   for (let i = 0; i < ticks; i++) {

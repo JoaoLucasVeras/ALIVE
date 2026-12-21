@@ -1,0 +1,6142 @@
+{
+  "schemaVersion": 1,
+  "eras": [
+    {
+      "id": "stone",
+      "name": "Stone",
+      "order": 0,
+      "signature": null,
+      "researchCost": 30,
+      "neededGoodQty": 10,
+      "batchDays": 2
+    },
+    {
+      "id": "bronze",
+      "name": "Bronze",
+      "order": 1,
+      "signature": "bronze_working",
+      "researchCost": 80,
+      "neededGoodQty": 20,
+      "batchDays": 2
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "order": 2,
+      "signature": "iron_working",
+      "researchCost": 160,
+      "neededGoodQty": 30,
+      "batchDays": 1.5
+    },
+    {
+      "id": "medieval",
+      "name": "Medieval",
+      "order": 3,
+      "signature": "steelmaking",
+      "researchCost": 300,
+      "neededGoodQty": 40,
+      "batchDays": 1.5
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance",
+      "order": 4,
+      "signature": "printing",
+      "researchCost": 500,
+      "neededGoodQty": 50,
+      "batchDays": 1
+    },
+    {
+      "id": "industrial",
+      "name": "Industrial",
+      "order": 5,
+      "signature": "steam_power",
+      "researchCost": 800,
+      "neededGoodQty": 60,
+      "batchDays": null
+    },
+    {
+      "id": "modern",
+      "name": "Modern",
+      "order": 6,
+      "signature": "electricity",
+      "researchCost": 1200,
+      "neededGoodQty": 80,
+      "batchDays": null
+    }
+  ],
+  "resources": [
+    {
+      "id": "berries",
+      "name": "Berries",
+      "group": "food",
+      "food": "extras",
+      "found": "Forest, plains",
+      "technology": null,
+      "perWorkerPerDay": 1.2,
+      "spoilsPercentPerDay": 2
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "group": "material",
+      "food": null,
+      "found": "Rivers, wetlands",
+      "technology": null,
+      "perWorkerPerDay": 0.8,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "coal",
+      "name": "Coal",
+      "group": "fuel",
+      "food": null,
+      "found": "Hills (hidden until Geology)",
+      "technology": "coal_mining",
+      "perWorkerPerDay": 0.8,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "group": "food",
+      "food": "extras",
+      "found": "Tropical hills",
+      "technology": "plantations",
+      "perWorkerPerDay": 0.6,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "copper_ore",
+      "name": "Copper ore",
+      "group": "material",
+      "food": null,
+      "found": "Hills",
+      "technology": "prospecting",
+      "perWorkerPerDay": 0.5,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "cotton",
+      "name": "Cotton",
+      "group": "material",
+      "food": null,
+      "found": "Warm plains",
+      "technology": "plantations",
+      "perWorkerPerDay": 0.8,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "dye_plants",
+      "name": "Dye plants",
+      "group": "material",
+      "food": null,
+      "found": "Forest, warm lands",
+      "technology": null,
+      "perWorkerPerDay": 0.5,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "group": "food",
+      "food": "protein",
+      "found": "Coasts, rivers, lakes",
+      "technology": "fishing_nets",
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": 3
+    },
+    {
+      "id": "game",
+      "name": "Game",
+      "group": "food",
+      "food": "protein",
+      "found": "Forest, hills",
+      "technology": null,
+      "perWorkerPerDay": 0.8,
+      "spoilsPercentPerDay": 3
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "group": "luxury",
+      "food": null,
+      "found": "Mountains, rivers",
+      "technology": "prospecting",
+      "perWorkerPerDay": 0.2,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "grain",
+      "name": "Grain",
+      "group": "food",
+      "food": "staple",
+      "found": "Farms on plains",
+      "technology": "agriculture",
+      "perWorkerPerDay": 2.0,
+      "spoilsPercentPerDay": 0.5
+    },
+    {
+      "id": "grapes",
+      "name": "Grapes",
+      "group": "food",
+      "food": "extras",
+      "found": "Warm hills",
+      "technology": null,
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": 2
+    },
+    {
+      "id": "hides",
+      "name": "Hides",
+      "group": "material",
+      "food": null,
+      "found": "By-product of game and livestock",
+      "technology": null,
+      "perWorkerPerDay": 0.2,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "iron_ore",
+      "name": "Iron ore",
+      "group": "material",
+      "food": null,
+      "found": "Hills",
+      "technology": "prospecting",
+      "perWorkerPerDay": 0.5,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "meat",
+      "name": "Meat",
+      "group": "food",
+      "food": "protein",
+      "found": "Pastures",
+      "technology": "animal_domestication",
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": 3
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "group": "food",
+      "food": "protein",
+      "found": "Pastures",
+      "technology": "animal_domestication",
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": 4
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "group": "fuel",
+      "food": null,
+      "found": "Deserts, seabeds (hidden until Oil drilling)",
+      "technology": "oil_drilling",
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "olives",
+      "name": "Olives",
+      "group": "food",
+      "food": "extras",
+      "found": "Warm hills",
+      "technology": null,
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": 2
+    },
+    {
+      "id": "potatoes_and_maize",
+      "name": "Potatoes and maize",
+      "group": "food",
+      "food": "staple",
+      "found": "Poor land, once brought from abroad",
+      "technology": "new_crops",
+      "perWorkerPerDay": 2.5,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "reeds",
+      "name": "Reeds",
+      "group": "material",
+      "food": null,
+      "found": "Wetlands, rivers",
+      "technology": null,
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "group": "material",
+      "food": null,
+      "found": "Coasts, deserts",
+      "technology": "salt_panning",
+      "perWorkerPerDay": 0.6,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "group": "material",
+      "food": null,
+      "found": "Coasts, deserts",
+      "technology": null,
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "stone",
+      "name": "Stone",
+      "group": "material",
+      "food": null,
+      "found": "Hills, mountains",
+      "technology": null,
+      "perWorkerPerDay": 0.6,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "group": "food",
+      "food": "extras",
+      "found": "Tropical lands",
+      "technology": "plantations",
+      "perWorkerPerDay": 0.8,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "tin_ore",
+      "name": "Tin ore",
+      "group": "material",
+      "food": null,
+      "found": "Mountains (rare)",
+      "technology": "prospecting",
+      "perWorkerPerDay": 0.3,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "wild_grain",
+      "name": "Wild grain",
+      "group": "food",
+      "food": "staple",
+      "found": "Plains",
+      "technology": null,
+      "perWorkerPerDay": 0.6,
+      "spoilsPercentPerDay": 0.5
+    },
+    {
+      "id": "wood",
+      "name": "Wood",
+      "group": "material",
+      "food": null,
+      "found": "Forest",
+      "technology": null,
+      "perWorkerPerDay": 1.0,
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "wool",
+      "name": "Wool",
+      "group": "material",
+      "food": null,
+      "found": "Pastures",
+      "technology": "animal_domestication",
+      "perWorkerPerDay": 0.6,
+      "spoilsPercentPerDay": null
+    }
+  ],
+  "goods": [
+    {
+      "id": "art",
+      "name": "Art",
+      "food": null,
+      "purpose": "Culture, influence",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "baskets",
+      "name": "Baskets",
+      "food": null,
+      "purpose": "More food storage; foragers carry more",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "beer",
+      "name": "Beer",
+      "food": "extras",
+      "purpose": "Food variety",
+      "spoilsPercentPerDay": 0.1
+    },
+    {
+      "id": "books",
+      "name": "Books",
+      "food": null,
+      "purpose": "Research, teaching",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "food": "staple",
+      "purpose": "Better staple",
+      "spoilsPercentPerDay": 2
+    },
+    {
+      "id": "bricks",
+      "name": "Bricks",
+      "food": null,
+      "purpose": "Town buildings",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "bronze",
+      "name": "Bronze",
+      "food": null,
+      "purpose": "Tools, jewellery, coins",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "bronze_tools",
+      "name": "Bronze tools",
+      "food": null,
+      "purpose": "Tools tier 2 (x1.5 work)",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "canned_food",
+      "name": "Canned food",
+      "food": null,
+      "purpose": "Food that never spoils",
+      "spoilsPercentPerDay": 0
+    },
+    {
+      "id": "cement",
+      "name": "Cement",
+      "food": null,
+      "purpose": "City growth, sanitation",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "charcoal",
+      "name": "Charcoal",
+      "food": null,
+      "purpose": "Fuel for kilns and smelting",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "food": "protein",
+      "purpose": "Food variety",
+      "spoilsPercentPerDay": 0.3
+    },
+    {
+      "id": "clay_tablets",
+      "name": "Clay tablets",
+      "food": null,
+      "purpose": "Research",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "cloth",
+      "name": "Cloth",
+      "food": null,
+      "purpose": "Comfort, trade, paper",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "coins",
+      "name": "Coins",
+      "food": null,
+      "purpose": "Trade, influence, guilds",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "coke",
+      "name": "Coke",
+      "food": null,
+      "purpose": "Replaces charcoal; spares forests",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "concrete",
+      "name": "Concrete",
+      "food": null,
+      "purpose": "Dense cities",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "consumer_goods",
+      "name": "Consumer goods",
+      "food": null,
+      "purpose": "Comfort, influence",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "copper_wire",
+      "name": "Copper wire",
+      "food": null,
+      "purpose": "Electricity, electronics",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "cut_stone",
+      "name": "Cut stone",
+      "food": null,
+      "purpose": "Buildings, paved roads",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "food": null,
+      "purpose": "Research",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "dye",
+      "name": "Dye",
+      "food": null,
+      "purpose": "Dyed cloth, books, art",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "dyed_cloth",
+      "name": "Dyed cloth",
+      "food": null,
+      "purpose": "Luxury",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity",
+      "food": null,
+      "purpose": "Powers factories and cities",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "food": null,
+      "purpose": "Tools tier 6 (x3 work), networks",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "fertiliser",
+      "name": "Fertiliser",
+      "food": null,
+      "purpose": "Farm yields x2",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "flint_tools",
+      "name": "Flint tools",
+      "food": null,
+      "purpose": "Tools tier 1 (x1.25 work)",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "flour",
+      "name": "Flour",
+      "food": "staple",
+      "purpose": "Bread",
+      "spoilsPercentPerDay": 0.5
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel",
+      "food": null,
+      "purpose": "Power, transport",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "furniture",
+      "name": "Furniture",
+      "food": null,
+      "purpose": "Comfort: happier settlements",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "glass",
+      "name": "Glass",
+      "food": null,
+      "purpose": "City landmarks, lenses",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "hide_clothing",
+      "name": "Hide clothing",
+      "food": null,
+      "purpose": "Settling cold regions",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "food": null,
+      "purpose": "Tools, ploughs, steel",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "iron_tools",
+      "name": "Iron tools",
+      "food": null,
+      "purpose": "Tools tier 3 (x1.8 work)",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "jewellery",
+      "name": "Jewellery",
+      "food": null,
+      "purpose": "Luxury, trade, influence",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "journals",
+      "name": "Journals",
+      "food": null,
+      "purpose": "Research, influence",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "lenses",
+      "name": "Lenses",
+      "food": null,
+      "purpose": "Precision tools, navigation",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "machines",
+      "name": "Machines",
+      "food": null,
+      "purpose": "Factories, mills, mines",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive oil",
+      "food": "extras",
+      "purpose": "Food extra, trade",
+      "spoilsPercentPerDay": 0.1
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "food": null,
+      "purpose": "Printed books, journals",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "parchment",
+      "name": "Parchment",
+      "food": null,
+      "purpose": "Books",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "planks",
+      "name": "Planks",
+      "food": null,
+      "purpose": "Buildings, ships, furniture",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "plastics",
+      "name": "Plastics",
+      "food": null,
+      "purpose": "Electronics, consumer goods",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "ploughs",
+      "name": "Ploughs",
+      "food": null,
+      "purpose": "Grain yield x2 on plains",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "pottery",
+      "name": "Pottery",
+      "food": null,
+      "purpose": "Food stores x2, spoilage halved",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "precision_tools",
+      "name": "Precision tools",
+      "food": null,
+      "purpose": "Tools tier 5 (x2.4 work)",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "printed_books",
+      "name": "Printed books",
+      "food": null,
+      "purpose": "Research, influence",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "salted_food",
+      "name": "Salted food",
+      "food": "protein",
+      "purpose": "Protein that keeps a year",
+      "spoilsPercentPerDay": 0.1
+    },
+    {
+      "id": "scrolls",
+      "name": "Scrolls",
+      "food": null,
+      "purpose": "Research",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "silicon",
+      "name": "Silicon",
+      "food": null,
+      "purpose": "Electronics",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "smoked_food",
+      "name": "Smoked food",
+      "food": "protein",
+      "purpose": "Protein that keeps",
+      "spoilsPercentPerDay": 0.5
+    },
+    {
+      "id": "steel",
+      "name": "Steel",
+      "food": null,
+      "purpose": "Steel tools, printing presses",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "steel_beams",
+      "name": "Steel beams",
+      "food": null,
+      "purpose": "Railways, large buildings",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "steel_tools",
+      "name": "Steel tools",
+      "food": null,
+      "purpose": "Tools tier 4 (x2.1 work)",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "textiles",
+      "name": "Textiles",
+      "food": null,
+      "purpose": "Comfort, trade",
+      "spoilsPercentPerDay": null
+    },
+    {
+      "id": "wine",
+      "name": "Wine",
+      "food": "extras",
+      "purpose": "Food extra, trade",
+      "spoilsPercentPerDay": 0.1
+    }
+  ],
+  "recipes": [
+    {
+      "id": "art",
+      "makes": "art",
+      "qty": 1,
+      "building": "studio",
+      "technology": "patronage",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "dyed_cloth"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "coins"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baskets",
+      "makes": "baskets",
+      "qty": 1,
+      "building": "weaver_hut",
+      "technology": "basket_weaving",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "reeds"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beer",
+      "makes": "beer",
+      "qty": 1,
+      "building": "brewery",
+      "technology": "dairy_and_brewing",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "grain"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "books",
+      "makes": "books",
+      "qty": 1,
+      "building": "scriptorium",
+      "technology": "bookmaking",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "parchment"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "dye"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "makes": "bread",
+      "qty": 1,
+      "building": "bakery",
+      "technology": "milling",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "flour"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bricks",
+      "makes": "bricks",
+      "qty": 1,
+      "building": "brickworks",
+      "technology": "brickmaking",
+      "byHand": true,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "clay"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "charcoal"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bronze",
+      "makes": "bronze",
+      "qty": 1,
+      "building": "smelter",
+      "technology": "bronze_working",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "copper_ore"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "tin_ore"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "charcoal"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bronze_tools",
+      "makes": "bronze_tools",
+      "qty": 1,
+      "building": "smithy",
+      "technology": "bronze_working",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "bronze"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canned_food",
+      "makes": "canned_food",
+      "qty": 1,
+      "building": "cannery",
+      "technology": "canning",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "beer",
+                "berries",
+                "bread",
+                "cheese",
+                "coffee",
+                "fish",
+                "flour",
+                "game",
+                "grain",
+                "grapes",
+                "meat",
+                "milk",
+                "olive_oil",
+                "olives",
+                "potatoes_and_maize",
+                "salted_food",
+                "smoked_food",
+                "sugar",
+                "wild_grain",
+                "wine"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "tin_ore"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cement",
+      "makes": "cement",
+      "qty": 1,
+      "building": "cement_works",
+      "technology": "modern_construction",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "stone"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "coal"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charcoal",
+      "makes": "charcoal",
+      "qty": 2,
+      "building": "charcoal_kiln",
+      "technology": "charcoal_burning",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 3,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cheese",
+      "makes": "cheese",
+      "qty": 1,
+      "building": "dairy",
+      "technology": "dairy_and_brewing",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "milk"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "salt"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clay_tablets",
+      "makes": "clay_tablets",
+      "qty": 1,
+      "building": "scribe_house",
+      "technology": "writing",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "clay"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloth",
+      "makes": "cloth",
+      "qty": 1,
+      "building": "weaver",
+      "technology": "weaving",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "wool"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coins",
+      "makes": "coins",
+      "qty": 1,
+      "building": "mint",
+      "technology": "coinage",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "gold"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        },
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "bronze"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coke",
+      "makes": "coke",
+      "qty": 1,
+      "building": "coke_oven",
+      "technology": "coking",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "coal"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concrete",
+      "makes": "concrete",
+      "qty": 1,
+      "building": "concrete_plant",
+      "technology": "concrete",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "cement"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "sand"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consumer_goods",
+      "makes": "consumer_goods",
+      "qty": 1,
+      "building": "factory",
+      "technology": "mass_media",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "plastics"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copper_wire",
+      "makes": "copper_wire",
+      "qty": 1,
+      "building": "wire_mill",
+      "technology": "electricity",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "copper_ore"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cut_stone",
+      "makes": "cut_stone",
+      "qty": 1,
+      "building": "masons_yard",
+      "technology": "masonry",
+      "byHand": true,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "stone"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "makes": "data",
+      "qty": 1,
+      "building": "data_centre",
+      "technology": "data_centres",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "electricity"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dye",
+      "makes": "dye",
+      "qty": 1,
+      "building": "dyer",
+      "technology": "dyeing",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "dye_plants"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyed_cloth",
+      "makes": "dyed_cloth",
+      "qty": 1,
+      "building": "dyer",
+      "technology": "dyeing",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "cloth"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "dye"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electricity",
+      "makes": "electricity",
+      "qty": 1,
+      "building": "power_plant",
+      "technology": "electricity",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "coal",
+                "oil"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        },
+        {
+          "technology": "renewable_power",
+          "inputs": []
+        }
+      ]
+    },
+    {
+      "id": "electronics",
+      "makes": "electronics",
+      "qty": 1,
+      "building": "electronics_factory",
+      "technology": "electronics",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "copper_wire"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "plastics"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "silicon"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fertiliser",
+      "makes": "fertiliser",
+      "qty": 1,
+      "building": "chemical_plant",
+      "technology": "fertiliser",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "oil"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flint_tools",
+      "makes": "flint_tools",
+      "qty": 1,
+      "building": "knappers_hut",
+      "technology": "flint_knapping",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "stone"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flour",
+      "makes": "flour",
+      "qty": 1,
+      "building": "quern",
+      "technology": "milling",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "grain"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fuel",
+      "makes": "fuel",
+      "qty": 1,
+      "building": "refinery",
+      "technology": "oil_drilling",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "oil"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "furniture",
+      "makes": "furniture",
+      "qty": 1,
+      "building": "carpenter",
+      "technology": "carpentry",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "cloth"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "makes": "glass",
+      "qty": 1,
+      "building": "glassworks",
+      "technology": "glassmaking",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "sand"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "charcoal"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hide_clothing",
+      "makes": "hide_clothing",
+      "qty": 1,
+      "building": "tannery",
+      "technology": "hide_working",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "hides"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "makes": "iron",
+      "qty": 1,
+      "building": "bloomery",
+      "technology": "iron_working",
+      "byHand": true,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "iron_ore"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "charcoal"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron_tools",
+      "makes": "iron_tools",
+      "qty": 1,
+      "building": "smithy",
+      "technology": "iron_working",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "iron"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jewellery",
+      "makes": "jewellery",
+      "qty": 1,
+      "building": "goldsmith",
+      "technology": "goldsmithing",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "gold"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "bronze"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journals",
+      "makes": "journals",
+      "qty": 1,
+      "building": "print_works",
+      "technology": "journals",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "paper"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "printed_books"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lenses",
+      "makes": "lenses",
+      "qty": 1,
+      "building": "lens_grinder",
+      "technology": "optics",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "glass"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machines",
+      "makes": "machines",
+      "qty": 1,
+      "building": "machine_shop",
+      "technology": "machine_tools",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "steel"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "precision_tools"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olive_oil",
+      "makes": "olive_oil",
+      "qty": 1,
+      "building": "press",
+      "technology": "presses",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "olives"
+              ],
+              "qty": 3,
+              "wears": false
+            },
+            {
+              "goods": [
+                "pottery"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "makes": "paper",
+      "qty": 1,
+      "building": "paper_mill",
+      "technology": "papermaking",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "cloth"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parchment",
+      "makes": "parchment",
+      "qty": 1,
+      "building": "parchment_maker",
+      "technology": "bookmaking",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "hides"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planks",
+      "makes": "planks",
+      "qty": 1,
+      "building": "sawmill",
+      "technology": "sawmills",
+      "byHand": true,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plastics",
+      "makes": "plastics",
+      "qty": 1,
+      "building": "chemical_plant",
+      "technology": "plastics",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "oil"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ploughs",
+      "makes": "ploughs",
+      "qty": 1,
+      "building": "smithy",
+      "technology": "heavy_plough",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "iron"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pottery",
+      "makes": "pottery",
+      "qty": 1,
+      "building": "kiln",
+      "technology": "pottery",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "clay"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "charcoal"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision_tools",
+      "makes": "precision_tools",
+      "qty": 1,
+      "building": "instrument_maker",
+      "technology": "precision_tools",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "steel"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "lenses"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "printed_books",
+      "makes": "printed_books",
+      "qty": 1,
+      "building": "printing_press",
+      "technology": "printing",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "paper"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "dye"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salted_food",
+      "makes": "salted_food",
+      "qty": 1,
+      "building": "curing_house",
+      "technology": "salt_panning",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "fish",
+                "meat"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "salt"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scrolls",
+      "makes": "scrolls",
+      "qty": 1,
+      "building": "school",
+      "technology": "scholarship",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "reeds"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silicon",
+      "makes": "silicon",
+      "qty": 1,
+      "building": "silicon_works",
+      "technology": "electronics",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "sand"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "electricity"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoked_food",
+      "makes": "smoked_food",
+      "qty": 1,
+      "building": "smokehouse",
+      "technology": "fire_keeping",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "fish",
+                "game"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "makes": "steel",
+      "qty": 1,
+      "building": "furnace",
+      "technology": "steelmaking",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "iron"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "charcoal"
+              ],
+              "qty": 2,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel_beams",
+      "makes": "steel_beams",
+      "qty": 1,
+      "building": "steel_mill",
+      "technology": "modern_construction",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "steel"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "coke"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel_tools",
+      "makes": "steel_tools",
+      "qty": 1,
+      "building": "smithy",
+      "technology": "steelmaking",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "steel"
+              ],
+              "qty": 1,
+              "wears": false
+            },
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "textiles",
+      "makes": "textiles",
+      "qty": 1,
+      "building": "textile_mill",
+      "technology": "textile_mills",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "cotton",
+                "wool"
+              ],
+              "qty": 2,
+              "wears": false
+            },
+            {
+              "goods": [
+                "machines"
+              ],
+              "qty": 1,
+              "wears": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wine",
+      "makes": "wine",
+      "qty": 1,
+      "building": "press",
+      "technology": "presses",
+      "byHand": false,
+      "ways": [
+        {
+          "technology": null,
+          "inputs": [
+            {
+              "goods": [
+                "grapes"
+              ],
+              "qty": 3,
+              "wears": false
+            },
+            {
+              "goods": [
+                "pottery"
+              ],
+              "qty": 1,
+              "wears": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "bakery",
+      "name": "Bakery",
+      "era": "bronze",
+      "technology": "milling",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": [
+        "bread"
+      ]
+    },
+    {
+      "id": "bloomery",
+      "name": "Bloomery",
+      "era": "iron",
+      "technology": "iron_working",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "iron"
+      ]
+    },
+    {
+      "id": "brewery",
+      "name": "Brewery",
+      "era": "medieval",
+      "technology": "dairy_and_brewing",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "beer"
+      ]
+    },
+    {
+      "id": "brickworks",
+      "name": "Brickworks",
+      "era": "bronze",
+      "technology": "brickmaking",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": [
+        "bricks"
+      ]
+    },
+    {
+      "id": "cannery",
+      "name": "Cannery",
+      "era": "industrial",
+      "technology": "canning",
+      "costs": [
+        {
+          "fromEra": "industrial",
+          "materials": [
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cement"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "canned_food"
+      ]
+    },
+    {
+      "id": "carpenter",
+      "name": "Carpenter",
+      "era": "medieval",
+      "technology": "carpentry",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "furniture"
+      ]
+    },
+    {
+      "id": "cement_works",
+      "name": "Cement works",
+      "era": "industrial",
+      "technology": "modern_construction",
+      "costs": [
+        {
+          "fromEra": "industrial",
+          "materials": [
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cement"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "cement"
+      ]
+    },
+    {
+      "id": "charcoal_kiln",
+      "name": "Charcoal kiln",
+      "era": "stone",
+      "technology": "charcoal_burning",
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 5,
+      "workers": 1,
+      "recipes": [
+        "charcoal"
+      ]
+    },
+    {
+      "id": "chemical_plant",
+      "name": "Chemical plant",
+      "era": "modern",
+      "technology": "plastics",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "fertiliser",
+        "plastics"
+      ]
+    },
+    {
+      "id": "coke_oven",
+      "name": "Coke oven",
+      "era": "renaissance",
+      "technology": "coking",
+      "costs": [
+        {
+          "fromEra": "renaissance",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "glass"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "coke"
+      ]
+    },
+    {
+      "id": "concrete_plant",
+      "name": "Concrete plant",
+      "era": "modern",
+      "technology": "concrete",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "concrete"
+      ]
+    },
+    {
+      "id": "curing_house",
+      "name": "Curing house",
+      "era": "iron",
+      "technology": "salt_panning",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "salted_food"
+      ]
+    },
+    {
+      "id": "dairy",
+      "name": "Dairy",
+      "era": "medieval",
+      "technology": "dairy_and_brewing",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "cheese"
+      ]
+    },
+    {
+      "id": "data_centre",
+      "name": "Data centre",
+      "era": "modern",
+      "technology": "data_centres",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "data"
+      ]
+    },
+    {
+      "id": "dyer",
+      "name": "Dyer",
+      "era": "iron",
+      "technology": "dyeing",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "dye",
+        "dyed_cloth"
+      ]
+    },
+    {
+      "id": "electronics_factory",
+      "name": "Electronics factory",
+      "era": "modern",
+      "technology": "electronics",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "electronics"
+      ]
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "era": "modern",
+      "technology": "mass_media",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "consumer_goods"
+      ]
+    },
+    {
+      "id": "furnace",
+      "name": "Furnace",
+      "era": "medieval",
+      "technology": "steelmaking",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "steel"
+      ]
+    },
+    {
+      "id": "glassworks",
+      "name": "Glassworks",
+      "era": "medieval",
+      "technology": "glassmaking",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "glass"
+      ]
+    },
+    {
+      "id": "goldsmith",
+      "name": "Goldsmith",
+      "era": "bronze",
+      "technology": "goldsmithing",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": [
+        "jewellery"
+      ]
+    },
+    {
+      "id": "house",
+      "name": "House",
+      "era": "stone",
+      "technology": null,
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 10
+            }
+          ]
+        },
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 3,
+      "workers": null,
+      "recipes": []
+    },
+    {
+      "id": "instrument_maker",
+      "name": "Instrument maker",
+      "era": "renaissance",
+      "technology": "precision_tools",
+      "costs": [
+        {
+          "fromEra": "renaissance",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "glass"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "precision_tools"
+      ]
+    },
+    {
+      "id": "kiln",
+      "name": "Kiln",
+      "era": "bronze",
+      "technology": "pottery",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": [
+        "pottery"
+      ]
+    },
+    {
+      "id": "knappers_hut",
+      "name": "Knapper's hut",
+      "era": "stone",
+      "technology": "flint_knapping",
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 5,
+      "workers": 1,
+      "recipes": [
+        "flint_tools"
+      ]
+    },
+    {
+      "id": "landmark",
+      "name": "Landmark",
+      "era": "medieval",
+      "technology": "glassmaking",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 150
+            },
+            {
+              "goods": [
+                "glass"
+              ],
+              "qty": 40
+            }
+          ]
+        }
+      ],
+      "days": 40,
+      "workers": null,
+      "recipes": []
+    },
+    {
+      "id": "lens_grinder",
+      "name": "Lens grinder",
+      "era": "renaissance",
+      "technology": "optics",
+      "costs": [
+        {
+          "fromEra": "renaissance",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "glass"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "lenses"
+      ]
+    },
+    {
+      "id": "machine_shop",
+      "name": "Machine shop",
+      "era": "industrial",
+      "technology": "machine_tools",
+      "costs": [
+        {
+          "fromEra": "industrial",
+          "materials": [
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cement"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "machines"
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "era": "bronze",
+      "technology": "brickmaking",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "bricks",
+                "planks"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": null,
+      "recipes": []
+    },
+    {
+      "id": "masons_yard",
+      "name": "Mason's yard",
+      "era": "iron",
+      "technology": "masonry",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "cut_stone"
+      ]
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "era": "iron",
+      "technology": "coinage",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "coins"
+      ]
+    },
+    {
+      "id": "paper_mill",
+      "name": "Paper mill",
+      "era": "medieval",
+      "technology": "papermaking",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 2,
+      "recipes": [
+        "paper"
+      ]
+    },
+    {
+      "id": "parchment_maker",
+      "name": "Parchment maker",
+      "era": "medieval",
+      "technology": "bookmaking",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "parchment"
+      ]
+    },
+    {
+      "id": "power_plant",
+      "name": "Power plant",
+      "era": "modern",
+      "technology": "electricity",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "electricity"
+      ]
+    },
+    {
+      "id": "press",
+      "name": "Press",
+      "era": "iron",
+      "technology": "presses",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "olive_oil",
+        "wine"
+      ]
+    },
+    {
+      "id": "print_works",
+      "name": "Print works",
+      "era": "industrial",
+      "technology": "journals",
+      "costs": [
+        {
+          "fromEra": "industrial",
+          "materials": [
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cement"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "journals"
+      ]
+    },
+    {
+      "id": "printing_press",
+      "name": "Printing press",
+      "era": "renaissance",
+      "technology": "printing",
+      "costs": [
+        {
+          "fromEra": "renaissance",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "glass"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "printed_books"
+      ]
+    },
+    {
+      "id": "quern",
+      "name": "Quern, later mill",
+      "era": "bronze",
+      "technology": "milling",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 2,
+      "recipes": [
+        "flour"
+      ]
+    },
+    {
+      "id": "refinery",
+      "name": "Refinery",
+      "era": "modern",
+      "technology": "oil_drilling",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "fuel"
+      ]
+    },
+    {
+      "id": "sawmill",
+      "name": "Sawmill",
+      "era": "iron",
+      "technology": "sawmills",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 2,
+      "recipes": [
+        "planks"
+      ]
+    },
+    {
+      "id": "school",
+      "name": "School",
+      "era": "iron",
+      "technology": "scholarship",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "scrolls"
+      ]
+    },
+    {
+      "id": "scribe_house",
+      "name": "Scribe house",
+      "era": "bronze",
+      "technology": "writing",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": [
+        "clay_tablets"
+      ]
+    },
+    {
+      "id": "scriptorium",
+      "name": "Scriptorium",
+      "era": "medieval",
+      "technology": "bookmaking",
+      "costs": [
+        {
+          "fromEra": "medieval",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "books"
+      ]
+    },
+    {
+      "id": "silicon_works",
+      "name": "Silicon works",
+      "era": "modern",
+      "technology": "electronics",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 1,
+      "recipes": [
+        "silicon"
+      ]
+    },
+    {
+      "id": "smelter",
+      "name": "Smelter",
+      "era": "bronze",
+      "technology": "bronze_working",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": [
+        "bronze"
+      ]
+    },
+    {
+      "id": "smithy",
+      "name": "Smithy",
+      "era": "bronze",
+      "technology": "bronze_working",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "bricks"
+              ],
+              "qty": 15
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": [
+        "bronze_tools",
+        "iron_tools",
+        "ploughs",
+        "steel_tools"
+      ]
+    },
+    {
+      "id": "smokehouse",
+      "name": "Smokehouse",
+      "era": "stone",
+      "technology": "fire_keeping",
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 5,
+      "workers": 1,
+      "recipes": [
+        "smoked_food"
+      ]
+    },
+    {
+      "id": "steel_mill",
+      "name": "Steel mill",
+      "era": "industrial",
+      "technology": "modern_construction",
+      "costs": [
+        {
+          "fromEra": "industrial",
+          "materials": [
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cement"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 2,
+      "recipes": [
+        "steel_beams"
+      ]
+    },
+    {
+      "id": "storehouse",
+      "name": "Storehouse",
+      "era": "stone",
+      "technology": null,
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 5,
+      "workers": null,
+      "recipes": []
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "era": "renaissance",
+      "technology": "patronage",
+      "costs": [
+        {
+          "fromEra": "renaissance",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "glass"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": [
+        "art"
+      ]
+    },
+    {
+      "id": "tannery",
+      "name": "Tannery",
+      "era": "stone",
+      "technology": "hide_working",
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 5,
+      "workers": 1,
+      "recipes": [
+        "hide_clothing"
+      ]
+    },
+    {
+      "id": "textile_mill",
+      "name": "Textile mill",
+      "era": "industrial",
+      "technology": "textile_mills",
+      "costs": [
+        {
+          "fromEra": "industrial",
+          "materials": [
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cement"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 2,
+      "recipes": [
+        "textiles"
+      ]
+    },
+    {
+      "id": "weaver",
+      "name": "Weaver",
+      "era": "iron",
+      "technology": "weaving",
+      "costs": [
+        {
+          "fromEra": "iron",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 20
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 10,
+      "workers": 1,
+      "recipes": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "weaver_hut",
+      "name": "Weaver hut",
+      "era": "stone",
+      "technology": "basket_weaving",
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 5,
+      "workers": 1,
+      "recipes": [
+        "baskets"
+      ]
+    },
+    {
+      "id": "wire_mill",
+      "name": "Wire mill",
+      "era": "modern",
+      "technology": "electricity",
+      "costs": [
+        {
+          "fromEra": "modern",
+          "materials": [
+            {
+              "goods": [
+                "concrete"
+              ],
+              "qty": 40
+            },
+            {
+              "goods": [
+                "steel_beams"
+              ],
+              "qty": 10
+            },
+            {
+              "goods": [
+                "electronics"
+              ],
+              "qty": 10
+            }
+          ]
+        }
+      ],
+      "days": 15,
+      "workers": 2,
+      "recipes": [
+        "copper_wire"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "id": "agriculture",
+      "name": "Agriculture",
+      "era": "stone",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "flint_knapping",
+        "foraging_lore"
+      ],
+      "research": 35,
+      "needs": [
+        {
+          "good": "wild_grain",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "building",
+        "growth"
+      ],
+      "effect": "Grain farms on plains"
+    },
+    {
+      "id": "animal_domestication",
+      "name": "Animal domestication",
+      "era": "bronze",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "agriculture",
+        "hunting_traps"
+      ],
+      "research": 80,
+      "needs": [
+        {
+          "good": "grain",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "building",
+        "growth"
+      ],
+      "effect": "Pastures: meat, milk, wool and hides"
+    },
+    {
+      "id": "banking",
+      "name": "Banking",
+      "era": "renaissance",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "guilds"
+      ],
+      "research": 500,
+      "needs": [
+        {
+          "good": "coins",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "influence"
+      ],
+      "effect": "Trade earns 50% more; treaties cost less"
+    },
+    {
+      "id": "basket_weaving",
+      "name": "Basket weaving",
+      "era": "stone",
+      "branch": "craft",
+      "signature": false,
+      "requires": [],
+      "research": 30,
+      "needs": [
+        {
+          "good": "reeds",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "storage"
+      ],
+      "effect": "Baskets: food stores +50%"
+    },
+    {
+      "id": "bookmaking",
+      "name": "Bookmaking",
+      "era": "medieval",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "dyeing",
+        "scholarship"
+      ],
+      "research": 300,
+      "needs": [
+        {
+          "good": "hides",
+          "qty": 40
+        },
+        {
+          "good": "dye",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "learn"
+      ],
+      "effect": "Parchment and books"
+    },
+    {
+      "id": "brickmaking",
+      "name": "Brickmaking",
+      "era": "bronze",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "pottery"
+      ],
+      "research": 90,
+      "needs": [
+        {
+          "good": "clay",
+          "qty": 20
+        },
+        {
+          "good": "charcoal",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "building"
+      ],
+      "effect": "Bricks; town markets can be built"
+    },
+    {
+      "id": "bronze_working",
+      "name": "Bronze working",
+      "era": "bronze",
+      "branch": "craft",
+      "signature": true,
+      "requires": [
+        "charcoal_burning",
+        "prospecting"
+      ],
+      "research": 120,
+      "needs": [
+        {
+          "good": "copper_ore",
+          "qty": 20
+        },
+        {
+          "good": "tin_ore",
+          "qty": 20
+        },
+        {
+          "good": "charcoal",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Bronze and bronze tools (tools tier 2)"
+    },
+    {
+      "id": "canning",
+      "name": "Canning",
+      "era": "industrial",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "steam_power"
+      ],
+      "research": 880,
+      "needs": [
+        {
+          "good": "tin_ore",
+          "qty": 60
+        },
+        {
+          "good": "steel",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "storage",
+        "recipe"
+      ],
+      "effect": "Canned food that never spoils"
+    },
+    {
+      "id": "carpentry",
+      "name": "Carpentry",
+      "era": "medieval",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "sawmills",
+        "weaving"
+      ],
+      "research": 300,
+      "needs": [
+        {
+          "good": "planks",
+          "qty": 40
+        },
+        {
+          "good": "cloth",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "growth"
+      ],
+      "effect": "Furniture: happier settlements"
+    },
+    {
+      "id": "cartography",
+      "name": "Cartography",
+      "era": "medieval",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "bookmaking",
+        "shipbuilding"
+      ],
+      "research": 330,
+      "needs": [
+        {
+          "good": "books",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "reveal"
+      ],
+      "effect": "Reveals regions along trade routes and coasts"
+    },
+    {
+      "id": "charcoal_burning",
+      "name": "Charcoal burning",
+      "era": "stone",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "fire_keeping"
+      ],
+      "research": 35,
+      "needs": [
+        {
+          "good": "wood",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Charcoal kilns"
+    },
+    {
+      "id": "coal_mining",
+      "name": "Coal mining",
+      "era": "renaissance",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "geology",
+        "steelmaking"
+      ],
+      "research": 550,
+      "needs": [
+        {
+          "good": "steel_tools",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "building"
+      ],
+      "effect": "Coal mines"
+    },
+    {
+      "id": "coinage",
+      "name": "Coinage",
+      "era": "iron",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "goldsmithing"
+      ],
+      "research": 160,
+      "needs": [
+        {
+          "good": "gold",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "influence"
+      ],
+      "effect": "Coins; trade earns influence in contested regions"
+    },
+    {
+      "id": "coking",
+      "name": "Coking",
+      "era": "renaissance",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "coal_mining"
+      ],
+      "research": 600,
+      "needs": [
+        {
+          "good": "coal",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "fewer",
+        "environment"
+      ],
+      "effect": "Coke replaces charcoal; forests are spared"
+    },
+    {
+      "id": "concrete",
+      "name": "Concrete",
+      "era": "modern",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "modern_construction"
+      ],
+      "research": 1200,
+      "needs": [
+        {
+          "good": "cement",
+          "qty": 80
+        },
+        {
+          "good": "sand",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "growth",
+        "building"
+      ],
+      "effect": "Dense cities hold more people per region"
+    },
+    {
+      "id": "crop_rotation",
+      "name": "Crop rotation",
+      "era": "medieval",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "animal_domestication",
+        "heavy_plough"
+      ],
+      "research": 330,
+      "needs": [
+        {
+          "good": "grain",
+          "qty": 40
+        },
+        {
+          "good": "meat",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "environment",
+        "yield"
+      ],
+      "effect": "Farmland recovers instead of wearing out"
+    },
+    {
+      "id": "dairy_and_brewing",
+      "name": "Dairy and brewing",
+      "era": "medieval",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "animal_domestication",
+        "salt_panning"
+      ],
+      "research": 300,
+      "needs": [
+        {
+          "good": "milk",
+          "qty": 40
+        },
+        {
+          "good": "salt",
+          "qty": 40
+        },
+        {
+          "good": "grain",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "growth"
+      ],
+      "effect": "Cheese and beer"
+    },
+    {
+      "id": "data_centres",
+      "name": "Data centres",
+      "era": "modern",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "global_networks"
+      ],
+      "research": 1680,
+      "needs": [
+        {
+          "good": "electronics",
+          "qty": 80
+        },
+        {
+          "good": "electricity",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn",
+        "recipe"
+      ],
+      "effect": "Data; research x2"
+    },
+    {
+      "id": "dyeing",
+      "name": "Dyeing",
+      "era": "iron",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "weaving"
+      ],
+      "research": 175,
+      "needs": [
+        {
+          "good": "dye_plants",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Dye and dyed cloth"
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity",
+      "era": "modern",
+      "branch": "craft",
+      "signature": true,
+      "requires": [
+        "factories"
+      ],
+      "research": 1800,
+      "needs": [
+        {
+          "good": "copper_ore",
+          "qty": 80
+        },
+        {
+          "good": "coal",
+          "qty": 80
+        },
+        {
+          "good": "machines",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "building",
+        "recipe"
+      ],
+      "effect": "Power plants and copper wire"
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "era": "modern",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "electricity",
+        "plastics"
+      ],
+      "research": 1440,
+      "needs": [
+        {
+          "good": "copper_wire",
+          "qty": 80
+        },
+        {
+          "good": "plastics",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Silicon and electronics (tools tier 6)"
+    },
+    {
+      "id": "factories",
+      "name": "Factories",
+      "era": "industrial",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "machine_tools"
+      ],
+      "research": 960,
+      "needs": [
+        {
+          "good": "machines",
+          "qty": 60
+        },
+        {
+          "good": "coal",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "fewer",
+        "environment"
+      ],
+      "effect": "Chosen recipes run without workers; pollution"
+    },
+    {
+      "id": "fertiliser",
+      "name": "Fertiliser",
+      "era": "modern",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "crop_rotation",
+        "oil_drilling"
+      ],
+      "research": 1320,
+      "needs": [
+        {
+          "good": "oil",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "yield",
+        "environment"
+      ],
+      "effect": "Farm yields x2; runoff harms rivers"
+    },
+    {
+      "id": "fire_keeping",
+      "name": "Fire keeping",
+      "era": "stone",
+      "branch": "craft",
+      "signature": false,
+      "requires": [],
+      "research": 30,
+      "needs": [
+        {
+          "good": "wood",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "storage"
+      ],
+      "effect": "Smoked food; food spoils more slowly"
+    },
+    {
+      "id": "fishing_nets",
+      "name": "Fishing nets",
+      "era": "stone",
+      "branch": "land",
+      "signature": false,
+      "requires": [],
+      "research": 30,
+      "needs": [
+        {
+          "good": "reeds",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "land",
+        "yield"
+      ],
+      "effect": "Fish from coasts, rivers and lakes"
+    },
+    {
+      "id": "flint_knapping",
+      "name": "Flint knapping",
+      "era": "stone",
+      "branch": "craft",
+      "signature": false,
+      "requires": [],
+      "research": 30,
+      "needs": [
+        {
+          "good": "stone",
+          "qty": 10
+        },
+        {
+          "good": "wood",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Flint tools (tools tier 1)"
+    },
+    {
+      "id": "foraging_lore",
+      "name": "Foraging lore",
+      "era": "stone",
+      "branch": "land",
+      "signature": false,
+      "requires": [],
+      "research": 30,
+      "needs": [],
+      "needsRegion": null,
+      "effectTypes": [
+        "yield"
+      ],
+      "effect": "Fruit and berry yield +50%"
+    },
+    {
+      "id": "geology",
+      "name": "Geology",
+      "era": "renaissance",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "masonry",
+        "universities"
+      ],
+      "research": 500,
+      "needs": [
+        {
+          "good": "books",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "reveal"
+      ],
+      "effect": "Coal appears on the map"
+    },
+    {
+      "id": "glassmaking",
+      "name": "Glassmaking",
+      "era": "medieval",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "brickmaking"
+      ],
+      "research": 300,
+      "needs": [
+        {
+          "good": "sand",
+          "qty": 40
+        },
+        {
+          "good": "charcoal",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "building"
+      ],
+      "effect": "Glass; city landmarks"
+    },
+    {
+      "id": "global_networks",
+      "name": "Global networks",
+      "era": "modern",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "electronics"
+      ],
+      "research": 1560,
+      "needs": [
+        {
+          "good": "electronics",
+          "qty": 80
+        },
+        {
+          "good": "copper_wire",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn"
+      ],
+      "effect": "Teaching is instant between connected civilisations"
+    },
+    {
+      "id": "goldsmithing",
+      "name": "Goldsmithing",
+      "era": "bronze",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "bronze_working"
+      ],
+      "research": 90,
+      "needs": [
+        {
+          "good": "gold",
+          "qty": 20
+        },
+        {
+          "good": "bronze",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "influence"
+      ],
+      "effect": "Jewellery: luxury, trade and influence"
+    },
+    {
+      "id": "guilds",
+      "name": "Guilds",
+      "era": "medieval",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "coinage"
+      ],
+      "research": 300,
+      "needs": [
+        {
+          "good": "coins",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "fewer"
+      ],
+      "effect": "Made goods need 25% fewer inputs"
+    },
+    {
+      "id": "heavy_plough",
+      "name": "Heavy plough",
+      "era": "medieval",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "iron_working",
+        "sawmills"
+      ],
+      "research": 300,
+      "needs": [
+        {
+          "good": "iron",
+          "qty": 40
+        },
+        {
+          "good": "planks",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "yield",
+        "recipe"
+      ],
+      "effect": "Ploughs: grain yield x2 on plains"
+    },
+    {
+      "id": "hide_working",
+      "name": "Hide working",
+      "era": "stone",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "hunting_traps"
+      ],
+      "research": 35,
+      "needs": [
+        {
+          "good": "hides",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "land"
+      ],
+      "effect": "Hide clothing; cold regions can be settled"
+    },
+    {
+      "id": "hunting_traps",
+      "name": "Hunting traps",
+      "era": "stone",
+      "branch": "land",
+      "signature": false,
+      "requires": [],
+      "research": 30,
+      "needs": [
+        {
+          "good": "wood",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "yield"
+      ],
+      "effect": "Game yield +50%"
+    },
+    {
+      "id": "iron_working",
+      "name": "Iron working",
+      "era": "iron",
+      "branch": "craft",
+      "signature": true,
+      "requires": [
+        "bronze_working"
+      ],
+      "research": 240,
+      "needs": [
+        {
+          "good": "iron_ore",
+          "qty": 30
+        },
+        {
+          "good": "bronze_tools",
+          "qty": 30
+        },
+        {
+          "good": "charcoal",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Iron and iron tools (tools tier 3)"
+    },
+    {
+      "id": "irrigation",
+      "name": "Irrigation",
+      "era": "bronze",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "agriculture"
+      ],
+      "research": 80,
+      "needs": [
+        {
+          "good": "grain",
+          "qty": 20
+        },
+        {
+          "good": "flint_tools",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "land",
+        "growth"
+      ],
+      "effect": "Farms on dry land; droughts hurt less"
+    },
+    {
+      "id": "journals",
+      "name": "Journals",
+      "era": "industrial",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "printing",
+        "steam_power"
+      ],
+      "research": 880,
+      "needs": [
+        {
+          "good": "paper",
+          "qty": 60
+        },
+        {
+          "good": "printed_books",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn",
+        "influence"
+      ],
+      "effect": "Research +50%; influence spreads faster"
+    },
+    {
+      "id": "machine_tools",
+      "name": "Machine tools",
+      "era": "industrial",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "steam_power"
+      ],
+      "research": 880,
+      "needs": [
+        {
+          "good": "steel",
+          "qty": 60
+        },
+        {
+          "good": "precision_tools",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Machines"
+    },
+    {
+      "id": "masonry",
+      "name": "Masonry",
+      "era": "iron",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "brickmaking",
+        "iron_working"
+      ],
+      "research": 175,
+      "needs": [
+        {
+          "good": "stone",
+          "qty": 30
+        },
+        {
+          "good": "iron_tools",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Cut stone"
+    },
+    {
+      "id": "mass_media",
+      "name": "Mass media",
+      "era": "modern",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "electronics",
+        "journals"
+      ],
+      "research": 1560,
+      "needs": [
+        {
+          "good": "electronics",
+          "qty": 80
+        },
+        {
+          "good": "paper",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "influence",
+        "recipe"
+      ],
+      "effect": "Consumer goods; influence x2"
+    },
+    {
+      "id": "milling",
+      "name": "Milling",
+      "era": "bronze",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "agriculture"
+      ],
+      "research": 80,
+      "needs": [
+        {
+          "good": "grain",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "building"
+      ],
+      "effect": "Flour and bread"
+    },
+    {
+      "id": "modern_construction",
+      "name": "Modern construction",
+      "era": "industrial",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "coking"
+      ],
+      "research": 800,
+      "needs": [
+        {
+          "good": "stone",
+          "qty": 60
+        },
+        {
+          "good": "coal",
+          "qty": 60
+        },
+        {
+          "good": "steel",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "building"
+      ],
+      "effect": "Cement and steel beams"
+    },
+    {
+      "id": "new_crops",
+      "name": "New crops",
+      "era": "renaissance",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "ocean_navigation"
+      ],
+      "research": 600,
+      "needs": [],
+      "needsRegion": {
+        "continent": "another",
+        "climate": null
+      },
+      "effectTypes": [
+        "growth",
+        "land"
+      ],
+      "effect": "Potatoes and maize: staples that grow on poor land"
+    },
+    {
+      "id": "ocean_navigation",
+      "name": "Ocean navigation",
+      "era": "renaissance",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "cartography",
+        "optics"
+      ],
+      "research": 550,
+      "needs": [
+        {
+          "good": "planks",
+          "qty": 50
+        },
+        {
+          "good": "lenses",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "land",
+        "move"
+      ],
+      "effect": "Ocean crossings to distant continents"
+    },
+    {
+      "id": "oil_drilling",
+      "name": "Oil drilling",
+      "era": "modern",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "geology",
+        "machine_tools"
+      ],
+      "research": 1200,
+      "needs": [
+        {
+          "good": "steel",
+          "qty": 80
+        },
+        {
+          "good": "machines",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "reveal",
+        "recipe"
+      ],
+      "effect": "Oil appears on the map; fuel"
+    },
+    {
+      "id": "optics",
+      "name": "Optics",
+      "era": "renaissance",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "glassmaking",
+        "universities"
+      ],
+      "research": 500,
+      "needs": [
+        {
+          "good": "glass",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Lenses"
+    },
+    {
+      "id": "papermaking",
+      "name": "Papermaking",
+      "era": "medieval",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "water_mills",
+        "weaving"
+      ],
+      "research": 330,
+      "needs": [
+        {
+          "good": "wood",
+          "qty": 40
+        },
+        {
+          "good": "cloth",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Paper"
+    },
+    {
+      "id": "patronage",
+      "name": "Patronage",
+      "era": "renaissance",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "banking",
+        "dyeing"
+      ],
+      "research": 550,
+      "needs": [
+        {
+          "good": "dyed_cloth",
+          "qty": 50
+        },
+        {
+          "good": "coins",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "influence",
+        "recipe"
+      ],
+      "effect": "Art; Culture role +50%; landmarks give more influence"
+    },
+    {
+      "id": "paved_roads",
+      "name": "Paved roads",
+      "era": "iron",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "masonry",
+        "the_wheel"
+      ],
+      "research": 190,
+      "needs": [
+        {
+          "good": "cut_stone",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "move"
+      ],
+      "effect": "Roads twice as fast; stores shared further"
+    },
+    {
+      "id": "plantations",
+      "name": "Plantations",
+      "era": "renaissance",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "ocean_navigation"
+      ],
+      "research": 600,
+      "needs": [],
+      "needsRegion": {
+        "continent": "another",
+        "climate": "warm"
+      },
+      "effectTypes": [
+        "building"
+      ],
+      "effect": "Sugar, cotton and coffee"
+    },
+    {
+      "id": "plastics",
+      "name": "Plastics",
+      "era": "modern",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "oil_drilling"
+      ],
+      "research": 1320,
+      "needs": [
+        {
+          "good": "oil",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Plastics"
+    },
+    {
+      "id": "pottery",
+      "name": "Pottery",
+      "era": "bronze",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "charcoal_burning"
+      ],
+      "research": 80,
+      "needs": [
+        {
+          "good": "clay",
+          "qty": 20
+        },
+        {
+          "good": "charcoal",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "storage",
+        "recipe"
+      ],
+      "effect": "Food stores x2, spoilage halved"
+    },
+    {
+      "id": "precision_tools",
+      "name": "Precision tools",
+      "era": "renaissance",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "optics",
+        "steelmaking"
+      ],
+      "research": 550,
+      "needs": [
+        {
+          "good": "steel",
+          "qty": 50
+        },
+        {
+          "good": "lenses",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Precision tools (tools tier 5)"
+    },
+    {
+      "id": "presses",
+      "name": "Presses",
+      "era": "iron",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "pottery"
+      ],
+      "research": 160,
+      "needs": [
+        {
+          "good": "olives",
+          "qty": 30
+        },
+        {
+          "good": "grapes",
+          "qty": 30
+        },
+        {
+          "good": "pottery",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Olive oil and wine"
+    },
+    {
+      "id": "printing",
+      "name": "Printing",
+      "era": "renaissance",
+      "branch": "society",
+      "signature": true,
+      "requires": [
+        "papermaking",
+        "steelmaking",
+        "universities"
+      ],
+      "research": 750,
+      "needs": [
+        {
+          "good": "paper",
+          "qty": 50
+        },
+        {
+          "good": "dye",
+          "qty": 50
+        },
+        {
+          "good": "steel",
+          "qty": 50
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn",
+        "influence"
+      ],
+      "effect": "Printed books; research x2; influence travels with books"
+    },
+    {
+      "id": "prospecting",
+      "name": "Prospecting",
+      "era": "stone",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "flint_knapping"
+      ],
+      "research": 35,
+      "needs": [
+        {
+          "good": "flint_tools",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "reveal"
+      ],
+      "effect": "Copper, tin, gold and iron ore appear on the map"
+    },
+    {
+      "id": "railways",
+      "name": "Railways",
+      "era": "industrial",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "modern_construction",
+        "paved_roads",
+        "steam_power"
+      ],
+      "research": 880,
+      "needs": [
+        {
+          "good": "steel_beams",
+          "qty": 60
+        },
+        {
+          "good": "coal",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "move"
+      ],
+      "effect": "Stores shared across the whole connected map"
+    },
+    {
+      "id": "renewable_power",
+      "name": "Renewable power",
+      "era": "modern",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "electricity"
+      ],
+      "research": 1320,
+      "needs": [
+        {
+          "good": "steel",
+          "qty": 80
+        },
+        {
+          "good": "glass",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "environment"
+      ],
+      "effect": "Wind, water and solar power without fuel or pollution"
+    },
+    {
+      "id": "sailing",
+      "name": "Sailing",
+      "era": "bronze",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "fishing_nets"
+      ],
+      "research": 80,
+      "needs": [
+        {
+          "good": "wood",
+          "qty": 20
+        },
+        {
+          "good": "reeds",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "land",
+        "move"
+      ],
+      "effect": "Coastal travel; nearby islands can be settled"
+    },
+    {
+      "id": "salt_panning",
+      "name": "Salt panning",
+      "era": "iron",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "fire_keeping",
+        "pottery"
+      ],
+      "research": 160,
+      "needs": [
+        {
+          "good": "pottery",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "reveal",
+        "recipe",
+        "storage"
+      ],
+      "effect": "Salt from coasts and deserts; salted food"
+    },
+    {
+      "id": "sanitation",
+      "name": "Sanitation",
+      "era": "industrial",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "modern_construction"
+      ],
+      "research": 880,
+      "needs": [
+        {
+          "good": "cement",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "growth"
+      ],
+      "effect": "Cities grow faster; crowding harms less"
+    },
+    {
+      "id": "sawmills",
+      "name": "Sawmills",
+      "era": "iron",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "iron_working"
+      ],
+      "research": 175,
+      "needs": [
+        {
+          "good": "iron_tools",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe",
+        "building"
+      ],
+      "effect": "Planks"
+    },
+    {
+      "id": "scholarship",
+      "name": "Scholarship",
+      "era": "iron",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "writing"
+      ],
+      "research": 160,
+      "needs": [
+        {
+          "good": "reeds",
+          "qty": 30
+        },
+        {
+          "good": "clay_tablets",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn",
+        "recipe"
+      ],
+      "effect": "Scrolls and schools; Learning role +50%"
+    },
+    {
+      "id": "shipbuilding",
+      "name": "Shipbuilding",
+      "era": "iron",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "sailing",
+        "sawmills"
+      ],
+      "research": 190,
+      "needs": [
+        {
+          "good": "planks",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "land",
+        "move"
+      ],
+      "effect": "Sea crossings between continents"
+    },
+    {
+      "id": "slash_and_burn",
+      "name": "Slash-and-burn",
+      "era": "stone",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "agriculture"
+      ],
+      "research": 35,
+      "needs": [
+        {
+          "good": "flint_tools",
+          "qty": 10
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "environment"
+      ],
+      "effect": "Forest cleared into farmland quickly; the forest is lost"
+    },
+    {
+      "id": "steam_power",
+      "name": "Steam power",
+      "era": "industrial",
+      "branch": "craft",
+      "signature": true,
+      "requires": [
+        "coking",
+        "precision_tools"
+      ],
+      "research": 1200,
+      "needs": [
+        {
+          "good": "steel",
+          "qty": 60
+        },
+        {
+          "good": "coal",
+          "qty": 60
+        },
+        {
+          "good": "precision_tools",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "fewer",
+        "environment"
+      ],
+      "effect": "Steam engines: mines and mills need half the workers; pollution begins"
+    },
+    {
+      "id": "steelmaking",
+      "name": "Steelmaking",
+      "era": "medieval",
+      "branch": "craft",
+      "signature": true,
+      "requires": [
+        "iron_working"
+      ],
+      "research": 450,
+      "needs": [
+        {
+          "good": "iron",
+          "qty": 40
+        },
+        {
+          "good": "charcoal",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Steel and steel tools (tools tier 4)"
+    },
+    {
+      "id": "storytelling",
+      "name": "Storytelling",
+      "era": "stone",
+      "branch": "society",
+      "signature": false,
+      "requires": [],
+      "research": 30,
+      "needs": [],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn",
+        "influence"
+      ],
+      "effect": "Teaching 50% faster; first influence"
+    },
+    {
+      "id": "textile_mills",
+      "name": "Textile mills",
+      "era": "industrial",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "factories",
+        "plantations"
+      ],
+      "research": 1040,
+      "needs": [
+        {
+          "good": "cotton",
+          "qty": 60
+        },
+        {
+          "good": "machines",
+          "qty": 60
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Mass textiles"
+    },
+    {
+      "id": "the_wheel",
+      "name": "The wheel",
+      "era": "bronze",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "bronze_working"
+      ],
+      "research": 90,
+      "needs": [
+        {
+          "good": "wood",
+          "qty": 20
+        },
+        {
+          "good": "bronze",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "move"
+      ],
+      "effect": "Carts: roads 50% faster; stores shared over longer roads"
+    },
+    {
+      "id": "universities",
+      "name": "Universities",
+      "era": "medieval",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "bookmaking",
+        "glassmaking"
+      ],
+      "research": 330,
+      "needs": [
+        {
+          "good": "books",
+          "qty": 40
+        },
+        {
+          "good": "glass",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn"
+      ],
+      "effect": "Research x2; teaching between civilisations faster"
+    },
+    {
+      "id": "water_mills",
+      "name": "Water mills",
+      "era": "medieval",
+      "branch": "land",
+      "signature": false,
+      "requires": [
+        "masonry",
+        "milling",
+        "sawmills"
+      ],
+      "research": 300,
+      "needs": [
+        {
+          "good": "planks",
+          "qty": 40
+        },
+        {
+          "good": "cut_stone",
+          "qty": 40
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "fewer"
+      ],
+      "effect": "Milling and sawing on rivers without workers"
+    },
+    {
+      "id": "weaving",
+      "name": "Weaving",
+      "era": "iron",
+      "branch": "craft",
+      "signature": false,
+      "requires": [
+        "animal_domestication"
+      ],
+      "research": 160,
+      "needs": [
+        {
+          "good": "wool",
+          "qty": 30
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "recipe"
+      ],
+      "effect": "Cloth"
+    },
+    {
+      "id": "world_knowledge_project",
+      "name": "World knowledge project",
+      "era": "modern",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "concrete",
+        "data_centres"
+      ],
+      "research": 1800,
+      "needs": [
+        {
+          "good": "data",
+          "qty": 80
+        },
+        {
+          "good": "electronics",
+          "qty": 80
+        },
+        {
+          "good": "concrete",
+          "qty": 80
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "victory"
+      ],
+      "effect": "Completing it wins the Knowledge victory"
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "era": "bronze",
+      "branch": "society",
+      "signature": false,
+      "requires": [
+        "pottery",
+        "storytelling"
+      ],
+      "research": 90,
+      "needs": [
+        {
+          "good": "clay",
+          "qty": 20
+        }
+      ],
+      "needsRegion": null,
+      "effectTypes": [
+        "learn",
+        "recipe"
+      ],
+      "effect": "Clay tablets; research +50%"
+    }
+  ],
+  "effectTypes": [
+    {
+      "id": "building",
+      "name": "Unlock a building"
+    },
+    {
+      "id": "environment",
+      "name": "Change the environment"
+    },
+    {
+      "id": "fewer",
+      "name": "Use fewer inputs or workers"
+    },
+    {
+      "id": "growth",
+      "name": "Grow faster"
+    },
+    {
+      "id": "influence",
+      "name": "Spread influence"
+    },
+    {
+      "id": "land",
+      "name": "Open new land"
+    },
+    {
+      "id": "learn",
+      "name": "Learn faster"
+    },
+    {
+      "id": "move",
+      "name": "Move faster"
+    },
+    {
+      "id": "recipe",
+      "name": "Unlock a recipe"
+    },
+    {
+      "id": "reveal",
+      "name": "Reveal resources"
+    },
+    {
+      "id": "storage",
+      "name": "Store more, waste less"
+    },
+    {
+      "id": "victory",
+      "name": "Win the game"
+    },
+    {
+      "id": "yield",
+      "name": "Raise a yield"
+    }
+  ],
+  "deposits": [
+    {
+      "id": "coal_seam",
+      "name": "Coal seam",
+      "resources": [
+        "coal"
+      ],
+      "regrowsPercentPerDay": 0,
+      "size": {
+        "min": 3000,
+        "max": 3000
+      }
+    },
+    {
+      "id": "fishing_grounds",
+      "name": "Fishing grounds",
+      "resources": [
+        "fish"
+      ],
+      "regrowsPercentPerDay": 1.5,
+      "size": null
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "resources": [
+        "wood"
+      ],
+      "regrowsPercentPerDay": 0.5,
+      "size": null
+    },
+    {
+      "id": "game",
+      "name": "Game",
+      "resources": [
+        "game"
+      ],
+      "regrowsPercentPerDay": 1,
+      "size": null
+    },
+    {
+      "id": "oil_field",
+      "name": "Oil field",
+      "resources": [
+        "oil"
+      ],
+      "regrowsPercentPerDay": 0,
+      "size": {
+        "min": 3000,
+        "max": 3000
+      }
+    },
+    {
+      "id": "ore_vein",
+      "name": "Ore vein",
+      "resources": [
+        "copper_ore",
+        "gold",
+        "iron_ore",
+        "tin_ore"
+      ],
+      "regrowsPercentPerDay": 0,
+      "size": {
+        "min": 600,
+        "max": 1500
+      }
+    },
+    {
+      "id": "quarry",
+      "name": "Quarry",
+      "resources": [
+        "stone"
+      ],
+      "regrowsPercentPerDay": 0,
+      "size": {
+        "min": 2000,
+        "max": 2000
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "none",
+      "good": null,
+      "workMultiplier": 1.0,
+      "lifetimeDays": null
+    },
+    {
+      "id": "flint",
+      "good": "flint_tools",
+      "workMultiplier": 1.25,
+      "lifetimeDays": 30
+    },
+    {
+      "id": "bronze",
+      "good": "bronze_tools",
+      "workMultiplier": 1.5,
+      "lifetimeDays": 45
+    },
+    {
+      "id": "iron",
+      "good": "iron_tools",
+      "workMultiplier": 1.8,
+      "lifetimeDays": 60
+    },
+    {
+      "id": "steel",
+      "good": "steel_tools",
+      "workMultiplier": 2.1,
+      "lifetimeDays": 90
+    },
+    {
+      "id": "precision",
+      "good": "precision_tools",
+      "workMultiplier": 2.4,
+      "lifetimeDays": 120
+    },
+    {
+      "id": "electronics",
+      "good": "electronics",
+      "workMultiplier": 3.0,
+      "lifetimeDays": 180
+    }
+  ],
+  "knowledgeGoods": [
+    {
+      "id": "books",
+      "researchPerDay": 5
+    },
+    {
+      "id": "clay_tablets",
+      "researchPerDay": 2
+    },
+    {
+      "id": "data",
+      "researchPerDay": 20
+    },
+    {
+      "id": "journals",
+      "researchPerDay": 12
+    },
+    {
+      "id": "printed_books",
+      "researchPerDay": 8
+    },
+    {
+      "id": "scrolls",
+      "researchPerDay": 3
+    }
+  ],
+  "defaults": {
+    "time": {
+      "secondsPerDay": 2,
+      "daysPerSeason": 15,
+      "daysPerYear": 60,
+      "speeds": {
+        "slow": 0.5,
+        "normal": 1,
+        "fast": 2
+      }
+    },
+    "people": {
+      "foodPerDay": 1,
+      "workersPercent": 60,
+      "peoplePerHouse": 5,
+      "growthPercentPerDay": 0.5,
+      "growthByFoodGroups": [
+        1.0,
+        1.15,
+        1.3
+      ],
+      "hungryDaysBeforeLoss": 5,
+      "hungerLossPercentPerDay": 1
+    },
+    "storage": {
+      "storehouseHoldsOfEachGood": 200,
+      "potteryFoodMultiplier": 2,
+      "basketsFoodMultiplier": 1.5,
+      "potterySpoilageMultiplier": 0.5
+    },
+    "farmland": {
+      "fertilityLossPercentPerDay": 0.1
+    },
+    "crafting": {
+      "byHandTimeMultiplier": 4,
+      "halvedWorkersMultiplier": 0.5,
+      "guildInputsMultiplier": 0.75,
+      "factory": {
+        "batchDays": 0.5,
+        "batchesPerMachine": 100,
+        "coalPerBatch": 1
+      }
+    },
+    "research": {
+      "perPersonPerDay": 0.05,
+      "learningRoleMultiplier": 1.5,
+      "knowledgeGoodsPerDay": 1,
+      "taughtCostMultiplier": 0.5,
+      "signatureAfterTechnologies": 6
+    },
+    "roads": {
+      "stonePerRegion": 2,
+      "pavedCutStonePerRegion": 5
+    },
+    "landmarksPerCity": 1
+  }
+}

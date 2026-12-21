@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 /** Code that must give the same result on every computer. `sim` includes `sim/src/ai`. */
-const DETERMINISTIC = ['packages/{sim,mapgen,hex}/**/*.ts'];
+const DETERMINISTIC = ['packages/{data,sim,mapgen,hex}/**/*.ts'];
 
 const OUTSIDE_INPUT =
   'The simulation must not read outside input. See "Determinism rules" in docs/ENGINE_DESIGN.md.';

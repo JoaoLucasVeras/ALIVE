@@ -1,0 +1,122 @@
+/**
+ * A tiny, valid copy of `game_data.json` for tests: two eras, one resource of each kind needed,
+ * and a tool made from them. Each call returns a new copy that a test may break.
+ */
+export function smallGameData() {
+  const technology = { needsRegion: null, effectTypes: ['recipe'], effect: 'Something new' };
+  const building = { days: 5, workers: 1 };
+  return {
+    schemaVersion: 1,
+    eras: [
+      {
+        ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
+        ...{ researchCost: 30, neededGoodQty: 10, batchDays: 2 as number | null },
+      },
+      {
+        ...{ id: 'bronze', name: 'Bronze', order: 1, signature: 'bronze_working' },
+        ...{ researchCost: 80, neededGoodQty: 20, batchDays: null },
+      },
+    ],
+    resources: [
+      {
+        ...{ id: 'berries', name: 'Berries', group: 'food', food: 'extras', found: 'Forest' },
+        ...{ technology: null, perWorkerPerDay: 1.2, spoilsPercentPerDay: 2 },
+      },
+      {
+        ...{ id: 'stone', name: 'Stone', group: 'material', food: null, found: 'Hills' },
+        ...{ technology: null, perWorkerPerDay: 0.6, spoilsPercentPerDay: null },
+      },
+      {
+        ...{ id: 'wood', name: 'Wood', group: 'material', food: null, found: 'Forest' },
+        ...{ technology: null, perWorkerPerDay: 1, spoilsPercentPerDay: null },
+      },
+    ],
+    goods: [
+      { id: 'bronze', name: 'Bronze', food: null, purpose: 'Tools', spoilsPercentPerDay: null },
+      { id: 'flint', name: 'Flint', food: null, purpose: 'Tools', spoilsPercentPerDay: null },
+    ],
+    recipes: [
+      {
+        ...{ id: 'bronze', makes: 'bronze', qty: 1, building: 'smelter' },
+        ...{ technology: 'bronze_working', byHand: true },
+        ways: [{ technology: null, inputs: [{ goods: ['stone'], qty: 2, wears: false }] }],
+      },
+      {
+        ...{ id: 'flint', makes: 'flint', qty: 1, building: 'hut', technology: 'knapping' },
+        byHand: false,
+        ways: [
+          {
+            technology: null,
+            inputs: [
+              { goods: ['stone', 'wood'], qty: 2, wears: false },
+              { goods: ['wood'], qty: 1, wears: true },
+            ],
+          },
+        ],
+      },
+    ],
+    buildings: [
+      {
+        ...{ ...building, id: 'hut', name: 'Hut', era: 'stone', technology: 'knapping' },
+        costs: [{ fromEra: 'stone', materials: [{ goods: ['wood'], qty: 20 }] }],
+        recipes: ['flint'],
+      },
+      {
+        ...{ ...building, id: 'smelter', name: 'Smelter', era: 'bronze' },
+        technology: 'bronze_working',
+        costs: [{ fromEra: 'bronze', materials: [{ goods: ['wood'], qty: 30 }] }],
+        recipes: ['bronze'],
+      },
+    ],
+    technologies: [
+      {
+        ...{ ...technology, id: 'bronze_working', name: 'Bronze working', era: 'bronze' },
+        ...{ branch: 'craft', signature: true, requires: ['knapping'], research: 120 },
+        needs: [{ good: 'flint', qty: 20 }],
+      },
+      {
+        ...{ ...technology, id: 'knapping', name: 'Knapping', era: 'stone' },
+        ...{ branch: 'craft', signature: false, requires: [] as string[], research: 30 },
+        needs: [{ good: 'stone', qty: 10 }],
+      },
+    ],
+    effectTypes: [{ id: 'recipe', name: 'Unlock a recipe' }],
+    deposits: [
+      {
+        ...{ id: 'forest', name: 'Forest', resources: ['wood'], regrowsPercentPerDay: 0.5 },
+        size: null as { min: number; max: number } | null,
+      },
+    ],
+    tools: [
+      { id: 'none', good: null, workMultiplier: 1, lifetimeDays: null },
+      { id: 'flint', good: 'flint', workMultiplier: 1.25, lifetimeDays: 30 },
+    ],
+    knowledgeGoods: [{ id: 'flint', researchPerDay: 2 }],
+    defaults: {
+      time: {
+        ...{ secondsPerDay: 2, daysPerSeason: 15, daysPerYear: 60 },
+        speeds: { slow: 0.5, normal: 1, fast: 2 },
+      },
+      people: {
+        ...{ foodPerDay: 1, workersPercent: 60, peoplePerHouse: 5, growthPercentPerDay: 0.5 },
+        ...{ growthByFoodGroups: [1, 1.15, 1.3], hungryDaysBeforeLoss: 5 },
+        hungerLossPercentPerDay: 1,
+      },
+      storage: {
+        ...{ storehouseHoldsOfEachGood: 200, potteryFoodMultiplier: 2 },
+        ...{ basketsFoodMultiplier: 1.5, potterySpoilageMultiplier: 0.5 },
+      },
+      farmland: { fertilityLossPercentPerDay: 0.1 },
+      crafting: {
+        ...{ byHandTimeMultiplier: 4, halvedWorkersMultiplier: 0.5, guildInputsMultiplier: 0.75 },
+        factory: { batchDays: 0.5, batchesPerMachine: 100, coalPerBatch: 1 },
+      },
+      research: {
+        ...{ perPersonPerDay: 0.05, learningRoleMultiplier: 1.5, knowledgeGoodsPerDay: 1 },
+        ...{ taughtCostMultiplier: 0.5, signatureAfterTechnologies: 6 },
+      },
+      roads: { stonePerRegion: 2, pavedCutStonePerRegion: 5 },
+      landmarksPerCity: 1,
+    },
+  };
+}
