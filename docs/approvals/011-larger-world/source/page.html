@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALIVE larger world mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* The panels keep the look of mockup 0.1. The colours come from the game's theme.ts. */
+:root { color-scheme: light dark; --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --l: max(10px, env(safe-area-inset-left, 0px)); --r: max(10px, env(safe-area-inset-right, 0px)); --b: calc(10px + env(safe-area-inset-bottom, 0px)); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--fog); color: var(--ink); font: 13px/1.45 var(--body); overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.game { position: relative; height: 100%; overflow: hidden; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+#map.drag { cursor: grabbing; }
+#map:focus-visible { outline-offset: -3px; }
+.panel { position: absolute; background: var(--ui); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.top { top: calc(10px + env(safe-area-inset-top, 0px)); left: var(--l); right: var(--r); display: flex; align-items: center; gap: 14px; padding: 8px 12px; }
+.civ { display: flex; align-items: center; gap: 9px; }
+.emblem { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; color: #fff; font: 600 15px var(--display); }
+.civ b { font: 600 15px/1.25 var(--display); display: block; } .civ span { display: block; color: var(--muted); font-size: 12px; }
+.era { padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 12px; }
+.res { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+.res div { white-space: nowrap; display: flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--ui-solid); }
+.res i { width: 9px; height: 9px; border-radius: 3px; }
+.end { margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.btn { border: 1px solid var(--line); background: var(--ui-solid); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn.main { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--ui-solid); min-width: 104px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--ui-solid); }
+.seg button { border: 0; background: transparent; padding: 4px 9px; font-size: 12px; white-space: nowrap; }
+.seg button.on { background: var(--accent-ink); color: var(--ui-solid); }
+.seg button:focus-visible { outline-offset: -3px; }
+#about { top: 74px; left: var(--l); width: 250px; padding: 12px 14px; max-height: calc(100% - 190px); overflow-y: auto; }
+h2 { font: 600 20px/1.1 var(--display); margin: 0 0 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+h3 { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 12px 0 3px; }
+#about p { margin: 0; } #about p.note { margin-top: 12px; }
+.note { color: var(--muted); font: 400 11.5px/1.45 var(--body); }
+#place { top: 74px; right: var(--r); width: 260px; padding: 12px 14px; max-height: calc(100% - 330px); overflow-y: auto; }
+#place[hidden] { display: none; }
+.title { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .title b { font: 600 20px/1.1 var(--display); }
+.x { border: 0; background: transparent; color: var(--muted); width: 30px; height: 30px; margin: -5px -8px -5px 0; border-radius: 8px; font-size: 18px; line-height: 1; } .x:hover { background: var(--line); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+.stores { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-variant-numeric: tabular-nums; }
+.stores div { border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; background: var(--ui-solid); } .stores small { display: block; color: var(--muted); font-size: 10.5px; }
+.prog { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 6px 0 3px; } .prog div { height: 100%; background: var(--accent); }
+.parts { margin: 4px 0 0; padding-left: 20px; } .parts li::marker { color: var(--muted); }
+#strip { left: 50%; transform: translateX(-50%); bottom: var(--b); padding: 10px 12px; display: grid; gap: 9px; }
+#stages { display: grid; grid-template-columns: repeat(5, 92px); position: relative; }
+#stages::before { content: ""; position: absolute; left: 46px; right: 46px; top: 20px; height: 3px; border-radius: 2px; background: var(--line); }
+#stages button { position: relative; border: 0; background: transparent; border-radius: 9px; padding: 4px 4px 5px; display: grid; justify-items: center; gap: 3px; font-weight: 500; }
+#stages img { opacity: .38; filter: grayscale(1); background: var(--ui-solid); border-radius: 50%; transition: transform .25s; }
+#stages .past img { opacity: 1; filter: none; } #stages .on img { opacity: 1; filter: none; transform: scale(1.18); }
+#stages .on { color: var(--accent-ink); font-weight: 600; } #stages button:hover { background: var(--accent-soft); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.row label { color: var(--muted); font-size: 12px; } .row .pair { display: flex; align-items: center; gap: 8px; }
+.mini { right: var(--r); bottom: var(--b); padding: 8px; }
+#small { display: block; width: 240px; height: 143px; border-radius: 7px; cursor: pointer; }
+.mini .seg { margin-top: 6px; width: 100%; } .mini .seg button { flex: 1; padding: 3px 4px; font-size: 11.5px; }
+@media (max-width: 1180px) { #strip { left: var(--l); transform: none; } #stages { grid-template-columns: repeat(5, 80px); } #stages::before { left: 40px; right: 40px; } .end #size { display: none; } }
+@media (max-width: 860px) {
+  .top { flex-wrap: wrap; row-gap: 7px; } .res { order: 3; flex: 1 0 100%; } .civ span { font-size: 11px; }
+  #strip { left: var(--l); right: var(--r); padding: 8px; } #stages { grid-template-columns: repeat(5, 1fr); } #stages::before { left: 10%; right: 10%; } #stages button { font-size: 11.5px; padding-inline: 0; min-height: 52px; }
+  .mini { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); left: var(--l); right: var(--r); padding: 0; } #small { display: none; } .mini .seg { margin: 0; border: 0; border-radius: 11px; } .mini .seg button { min-height: 34px; font-size: 12px; }
+  #about { top: 108px; right: var(--r); width: auto; padding: 8px 12px; } #about .more { display: none; } h2 { font-size: 16px; margin-bottom: 1px; }
+  .picking #about { display: none; } #place { top: 108px; left: var(--l); width: auto; max-height: 46%; }
+  .row { gap: 6px; } .row label { display: none; } .btn, .row .seg button { min-height: 34px; }
+}
+@media (max-height: 700px) and (min-width: 861px) { #about .more h3:nth-of-type(3), #about .more h3:nth-of-type(3) + p { display: none; } }
+@media (prefers-reduced-motion: reduce) { #stages img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="game">
+  <canvas id="map" tabindex="0" role="application" aria-label="Map of the world. Drag or use the arrow keys to move, and the wheel or plus and minus to zoom."></canvas>
+  <div class="panel top">
+    <div class="civ"><div class="emblem">A</div><div><b>Ashvale</b><span>Mockup · larger world</span></div></div>
+    <span class="era" id="stage"></span>
+    <div class="res" id="numbers" aria-live="polite"></div>
+    <div class="end"><span id="size"></span><button class="btn" id="fog" aria-pressed="false">Lift the fog</button></div>
+  </div>
+  <div class="panel" id="about" aria-live="polite"></div>
+  <div class="panel" id="place" role="region" aria-label="The place you picked" hidden></div>
+  <div class="panel" id="strip">
+    <div id="stages" role="group" aria-label="Stage of your people"></div>
+    <div class="row"><button class="btn main" id="play">Play the story</button>
+      <div class="pair"><label id="followLabel">Follow</label><div class="seg" role="group" aria-labelledby="followLabel"><button data-follow="people" class="on" aria-pressed="true">The people</button><button data-follow="town" aria-pressed="false">The first home</button></div></div></div>
+  </div>
+  <div class="panel mini"><canvas id="small" width="480" height="286" aria-label="Small map. Click to move there."></canvas>
+    <div class="seg" role="group" aria-label="Zoom"><button data-zoom="World">World</button><button data-zoom="Strategic">Strategic</button><button data-zoom="Regional">Regional</button><button data-zoom="Close">Close</button></div></div>
+</div>
+<script>/*code*/</script>
+</body>
+</html>

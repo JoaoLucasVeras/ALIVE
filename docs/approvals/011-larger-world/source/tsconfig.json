@@ -1,0 +1,5 @@
+{
+  "extends": "../../../../game/tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": [], "typeRoots": [], "paths": { "@alive/hex": ["../../../../game/packages/hex/src/index.ts"] } },
+  "include": ["*.ts"]
+}
