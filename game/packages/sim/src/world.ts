@@ -35,7 +35,7 @@ export interface World {
   dummy: Fx[];
 }
 
-export function createWorld(settings: WorldSettings, data: GameData): World {
+export function createWorld(settings: WorldSettings, data: Pick<GameData, 'schemaVersion'>): World {
   return {
     dataVersion: data.schemaVersion,
     seed: settings.seed,

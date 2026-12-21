@@ -64,10 +64,26 @@ does not wait for them, and uses a system font when offline.
 `sample-map.ts` holds the mockup's two maps, used until the map generator and the simulation
 supply a real one.
 
+## The design data
+
+`packages/data/game_data.json` holds every era, resource, good, recipe, building, technology and
+default number. It is generated, so never edit it. Edit `docs/design/tech_tree.py`, then run
+these from the root of the repository:
+
+| Command                                   | What it does                                               |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| `python docs/design/tech_tree.py`         | Checks the design and rewrites every generated file        |
+| `python docs/design/tech_tree.py --check` | Changes nothing, and fails if a generated file is outdated |
+
+`loadGameData(json)` from `@alive/data` checks the file and returns it with amounts in fixed
+point. If anything is wrong it throws a `GameDataError` that lists every problem and its place.
+An id comes from the name (`Copper ore` is `copper_ore`), so renaming something changes its id.
+`null` means none or not decided yet; `types.ts` says which.
+
 ## Code that must repeat exactly
 
 The same seed and commands must give the same game on every computer. In
-`sim`, `mapgen` and `hex`, lint rejects `Math.random`, `Date`, timers and other
+`data`, `sim`, `mapgen` and `hex`, lint rejects `Math.random`, `Date`, timers and other
 outside input. The full rules are in
 [ENGINE_DESIGN.md](../docs/ENGINE_DESIGN.md#determinism-rules).
 

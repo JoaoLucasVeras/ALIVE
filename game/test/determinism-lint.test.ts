@@ -11,6 +11,7 @@ async function brokenRules(file: string, code: string): Promise<(string | null)[
 }
 
 const deterministic = [
+  'packages/data/src/example.ts',
   'packages/sim/src/example.ts',
   'packages/sim/src/ai/example.ts',
   'packages/mapgen/src/example.ts',

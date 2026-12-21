@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 13 done, 1 now, 89 left to do (103 items).
+Count on 2026-12-21: 16 done, 0 now, 89 left to do (105 items).
 
 ## Done
 
@@ -55,21 +55,29 @@ Count on 2026-12-21: 13 done, 1 now, 89 left to do (103 items).
 - [x] **12. This checklist, and the documents brought up to date** for the decisions of
   2026-12-21: the game goes past the Medieval era, and there is no fixed release date. Approved
   2026-12-21, in Lucas's words: "the checklist looks good, it can be adjusted later as we go".
+- [x] **103. The old prototype's check on GitHub is red** (report 008). It stays as it is: the red
+  mark does not concern the new game. Decided 2026-12-21, in Lucas's words: "leave it as is".
+
+- [x] **13. The design data in the game:** the resources, goods, recipes, buildings, technologies
+  and default numbers, and a loader that checks every reference. Report 012, approved with
+  changes 2026-12-21. (A03, A04)
+- [x] **104. Building costs that could never be paid.** Lucas's rule: once a people knows how, it
+  can make bricks, planks, cut stone and iron by hand, four times slower, to pay for the first
+  buildings. Decided 2026-12-21, in the data with report 012. The Industrial and Modern eras are
+  part of item 105.
 
 ## Now
 
-- [ ] **13. Load the design data into the game:** export the resources, goods, recipes,
-  buildings, technologies and default numbers from `tech_tree.py` as JSON, and a loader that
-  checks every reference. Suggested as the next step in report 011; its breakdown waits for
-  Lucas's go-ahead. (A03, A04)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
 ### Finish version 0.2, Foundations
 
-- [ ] **14. The full automatic checks on GitHub:** add the design data check, and protect `main`
-  so a change that fails cannot be merged. Protecting `main` is a GitHub setting and needs
-  Lucas's OK. (A02, steps 3 and 4)
+- [ ] **14. The full automatic checks on GitHub:** the design data check is written with item 13
+  and first runs on GitHub when that is pushed. Left: protect `main` so a change that fails
+  cannot be merged. Protecting `main` is a GitHub setting and needs Lucas's OK. (A02, steps 3
+  and 4)
 - [ ] **15. The AI design note:** how the civilisation's AI plans, scores its choices and gives
   advisors their reasons, worked through three examples. (C04)
 - [ ] **16. Share version 0.2 with teammates** on the versions page, with notes on what changed.
@@ -217,5 +225,11 @@ which eras.
 
 - [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
   Needs Lucas's OK.
-- [ ] **103. The old prototype's check on GitHub is red** (report 008): leave it or switch it off.
-  Lucas to decide.
+
+### Open items from report 012
+
+- [ ] **105. Numbers the design does not give yet:** how long a batch takes in the Industrial and
+  Modern eras; how large forests, game herds and fishing grounds are (before item 29); how fast
+  coffee, sugar, and potatoes and maize spoil; the food group of canned food; and what farms,
+  pastures, plantations and coal mines cost (before item 47); and how the first buildings of the
+  Industrial and Modern eras are paid for (after item 22).

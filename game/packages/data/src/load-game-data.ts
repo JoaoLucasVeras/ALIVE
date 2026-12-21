@@ -1,0 +1,239 @@
+import { checkRules } from './check-rules.ts';
+import { GameDataError, Reader } from './reader.ts';
+import type * as T from './types.ts';
+import { BRANCHES, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
+
+/** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
+export const SCHEMA_VERSION = 1;
+
+/**
+ * Checks the design data and turns it into what the game uses, with amounts in fixed point.
+ * Throws a `GameDataError` that lists every problem.
+ */
+export function loadGameData(json: unknown): T.GameData {
+  const problems: string[] = [];
+  const file = new Reader(json, '', problems);
+  const version = file.field('schemaVersion');
+  if (version.value !== SCHEMA_VERSION) {
+    version.problem(`is ${JSON.stringify(version.value)}, but this game reads ${SCHEMA_VERSION}`);
+    // Every other message would only follow from this one.
+    throw new GameDataError(problems);
+  }
+  const data = readTables(file);
+  checkRules(data, problems);
+  if (problems.length > 0) throw new GameDataError(problems);
+  return data;
+}
+
+function readTables(file: Reader): T.GameData {
+  const rows = (table: string) => file.field(table).list();
+  const ids = (...tables: string[]): ReadonlySet<string> =>
+    new Set(tables.flatMap((table) => rowIds(file, table)));
+  const resources = ids('resources');
+  const eras = ids('eras');
+  const storable = ids('resources', 'goods');
+  const recipes = ids('recipes');
+  const buildings = ids('buildings');
+  const technologies = ids('technologies');
+  const effectTypes = ids('effectTypes');
+
+  const technology = (at: Reader) => at.ref(technologies, 'a technology');
+  const good = (at: Reader) => at.ref(storable, 'a good');
+  const era = (at: Reader) => at.ref(eras, 'an era');
+  const named = (row: Reader) => ({ id: row.field('id').text(), name: row.field('name').text() });
+  const ingredient = (at: Reader): T.Ingredient => ({
+    goods: at.field('goods').list().map(good),
+    qty: at.field('qty').positive(),
+  });
+  const storableFields = (row: Reader) => ({
+    ...named(row),
+    food: row.field('food').orNull((at) => at.oneOf(FOOD_GROUPS)),
+    spoilsPercentPerDay: row.field('spoilsPercentPerDay').orNull((at) => at.amount()),
+  });
+
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    eras: rows('eras').map((row) => ({
+      ...named(row),
+      order: row.field('order').whole(),
+      signature: row.field('signature').orNull(technology),
+      researchCost: row.field('researchCost').positive(),
+      neededGoodQty: row.field('neededGoodQty').positive(),
+      batchDays: row.field('batchDays').orNull((at) => at.positive()),
+    })),
+    resources: rows('resources').map((row) => ({
+      ...storableFields(row),
+      group: row.field('group').oneOf(RESOURCE_GROUPS),
+      found: row.field('found').text(),
+      technology: row.field('technology').orNull(technology),
+      perWorkerPerDay: row.field('perWorkerPerDay').positive(),
+    })),
+    goods: rows('goods').map((row) => ({
+      ...storableFields(row),
+      purpose: row.field('purpose').text(),
+    })),
+    recipes: rows('recipes').map((row) => ({
+      id: row.field('id').text(),
+      makes: good(row.field('makes')),
+      qty: row.field('qty').positive(),
+      building: row.field('building').ref(buildings, 'a building'),
+      technology: technology(row.field('technology')),
+      byHand: row.field('byHand').flag(),
+      ways: row
+        .field('ways')
+        .list()
+        .map((way) => ({
+          technology: way.field('technology').orNull(technology),
+          inputs: way
+            .field('inputs')
+            .list()
+            .map((at) => ({ ...ingredient(at), wears: at.field('wears').flag() })),
+        })),
+    })),
+    buildings: rows('buildings').map((row) => ({
+      ...named(row),
+      era: era(row.field('era')),
+      technology: row.field('technology').orNull(technology),
+      costs: row
+        .field('costs')
+        .list()
+        .map((cost) => ({
+          fromEra: era(cost.field('fromEra')),
+          materials: cost.field('materials').list().map(ingredient),
+        })),
+      days: row.field('days').positive(),
+      workers: row.field('workers').orNull((at) => at.whole()),
+      recipes: row
+        .field('recipes')
+        .list()
+        .map((at) => at.ref(recipes, 'a recipe')),
+    })),
+    technologies: rows('technologies').map((row) => ({
+      ...named(row),
+      era: era(row.field('era')),
+      branch: row.field('branch').oneOf(BRANCHES),
+      signature: row.field('signature').flag(),
+      requires: row.field('requires').list().map(technology),
+      research: row.field('research').positive(),
+      needs: row
+        .field('needs')
+        .list()
+        .map((at) => ({ good: good(at.field('good')), qty: at.field('qty').positive() })),
+      needsRegion: row.field('needsRegion').orNull((at) => ({
+        continent: at.field('continent').oneOf(['another']),
+        climate: at.field('climate').orNull((climate) => climate.oneOf(['warm'])),
+      })),
+      effectTypes: row
+        .field('effectTypes')
+        .list()
+        .map((at) => at.ref(effectTypes, 'an effect type')),
+      effect: row.field('effect').text(),
+    })),
+    effectTypes: rows('effectTypes').map(named),
+    deposits: rows('deposits').map((row) => ({
+      ...named(row),
+      resources: row
+        .field('resources')
+        .list()
+        .map((at) => at.ref(resources, 'a resource')),
+      regrowsPercentPerDay: row.field('regrowsPercentPerDay').amount(),
+      size: row.field('size').orNull((at) => ({
+        min: at.field('min').positive(),
+        max: at.field('max').positive(),
+      })),
+    })),
+    tools: rows('tools').map((row) => ({
+      id: row.field('id').text(),
+      good: row.field('good').orNull(good),
+      workMultiplier: row.field('workMultiplier').positive(),
+      lifetimeDays: row.field('lifetimeDays').orNull((at) => at.positive()),
+    })),
+    knowledgeGoods: rows('knowledgeGoods').map((row) => ({
+      id: good(row.field('id')),
+      researchPerDay: row.field('researchPerDay').positive(),
+    })),
+    defaults: readDefaults(file.field('defaults')),
+  };
+}
+
+/** Only collects the ids. A table that is not a list is reported when its rows are read. */
+function rowIds(file: Reader, table: string): string[] {
+  return new Reader(file.field(table).value, table, [])
+    .list()
+    .map((row) => row.field('id').value)
+    .filter((id) => typeof id === 'string');
+}
+
+function readDefaults(defaults: Reader): T.Defaults {
+  const section = (name: string) => {
+    const at = defaults.field(name);
+    return {
+      at,
+      amount: (field: string) => at.field(field).positive(),
+      whole: (field: string) => at.field(field).whole(),
+    };
+  };
+  const time = section('time');
+  const speeds = time.at.field('speeds');
+  const people = section('people');
+  const storage = section('storage');
+  const crafting = section('crafting');
+  const factory = crafting.at.field('factory');
+  const research = section('research');
+  const roads = section('roads');
+  return {
+    time: {
+      secondsPerDay: time.whole('secondsPerDay'),
+      daysPerSeason: time.whole('daysPerSeason'),
+      daysPerYear: time.whole('daysPerYear'),
+      speeds: {
+        slow: speeds.field('slow').positive(),
+        normal: speeds.field('normal').positive(),
+        fast: speeds.field('fast').positive(),
+      },
+    },
+    people: {
+      foodPerDay: people.amount('foodPerDay'),
+      workersPercent: people.amount('workersPercent'),
+      peoplePerHouse: people.whole('peoplePerHouse'),
+      growthPercentPerDay: people.amount('growthPercentPerDay'),
+      growthByFoodGroups: people.at
+        .field('growthByFoodGroups')
+        .list()
+        .map((at) => at.positive()),
+      hungryDaysBeforeLoss: people.whole('hungryDaysBeforeLoss'),
+      hungerLossPercentPerDay: people.amount('hungerLossPercentPerDay'),
+    },
+    storage: {
+      storehouseHoldsOfEachGood: storage.amount('storehouseHoldsOfEachGood'),
+      potteryFoodMultiplier: storage.amount('potteryFoodMultiplier'),
+      basketsFoodMultiplier: storage.amount('basketsFoodMultiplier'),
+      potterySpoilageMultiplier: storage.amount('potterySpoilageMultiplier'),
+    },
+    farmland: {
+      fertilityLossPercentPerDay: section('farmland').amount('fertilityLossPercentPerDay'),
+    },
+    crafting: {
+      byHandTimeMultiplier: crafting.amount('byHandTimeMultiplier'),
+      halvedWorkersMultiplier: crafting.amount('halvedWorkersMultiplier'),
+      guildInputsMultiplier: crafting.amount('guildInputsMultiplier'),
+      factory: {
+        batchDays: factory.field('batchDays').positive(),
+        batchesPerMachine: factory.field('batchesPerMachine').whole(),
+        coalPerBatch: factory.field('coalPerBatch').positive(),
+      },
+    },
+    research: {
+      perPersonPerDay: research.amount('perPersonPerDay'),
+      learningRoleMultiplier: research.amount('learningRoleMultiplier'),
+      knowledgeGoodsPerDay: research.amount('knowledgeGoodsPerDay'),
+      taughtCostMultiplier: research.amount('taughtCostMultiplier'),
+      signatureAfterTechnologies: research.whole('signatureAfterTechnologies'),
+    },
+    roads: {
+      stonePerRegion: roads.amount('stonePerRegion'),
+      pavedCutStonePerRegion: roads.amount('pavedCutStonePerRegion'),
+    },
+    landmarksPerCity: defaults.field('landmarksPerCity').whole(),
+  };
+}

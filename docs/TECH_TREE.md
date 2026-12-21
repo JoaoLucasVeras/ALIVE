@@ -3,8 +3,9 @@
 Status: working draft, started 2026-11-16. Part of [GAME_VISION.md](GAME_VISION.md).
 
 This file is generated. Edit the data in `docs/design/tech_tree.py`, then run
-`python docs/design/tech_tree.py`, which checks the tree and rewrites this file
-and the interactive graph (`docs/design/tech_tree_graph.html`, built from
+`python docs/design/tech_tree.py`, which checks the tree and rewrites this file,
+the data the game loads (`game/packages/data/game_data.json`) and the
+interactive graph (`docs/design/tech_tree_graph.html`, built from
 `tech_tree_graph_template.html`). All numbers are placeholders for playtesting.
 
 ## How it works
@@ -255,6 +256,7 @@ Recipe amounts are listed with each good below (for example "clay x2, charcoal")
 | --- | --- |
 | Batch | One worker in a building makes one batch, giving 1 unit (charcoal gives 2) |
 | Batch time | Stone and Bronze: 2 days; Iron and Medieval: 1.5 days; Renaissance: 1 day |
+| By hand | Once their technology is known, bricks, planks, cut stone and iron can also be made without the building, from the same materials, but a batch takes 4 times as long |
 | Water mills, steam | Half the workers for the same output |
 | Factories | A batch every 0.5 days with no workers, using 1 machine per 100 batches and 1 coal per batch |
 | Guilds | Every recipe uses 25% fewer inputs (rounded down, never below 1) |
