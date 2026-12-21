@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 010</title>
+<meta name="claude:search" content="Approval report for the panels of the ALIVE browser game: the top bar, orders, focus priorities, way of life, camp panel, advisors, decision card and small map from mockup 0.1, around the real map. Has a clip, the game to try, a comparison with the mockup, test results, known problems and a decision. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 010 · Revision 1</div>
+<h1>The panels</h1>
+<p>The real game now has the mockup’s screen around the map: the top bar, your orders and priorities, the camp, your advisors, decisions and the small map. You can click everything. The numbers come from a small made-up game, because the simulation is not connected yet.</p>
+<dl class="facts"><div><dt>Status</dt><dd>Waiting for approval</dd></div><div><dt>Tests</dt><dd class="ok">13 of 13 passed</dd></div><div><dt>Known problems</dt><dd>5, none blocking</dd></div><div><dt>Date</dt><dd>December 20, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>About a minute. The captions and the orange circle were added for the clip.</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button data-open="play.html" id="open">Open the game</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. Try this: give the order “build some huts”, press 2×, and watch the map. A decision comes ten days later. On a phone, the Orders and Settlement buttons open the side panels.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody><tr><td><b>Top bar</b></td><td>Your civilisation, its stores, the date and the speed</td><td>You always know how things stand</td></tr><tr><td><b>Guidance, on the left</b></td><td>Up to three orders, six priorities and six ways of life</td><td>This is how you play: you guide, and your people do the work</td></tr><tr><td><b>The camp, on the right</b></td><td>People, homes, workers, stores, and what the next tier needs</td><td>Shows what your guidance leads to</td></tr><tr><td><b>Advisors</b></td><td>Say what happened and why</td><td>You understand your people without managing them</td></tr><tr><td><b>Decision card</b></td><td>Stops the game for a choice</td><td>Gives you the big moments</td></tr><tr><td><b>Small map</b></td><td>Shows the whole land and moves your view</td><td>You can find your way when the world gets large</td></tr><tr><td><b>The rules for what you can ask</b></td><td>One list of every action and its limits, such as two High areas</td><td>The panels and the simulation check the same list, also in multiplayer</td></tr></tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Do the panels look and feel like the mockup?</b> The pictures below show both.</li><li><b>Is it right that a decision stops the game until you answer?</b> Our plan says so for single player. The mockup showed a 30-second clock, which our plan keeps for multiplayer.</li><li><b>Is this answer good for now?</b> The mockup said your people do “not wage war”. You have since decided that war will be in the game, so an order to attack now gets “War is not part of the game yet”.</li></ol>
+<h2>How it looks</h2>
+<div class="shots"><figure><img src="mockup-order.jpg" alt="Mockup 0.1"><figcaption>Mockup 0.1</figcaption></figure><figure><img src="game-order.jpg" alt="The real game"><figcaption>The real game</figcaption></figure></div>
+<div class="shots" style="margin-top:14px"><figure><img src="mockup-ask.jpg" alt="Mockup 0.1, giving an order"><figcaption>Mockup 0.1, giving an order</figcaption></figure><figure><img src="game-ask.jpg" alt="The real game, giving an order"><figcaption>The real game, giving an order</figcaption></figure></div>
+<div class="shots" style="margin-top:14px"><figure><img src="dark.jpg" alt="Dark theme"><figcaption>Dark theme</figcaption></figure><figure><img src="decision.jpg" alt="A decision, with a hut going up"><figcaption>A decision, with a hut going up</figcaption></figure></div>
+<div class="three" style="margin-top:14px"><figure><img src="phone.jpg" alt="Phone size"><figcaption>Phone size</figcaption></figure><figure><img src="phone-orders.jpg" alt="Phone size, orders open"><figcaption>Phone size, orders open</figcaption></figure><figure><img src="phone-dark.jpg" alt="Phone size, dark theme"><figcaption>Phone size, dark theme</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>Matches the mockup</td><td>The same moments in both were compared pixel by pixel, on a laptop and a phone size, in light and dark. 97.8% to 99.9% of pixels match. The lowest is the open panel on a phone, which I made slightly shorter on purpose</td><td class="ok">Passed</td></tr><tr><td>Orders</td><td>Typing, picking a suggestion, changing your mind, giving, cancelling, and filling all three slots</td><td class="ok">Passed</td></tr><tr><td>Order box answers</td><td>Empty, unclear and war orders each get a plain answer</td><td class="ok">Passed</td></tr><tr><td>Priorities and way of life</td><td>Two areas can be High and a third is refused. Daily work moves workers</td><td class="ok">Passed</td></tr><tr><td>Time</td><td>Pause, 1× and 2× work, and the date and food follow them</td><td class="ok">Passed</td></tr><tr><td>Decisions</td><td>The card stops the game, the answer starts it again, and an advisor replies</td><td class="ok">Passed</td></tr><tr><td>Huts</td><td>They go up on the map one after the other while the order runs</td><td class="ok">Passed</td></tr><tr><td>Small map and zoom buttons</td><td>A click moves the large map to that place, and each button gives its view</td><td class="ok">Passed</td></tr><tr><td>Keyboard only</td><td>Tab reaches every button and list, each with a visible ring. Enter and Escape work in the order box</td><td class="ok">Passed</td></tr><tr><td>Screen sizes</td><td>37 checks with real clicks and keys passed at each of four sizes: 1440 × 860, 1280 × 764, 1000 × 700 and 390 × 844. At seven window widths, no panel covers another</td><td class="ok">Passed</td></tr><tr><td>The map still works</td><td>The 18 checks from report 009 were run again at laptop and phone size</td><td class="ok">Passed</td></tr><tr><td>Speed</td><td>112 frames a second or more at 1920 × 1080 with the screen’s limit switched off. The goal is 60</td><td class="ok">Passed</td></tr><tr><td>All automatic tests</td><td>122 of 122 pass, with the code rules and type checks. 46 are new</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Tested in Chrome on your laptop. Not tested: Firefox, Safari, a Mac, a real phone or a screen reader.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches our documents:</b> every panel, word and colour of the mockup’s Stone era screen, and the rules in the game design.</li>
+<li><b>Different from the mockup, to fix faults in it:</b> on windows about 1000 pixels wide, the decision card no longer slides under the small map. On a phone, an open side panel ends above its buttons.</li>
+<li><b>Corrected from report 009:</b> the map opened half a region too far to the right. It now opens where the mockup does. The game also starts with three tents, as in the mockup, and the huts come from your order.</li>
+<li><b>New:</b> three pictures of a hut going up, taken from the mockup’s own drawing. The Reed People’s card is the mockup’s, with the camp’s name in place of the town’s.</li>
+<li><b>Later than the panels:</b> the mockup’s opening story and guided tour come in version 0.3. Its “Jump to mid game” button is left out.</li><li><b>No new game rules.</b></li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>The game behind the panels is made up</td><td>Three orders, one decision and simple food sums stand in for the simulation. Most ways of life and priorities change words only</td><td>The simulation replaces it in later steps</td></tr><tr><td>Scouts and newcomers do not appear</td><td>The scouts’ order runs in the panels, but nobody walks and the fog stays. If you welcome the Reed People, ten people still live in the camp</td><td>Comes when the simulation moves people on the map</td></tr><tr><td>Food can reach zero with no effect</td><td>Nobody goes hungry yet</td><td>Comes with the food rules in the simulation</td></tr><tr><td>The towns have no panels</td><td>The towns map from report 009 is still only a picture</td><td>Comes with towns in the simulation</td></tr><tr><td>The lettering needs the internet</td><td>Offline, the game uses an ordinary font, as before</td><td>Put the fonts inside the game before release, if you agree</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision</h2>
+<p>Reply in the chat with one of these:</p>
+<ul><li><kbd>Approve 010</kbd> This step is finished. You get the breakdown of the next step.</li><li><kbd>Approve 010 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 010</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td>Waiting for your decision</td></tr><tr><th>Your exact words</th><td>Recorded here when you decide</td></tr><tr><th>Version covered</th><td>The <code>game</code> folder, commit <code>3bf9cce</code>, on your computer only until you ask me to push it</td></tr><tr><th>Next if approved</th><td>My suggestion: a mockup of the larger world, with a camp that spreads over several regions and a band that becomes a kingdom. You approve the look before anything is built</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+document.getElementById('open').onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML='<div><b>ALIVE 0.2</b><button>Close the game</button></div><iframe src="play.html" title="The game"></iframe>';const close=()=>{box.remove();document.body.style.overflow='';document.getElementById('open').focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()};
+</script></body></html>
