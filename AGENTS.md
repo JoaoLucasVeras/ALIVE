@@ -1,93 +1,110 @@
 # Instructions for AI coding agents
 
-Read this file first. It tells you what this repository is, which documents
-matter, what your job is, and the rules you must follow. Claude Code also
-loads it through `CLAUDE.md`.
+Read this file first. It tells you what this repository is, how the work is
+organised, which documents matter and the rules you must follow. Claude Code
+loads it through `CLAUDE.md`, together with the builder's rule book
+[docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## 1. What this project is
 
-ALIVE is becoming a **real-time civilization-building browser game**: the
-player guides one civilisation (never micromanages), its AI carries out that
-guidance, rivals are AI or other players, there is **no combat**, and the
-game spans eras of history. Release target: **April 30, 2027**, with the
-Stone, Bronze, Iron and Medieval eras.
+ALIVE is becoming a **real-time civilisation-building browser game**. The
+player guides one civilisation and never micromanages; its AI carries out that
+guidance. Rivals are AI or other players. The world is large, settlements
+spread over several regions as they grow, and civilisations grow the way real
+ones did, from bands to empires. Conflict is **decided, not fought**: the
+player chooses war and its goal, the simulation settles it, and no units are
+moved. A game has no time limit and ends when a win condition the player chose
+is met. Release target: **April 30, 2027**, with the Stone, Bronze, Iron and
+Medieval eras.
 
 The repository contains two things:
 
 | Part | Where | Status | What you do with it |
 | --- | --- | --- | --- |
-| **The new game** | `game/` (workspace created by task A01), plus the design docs in `docs/` | Being built now | This is your work |
+| **The new game** | `game/`, plus the design documents in `docs/` | Being built now | This is the work |
 | **The old Python sandbox** | `src/alive/`, `tests/`, `Start_ALIVE_*.ps1`, root `.docx` and `.md` files | Finished prototype | Do not modify unless your human asks. Read only for ideas |
 
 Files at the repository root such as `ALIVE_Agent_Design.md` describe the
 old research sandbox ("agents" there means simulated villagers). They are
 not instructions for you.
 
-## 2. Read these, in this order
+## 2. Who does what
+
+Decided on 2026-12-19:
+
+- **Joao Lucas Veras builds the base game alone, with AI help**, and makes
+  every design decision and approval.
+- **Teammates playtest** numbered versions (0.1, 0.2, …) and send feedback.
+  They do not build.
+- The letters A, B and C in task IDs now name an **area of work**
+  (simulation, world and visuals, player experience and AI), not a person.
+
+If your human is Joao, follow [docs/WORKFLOW.md](docs/WORKFLOW.md): every step
+goes through a breakdown, a build, an approval report and Joao's decision.
+If your human is anyone else, ask them before changing game code or design
+documents, and send ideas to Joao instead of building them.
+
+## 3. Read these, in this order
 
 1. **This file.**
-2. **Your role brief**, one of:
-   - [docs/roles/A_SIMULATION.md](docs/roles/A_SIMULATION.md): person A,
-     simulation.
-   - [docs/roles/B_WORLD.md](docs/roles/B_WORLD.md): person B, world and
-     visuals.
-   - [docs/roles/C_PLAYER.md](docs/roles/C_PLAYER.md): person C, player
-     experience and AI.
-3. [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md): every task, its steps, what it
-   needs first and its **Done when** test.
-4. [docs/ENGINE_DESIGN.md](docs/ENGINE_DESIGN.md): architecture, packages,
-   determinism rules, systems, multiplayer, rendering, budgets.
-5. [docs/GAME_VISION.md](docs/GAME_VISION.md): what the game is and every
-   design decision (the decision log at the end is the source of truth).
-6. [docs/TECH_TREE.md](docs/TECH_TREE.md): eras, resources, goods, recipes,
-   technologies and **default numbers**. Generated; see rule 4.
-7. The target look: [docs/mockups/ALIVE-mockup-0.1.html](docs/mockups/ALIVE-mockup-0.1.html)
-   (open it in a browser). Match its layout, colours and feel. Copy the art of
-   its **Stone era start**, not its mid game view: see
-   [which part to copy](docs/mockups/README.md).
+2. [docs/START_HERE.md](docs/START_HERE.md): the newest version of
+   everything, and the status of every approval report.
+3. [docs/WORKFLOW.md](docs/WORKFLOW.md): how each step is built, reported and
+   approved, the fixed report format and the art rules.
+4. [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md): the
+   [build order](docs/BUILD_PLAN.md#build-order), every task, its steps and
+   its **Done when** test.
+5. [docs/GAME_VISION.md](docs/GAME_VISION.md): what the game is. The
+   decision log at its end is the source of truth and wins over older text.
+6. [docs/BRAINSTORM.md](docs/BRAINSTORM.md): ideas Joao has agreed in chat
+   and their open questions.
+7. [docs/ENGINE_DESIGN.md](docs/ENGINE_DESIGN.md): architecture, packages,
+   determinism, systems, multiplayer, rendering and speed budgets.
+8. [docs/TECH_TREE.md](docs/TECH_TREE.md): eras, resources, goods, recipes,
+   technologies and **default numbers**. Generated; see section 5.
+9. The target look: [docs/mockups/ALIVE-mockup-0.1.html](docs/mockups/ALIVE-mockup-0.1.html),
+   opened in a browser. Copy the art of its **Stone era camp**, not its mid
+   game view: see [which part to copy](docs/mockups/README.md).
 
-[docs/START_HERE.md](docs/START_HERE.md) lists the newest version of everything.
-Never use files in `docs/archive/`.
+The role briefs in `docs/roles/` describe each area of work in detail. Never
+build from `docs/archive/` or from the copies inside `docs/approvals/`. You do
+not need `docs/HANDOFF.md`, `docs/PROJECT_VISION.md` or
+`docs/SETTLEMENT_RELEASE.md`; they describe the old sandbox.
 
-You do not need to read `docs/HANDOFF.md`, `docs/PROJECT_VISION.md` or
-`docs/SETTLEMENT_RELEASE.md` for game work; they describe the old sandbox.
+Some older text still says "no combat", "cities span 2–3 regions" or gives
+timed games. The decisions of 2026-12-20 in the GAME_VISION decision log
+replace those; their details are still being designed.
 
-## 3. How to find your work
+## 4. How to find the next step
 
-0. **Since 2026-12-19 one person builds every task** and teammates playtest. If
-   your human is the builder, follow the
-   [build order](docs/BUILD_PLAN.md#build-order): you may edit files of every
-   role, and steps 1 to 3 below do not apply. Anyone else: ask your human
-   before changing game code.
-1. **Know your role letter (A, B or C).** If your human has not told you,
-   ask them before doing anything else.
-2. Open [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) and find the **first task
-   with your letter whose heading has no ✅** and whose **Needs** tasks all
-   have ✅. Your role brief lists your tasks in order.
-3. If a task you need from someone else is not done, check the
-   [hand-offs table](docs/BUILD_PLAN.md#hand-offs-between-people): it says
-   what mock to build against meanwhile. Build against the mock; do not do
-   the other person's task.
-4. Tell your human which task you are starting before writing code.
+1. Open [docs/START_HERE.md](docs/START_HERE.md). If a report is waiting for
+   Joao's decision, nothing new starts until they answer.
+2. Otherwise the next task is the first one in the
+   [build order](docs/BUILD_PLAN.md#build-order) whose heading in BUILD_PLAN
+   has no ✅ and whose **Needs** tasks all have ✅.
+3. Give Joao a short breakdown of the step (what it is, why the game needs
+   it, what they will see) and wait for the go-ahead before writing code.
 
-## 4. Rules
+## 5. Rules
 
-### Scope and ownership
-- **Only edit files your role owns** (see
-  [Who owns which files](docs/BUILD_PLAN.md#who-owns-which-files)). If you
-  need a change in someone else's files, describe it to your human so they
-  can ask the owner, or open a pull request clearly marked for the owner's
-  review.
-- **Do one task at a time.** Do not start the next task in the same branch.
+### Design
 - **Do not change design decisions.** If a document does not answer a
-  question, or a decision seems wrong, stop and ask your human. Do not
-  invent new game rules, numbers, eras or features.
+  question, or a decision seems wrong, stop and ask. Do not invent new game
+  rules, numbers, eras or features.
+- New decisions go into the GAME_VISION decision log only with Joao's
+  agreement. Ideas not yet confirmed go into BRAINSTORM.md.
 - **Do not edit generated files:** `docs/TECH_TREE.md`,
   `docs/design/tech_tree_graph.html` and `game/packages/data/game_data.json`
-  are generated. Edit `docs/design/tech_tree.py` (person A owns it) and run
+  are generated. Edit `docs/design/tech_tree.py` and run
   `python docs/design/tech_tree.py`.
 
-### Determinism (applies inside `game/packages/sim`, `game/packages/mapgen`, `game/packages/hex` and `sim/src/ai`)
+### Art and feel
+- The look must match the approved mockup exactly: its own shapes, places,
+  colours and motion, compared pixel by pixel. No variants of your own.
+- Anything the mockup does not show first gets a mockup that Joao approves.
+  Only then is it built. Details in [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
+### Determinism (inside `game/packages/sim`, `game/packages/mapgen`, `game/packages/hex` and `sim/src/ai`)
 - No floating-point numbers in game state. Use the fixed-point helpers
   (integers in thousandths).
 - No `Math.random`, `Date`, `performance.now` or any other outside input.
@@ -101,53 +118,44 @@ You do not need to read `docs/HANDOFF.md`, `docs/PROJECT_VISION.md` or
 - TypeScript in strict mode. Node.js 22 LTS. npm workspaces.
 - Libraries are fixed by ENGINE_DESIGN: PixiJS (map), Preact (panels), `ws`
   (server), Vite (build), Vitest (tests). Do not add other runtime
-  dependencies without your human's agreement. Pin exact versions.
+  dependencies without Joao's agreement. Pin exact versions.
 - Every task adds tests. `npm run lint`, `npm run typecheck` and
-  `npm test` must pass before you call a task done.
+  `npm test` must pass before a task is called done.
 - Small files, one main concept per file, `kebab-case.ts` file names.
 
 ### Git
-- One branch per task, named `<letter>/<task id>-<short-name>`, for example
-  `b/B05-map-generator`.
-- Commit only files that belong to the task. Never commit files under
-  `output/`, `tmp/`, `results/` or virtual environments.
-- **Do not push, merge, force-push or delete branches unless your human
-  asks.** Pull requests are reviewed by another person (A reviews C, C
-  reviews B, B reviews A).
+- One branch per step, named `<letter>/<task id>-<short-name>`, for example
+  `b/B01-visible-map`.
+- Commit only files that belong to the step. Never commit files under
+  `output/` (Joao's personal files), `tmp/`, `results/` or virtual
+  environments. No attribution lines in commits or pull requests.
+- **Do not push, merge, force-push, delete branches or change repository
+  settings unless Joao asks.**
 
-## 5. Finishing a task
+## 6. Finishing a step
 
-A task is done only when **every** item is true:
+A step is done only when **every** item is true:
 
-1. Its **Done when** test in BUILD_PLAN is met, and you have shown your
-   human the evidence (test output, screenshot, timing).
+1. The **Done when** test of each of its tasks in BUILD_PLAN is met.
 2. Lint, type check and tests pass.
-3. In BUILD_PLAN, tick the task's step boxes and add ✅ to the end of its
-   heading, for example `#### B05 · Map generator ✅`.
-4. If you made or found a design decision, it is recorded in the decision
-   log of the right document (with your human's agreement).
-5. Your human has your check-in note (below).
+3. The approval report is made in the fixed format of
+   [docs/WORKFLOW.md](docs/WORKFLOW.md), with real evidence: clip, the
+   playable thing, comparison with the approved look, test results and
+   known problems.
+4. Joao has approved it, and their exact words, the date and the commit are in
+   the report's decision table and in START_HERE.md.
+5. In BUILD_PLAN the task's step boxes are ticked and ✅ is added to the end
+   of its heading, for example `#### B05 · Map generator ✅`.
 
-## 6. Check-in note
+## 7. Stop and ask when
 
-End each working session with this, for your human to post to the team:
-
-```
-Role: <A/B/C>   Task: <id and name>   Status: <in progress / done / blocked>
-Done: <what changed, in one or two lines>
-Evidence: <tests run, results, screenshots>
-Next: <next step or next task>
-Blocked by: <task id or question, or "nothing">
-```
-
-## 7. Stop and ask your human when
-
-- you do not know your role letter;
-- a task's steps or Done when are unclear or contradict another document;
-- you need to change a file another role owns;
+- a step's tasks or Done when are unclear or contradict another document;
 - you would need a new dependency, a new game rule or a different number;
-- a test from another role fails and you did not change their code;
-- anything would push, merge, delete or publish.
+- something new to look at has no approved mockup yet;
+- a test fails and you did not change that code;
+- anything would push, merge, delete, publish or share;
+- after a chat was compressed and you are not sure what was decided. Read
+  WORKFLOW.md, START_HERE.md and the newest report first, then ask.
 
 ## 8. Commands
 
@@ -157,7 +165,7 @@ Run the `npm` commands inside `game/`. Details: [game/README.md](game/README.md)
 | --- | --- |
 | `python docs/design/tech_tree.py` | Checks the design data and regenerates TECH_TREE.md and the tree graph |
 | `cd game && npm install` | Installs the game workspace |
-| `npm run dev` | Runs the client in a browser (after B01) |
+| `npm run dev` | Runs the map in a browser; add `?towns` for villages and towns |
 | `npm test` | Runs all tests |
 | `npm run lint` / `npm run typecheck` | Style and type checks |
 
@@ -165,8 +173,12 @@ Run the `npm` commands inside `game/`. Details: [game/README.md](game/README.md)
 
 | Term | Meaning |
 | --- | --- |
+| Version | A numbered build teammates can play, such as 0.1 or 0.2. Listed on the versions page |
+| Approval report | The page Joao approves a step from, numbered 001, 002, …, in `docs/approvals/` |
 | Region | One hex on the map, about 15 km across. Unit for territory, resources and fog |
-| Settlement | A town that grows through tiers: camp, village, town, city. A city can span 2–3 regions |
+| Settlement | A place that grows through tiers: camp, village, town, city. It spreads over more regions as it grows (proposed: camp 1, village 1–2, town 2–4, city 4–7) |
+| Stage | How a whole civilisation is organised: band, tribe, chiefdom, kingdom, empire. Being designed |
+| War | Conflict the player decides and the simulation settles; no units are moved. Being designed |
 | Role | A settlement's speciality: Farming, Timber, Mining, Trade port, Learning, Culture |
 | Guidance | What the player controls: focus priorities, orders, way of life, decisions |
 | Focus priorities | Six areas (expansion, exploration, trade, diplomacy, technology, culture), each Low/Normal/High, at most two High |

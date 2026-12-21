@@ -30,8 +30,9 @@ out-trading, out-learning and out-influencing them, never by fighting.
    Rivals act in parallel; seasons and events reshape conditions.
 3. **Many paths to prosperity.** Terrain, technology and trade push each
    civilisation toward its own specialisation.
-4. **Pressure without war.** Rivalry plays out through land, trade, knowledge
-   and influence. There is no combat.
+4. **Conflict decided, not fought.** Rivalry plays out through land, trade,
+   knowledge, influence and war. The player decides on war like diplomacy; the
+   simulation settles it, and no units are moved (changed 2026-12-20, see the decision log).
 
 ## The world
 
@@ -512,7 +513,7 @@ engine, which is what makes "four by April, more if time permits" realistic.
 
 ## Ways to win
 
-There is no conquest victory. The host chooses which victory counts at game
+Conquest and the end of the time limit are being designed (changed 2026-12-20, see the decision log). The host chooses which victory counts at game
 setup; the others are off for that game. Scenarios set their own.
 
 | Victory | How it is won (defaults) | Short | Medium | Long |
@@ -583,7 +584,7 @@ experiment for one role, not as the main point.
 | Player | Observer who can take over any settlement and give it orders | Guides one civilisation through priorities, orders, way of life and decisions; never micromanages |
 | Map | Fixed points on a plain grid | Hex regions with a living, continuous landscape inside |
 | Time | Discrete turns | Real time with pause |
-| Conflict | No combat | Still no combat, but non-violent pressure between rivals |
+| Conflict | No combat | War decided by the player and settled by the simulation, with no units to move (changed 2026-12-20, see the decision log) |
 | Scale | Three fixed settlements, three resources, four technologies | Generated world, expansion, production chains, multi-era technology |
 | Players | Single user | Single player and multiplayer |
 | AI | Reinforcement learning is a core outcome | Personality-driven AI first; reinforcement learning is optional |
@@ -631,7 +632,7 @@ April release is a focused, polished core built to grow:
 - Eras beyond the first four, unless time permits.
 - Large multiplayer games or matchmaking.
 - Playing as an individual villager.
-- Any form of combat.
+- Battles with units the player moves.
 
 ## Roadmap
 
@@ -717,6 +718,11 @@ To settle in the design document:
 | 2026-12-19 | Orders replace map directives: up to three at once | Picked from suggestions, typed, or started by pointing at the map. Details are worked out as we build |
 | 2026-12-19 | Pointing at the map is a shortcut to start an order | Opens the same order card |
 | 2026-12-19 | Orders do not move individual workers, for now | A request such as “move 3 workers to farming” is answered with a goal, “Grow more food”. May change after playtesting |
+| 2026-12-20 | Large worlds, with settlements that spread over several regions as they grow | Proposed: camp 1 region, village 1–2, town 2–4, city 4–7. Map sizes to be set after a speed test. Replaces "cities span 2–3 regions" and the 450-region large map. Details in BRAINSTORM.md |
+| 2026-12-20 | Civilisations grow like real ones: band, tribe, chiefdom, kingdom, empire | A layer beside settlement tiers, each stage with its own way of ruling, shown on the map. To be designed in detail, stage by stage |
+| 2026-12-20 | Conflict is decided, not fought | Replaces "non-violent pressure only". The player declares war and sets its goal as an order; the simulation settles it from strength, supplies, terrain and morale. Raids, sieges, moving borders, peace terms, tribute, vassals. No units to move. Details and April scope to be designed |
+| 2026-12-20 | No time limit: a game ends when a win condition is met | The player customises the win conditions. Replaces the timed Score victory and the timed short game. Conditions to be designed |
+| 2026-12-20 | Art and feel come first | Every new look is approved as a mockup before it is built. See WORKFLOW.md |
 | 2026-12-19 | Way of life replaces policy slots | Six areas, three choices each, all from the start; later eras add choices. A change takes one season to settle in. Open borders and embargoes become part of diplomacy |
 | 2026-12-19 | Typed orders will be read by an open-source model on our server | After the base game works. Until then, suggestions and key words. The game must always work without the model |
 | 2026-12-19 | Multiplayer comes after the base game | The same-start, same-result rule applies from the first task, so it can be added |

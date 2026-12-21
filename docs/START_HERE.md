@@ -8,6 +8,8 @@ Updated 2026-12-19. If another file disagrees with this page, this page is right
 | **The version teammates play** | **0.1** | [versions/0.1](versions/0.1/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | Building **0.2** | [`game/`](../game/README.md), started with `npm run dev` |
 | **The plan** | Build order of 2026-12-19 | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
+| **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
+| **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
 | **The design** | Decision log | [GAME_VISION.md](GAME_VISION.md), [TECH_TREE.md](TECH_TREE.md), [ENGINE_DESIGN.md](ENGINE_DESIGN.md) |
 
 ## Approval reports

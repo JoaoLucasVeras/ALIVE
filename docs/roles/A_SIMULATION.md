@@ -112,7 +112,7 @@ Full steps and **Done when** tests are in
 ## Rules that matter most for you
 
 - Determinism is your responsibility above all. Follow the rules in
-  AGENTS.md section 4 and ENGINE_DESIGN "Determinism rules".
+  AGENTS.md section 5 and ENGINE_DESIGN "Determinism rules".
 - Numbers come from the data, never hard-coded. If a number is missing, add
   it to `tech_tree.py` (you own it), regenerate, and record it.
 - Systems are pure functions over plain data: easy to test one at a time.
