@@ -734,3 +734,9 @@ To settle in the design document:
 | 2026-12-21 | No fixed release date: finish as early as quality allows | Replaces "Target the end of April 2027" and the target dates in BUILD_PLAN |
 | 2026-12-21 | A completion checklist tracks the work: Done, Now, Left to do | In CHECKLIST.md. Every breakdown and approval report says where its step sits on it, and the list is updated whenever a step is approved, started or added. See WORKFLOW.md |
 | 2026-12-21 | Bricks, planks, cut stone and iron can be made by hand once their technology is known, four times slower | Lets a people pay for the first buildings of an era, which cost what only they make. How the Industrial and Modern eras do this is open |
+| 2026-12-21 | Survival first, then the player's wishes | Hunger, missing homes and worn-out tools come before priorities and orders. An order in the way waits and goes on by itself. This and the next four rows: details in [AI_DESIGN.md](AI_DESIGN.md); may change after playtesting |
+| 2026-12-21 | A High priority counts double, a Low one half | |
+| 2026-12-21 | Big steps start without an order only where that area is High | Such as a new settlement or a lasting trade agreement. Otherwise advisors suggest them. Daily work always runs itself |
+| 2026-12-21 | Rivals play by the same rules, with no secret help | They see only what they have discovered. Harder rivals plan better |
+| 2026-12-21 | Rivals are true to character, with small surprises | Only close choices can go either way |
+| 2026-12-21 | A trained rival is an optional experiment after version 0.6 | Reinforcement learning sets a rival's guidance; the rule-based AI carries it out. Checklist item 106 |

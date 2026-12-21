@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How a civilisation thinks</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+main{max-width:860px}h3{margin:28px 0 8px;font:600 18px/1.2 "Space Grotesk",sans-serif}td{min-width:90px}</style></head><body><main><p><a href="index.html">Back to report 014</a></p><h1>ALIVE: how a civilisation thinks</h1>
+<p>Status: finished, waiting for Lucas's decision on
+approval report 014. Checklist item 15, 2026-12-21.</p>
+<p>One AI carries out the player's guidance and runs every rival. This note says how it plans, scores
+its choices and explains itself. It follows GAME_VISION.md and
+ENGINE_DESIGN.md. It is built in steps: items 55 (camp),
+57 (advisors), 58 (orders), 67 (Bronze), 74 (rivals) and 82 (Medieval) of the
+checklist.</p>
+<p>Numbers marked <strong>(new)</strong> are proposals of this note. All are starting values for playtesting.</p>
+<h2>1. In short</h2>
+<p>Once a game day (2 seconds at normal speed) each civilisation:</p>
+<ol>
+<li><strong>Looks</strong> at what it knows: stores, people, land, neighbours.</li>
+<li><strong>Keeps things running:</strong> enough food workers to match what is eaten, and carriers.</li>
+<li><strong>Lists its goals,</strong> such as "fill the food stores" or "claim the Tin Hills".</li>
+<li><strong>Scores</strong> each goal: how much it is needed, times how much you care about it.</li>
+<li><strong>Shares out</strong> the free workers and goods by score.</li>
+<li><strong>Writes down why,</strong> for the advisors.</li>
+</ol>
+<h2>2. The five decisions</h2>
+<p>Decided 2026-12-21, in Lucas's words: "lets just go with the recommended that you provided and we can
+make changes later onn". They are in the decision log.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Does survival come before priorities and orders?</td>
+<td>Survival first, then the player's wishes. An order in the way waits, then goes on</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How strongly does High count?</td>
+<td>High counts double, Low half</td>
+</tr>
+<tr>
+<td>3</td>
+<td>What may the people start without an order?</td>
+<td>Daily work always. Big steps only where the area is High; otherwise they suggest it</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Do rivals play by the same rules?</td>
+<td>Yes, with no secret help. Harder rivals plan better</td>
+</tr>
+<tr>
+<td>5</td>
+<td>How predictable are rivals?</td>
+<td>True to character, with small surprises</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Goals</h2>
+<p>A goal is something worth having. A task is work done today for a goal. Six groups of goals follow
+the six focus areas. A seventh, <strong>the basics</strong>, has no priority setting, because people always care
+about it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Goals</th>
+<th>Reported by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The basics</td>
+<td>Fill the food stores; homes; tools; room in the storehouse; what the next settlement tier needs</td>
+<td>Steward</td>
+</tr>
+<tr>
+<td>Expansion</td>
+<td>Claim a region; found a settlement</td>
+<td>Pathfinder</td>
+</tr>
+<tr>
+<td>Exploration</td>
+<td>Send scouts toward the unknown</td>
+<td>Pathfinder</td>
+</tr>
+<tr>
+<td>Trade</td>
+<td>A one-off swap; a lasting trade agreement; a road or caravan for it</td>
+<td>Envoy</td>
+</tr>
+<tr>
+<td>Diplomacy</td>
+<td>Visit; settle a border; a knowledge agreement; an alliance</td>
+<td>Envoy</td>
+</tr>
+<tr>
+<td>Technology</td>
+<td>Research; making the goods a technology needs; teaching</td>
+<td>Scholar</td>
+</tr>
+<tr>
+<td>Culture</td>
+<td>Festivals, landmarks, influence in a contested region</td>
+<td>Envoy</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Working backward from a goal</h3>
+<p>Planning ahead means asking "what is missing for this?" until the answer is something that can be
+done today. Bronze tools need bronze and wood; bronze needs copper, tin and charcoal; tin needs a
+tin vein or a neighbour who has some. The recipes in the game data give every step, and their check
+already proves that no chain is endless.</p>
+<ul>
+<li><strong>A missing step takes on the need of the goal it serves.</strong> If tools are needed, so is tin.</li>
+<li><strong>Several ways to the same thing</strong> are compared by
+  <code>area weight × share of the need it covers ÷ days until it helps</code>.</li>
+<li>The best way starts first. If it does not cover the whole need, the next best starts too.</li>
+<li><strong>Stopgap:</strong> if every way arrives after the store runs out, a simpler replacement is made
+  meanwhile, such as flint tools.</li>
+</ul>
+<h3>How far ahead</h3>
+<p>The AI looks <strong>one season (15 days)</strong> ahead <strong>(new)</strong>, by carrying today's gains and losses
+forward. That is enough to see hunger or worn-out tools coming.</p>
+<h2>4. Scoring</h2>
+<pre><code>score = need × area weight × favourite × keep going
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Need</strong></td>
+<td>0 to 1</td>
+<td>See below</td>
+</tr>
+<tr>
+<td><strong>Area weight</strong></td>
+<td>Low 0.5, Normal 1, High 2</td>
+<td>Your priorities</td>
+</tr>
+<tr>
+<td>The basics' weight</td>
+<td>2, the same as High <strong>(new)</strong></td>
+<td>Priorities compete with daily life but never bury it</td>
+</tr>
+<tr>
+<td><strong>Favourite</strong></td>
+<td>1.25 for a rival's favourite area, otherwise 1 <strong>(new)</strong></td>
+<td>Character. Always 1 for the player's people</td>
+</tr>
+<tr>
+<td><strong>Keep going</strong></td>
+<td>1.25 for work already begun <strong>(new)</strong></td>
+<td>Stops people from switching back and forth</td>
+</tr>
+<tr>
+<td><strong>An order</strong></td>
+<td>The score is 4, whatever the rest says <strong>(new)</strong></td>
+<td>The most any other goal can reach is 3.125, so an order always comes before them</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Need, when it can be counted,</strong> is how far a store is below its target:
+<code>1 − days left ÷ target days</code>. Tools aim for 15 days. Food depends on the way of life (section 6).</p>
+<p><strong>Need, when it cannot be counted,</strong> is one of three steps <strong>(new)</strong>: some (0.3), nobody is waiting
+for it; clear (0.6), something would clearly improve; strong (1), another goal is stuck without it.</p>
+<h2>5. Choosing</h2>
+<ol>
+<li><strong>Danger first.</strong> A basic is in danger when, at today's pace, food or tools run out within 5
+   days <strong>(new)</strong>, or people have no home. It takes the workers it asks for before anyone else. Five
+   days, because people begin to leave or die after 5 hungry days.</li>
+<li><strong>Then orders,</strong> oldest first. While there is danger, an order waits and keeps its slot. It goes
+   on by itself once the store has stopped shrinking and holds 5 days again.</li>
+<li><strong>Then the other goals share the remaining workers by score.</strong> A goal with double the score gets
+   double the workers, up to what it can use. What is over is shared again.</li>
+<li><strong>Not too much at once:</strong> one of these goals, plus one more for every 10 free workers <strong>(new)</strong>,
+   so a camp does one thing well and a town does many.</li>
+<li><strong>Goods follow the same line.</strong> If two goals want the same bronze, the higher score gets it. No
+   food is traded away while food is in danger.</li>
+<li><strong>Left-over workers</strong> do daily work, following the way of life.</li>
+</ol>
+<h3>Big steps</h3>
+<p>Big steps are hard to undo: founding a settlement, claiming land another civilisation also claims,
+a lasting trade agreement, a treaty, changing a settlement's role. They start alone only when their
+area is High. Otherwise an advisor suggests them, and the three best suggestions fill the order box.</p>
+<p><strong>War is never started by the player's own people.</strong> It is always the player's decision. How rivals
+decide on war belongs to item 20.</p>
+<h3>When you change something</h3>
+<p>New guidance is used the next time the civilisation plans, at most one game day later. Workers
+change jobs at once and the map shows it within 5 days, as the vision asks.</p>
+<h2>6. Way of life</h2>
+<p>What each choice gives and costs is still a proposal in the mockup. This is how the AI would read
+it, all <strong>(new)</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>First choice</th>
+<th>Middle</th>
+<th>Last</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily work</td>
+<td>Left-over workers gather food</td>
+<td>Half and half</td>
+<td>Left-over workers build and craft</td>
+</tr>
+<tr>
+<td>Food: days in store to aim for</td>
+<td>15</td>
+<td>8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Land: wood cut each day</td>
+<td>No more than regrows</td>
+<td>Up to twice what regrows</td>
+<td>No limit</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Set by the technology rules, item 60</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Newcomers</td>
+<td>Advises to welcome</td>
+<td>Welcomes those with a skill we lack</td>
+<td>Advises to decline</td>
+</tr>
+<tr>
+<td>Neighbours</td>
+<td>Offers knowledge freely</td>
+<td>Offers it for something back</td>
+<td>Never offers it</td>
+</tr>
+</tbody>
+</table></div>
+<p>A storehouse holds 200 of each good, so a large town cannot store 15 days of food without more
+storehouses or pottery. When the target does not fit, "room in the storehouse" becomes a goal.</p>
+<h2>7. How advisors explain it</h2>
+<p>Every choice is saved with its reason as data, not as a sentence: the goal, the cause, the numbers
+and the place. The advisor's sentence is made from that, so an advisor cannot say something that did
+not happen.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Said when</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Danger</td>
+<td>A basic is in danger, or something waits because of it</td>
+<td>"The harvest failed and food lasts 4 days. The settlers wait until our stores are safe."</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>You ordered it</td>
+<td>"As you ordered, ten settlers left for the Tin Hills."</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td><strong>Only if it would have gone differently at Normal</strong></td>
+<td>"Because expansion is High, settlers left Riverbend for the Tin Hills."</td>
+</tr>
+<tr>
+<td>Way of life</td>
+<td>The way of life decided it</td>
+<td>"We save for winter, so more of us are in the fields."</td>
+</tr>
+<tr>
+<td>Need</td>
+<td>Anything else</td>
+<td>"Tools run out in 7 days, so the smithy is making 12 more."</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule for priorities matters. The AI plans the same day again with that area at Normal and
+compares. If nothing changes, the advisor gives the real reason instead.</p>
+<ul>
+<li><strong>What is not happening is explained too:</strong> "The wheel waits for 20 bronze."</li>
+<li>Danger is urgent and shown at once. A store that runs out within the season is a warning.
+  Everything else is a note, at most one a minute from each advisor.</li>
+<li>The same news is not repeated until something changes.</li>
+</ul>
+<h2>8. Rivals</h2>
+<p>A rival is the same AI with a character that sets its guidance, as a player would, at the start of
+each season. It sees only what it has discovered, pays the same costs and gets nothing for free.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Character</th>
+<th>High</th>
+<th>Low</th>
+<th>Way of life leans to</th>
+<th>In deals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trader</td>
+<td>Trade, diplomacy</td>
+<td>Culture</td>
+<td>Trade knowledge; welcome all</td>
+<td>Goods count 1.25</td>
+</tr>
+<tr>
+<td>Scholar</td>
+<td>Technology, diplomacy</td>
+<td>Expansion</td>
+<td>New ideas; share what we know</td>
+<td>Knowledge counts 1.25</td>
+</tr>
+<tr>
+<td>Expansionist</td>
+<td>Expansion, exploration</td>
+<td>Diplomacy</td>
+<td>Full meals; take all we can</td>
+<td>Land counts 1.25</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td>Culture, technology</td>
+<td>Exploration</td>
+<td>Mostly build and craft</td>
+<td>Building materials count 1.25</td>
+</tr>
+<tr>
+<td>Isolationist</td>
+<td>Culture</td>
+<td>Trade, diplomacy</td>
+<td>Keep to ourselves; keep it secret</td>
+<td>Asks a quarter more</td>
+</tr>
+</tbody>
+</table></div>
+<p>All <strong>(new)</strong>. The first area named is the favourite of section 4.</p>
+<ul>
+<li><strong>It adapts like a player.</strong> If a basic was in danger last season, or a neighbour claims its land,
+  it may move one priority by one level.</li>
+<li><strong>Small surprises:</strong> when its two best choices score within a tenth of each other, the seeded
+  random numbers decide <strong>(new)</strong>. The same game replayed gives the same surprise. The player's own
+  people never do this.</li>
+<li>
+<p><strong>Harder rivals plan better:</strong> an easy rival plans every 5 days and looks 5 days ahead; a normal
+  one plans like your own people; a hard one also resets its guidance as soon as its situation
+  changes <strong>(new)</strong>.</p>
+</li>
+<li>
+<p><strong>Room for a trained rival (optional, item 106):</strong> a character only sets guidance, so a model
+  trained by playing could take its place later. The rules here would still carry its guidance out.</p>
+</li>
+</ul>
+<h3>Judging a deal</h3>
+<pre><code>worth = amount × work days to make one × want
+want  = 0.25 when it has plenty, up to 2 when it is desperate
+</code></pre>
+<p>It accepts when what it gets is worth at least what it gives, times a margin for trust: Strangers
+1.25, Contacts 1.1, Partners 1, Allies 0.9 <strong>(new)</strong>. Rivals make no deals. If it refuses, it names
+the smallest change that would make it say yes, if there is one.</p>
+<h2>9. Three examples</h2>
+<p>People, stores, trust and priorities come from the mid game of mockup 0.1
+(Expansion and Trade High, Technology Low); rates come from the game data. A small model calculated
+every number: <code>docs/approvals/014-ai-design/source/</code>. How many workers each goal can use, and the
+"some, clear, strong" needs, were chosen for the examples.</p>
+<p>Ashvale has 234 people, so 140 workers. 14 fish, 25 farm and 11 carry goods, which keeps food level.
+<strong>90 are free.</strong></p>
+<h3>Example 1: tools are running out</h3>
+<p><strong>Looks.</strong> 140 workers wear out 3.1 tools a day. 22 are left: 7 days. Not danger yet (5 days), but
+well under 15. Need: 1 − 7.1 ÷ 15 = <strong>0.53</strong>.</p>
+<p><strong>Works backward.</strong> Tools need bronze. 12 bronze are in store, enough for 12 tools, or 4 days. More
+bronze needs tin, and there is none. Until the season ends about 25 more tools are needed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Way to get tin</th>
+<th>Weight</th>
+<th>Covers</th>
+<th>Days</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claim the Tin Hills</td>
+<td>High, 2</td>
+<td>All</td>
+<td>30</td>
+<td><strong>6.7</strong>, first</td>
+</tr>
+<tr>
+<td>Swap 20 grain with Korran for 10 tin</td>
+<td>High, 2</td>
+<td>41%</td>
+<td>18</td>
+<td><strong>4.5</strong>, also started</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both arrive after the tools run out, so the knapper makes flint tools meanwhile.</p>
+<p><strong>Scores and workers:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Need × weight</th>
+<th>Score</th>
+<th>Workers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claim the Tin Hills</td>
+<td>1 × 2</td>
+<td>2.00</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Swap grain for tin</td>
+<td>1 × 2</td>
+<td>2.00</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Make tools</td>
+<td>0.53 × 2</td>
+<td>1.06</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Fill the food stores</td>
+<td>0.45 × 2</td>
+<td>0.90</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Build homes</td>
+<td>0.3 × 2</td>
+<td>0.60</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Settle the river crossing</td>
+<td>0.6 × 1</td>
+<td>0.60</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Festival</td>
+<td>0.3 × 1</td>
+<td>0.30</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Scout the north</td>
+<td>0.3 × 1</td>
+<td>0.30</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>0.3 × 0.5</td>
+<td>0.15</td>
+<td>5</td>
+</tr>
+<tr>
+<td>The wheel</td>
+<td>0.6 × 0.5</td>
+<td>0.30</td>
+<td>0, waits for 20 bronze</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The advisors say:</strong></p>
+<ul>
+<li>Steward: "Tools run out in 7 days. The smithy is making 12 more, and then we need tin."</li>
+<li>Pathfinder: "Because expansion is High, settlers left Riverbend for the Tin Hills."</li>
+<li>Envoy: "We need tin, so I sent a caravan to Korran with 20 grain."</li>
+</ul>
+<p>The Envoy does not say "because trade is High": at Normal the caravan would have left too.</p>
+<h3>Example 2: expanding toward the tin</h3>
+<p>Expansion is now <strong>Normal</strong>. Claiming the hills is a big step, so nobody leaves. The Pathfinder
+suggests it: "There is tin in those hills, and nobody owns it yet."</p>
+<p><strong>You order it.</strong> Its score becomes 4, and ten settlers get ready. They come mostly from the extra
+food work, which goes from 33 people to 27, and the festival, from 12 to 10. When they go, the
+Pathfinder says: "As you ordered, ten settlers left for the Tin Hills."</p>
+<p><strong>The AI picks the exact place.</strong> You choose the direction. Each known, free region nearby gets
+points <strong>(new)</strong>: 3 for what you want there, 2 for enough food, 1 for wood, 1 for water, minus 1 for
+each region of distance after the first, minus 2 if another civilisation claims it.</p>
+<p><strong>Then the harvest fails,</strong> before the settlers have left. Only fish is left, so stores shrink by 73
+food a day. After one day 339 food are left: 4.7 days. That is danger.</p>
+<ul>
+<li>60 people forage: the 25 farmers and 35 of the 90 free workers. Stores grow by 35 a day.</li>
+<li>The order waits and keeps its slot. The Pathfinder: "The harvest failed and food lasts 4 days. The
+  settlers wait until our stores are safe."</li>
+<li>After 4 days there is food for 5 days again, and the settlers leave by themselves.</li>
+</ul>
+<p>People already on the road are not called back.</p>
+<h3>Example 3: trading with Korran</h3>
+<p>Korran would give 10 tin for 20 grain. Trust is 24, so they are Contacts and the margin is 1.1. A tin
+takes 3.33 work days to mine, a grain 0.5.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Gets</th>
+<th>Gives, with margin</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ashvale</strong>, which badly needs tin</td>
+<td>10 tin, worth 39.2</td>
+<td>20 grain, worth 11.4</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Korran</strong>, with 4 days of food</td>
+<td>20 grain, worth 11.3</td>
+<td>10 tin, worth 9.2</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td><strong>Korran</strong>, with full stores</td>
+<td>20 grain, worth 2.5</td>
+<td>10 tin, worth 9.2</td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The deal works because each side has what the other lacks. With full stores, Korran would want 75
+grain, more than the tin is worth to Ashvale, so there is no deal. The Envoy: "Korran has plenty of
+grain. They might want something else, or we can ask again after winter."</p>
+<p>Korran is an expansionist, so claiming land it also claims (trust −5) hurts it more than a bad
+price does.</p>
+<h2>10. Rules for the build</h2>
+<ul>
+<li><strong>Same result everywhere:</strong> fixed-point numbers, lists sorted by id, ties to the lower id. Only
+  rivals' surprises use random numbers, from the AI's own seeded stream.</li>
+<li><strong>Only what it knows.</strong> The AI reads the world through its civilisation's own fog.</li>
+<li><strong>Cheap:</strong> one civilisation per tick, at most 40 goals each and 5 ways per goal <strong>(new)</strong>. Aim for
+  under 2 ms per plan <strong>(new)</strong>, inside the 10 ms allowed for the worst daily slice.</li>
+<li><strong>Small parts in <code>game/packages/sim/src/ai/</code>:</strong> look, goals, ways, score, choose, reasons,
+  character. Each is a plain function with its own tests.</li>
+<li><strong>Room for later:</strong> a new era adds goals and recipes, not a new way of thinking. The stages of a
+  people (item 19) and war (item 20) add goals and big steps.</li>
+</ul>
+<h2>11. Found while writing this</h2>
+<p>These are not decided here.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why it matters</th>
+<th>Where it belongs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tools hardly pay for themselves.</strong> Making them takes about 14% of all work for flint and 26% for bronze, so the real gain is about 8% and 11%, not 25% and 50%</td>
+<td>Better tools should feel like a leap</td>
+<td>Items 44 and 93</td>
+</tr>
+<tr>
+<td><strong>One trade is small.</strong> 10 tin make 10 tools, about 3 days' wear for 140 workers</td>
+<td>The mockup's deal cannot supply a town</td>
+<td>Item 70</td>
+</tr>
+<tr>
+<td><strong>Mockup 0.1 says 22 tools last 18 days.</strong> With the game's numbers they last 7</td>
+<td>The mockup is only a sample; this note uses the game's numbers</td>
+<td>None needed</td>
+</tr>
+<tr>
+<td><strong>Winter has no numbers.</strong> Nothing says how much less grows in winter</td>
+<td>"Save for winter" cannot be planned for yet</td>
+<td>Item 42</td>
+</tr>
+<tr>
+<td><strong>How many people can work in one building</strong> is not stated</td>
+<td>The smithy's speed depends on it</td>
+<td>Item 46</td>
+</tr>
+<tr>
+<td><strong>Food eaten is 1 a day in the data,</strong> while the decision of 2026-12-19 is to start with 0.4</td>
+<td>This note uses 0.4</td>
+<td>Item 42</td>
+</tr>
+</tbody>
+</table></div></main></body></html>
