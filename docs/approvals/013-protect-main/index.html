@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 013</title>
+<meta name="claude:search" content="Approval report for protecting the main branch of the ALIVE browser game, so a change that fails its checks cannot be merged. Has a clip, a page to try, test results, known problems and a decision. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 013 · Revision 1</div>
+<h1>Broken changes can’t reach the game</h1>
+<p><code>main</code> on GitHub holds the real game. It is now protected: a change can be merged only when the game checks pass on both Windows and Linux. I tested it with a change that fails on purpose, and GitHub blocked it. Nothing changes on the game’s screen.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>169 of 169 passed, on Windows and Linux</dd></div><div><dt>Known problems</dt><dd>2, none blocking this step</dd></div><div><dt>Date</dt><dd>December 21, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude. You turned the setting on</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div><div><dt>Checklist</dt><dd>Item 14, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>30 seconds, as a series of still pictures with captions. It shows the page below, not GitHub itself.</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Open the gate</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. Pick a kind of change and see whether it may be merged. It explains the rule and is not connected to GitHub. Each case says whether it really happened or follows from the rule.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody><tr><td><b>The game checks</b></td><td>On Windows and on Linux: code style, types, all tests, the same-result test, and whether the design data is up to date</td><td>They notice when a change breaks something</td></tr><tr><td><b>The rule on <code>main</code></b></td><td>GitHub refuses to merge until both checks pass. It covers you and me too</td><td>Before this, a failed check was only a warning</td></tr><tr><td><b>The document shortcut</b></td><td>The checks now start on every pull request. If no game files changed, they skip the tests and pass</td><td>Without it, a change to documents only would wait forever</td></tr><tr><td><b>What is left out</b></td><td>The old prototype’s check is not required</td><td>It is red and stays that way, as you decided in item 103</td></tr></tbody></table></div>
+<h2>Look closely at this</h2>
+<ol><li><b>Is it right that the rule covers you too?</b> Even an urgent change from you waits for the checks, about a minute. I suggest keeping it, because an exception would let a broken change in by accident. You can switch it off in the <a href="https://github.com/JoaoLucasVeras/ALIVE/settings/branches">branch settings</a>.</li></ol>
+<h2>How it looks</h2>
+<p>There is no approved look to compare with, because the game’s screen does not change. These are pictures of the page above.</p>
+<div class="shots"><figure><img src="look1.jpg" alt="A change that works may be merged"><figcaption>A change that works may be merged</figcaption></figure><figure><img src="look2.jpg" alt="A change that breaks a test is blocked"><figcaption>A change that breaks a test is blocked</figcaption></figure></div>
+<div class="pair"><figure><img src="dark.jpg" alt="Dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="Phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>The rule is on</td><td>Read back from GitHub: both game checks are required, administrators are included, and the old prototype’s check is not required</td><td class="ok">Passed</td></tr><tr><td>A failing change is blocked</td><td><a href="https://github.com/JoaoLucasVeras/ALIVE/pull/5">pull request 5</a> held one test that fails on purpose. Both game checks failed and GitHub marked it as blocked. I closed it without merging</td><td class="ok">Passed</td></tr><tr><td>A working change can be merged</td><td><a href="https://github.com/JoaoLucasVeras/ALIVE/pull/6">pull request 6</a> was blocked while its checks ran, became mergeable when both passed, and was merged on your word</td><td class="ok">Passed</td></tr><tr><td>All code tests</td><td>169 of 169 on Windows and on Linux, run by GitHub on pull request 6</td><td class="ok">Passed</td></tr><tr><td>The design data check runs on GitHub</td><td>Every generated file is up to date, on Windows and on Linux</td><td class="ok">Passed</td></tr><tr><td>A document-only change can be merged</td><td><a href="https://github.com/JoaoLucasVeras/ALIVE/pull/7">pull request 7</a>, which holds this report. The tests were skipped, and the checks passed in 6 seconds on Linux and 12 on Windows</td><td class="ok">Passed</td></tr><tr><td>Which files count as the game</td><td>Five cases, tried outside GitHub: documents, game, design data, the check’s own file, and a change sent without a pull request</td><td class="ok">Passed</td></tr><tr><td>The page above</td><td>All 5 cases at 1440 × 860, 1000 × 560 and 390 × 844, without errors</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: I did not press merge on the blocked change, because a mistake in the rule would have put it into the game. I relied on GitHub marking it as blocked. Also not tried: a change that fails on only one of the two systems, or sending a change straight to <code>main</code>. The page was tested in Chromium only, not in Firefox, Safari or on a real phone.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> a change must pass on both Windows and Linux before it is merged.</li>
+<li><b>New:</b> the document shortcut. The plan started the checks only for game and design files, which does not work together with the rule.</li>
+<li><b>No new game rules</b>, and no change to the game itself.</li>
+<li><b>Checklist, moved:</b> item 14 from Left to do to Now, built and waiting for you. Nothing was added. It now has 16 done, 1 now and 88 left, 105 in all.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>The old prototype’s check is still red</td><td>Pull requests show a red mark, but can be merged</td><td>Stays as it is, item 103</td></tr><tr><td>The rule knows the two checks by name</td><td>If a check is renamed, every merge is blocked until the rule is updated</td><td>Keep the names. If one must change, you get the steps first</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 013</kbd> This step is finished. I record it, merge this report into <code>main</code>, and you get the breakdown of the next step.</li><li><kbd>Approve 013 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 013</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 21, 2026</td></tr><tr><th>Your exact words</th><td>“looks good”, in answer to “Do you approve 013?”</td></tr><tr><th>Version covered</th><td>Commit <code>ef0fdeb</code> on <code>main</code>, and the rule as read from GitHub on December 21, 2026</td></tr><tr><th>The checklist after this</th><td>Item 14 moves to Done: 17 done, 0 now, 88 left, 105 in all</td></tr><tr><th>Next</th><td>Item 15, the note on how the civilisation’s AI thinks. It needs more of your input</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+document.getElementById('open').onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML='<div><b>ALIVE · the gate</b><button>Close the gate</button></div><iframe src="play.html" title="The gate in front of main"></iframe>';const close=()=>{box.remove();document.body.style.overflow='';document.getElementById('open').focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()};
+</script></body></html>

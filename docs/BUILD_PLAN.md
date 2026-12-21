@@ -197,16 +197,15 @@ and the tree generator.
 **Needs:** S01. **Done when:** `npm install && npm test` passes on a fresh
 clone on Windows.
 
-#### A02 · Continuous integration
+#### A02 · Continuous integration ✅
 1. [x] Add `.github/workflows/game.yml` running on pushes and pull requests
    that touch `game/**` or `docs/design/**`.
 2. [x] Matrix: `ubuntu-latest` and `windows-latest`, Node 22.
 3. [x] Steps: install, lint, type check, test, data freshness check (A03),
    determinism test (A07).
-4. [ ] Protect `main`: require the workflow to pass before merging.
-
-Left open: step 4 waits for the builder
-to agree to the GitHub setting.
+4. [x] Protect `main`: require the workflow to pass before merging. The
+   workflow starts on every pull request, and skips its steps when no game
+   or design files changed.
 
 **Needs:** A01. **Done when:** a pull request shows green checks on both
 operating systems.

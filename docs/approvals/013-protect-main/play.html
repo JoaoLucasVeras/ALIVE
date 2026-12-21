@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The gate in front of main</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--red:light-dark(#b0392a,#ff9a86);--rt:light-dark(#fbe9e5,#40211c)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:auto;padding:24px}body.clip main{padding-top:112px}#cap{position:fixed;inset:0 0 auto;background:#12221c;color:#fff;font:600 24px/1.3 "Space Grotesk",sans-serif;padding:20px 28px;min-height:88px;display:flex;align-items:center}#cap[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;align-items:start}
+.lead{font-size:14.5px;color:var(--soft);margin:0 0 8px}
+#picks{display:grid;gap:8px}#picks button{font:600 16px/1.35 Inter,sans-serif;text-align:left;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}#picks button[aria-pressed=true]{background:var(--tint);border-color:var(--green)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-weight:600;padding-right:0}td small{display:block;color:var(--soft);font-size:14px}
+.pass{color:var(--green)}.fail{color:var(--red)}.none{color:var(--soft)}
+#gate{margin-top:18px;border-radius:10px;padding:16px 18px;min-height:128px}#gate.pass{background:var(--tint)}#gate.fail{background:var(--rt)}#gate b{display:block;font:600 24px/1.2 "Space Grotesk",sans-serif;margin-bottom:4px}#gate p{margin:0;color:var(--ink)}
+@media(max-width:640px){main{padding:14px}.two{grid-template-columns:1fr;gap:20px}}
+</style></head><body><div id="cap" hidden></div><main><div class="two">
+<section><p class="lead">Pick a change someone wants to put into main</p><div id="picks"></div></section>
+<section aria-live="polite"><p class="lead" id="src"></p><table><tbody id="rows"></tbody></table><div id="gate"></div></section></div></main>
+<script>
+const P=['Passed','pass'],F=['Failed','fail'],S=['Passed, steps skipped','pass'],N=['Never starts','none'];
+// Each case: the change, Windows, Linux, old prototype, may it merge, why, where it comes from.
+const cases=[
+ ['A game change that works',P,P,F,1,'Both game checks passed. The old prototype’s red mark does not count.','This happened on pull request 6'],
+ ['A game change that breaks a test',F,F,F,0,'Both game checks failed, so the change stays out until it is fixed.','This happened on pull request 5'],
+ ['A change that breaks only on Windows',F,P,F,0,'One failed check is enough to block it. Both must pass.','Follows from the rule. Not tried on GitHub'],
+ ['A change to documents only',S,S,F,1,'No game files changed, so the checks pass without running the tests.','This happened on pull request 7, which holds this report'],
+ ['Documents only, before the fix',N,N,F,0,'The checks never started, so GitHub would wait for them forever.','Follows from the rule. This is the problem pull request 6 fixed'],
+];
+const $=i=>document.getElementById(i);
+function show(i){const[n,w,l,o,ok,why,src]=cases[i];
+ [...$('picks').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('src').textContent=src;
+ $('rows').innerHTML=[['Game checks on Windows','Required',w],['Game checks on Linux','Required',l],['Old prototype’s check','Not required',o]].map(([a,b,[t,c]])=>`<tr><td>${a}<small>${b}</small></td><td class="${c}">${t}</td></tr>`).join('');
+ $('gate').className=ok?'pass':'fail';$('gate').innerHTML=`<b class="${ok?'pass':'fail'}">${ok?'May be merged':'Blocked'}</b><p>${why}</p>`}
+cases.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>show(i);$('picks').append(b)});
+show(0);
+</script></body></html>

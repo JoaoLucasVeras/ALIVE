@@ -28,6 +28,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [010](approvals/010-panels/index.html) | The panels | Approved, December 20, 2026 (revision 1, [online page](https://claude.ai/artifact/E4nwctT7WceN7WoM5pJz6h)) |
 | [011](approvals/011-larger-world/index.html) | A mockup of the larger world | Approved, December 20, 2026 (revision 1, [online page](https://claude.ai/artifact/LkVijNMRk3DAMJrs5zQXqd)). **This is mockup 0.2** |
 | [012](approvals/012-design-data/index.html) | The design data in the game | Approved with changes, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/BBS6ZRsAVTEUFdctcfsX9K)) |
+| [013](approvals/013-protect-main/index.html) | Protecting `main` from failing changes | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/685qVq5yHii1nbgVCWceNK)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
