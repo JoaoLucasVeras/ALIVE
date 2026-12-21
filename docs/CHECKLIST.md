@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 18 done, 0 now, 88 left to do (106 items).
+Count on 2026-12-21: 18 done, 1 now, 87 left to do (106 items).
 
 ## Done
 
@@ -75,13 +75,10 @@ Count on 2026-12-21: 18 done, 0 now, 88 left to do (106 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **16. Share version 0.2 with teammates** on the versions page, with notes on what changed.
+  Report 015 is waiting for Lucas's decision.
 
 ## Left to do
-
-### Finish version 0.2, Foundations
-
-- [ ] **16. Share version 0.2 with teammates** on the versions page, with notes on what changed.
 
 ### Design the decisions of 2026-12-20, then fit them into the build order
 
