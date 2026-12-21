@@ -19,6 +19,11 @@ larger or camps and towns could span over multiple tiles."
 | 4 | **No time limit.** A game ends when a win condition is met, and the player can customise the conditions | "I think we should not have a limit on time and try to have the game end when a win condition is met, maybe make it so that the player can customize" | The Score victory and the short timed game |
 | 5 | **Art and feel come first**, and every step must get it right | "the art and feel of the game is what is going to sell so maybe we should try to ensure at each step we are doing that perfectly" | Rule in [WORKFLOW.md](WORKFLOW.md), section 5 |
 
+### The look, approved on 2026-12-20
+
+Joao approved the mockup of the larger world (report 011): "This looks good can you approve." It is
+now [mockup 0.2](mockups/ALIVE-mockup-0.2.html). This approves the look only. The points below stay open.
+
 ### Still open
 
 - How large the large map is. Speed must be tested early; the simulation and rival AIs do more work.

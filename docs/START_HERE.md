@@ -4,7 +4,8 @@ Updated 2026-12-20. If another file disagrees with this page, this page is right
 
 | What | Newest | Where |
 | --- | --- | --- |
-| **The mockup** (how the game must look) | **0.1**, approved 2026-12-18 | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
+| **The mockup of the world** (places, peoples, borders, the large map) | **0.2**, approved 2026-12-20 | [mockups/ALIVE-mockup-0.2.html](mockups/ALIVE-mockup-0.2.html) |
+| **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.1** | [versions/0.1](versions/0.1/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | Building **0.2** | [`game/`](../game/README.md), started with `npm run dev` |
 | **The plan** | Build order of 2026-12-19 | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
@@ -24,7 +25,7 @@ Updated 2026-12-20. If another file disagrees with this page, this page is right
 | [008](approvals/008-simulation-foundation/index.html) | The simulation's foundation | Approved |
 | [009](approvals/009-visible-map/index.html) | The visible map | Approved, December 20, 2026 (revision 3) |
 | [010](approvals/010-panels/index.html) | The panels | Approved, December 20, 2026 (revision 1, [online page](https://claude.ai/artifact/E4nwctT7WceN7WoM5pJz6h)) |
-| [011](approvals/011-larger-world/index.html) | A mockup of the larger world | **Waiting for Joao's decision** (revision 1, [online page](https://claude.ai/artifact/LkVijNMRk3DAMJrs5zQXqd)) |
+| [011](approvals/011-larger-world/index.html) | A mockup of the larger world | Approved, December 20, 2026 (revision 1, [online page](https://claude.ai/artifact/LkVijNMRk3DAMJrs5zQXqd)). **This is mockup 0.2** |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
