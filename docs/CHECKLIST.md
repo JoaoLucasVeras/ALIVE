@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 11 done, 2 now, 90 left to do (103 items).
+Count on 2026-12-21: 12 done, 2 now, 89 left to do (103 items).
 
 ## Done
 
@@ -49,6 +49,9 @@ Count on 2026-12-21: 11 done, 2 now, 90 left to do (103 items).
   the five stages of a people. Report 011, approved 2026-12-20.
   [Mockup 0.2](mockups/ALIVE-mockup-0.2.html). Approves the look only, not the size or any rule.
 - [x] **11. Version 0.1 for teammates.** The [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j).
+- [x] **101. The work is on GitHub.** Everything that was only on Lucas's computer, including reports
+  009 to 011, is in `main`, and the README opens with the mockups. 2026-12-21, in Lucas's words:
+  "you can just merge to main", then "you can leave the reports on github, add everything needed".
 
 ## Now
 
@@ -212,8 +215,6 @@ which eras.
 
 ### Open items from earlier reports
 
-- [ ] **101. Push the work that is only on Lucas's computer** (reports 009 to 011 and their
-  code) to GitHub. Needs Lucas's OK.
 - [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
   Needs Lucas's OK.
 - [ ] **103. The old prototype's check on GitHub is red** (report 008): leave it or switch it off.
