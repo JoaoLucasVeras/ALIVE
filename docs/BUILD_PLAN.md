@@ -361,14 +361,14 @@ switched to a real session by changing one line.
 **Needs:** A06. **Done when:** types are merged and every rule is written
 down.
 
-#### C04 · AI design note
-1. [ ] Write `docs/AI_DESIGN.md`: the planning loop, candidate actions by
+#### C04 · AI design note ✅
+1. [x] Write `docs/AI_DESIGN.md`: the planning loop, candidate actions by
    category, the scoring formula (need × focus weight × personality),
    budgets, how reasons are recorded for advisors, and how personalities set
    guidance.
-2. [ ] Work through three examples from the concept (tools running out,
+2. [x] Work through three examples from the concept (tools running out,
    expansion toward tin, trade with Korran).
-3. [ ] Review with A for determinism and cost.
+3. [x] Review with A for determinism and cost.
 
 **Needs:** S01. **Done when:** A and B have reviewed and the note is merged.
 

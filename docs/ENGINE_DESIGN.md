@@ -165,6 +165,8 @@ sandbox already does with its list of legal actions.
 
 ## The civilisation AI
 
+The full design is in [AI_DESIGN.md](AI_DESIGN.md) (2026-12-21); this is the short version.
+
 One AI carries out guidance for every civilisation; rival civilisations add
 a personality layer that sets their guidance the way a player would.
 
