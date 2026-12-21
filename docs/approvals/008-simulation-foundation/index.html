@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 008</title>
+<meta name="claude:search" content="Approval report for the simulation foundation of the ALIVE browser game: exact numbers, repeatable luck, the game clock and the same-result test on Windows and Linux. Has a clip, a page to try, test results, known problems and a decision record. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}</style></head><body><main>
+<div class="soft">ALIVE · Approval report 008 · Revision 1</div>
+<h1>The simulation’s foundation</h1>
+<p>This report covers the base the game’s world will run on: its numbers, its luck and its clock, and proof that the same start always gives the same game. There is still no map and there are no people.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd class="ok">11 of 11 passed</dd></div><div><dt>Known problems</dt><dd>4, none blocking</dd></div><div><dt>Date</dt><dd>December 19, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>About 30 seconds. Each square is one game day. Green means both worlds are identical that day, and red means they differ. This page was made for the report and is not part of the game.</figcaption></figure>
+<h2>Try it yourself</h2>
+<div class="play" id="play"><button id="go">Open the test</button></div>
+<p class="soft" style="margin-top:8px">It runs the real simulation code. Type the same starting number twice, then two different ones.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody><tr><td><b>Exact numbers</b></td><td>1.5 wood is stored as 1500 thousandths</td><td>Ordinary computer numbers drift: 0.1 + 0.2 comes out slightly above 0.3</td></tr><tr><td><b>Repeatable luck</b></td><td>One starting number decides every random result. The map, events and the AI each have their own</td><td>A change to one never disturbs the others</td></tr><tr><td><b>The clock</b></td><td>Moves the world in small steps, 20 to a day, and runs each part in a fixed order</td><td>Food, work, research and the rest will plug into it</td></tr><tr><td><b>The fingerprint</b></td><td>A short code for the whole world. If anything differs, even by a thousandth, the code changes</td><td>Shows at once when two computers disagree</td></tr></tbody></table></div>
+<p style="margin-top:14px">Together these make saves, replays and multiplayer possible. In multiplayer, each player’s computer runs the same game and only the commands are sent.</p>
+<h2>Look closely at these</h2>
+<ol><li><b>Is the idea clear?</b> Same start and same choices, same game.</li><li><b>Is one report for four small tasks the right size?</b> This one covers exact numbers and luck, the clock, the GitHub checks and the same-result test.</li></ol>
+<h2>How it looks</h2>
+<div class="shots"><figure><img src="look1.jpg" alt="The same start: identical on all 100 days"><figcaption>The same start: identical on all 100 days</figcaption></figure><figure><img src="look2.jpg" alt="A different start: different on all 100 days"><figcaption>A different start: different on all 100 days</figcaption></figure></div>
+<div class="pair"><figure><img src="dark.jpg" alt="Dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="Phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>Exact numbers</td><td>Correct on 20,000 random sums compared with a separate exact method, and too-large results are refused</td><td class="ok">Passed</td></tr><tr><td>Repeatable luck</td><td>Gives the numbers worked out by a second version I wrote in Python</td><td class="ok">Passed</td></tr><tr><td>Fair luck</td><td>60,000 dice rolls land evenly, and a 25% chance comes up about 25% of the time</td><td class="ok">Passed</td></tr><tr><td>Same start</td><td>Two games of 500 days end the same; a different start ends differently</td><td class="ok">Passed</td></tr><tr><td>Save and load</td><td>A game saved half way ends the same as one that was never saved</td><td class="ok">Passed</td></tr><tr><td>Order of the day</td><td>The 15 parts of the simulation run in the order in the design</td><td class="ok">Passed</td></tr><tr><td>Not allowed</td><td>Fractions, missing values and unsorted lists are refused, and illegal commands are ignored</td><td class="ok">Passed</td></tr><tr><td>Windows and Linux</td><td>GitHub played the same 100 days on both, and every day matched</td><td class="ok">Passed</td></tr><tr><td>In the browser</td><td>Chrome matched the same 100 days</td><td class="ok">Passed</td></tr><tr><td>Change made on purpose</td><td>One number was changed, and the test caught it on day 1</td><td class="ok">Passed</td></tr><tr><td>All automatic tests</td><td>54 of 54 pass, with the code rules and type checks</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: Firefox, Safari, a Mac or a real phone.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches our documents:</b> thousandths, separate luck for the map, events and AI, 20 steps to a day, and the order of the 15 parts.</li><li><b>New, and my addition:</b> the fingerprint refuses fractions and unsorted lists, and the code rules ban maths that browsers may round differently.</li><li><b>No new game rules.</b></li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>The world is empty</td><td>The 15 parts are in place but do nothing. A placeholder stirs four numbers so there is something to compare</td><td>It is removed when real parts arrive, from version 0.3</td></tr><tr><td>GitHub does not block bad changes yet</td><td>A change that fails the checks could still be merged</td><td>Protecting the main branch is a setting on your GitHub, so I need your OK first</td></tr><tr><td>The check of the design data is missing</td><td>Nothing to check yet</td><td>Comes with the design data, the next step</td></tr><tr><td>The old prototype’s own check is red on GitHub</td><td>The pull request shows a red mark. It failed before this work too, for the reason this step guards against: different results on Windows and Linux</td><td>Leave it, or switch that check off</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 008</kbd> This step is finished. You get the breakdown of the next step.</li><li><kbd>Approve 008 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 008</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 19, 2026</td></tr><tr><th>Your exact words</th><td>“approve 008, start on the next report”</td></tr><tr><th>Version covered</th><td>The <code>game</code> folder, commit <code>0aca3e7</code>, in <a href="https://github.com/JoaoLucasVeras/ALIVE/pull/1">pull request 1</a></td></tr><tr><th>Next if approved</th><td>The visible map: a game window with a hex map you can drag and zoom. You agreed to do this before the design data</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>{
+document.getElementById('go').onclick=()=>{const f=document.createElement('iframe');f.src='play.html';f.title='Same start, same game';document.getElementById('play').replaceChildren(f)};
+}</script></body></html>

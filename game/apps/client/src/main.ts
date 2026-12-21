@@ -1,0 +1,144 @@
+// Lets PixiJS run on sites that do not allow code built from text.
+import 'pixi.js/unsafe-eval';
+import type { WebGLRenderer } from 'pixi.js';
+import { Application } from 'pixi.js';
+import { showPanels } from './panels/app.tsx';
+import { connectCameraInput } from './render/camera-input.ts';
+import { Camera } from './render/camera.ts';
+import { addFrameStats } from './render/frame-stats.ts';
+import { MapView } from './render/map-view.ts';
+import type { SampleMap } from './render/sample-map.ts';
+import { campMap, townsMap } from './render/sample-map.ts';
+import { pointOnSmallMap, SmallMap } from './render/small-map.ts';
+import { createAtlas } from './render/sprites/atlas.ts';
+import { MockSession } from './session/mock-session.ts';
+import type { SessionView } from './session/session-view.ts';
+import { currentThemeName, onThemeChange, shareWithStyles, THEMES } from './theme.ts';
+
+/** The camp, unless the address asks for `?towns`, or for a larger test map with `?grid=25x18`. */
+function chosenMap(): SampleMap {
+  const asked = new URLSearchParams(location.search);
+  const [, cols, rows] = /^(\d{1,2})x(\d{1,2})$/.exec(asked.get('grid') ?? '') ?? [];
+  if (Number(cols) && Number(rows)) return townsMap({ cols: Number(cols), rows: Number(rows) });
+  return asked.has('towns') ? townsMap() : campMap();
+}
+
+/** Above 2, sharper pixels cost a lot and are hard to see. */
+const sharpness = (): number => Math.min(2, devicePixelRatio || 1);
+
+const FONTS =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap';
+
+/** Loads the mockup's fonts. The map does not wait for them, as a slow network can take seconds. */
+async function loadFonts(): Promise<void> {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = FONTS;
+  const loaded = new Promise((resolve) => {
+    link.onload = link.onerror = resolve;
+  });
+  document.head.append(link);
+  await loaded;
+  const needed = ['600 13px "Space Grotesk"', '500 11px Inter', '600 7px Inter'];
+  await Promise.allSettled(needed.map((font) => document.fonts.load(font)));
+}
+
+/** What the three zoom buttons do. */
+const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
+
+async function start(place: HTMLElement, panels: HTMLElement): Promise<void> {
+  let theme = THEMES[currentThemeName()];
+  shareWithStyles(theme);
+  const app = new Application<WebGLRenderer<HTMLCanvasElement>>();
+  await app.init({
+    preference: 'webgl',
+    background: theme.fog,
+    resizeTo: place,
+    resolution: sharpness(),
+    autoDensity: true,
+    antialias: true,
+  });
+  place.append(app.canvas);
+
+  const atlas = createAtlas(theme);
+  const map = chosenMap();
+  const view = new MapView(map, atlas, theme, sharpness());
+  app.stage.addChild(view.root);
+
+  const camera = new Camera(view.bounds);
+  const fit = (): void => camera.resize(app.screen.width, app.screen.height);
+  fit();
+  const start = (innerWidth <= 860 && map.phoneStart) || map.start;
+  camera.zoomTo(start.zoom);
+  camera.lookAt(start.x, start.y);
+  view.showLevel(camera.level);
+  camera.onLevelChange((level) => view.showLevel(level));
+  app.renderer.on('resize', fit);
+  addEventListener('resize', () => {
+    // Moving to another screen or zooming the page can change the sharpness.
+    if (app.renderer.resolution === sharpness()) return;
+    app.renderer.resolution = sharpness();
+    app.resize();
+    view.paint(theme, sharpness());
+  });
+
+  // To play the real simulation, change this line.
+  const session: SessionView = MockSession.start();
+  let smallMap: SmallMap | undefined;
+  // The towns are only a picture for now, so they have no panels.
+  if (map.camp) {
+    showPanels(panels, session, {
+      showOn: (canvas) => void (smallMap = new SmallMap(canvas, map, theme)),
+      goTo(across, down) {
+        const { x, y } = pointOnSmallMap(map, across, down);
+        camera.lookAt(x, y);
+      },
+      level: () => camera.level,
+      setLevel(level) {
+        camera.stopZoom();
+        camera.zoomBy(LEVEL_ZOOMS[level] / camera.zoom);
+      },
+      onLevelChange: (listener) => camera.onLevelChange(listener),
+    });
+    const showHuts = (): void => view.showHuts(session.getState().settlement.huts);
+    session.subscribe(showHuts);
+    showHuts();
+  }
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const followCalm = (): void => void (camera.smooth = !calm.matches);
+  followCalm();
+  calm.addEventListener('change', followCalm);
+
+  onThemeChange((name) => {
+    theme = THEMES[name];
+    shareWithStyles(theme);
+    smallMap?.paint(theme);
+    app.renderer.background.color = theme.fog;
+    atlas.paint(theme);
+    view.paint(theme, sharpness());
+  });
+  // The names are drawn again once their letters have arrived.
+  void loadFonts().then(() => view.paint(theme, sharpness()));
+
+  const moveCamera = connectCameraInput(place, camera);
+  app.ticker.add((ticker) => {
+    moveCamera(ticker.elapsedMS / 1000);
+    const { speed, decision } = session.getState();
+    const pace = decision ? 0 : speed;
+    if (camera.smooth && pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);
+    view.follow(camera);
+    smallMap?.follow(camera);
+  });
+  addFrameStats(app, () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}`);
+}
+
+const place = document.getElementById('game');
+const panels = document.getElementById('panels');
+if (place && panels) {
+  start(place, panels).catch((error: unknown) => {
+    console.error(error);
+    place.className = 'problem';
+    place.textContent = 'The map could not start. ALIVE needs a browser with WebGL 2 turned on.';
+  });
+}

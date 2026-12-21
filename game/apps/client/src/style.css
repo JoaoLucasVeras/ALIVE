@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: light-dark(#e8ebe8, #1e2421);
+  color: light-dark(#1d2622, #e4ece8);
+  font:
+    15px/1.5 Inter,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+#game {
+  position: fixed;
+  inset: 0;
+  /* The map handles every touch itself, so the browser must not scroll or zoom the page. */
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+#game.dragging {
+  cursor: grabbing;
+}
+#game canvas {
+  display: block;
+}
+.problem {
+  max-width: 46ch;
+  margin: 20vh auto;
+  padding: 0 20px;
+}
+.frame-stats {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: light-dark(rgba(255, 255, 255, 0.92), rgba(24, 30, 27, 0.92));
+  font:
+    13px/1.5 Consolas,
+    monospace;
+  pointer-events: none;
+}

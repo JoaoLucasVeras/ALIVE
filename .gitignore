@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-viewer/
+*.egg-info/
+results/
+build/
+dist/
+tmp/
+rendered_*/
+
+# Approval and version clips stay on disk: too large for the repository
+docs/approvals/**/*.mp4
+docs/versions/**/*.mp4

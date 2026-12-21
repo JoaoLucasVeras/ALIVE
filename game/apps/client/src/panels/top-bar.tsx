@@ -1,0 +1,73 @@
+import type { Speed } from '@alive/sim';
+import type { Good, SessionView } from '../session/session-view.ts';
+import { Gain } from './gain.tsx';
+import { useGame } from './use-session.ts';
+
+const STORES: { good: Good; name: string; colour: string }[] = [
+  { good: 'food', name: 'Food', colour: 'var(--field)' },
+  { good: 'wood', name: 'Wood', colour: 'var(--tree)' },
+  { good: 'stone', name: 'Stone', colour: 'var(--mountain)' },
+];
+const SPEEDS: { speed: Speed; sign: string; name: string }[] = [
+  { speed: 0, sign: '❚❚', name: 'Pause' },
+  { speed: 1, sign: '1×', name: 'Normal speed' },
+  { speed: 2, sign: '2×', name: 'Double speed' },
+];
+
+/** `held` is true while the order box keeps the game still. */
+export function TopBar({ session, held }: { session: SessionView; held: boolean }) {
+  const { civ, era, date, speed, settlement, decision } = useGame(session);
+  const waiting = held || decision !== undefined;
+  return (
+    <div class="panel top">
+      <div class="civ">
+        <div class="emblem" aria-hidden="true">
+          {Array.from(civ)[0]?.toUpperCase()}
+        </div>
+        <div>
+          <b title={civ}>{civ}</b>
+          <span>Version 0.2 · prototype</span>
+        </div>
+      </div>
+      <span class="era">{era}</span>
+      <div class="res" role="group" aria-label="Stores">
+        <div>
+          <i style="background:var(--accent)" />
+          People {settlement.people}
+        </div>
+        {STORES.map(({ good, name, colour }) => (
+          <div key={good}>
+            <i style={{ background: colour }} />
+            <span>
+              {name} {settlement.stores[good]}
+              <Gain amount={settlement.gained[good]} />
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="clock">
+        <span class="date">
+          Year {date.year} · {date.season} · day {date.day}
+        </span>
+        <div class="seg" role="group" aria-label="Game speed">
+          {SPEEDS.map((choice) => {
+            const on = choice.speed === (waiting ? 0 : speed);
+            return (
+              <button
+                key={choice.speed}
+                class={on ? 'on' : ''}
+                aria-label={choice.name}
+                aria-pressed={on}
+                disabled={waiting}
+                title={waiting ? 'The game waits for your answer' : choice.name}
+                onClick={() => session.send({ type: 'SetSpeed', speed: choice.speed })}
+              >
+                {choice.sign}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

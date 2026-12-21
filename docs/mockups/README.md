@@ -1,0 +1,29 @@
+# The mockups
+
+Two mockups are current, and each covers a different part of the game:
+
+| Mockup | Approved | Use it for |
+| --- | --- | --- |
+| [0.2](ALIVE-mockup-0.2.html) | Report 011, 2026-12-20 | The larger world: places over several regions, the five stages of a people, borders, and the look of the whole map. Its names, numbers and leaders are examples, and the final world size is still open |
+| [0.1](ALIVE-mockup-0.1.html) | Report 004, 2026-12-18 | The opening, the Stone era camp and the panels, which 0.2 does not contain |
+
+Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
+[report 011](../approvals/011-larger-world/source). Older mockups are in
+[the archive](../archive/mockups/README.md).
+
+## Which part of mockup 0.1 to copy
+
+Mockup 0.1 holds two screens, made a month apart:
+
+| Screen | How to see it | Use it for |
+| --- | --- | --- |
+| **The opening and the Stone era camp** (December) | Opens by itself | **The art style**: people, tents, huts, campfire, baskets, fog, movement and feel |
+| The mid game (November) | "Jump to mid game" | Only where panels, borders, contested land and the small map go. Its dots for people and plain houses are **not** the style |
+
+Later eras have no approved art yet. Draw them to match the Stone era camp, and get them approved.
+
+## When the mockup changes
+
+Save the new one here as `ALIVE-mockup-<version>.html`, move the old one to the archive
+once nothing in it is still current, and update
+this page and [START_HERE.md](../START_HERE.md).

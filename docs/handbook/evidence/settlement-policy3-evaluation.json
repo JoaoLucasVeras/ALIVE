@@ -1,0 +1,1278 @@
+{
+  "contract": "alive-settlements-v1-q1",
+  "training": {
+    "algorithm": "tabular Q-learning; shared weights, simultaneous communities",
+    "episodes": 500,
+    "seed": 3,
+    "horizon": 256,
+    "world_seed_start": 300000,
+    "world_seed_end": 300499,
+    "scenarios": [
+      "stable",
+      "scarcity"
+    ],
+    "alpha": 0.12,
+    "gamma": 0.97,
+    "early_mean_reward": 17.21752824105811,
+    "late_mean_reward": 17.8909364760753
+  },
+  "horizon": 256,
+  "rows": [
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950000,
+      "population": 134.4680233485879,
+      "collapsed": 0,
+      "shortage": 66.3164908957907,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950001,
+      "population": 137.47767899368426,
+      "collapsed": 0,
+      "shortage": 66.09602473379005,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950002,
+      "population": 139.06430153137651,
+      "collapsed": 0,
+      "shortage": 66.99285074037368,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950003,
+      "population": 142.46001403979943,
+      "collapsed": 0,
+      "shortage": 67.0300774729583,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950004,
+      "population": 120.68243885794716,
+      "collapsed": 0,
+      "shortage": 61.23109621012032,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950005,
+      "population": 134.8217993891579,
+      "collapsed": 0,
+      "shortage": 65.16395919041037,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950006,
+      "population": 126.03884385508391,
+      "collapsed": 0,
+      "shortage": 65.51790775871568,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950007,
+      "population": 139.63456204690183,
+      "collapsed": 0,
+      "shortage": 67.58486528367035,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950008,
+      "population": 134.3642301597197,
+      "collapsed": 0,
+      "shortage": 66.80522509061831,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950009,
+      "population": 132.78575249346272,
+      "collapsed": 0,
+      "shortage": 66.05553093203918,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950010,
+      "population": 132.74265986136987,
+      "collapsed": 0,
+      "shortage": 65.43742529032261,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950011,
+      "population": 137.64909913286937,
+      "collapsed": 0,
+      "shortage": 66.69071525299036,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950012,
+      "population": 137.54723098015808,
+      "collapsed": 0,
+      "shortage": 66.64296244750194,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950013,
+      "population": 138.64083434331928,
+      "collapsed": 0,
+      "shortage": 66.42058108057762,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950014,
+      "population": 140.10769703158476,
+      "collapsed": 0,
+      "shortage": 67.77527498535966,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950015,
+      "population": 146.86976613967258,
+      "collapsed": 0,
+      "shortage": 70.06391039753022,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950016,
+      "population": 131.6274037977746,
+      "collapsed": 0,
+      "shortage": 64.47089192313922,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950017,
+      "population": 140.6722804019486,
+      "collapsed": 0,
+      "shortage": 66.84703157149546,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950018,
+      "population": 128.22848397703126,
+      "collapsed": 0,
+      "shortage": 65.5486507694184,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "seed": 950019,
+      "population": 135.29549719286632,
+      "collapsed": 0,
+      "shortage": 66.31505381725023,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950000,
+      "population": 130.44434959496573,
+      "collapsed": 0,
+      "shortage": 26.919472278264287,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950001,
+      "population": 135.15950282994714,
+      "collapsed": 0,
+      "shortage": 37.00685791154647,
+      "knowledge": 12,
+      "exchanges": 5
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950002,
+      "population": 137.41920585078486,
+      "collapsed": 0,
+      "shortage": 0.06397494616274813,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950003,
+      "population": 138.6153770562839,
+      "collapsed": 0,
+      "shortage": 11.92297125765866,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950004,
+      "population": 116.7460437072927,
+      "collapsed": 0,
+      "shortage": 16.094274841421043,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950005,
+      "population": 131.20918464849535,
+      "collapsed": 0,
+      "shortage": 22.21365236489077,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950006,
+      "population": 121.97784310302744,
+      "collapsed": 0,
+      "shortage": 17.20499664596247,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950007,
+      "population": 136.40987318093391,
+      "collapsed": 0,
+      "shortage": 27.704894970274683,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950008,
+      "population": 131.1408042922343,
+      "collapsed": 0,
+      "shortage": 19.973109457286274,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950009,
+      "population": 129.71999222427456,
+      "collapsed": 0,
+      "shortage": 22.56961971050361,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950010,
+      "population": 129.69220886742255,
+      "collapsed": 0,
+      "shortage": 15.496812104186287,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950011,
+      "population": 134.73846265663857,
+      "collapsed": 0,
+      "shortage": 26.926694290044573,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950012,
+      "population": 134.24425567458525,
+      "collapsed": 0,
+      "shortage": 14.351664004328356,
+      "knowledge": 12,
+      "exchanges": 8
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950013,
+      "population": 134.57667644975885,
+      "collapsed": 0,
+      "shortage": 29.15369680587673,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950014,
+      "population": 136.60301628328517,
+      "collapsed": 0,
+      "shortage": 35.48203522815517,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950015,
+      "population": 143.048095449776,
+      "collapsed": 0,
+      "shortage": 35.7058663589947,
+      "knowledge": 12,
+      "exchanges": 8
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950016,
+      "population": 127.9658979902542,
+      "collapsed": 0,
+      "shortage": 20.611516487103298,
+      "knowledge": 12,
+      "exchanges": 5
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950017,
+      "population": 137.231166509461,
+      "collapsed": 0,
+      "shortage": 33.317801569226404,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950018,
+      "population": 125.91337561817079,
+      "collapsed": 0,
+      "shortage": 19.225194681955628,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "seed": 950019,
+      "population": 132.52935968785118,
+      "collapsed": 0,
+      "shortage": 24.6901119676109,
+      "knowledge": 12,
+      "exchanges": 8
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950000,
+      "population": 131.09043484897148,
+      "collapsed": 0,
+      "shortage": 12.661461759551042,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950001,
+      "population": 132.45249063082375,
+      "collapsed": 0,
+      "shortage": 12.790333954097562,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950002,
+      "population": 136.6679490983902,
+      "collapsed": 0,
+      "shortage": 13.690049704602053,
+      "knowledge": 12,
+      "exchanges": 5
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950003,
+      "population": 140.97862353932868,
+      "collapsed": 0,
+      "shortage": 22.158741140344453,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950004,
+      "population": 114.98293189208934,
+      "collapsed": 0,
+      "shortage": 17.259395210119788,
+      "knowledge": 12,
+      "exchanges": 3
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950005,
+      "population": 131.49321975013987,
+      "collapsed": 0,
+      "shortage": 11.90398840357947,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950006,
+      "population": 121.4416233362322,
+      "collapsed": 0,
+      "shortage": 19.44656714988934,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950007,
+      "population": 133.9833931349409,
+      "collapsed": 0,
+      "shortage": 9.731845046493305,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950008,
+      "population": 131.10145224368017,
+      "collapsed": 0,
+      "shortage": 15.188037685680078,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950009,
+      "population": 132.8652209603159,
+      "collapsed": 0,
+      "shortage": 25.241200647925393,
+      "knowledge": 12,
+      "exchanges": 5
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950010,
+      "population": 127.74492333769315,
+      "collapsed": 0,
+      "shortage": 14.797519860063694,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950011,
+      "population": 131.0964252595363,
+      "collapsed": 0,
+      "shortage": 12.50474325083025,
+      "knowledge": 12,
+      "exchanges": 5
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950012,
+      "population": 131.66944230989296,
+      "collapsed": 0,
+      "shortage": 9.51261572562368,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950013,
+      "population": 135.94174878895564,
+      "collapsed": 0,
+      "shortage": 11.882128654941138,
+      "knowledge": 12,
+      "exchanges": 3
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950014,
+      "population": 137.50665692189824,
+      "collapsed": 0,
+      "shortage": 10.237251159749771,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950015,
+      "population": 141.72161215882446,
+      "collapsed": 0,
+      "shortage": 9.046858425323766,
+      "knowledge": 12,
+      "exchanges": 5
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950016,
+      "population": 125.47032999628998,
+      "collapsed": 0,
+      "shortage": 11.110310462039134,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950017,
+      "population": 140.3602683512782,
+      "collapsed": 0,
+      "shortage": 22.98726445681478,
+      "knowledge": 12,
+      "exchanges": 3
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950018,
+      "population": 123.10831046108635,
+      "collapsed": 0,
+      "shortage": 18.008912185218556,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "seed": 950019,
+      "population": 134.28873658961746,
+      "collapsed": 0,
+      "shortage": 21.200892169095425,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950000,
+      "population": 70.57900697630792,
+      "collapsed": 0,
+      "shortage": 71.23204578010024,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950001,
+      "population": 71.94867156826179,
+      "collapsed": 0,
+      "shortage": 70.93286142909542,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950002,
+      "population": 72.75326828870931,
+      "collapsed": 0,
+      "shortage": 70.15647771923823,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950003,
+      "population": 74.36347782887799,
+      "collapsed": 0,
+      "shortage": 69.82203207997335,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950004,
+      "population": 63.87295382462416,
+      "collapsed": 0,
+      "shortage": 75.4026634648369,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950005,
+      "population": 70.73165385577764,
+      "collapsed": 0,
+      "shortage": 70.90160469791081,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950006,
+      "population": 66.33069695830608,
+      "collapsed": 0,
+      "shortage": 74.49073487498315,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950007,
+      "population": 73.02750872336696,
+      "collapsed": 0,
+      "shortage": 70.53600953219791,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950008,
+      "population": 70.41918201195696,
+      "collapsed": 0,
+      "shortage": 71.98320554972078,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950009,
+      "population": 69.7107727050531,
+      "collapsed": 0,
+      "shortage": 72.37227740145457,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950010,
+      "population": 69.67928490768801,
+      "collapsed": 0,
+      "shortage": 72.62248449973686,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950011,
+      "population": 72.02442901388764,
+      "collapsed": 0,
+      "shortage": 70.88269335078199,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950012,
+      "population": 72.0254371103408,
+      "collapsed": 0,
+      "shortage": 70.71136643624172,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950013,
+      "population": 72.54906995352746,
+      "collapsed": 0,
+      "shortage": 70.49324064814492,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950014,
+      "population": 73.2451449684257,
+      "collapsed": 0,
+      "shortage": 69.92508168636856,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950015,
+      "population": 76.4705750964407,
+      "collapsed": 0,
+      "shortage": 68.35732571983523,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950016,
+      "population": 69.19985083365357,
+      "collapsed": 0,
+      "shortage": 71.8259280880717,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950017,
+      "population": 73.51139186099394,
+      "collapsed": 0,
+      "shortage": 69.87297059800115,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950018,
+      "population": 67.42817051522816,
+      "collapsed": 0,
+      "shortage": 73.66595505423584,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "seed": 950019,
+      "population": 70.91912018381521,
+      "collapsed": 0,
+      "shortage": 71.53018836989094,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950000,
+      "population": 70.60145320039926,
+      "collapsed": 0,
+      "shortage": 53.0921185480628,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950001,
+      "population": 70.1544579932849,
+      "collapsed": 0,
+      "shortage": 51.54271601937135,
+      "knowledge": 12,
+      "exchanges": 5
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950002,
+      "population": 76.98669743941791,
+      "collapsed": 0,
+      "shortage": 57.43103926875758,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950003,
+      "population": 75.71990369937339,
+      "collapsed": 0,
+      "shortage": 50.24534868538568,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950004,
+      "population": 64.78270096213066,
+      "collapsed": 0,
+      "shortage": 60.624193840697146,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950005,
+      "population": 69.91368007602198,
+      "collapsed": 0,
+      "shortage": 52.77640329110712,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950006,
+      "population": 69.57854580315734,
+      "collapsed": 0,
+      "shortage": 64.98338990767823,
+      "knowledge": 12,
+      "exchanges": 4
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950007,
+      "population": 71.7332072404642,
+      "collapsed": 0,
+      "shortage": 50.0485943614662,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950008,
+      "population": 68.16759887338522,
+      "collapsed": 0,
+      "shortage": 53.16291628926987,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950009,
+      "population": 67.73085616026836,
+      "collapsed": 0,
+      "shortage": 54.318162869762915,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950010,
+      "population": 68.5821747500084,
+      "collapsed": 0,
+      "shortage": 54.01115131741115,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950011,
+      "population": 70.09535042152544,
+      "collapsed": 0,
+      "shortage": 50.86898662759176,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950012,
+      "population": 73.16446603030482,
+      "collapsed": 0,
+      "shortage": 52.340796334984496,
+      "knowledge": 12,
+      "exchanges": 8
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950013,
+      "population": 71.53683378102684,
+      "collapsed": 0,
+      "shortage": 49.56769891435907,
+      "knowledge": 12,
+      "exchanges": 7
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950014,
+      "population": 71.73368153943484,
+      "collapsed": 0,
+      "shortage": 50.36235931620363,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950015,
+      "population": 75.46777859100023,
+      "collapsed": 0,
+      "shortage": 47.551622880594174,
+      "knowledge": 12,
+      "exchanges": 8
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950016,
+      "population": 70.57296316175524,
+      "collapsed": 0,
+      "shortage": 55.386483057895546,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950017,
+      "population": 72.94070751046468,
+      "collapsed": 0,
+      "shortage": 50.48955668997854,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950018,
+      "population": 65.67079742421316,
+      "collapsed": 0,
+      "shortage": 55.74304622641139,
+      "knowledge": 12,
+      "exchanges": 8
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "seed": 950019,
+      "population": 68.4418378428269,
+      "collapsed": 0,
+      "shortage": 51.63532284750511,
+      "knowledge": 12,
+      "exchanges": 8
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950000,
+      "population": 68.53019238205094,
+      "collapsed": 0,
+      "shortage": 75.22346980517551,
+      "knowledge": 11,
+      "exchanges": 3
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950001,
+      "population": 68.35864251827385,
+      "collapsed": 0,
+      "shortage": 73.50956932225554,
+      "knowledge": 11,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950002,
+      "population": 65.2438111378814,
+      "collapsed": 0,
+      "shortage": 74.05227759139548,
+      "knowledge": 10,
+      "exchanges": 0
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950003,
+      "population": 72.02329751624055,
+      "collapsed": 0,
+      "shortage": 72.15146370086832,
+      "knowledge": 11,
+      "exchanges": 1
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950004,
+      "population": 52.200591916751094,
+      "collapsed": 0,
+      "shortage": 79.14257754545902,
+      "knowledge": 9,
+      "exchanges": 0
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950005,
+      "population": 63.196906684738906,
+      "collapsed": 0,
+      "shortage": 74.69904738864544,
+      "knowledge": 10,
+      "exchanges": 1
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950006,
+      "population": 58.970603175415604,
+      "collapsed": 0,
+      "shortage": 77.3993451619172,
+      "knowledge": 10,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950007,
+      "population": 70.76451381092969,
+      "collapsed": 0,
+      "shortage": 74.51146886966731,
+      "knowledge": 11,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950008,
+      "population": 67.21404261181888,
+      "collapsed": 0,
+      "shortage": 75.55834268969886,
+      "knowledge": 11,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950009,
+      "population": 66.00880949407102,
+      "collapsed": 0,
+      "shortage": 75.46401145421812,
+      "knowledge": 11,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950010,
+      "population": 66.26627136269256,
+      "collapsed": 0,
+      "shortage": 75.55189321640225,
+      "knowledge": 11,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950011,
+      "population": 63.435421379202694,
+      "collapsed": 0,
+      "shortage": 73.56462742304986,
+      "knowledge": 10,
+      "exchanges": 1
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950012,
+      "population": 64.58327186314588,
+      "collapsed": 0,
+      "shortage": 65.80566938354673,
+      "knowledge": 10,
+      "exchanges": 1
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950013,
+      "population": 69.85431388268726,
+      "collapsed": 0,
+      "shortage": 73.63538444806323,
+      "knowledge": 11,
+      "exchanges": 1
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950014,
+      "population": 70.93393954808664,
+      "collapsed": 0,
+      "shortage": 73.2266633468417,
+      "knowledge": 11,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950015,
+      "population": 73.68009952437058,
+      "collapsed": 0,
+      "shortage": 72.17113878435343,
+      "knowledge": 11,
+      "exchanges": 2
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950016,
+      "population": 56.69516064274469,
+      "collapsed": 0,
+      "shortage": 75.53196403090021,
+      "knowledge": 9,
+      "exchanges": 0
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950017,
+      "population": 76.27828736205325,
+      "collapsed": 0,
+      "shortage": 73.69013176235259,
+      "knowledge": 12,
+      "exchanges": 1
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950018,
+      "population": 63.9867281438115,
+      "collapsed": 0,
+      "shortage": 76.85686820751548,
+      "knowledge": 11,
+      "exchanges": 3
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "seed": 950019,
+      "population": 62.25404682381253,
+      "collapsed": 0,
+      "shortage": 74.50476730992722,
+      "knowledge": 10,
+      "exchanges": 1
+    }
+  ],
+  "summary": [
+    {
+      "scenario": "stable",
+      "controller": "rules",
+      "population": 135.55892987871582,
+      "collapsed": 0,
+      "shortage": 66.25032629220364,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "stable",
+      "controller": "random",
+      "population": 132.26923458377217,
+      "collapsed": 0,
+      "shortage": 22.83176089407265,
+      "knowledge": 12,
+      "exchanges": 6.25
+    },
+    {
+      "scenario": "stable",
+      "controller": "learned",
+      "population": 131.79828968049927,
+      "collapsed": 0,
+      "shortage": 15.068005852599134,
+      "knowledge": 12,
+      "exchanges": 4.75
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "rules",
+      "population": 71.03948335926215,
+      "collapsed": 0,
+      "shortage": 71.38585734904102,
+      "knowledge": 12,
+      "exchanges": 6
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "random",
+      "population": 70.67878462502318,
+      "collapsed": 0,
+      "shortage": 53.30909536472469,
+      "knowledge": 12,
+      "exchanges": 6.4
+    },
+    {
+      "scenario": "scarcity",
+      "controller": "learned",
+      "population": 66.02394758903898,
+      "collapsed": 0,
+      "shortage": 74.31253407211267,
+      "knowledge": 10.55,
+      "exchanges": 1.45
+    }
+  ]
+}

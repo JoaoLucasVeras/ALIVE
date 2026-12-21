@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIVE</title>
+<meta name="description" content="ALIVE is an interactive AI civilization sandbox: three villages survive, learn skills and teach each other in a changing world.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #EDF1EB; --surface: #FBFCFA; --ink: #17231E; --muted: #5B6A63; --line: #D6DDD7; --accent: #0E6B5B; --on-accent: #FFFFFF;
+  --s0: #2479B4; --s1: #B8730D; --s2: #7550C4;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0E1613; --surface: #16211D; --ink: #E5EDE8; --muted: #94A49C; --line: #2A3933; --accent: #4FC2AC; --on-accent: #06221C;
+  --s0: #5BC4E1; --s1: #F3B95C; --s2: #B88FE6; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+main { max-width: 860px; margin: 0 auto; padding: 56px max(20px, env(safe-area-inset-right, 0px)) 72px max(20px, env(safe-area-inset-left, 0px)); display: grid; gap: 40px; }
+main > * { min-width: 0; }
+h1 { font: 700 clamp(40px, 8vw, 64px)/1 var(--display); letter-spacing: .03em; margin: 0 0 14px; }
+h2 { font: 700 22px/1.2 var(--display); margin: 0 0 8px; }
+p { margin: 0; max-width: 62ch; }
+.lead { font-size: 19px; }
+.huts { display: flex; gap: 6px; margin-bottom: 22px; }
+.huts svg { width: 34px; height: 30px; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.links a { display: grid; gap: 6px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: inherit; text-decoration: none; }
+.links a:hover, .links a:focus-visible { border-color: var(--accent); outline: none; }
+.links b { font: 700 18px var(--display); color: var(--accent); }
+.links span { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+pre { margin: 10px 0 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; font: 14px/1.5 ui-monospace, Consolas, monospace; }
+ul { margin: 8px 0 0; padding-left: 20px; max-width: 62ch; }
+li { margin: 4px 0; }
+.muted { color: var(--muted); font-size: 14.5px; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="huts" aria-hidden="true">
+      <svg viewBox="0 0 34 30"><rect x="6" y="14" width="22" height="13" rx="2" fill="var(--s0)" opacity=".55"/><path d="M2 15L17 2L32 15Z" fill="var(--s0)"/></svg>
+      <svg viewBox="0 0 34 30"><rect x="6" y="14" width="22" height="13" rx="2" fill="var(--s1)" opacity=".55"/><path d="M2 15L17 2L32 15Z" fill="var(--s1)"/></svg>
+      <svg viewBox="0 0 34 30"><rect x="6" y="14" width="22" height="13" rx="2" fill="var(--s2)" opacity=".55"/><path d="M2 15L17 2L32 15Z" fill="var(--s2)"/></svg>
+    </div>
+    <h1>ALIVE</h1>
+    <p class="lead">An interactive AI civilization sandbox. Three villages gather food, wood and stone, learn skills, teach their neighbours and cope with a changing world. You can watch, change the conditions, or take control of a village yourself.</p>
+  </header>
+
+  <nav class="links" aria-label="Explore">
+    <a href="demo/"><b>Watch the replay demo</b><span>The real interface replaying one recorded run in your browser. Play, pause and look back through time.</span></a>
+    <a href="handbook/"><b>Read the handbook</b><span>The project record: vision, capabilities, roadmap, decisions and evidence.</span></a>
+    <a href="https://github.com/JoaoLucasVeras/ALIVE"><b>Get the code</b><span>Run the full sandbox on your own computer, where every control works.</span></a>
+  </nav>
+
+  <section>
+    <h2>Run it yourself</h2>
+    <p>The online demo is a recording, so its outcome cannot be changed. The full sandbox needs Python 3.11 or newer and nothing else:</p>
+<pre>git clone https://github.com/JoaoLucasVeras/ALIVE.git
+cd ALIVE
+python -m pip install .
+python -m alive.settlement_web</pre>
+    <p class="muted" style="margin-top:10px">It opens in your browser and runs only on your computer.</p>
+  </section>
+
+  <section>
+    <h2>What it is, and is not</h2>
+    <ul>
+      <li>Villages have separate populations, stockpiles, workforces and knowledge. There is no combat.</li>
+      <li>Each village can be run by a scripted rule set, a random baseline, a trained reinforcement-learning policy, or you.</li>
+      <li>The trained policy is a working learner, not a proven better strategy: in held-out tests it does not reliably beat the simple rule set.</li>
+      <li>Teaching is rewarded during training, so shared knowledge is not evidence of spontaneous cooperation.</li>
+      <li>Time is shown as flowing days; the simulation underneath advances in discrete steps.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

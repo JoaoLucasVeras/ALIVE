@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE: play the new opening</title>
+<meta name="claude:search" content="Team page for the ALIVE browser game: a playable mockup of the new opening, what is new, six decisions for the team with suggestions, and what changes for each role. Teammates pick answers and copy them to send back. White memo with green accents; also called a design review or team sign-off.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/16}}
+
+:root { --edge: light-dark(#7b8982, #74877e); --field: light-dark(#fff, #1b2420); }
+.q textarea::placeholder { color: var(--soft); opacity: 1; }
+.q { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 12px; min-width: 0; }
+.q legend { font-weight: 600; font-size: 17px; padding: 0 6px; margin-left: -6px; }
+.q p { margin: 4px 0 10px; }
+.q .rec { background: var(--tint); border-radius: 8px; padding: 8px 11px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick label { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--edge); border-radius: 8px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+.pick label:has(:checked) { border-color: var(--green); background: var(--green); color: var(--bg); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+.pick input { accent-color: var(--bg); margin: 0; }
+.q textarea, .who input, #out { font: inherit; width: 100%; box-sizing: border-box; border: 1px solid var(--edge); border-radius: 8px; padding: 9px 11px; background: var(--field); color: var(--ink); }
+.q textarea { margin-top: 10px; min-height: 44px; resize: vertical; } .who { display: block; margin: 0 0 14px; font-weight: 600; } .who input { margin-top: 5px; font-weight: 400; max-width: 320px; display: block; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .send button { font: 600 16px/1 inherit; font-family: inherit; background: var(--green); color: var(--bg); border: 0; border-radius: 9px; padding: 13px 18px; cursor: pointer; } .send button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+#out { margin-top: 12px; min-height: 190px; } #out[hidden] { display: none; }
+#stage { background: var(--bg); }
+.bar { display: flex; justify-content: flex-end; gap: 8px; padding: 0 0 8px; } .bar[hidden] { display: none; }
+.bar button { font: 600 14px/1 Inter, system-ui, sans-serif; background: var(--bg); color: var(--green); border: 1px solid var(--edge); border-radius: 8px; padding: 0 14px; min-height: 40px; cursor: pointer; }
+.bar button:hover { background: var(--tint); } .bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+#stage.big { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; width: 100%; height: 100%; }
+#stage.big .bar { padding: 6px 10px; flex: none; }
+#stage.big .play { flex: 1; min-height: 0; width: 100%; height: auto; max-width: none; max-height: none; aspect-ratio: auto; margin: 0; border: 0; border-radius: 0; }
+#stage.big iframe { width: 100%; height: 100%; border: 0; border-radius: 0; }
+body.locked { overflow: hidden; }
+</style></head><body><main>
+<div class="soft">ALIVE · For the team · December 18, 2026</div>
+<h1>Play the new opening, then help decide six things</h1>
+<p>The mockup now runs from the story to the first order in the Stone era. Some of it changes rules in our design documents, so we need to agree before we build the real game.</p>
+<dl class="facts"><div><dt>What to do</dt><dd>Play, then answer 6 questions</dd></div><div><dt>Suggested deadline</dt><dd>December 22</dd></div><div><dt>From</dt><dd>Joao Lucas Veras, with Claude</dd></div></dl>
+<h2 style="margin-top:28px">1. Play it</h2>
+<div id="stage"><div class="bar" id="bar" hidden><button type="button" id="again">Restart game</button><button type="button" id="full" aria-pressed="false">Full screen</button></div>
+<div class="play" id="play"><button id="go">Start the game</button></div></div>
+<p class="soft" style="margin-top:8px">A mockup, so the numbers are examples. The Stone era stops after the first orders; “Jump to mid game” shows the Bronze era.</p>
+<h3>No time to play? Watch the first order</h3>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>74 seconds, starting as the fog lifts. The orange ring marks the clicks and is not in the game.</figcaption></figure>
+<h2>2. What is new</h2>
+<div class="shots"><figure><img src="life.jpg" alt="Six areas of daily life beside the camp"><figcaption><b>Way of life.</b> Six areas of daily life. The camp acts out each choice.</figcaption></figure><figure><img src="goals.jpg" alt="Six priorities beside the camp"><figcaption><b>Priorities.</b> The six from our documents, with at most two High.</figcaption></figure><figure><img src="start.jpg" alt="The first tour card beside the orders panel"><figcaption><b>A short tour.</b> The screen arrives one piece at a time.</figcaption></figure><figure><img src="orders.jpg" alt="Huts built and scouts meeting strangers"><figcaption><b>Orders.</b> Up to three at once, picked or typed. Each takes time.</figcaption></figure></div>
+<p>Also new: a short story over the fog, and players name their civilization.</p>
+<h2>3. What we need to decide</h2>
+<form id="form"><label class="who">Your name<input id="who" autocomplete="name"></label>
+<fieldset class="q" data-k="Orders"><legend>1. Do three orders replace the three map directives?</legend><p>Our documents let a player point at the map with up to three directives. The mockup uses up to three orders instead, picked from suggestions or typed.</p><p class="rec"><b>Suggestion:</b> Yes. One limit is easier to understand.</p><div class="pick"><label><input type="radio" name="q0" value="Agree">Agree</label><label><input type="radio" name="q0" value="Change it">Change it</label><label><input type="radio" name="q0" value="Not sure">Not sure</label></div><textarea aria-label="Comment on question 1" placeholder="Comment (optional)" rows="1"></textarea></fieldset>
+<fieldset class="q" data-k="Pointing at the map"><legend>2. Can a player still point at the map?</legend><p>For example, click a valley and choose “Expand here”.</p><p class="rec"><b>Suggestion:</b> Yes, as another way to start an order.</p><div class="pick"><label><input type="radio" name="q1" value="Agree">Agree</label><label><input type="radio" name="q1" value="Change it">Change it</label><label><input type="radio" name="q1" value="Not sure">Not sure</label></div><textarea aria-label="Comment on question 2" placeholder="Comment (optional)" rows="1"></textarea></fieldset>
+<fieldset class="q" data-k="Moving workers"><legend>3. Can an order move individual workers?</legend><p>GAME_VISION says a player never moves a worker, but the mid game mockup still allows “move 3 workers to farming”.</p><p class="rec"><b>Suggestion:</b> No. Offer the bigger goal, such as “Grow more food”, and remove it from the mockup.</p><div class="pick"><label><input type="radio" name="q2" value="Agree">Agree</label><label><input type="radio" name="q2" value="Change it">Change it</label><label><input type="radio" name="q2" value="Not sure">Not sure</label></div><textarea aria-label="Comment on question 3" placeholder="Comment (optional)" rows="1"></textarea></fieldset>
+<fieldset class="q" data-k="Way of life"><legend>4. Does Way of life replace the policy slots?</legend><p>Our documents give two policy slots in the Stone era and one more each era. The mockup has six areas of daily life with three choices each, all available from the start. What each choice gives and costs is a first draft.</p><p class="rec"><b>Suggestion:</b> Yes, and use the mockup’s choices as the starting point.</p><div class="pick"><label><input type="radio" name="q3" value="Agree">Agree</label><label><input type="radio" name="q3" value="Change it">Change it</label><label><input type="radio" name="q3" value="Not sure">Not sure</label></div><textarea aria-label="Comment on question 4" placeholder="Comment (optional)" rows="1"></textarea></fieldset>
+<fieldset class="q" data-k="Food"><legend>5. How do we stop a new camp from starving?</legend><p>With our default numbers, 10 people eat 10 food a day, but only 6 of them work and each gathers 1.2 berries a day. That is 7.2 at most.</p>
+<div class="scroll"><table><thead><tr><th>Option</th><th>Workers needed to feed a new camp</th><th>Left for other work</th><th>Drawback</th></tr></thead><tbody>
+<tr><td><b>A.</b> Each person eats 0.4 a day, not 1</td><td>4 of 6</td><td>2</td><td>Farming gets easier later: a town of 162 needs about 32 of its 97 workers on farms</td></tr>
+<tr><td><b>B.</b> Each person eats 0.5 a day</td><td>5 of 6</td><td>1</td><td>Very little gets built or explored early on</td></tr>
+<tr><td><b>C.</b> All food work brings in 2.5 times as much</td><td>4 of 6</td><td>2</td><td>Same result as A, but every food rate changes</td></tr></tbody></table></div>
+<p class="rec"><b>Suggestion:</b> A. It changes one number and leaves people free to do things.</p><div class="pick"><label><input type="radio" name="q4" value="A">A</label><label><input type="radio" name="q4" value="B">B</label><label><input type="radio" name="q4" value="C">C</label><label><input type="radio" name="q4" value="Not sure">Not sure</label></div><textarea aria-label="Comment on question 5" placeholder="Comment (optional)" rows="1"></textarea></fieldset>
+<fieldset class="q" data-k="Cuts"><legend>6. What do we cut to finish by April 30?</legend><p>The original calendar needs about 24 weeks and 19 are left.</p><p class="rec"><b>Suggestion:</b> Cut in this order until it fits: sea travel, the map editor, scenarios four to six, the campaign, then the other scenarios. Keep the Medieval era for now, and cut it next if we are still late.</p><div class="pick"><label><input type="radio" name="q5" value="Agree">Agree</label><label><input type="radio" name="q5" value="Change it">Change it</label><label><input type="radio" name="q5" value="Not sure">Not sure</label></div><textarea aria-label="Comment on question 6" placeholder="Comment (optional)" rows="1"></textarea></fieldset>
+<div class="send"><button type="submit">Copy my answers</button><span id="msg" role="status" class="soft">This page does not save or send anything. Copy your answers and paste them into our group chat.</span></div>
+<textarea id="out" aria-label="Your answers" readonly hidden></textarea></form>
+<h2>4. What it changes for each of us</h2>
+<p>Only if we agree. These tasks would be added to the build plan.</p>
+<div class="scroll"><table><thead><tr><th>Person</th><th>New work</th></tr></thead><tbody>
+<tr><td><b>A</b> · Simulation</td><td>Opening choices become part of a new world. Rules for giving, finishing and cancelling orders. New food numbers.</td></tr>
+<tr><td><b>B</b> · World and visuals</td><td>No new tasks. The mockup shows the look to match: the camp, fog lifting by region, huts, and people doing their work.</td></tr>
+<tr><td><b>C</b> · Player experience and AI</td><td>The opening and the tour. Order cards and the order box. Typed orders, read by a small open-source language model.</td></tr></tbody></table></div>
+<p>The first coding task, A01, sets up the project and does not depend on these answers.</p>
+<h2>Not needed now</h2>
+<ul><li><b>Where the language model runs,</b> in the browser or on a server. We decide after a short test.</li><li><b>Whether multiplayer is in the April release.</b> We decide by February 28.</li></ul>
+</main><script>
+const stage=document.getElementById('stage'),play=document.getElementById('play'),full=document.getElementById('full');
+function load(){const f=document.createElement('iframe');f.src='play.html';f.title='Playable mockup';f.onload=()=>f.focus();play.replaceChildren(f);document.getElementById('bar').hidden=false}
+function big(on){stage.classList.toggle('big',on);document.body.classList.toggle('locked',on);full.textContent=on?'Exit full screen':'Full screen';full.setAttribute('aria-pressed',on)}
+document.getElementById('go').onclick=load;document.getElementById('again').onclick=load;
+// fill the page first, then ask for true full screen; where that is blocked, the page view stays
+full.onclick=async()=>{if(stage.classList.contains('big')){big(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});return}big(true);try{await stage.requestFullscreen()}catch{}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)big(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('big')&&!document.fullscreenElement)big(false)});
+const form=document.getElementById('form'),out=document.getElementById('out'),msg=document.getElementById('msg');
+form.addEventListener('submit',async e=>{e.preventDefault();const qs=[...form.querySelectorAll('.q')],left=qs.filter(q=>!q.querySelector(':checked')).length;
+  const lines=qs.map((q,i)=>{const c=q.querySelector('textarea').value.trim();return `${i+1}. ${q.dataset.k}: ${q.querySelector(':checked')?.value||'no answer'}${c?' - '+c:''}`});
+  out.value=`ALIVE decisions from ${document.getElementById('who').value.trim()||'(no name)'}\n`+lines.join('\n');out.hidden=false;
+  let ok=false;try{await navigator.clipboard.writeText(out.value);ok=true}catch{out.focus();out.select();try{ok=document.execCommand('copy')}catch{}}
+  msg.textContent=(ok?'Copied. Paste it into our group chat.':'Select the text below and copy it.')+(left?` ${left} ${left>1?'questions have':'question has'} no answer yet.`:'')});
+</script></body></html>

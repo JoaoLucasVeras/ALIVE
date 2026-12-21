@@ -1,0 +1,103 @@
+# ALIVE, the game
+
+The real-time civilization-building browser game. The design is in
+[`docs/`](../docs/GAME_VISION.md); the tasks are in
+[BUILD_PLAN.md](../docs/BUILD_PLAN.md).
+
+## Install
+
+You need [Node.js 22](https://nodejs.org/) (22.11 or newer).
+
+```
+cd game
+npm install
+```
+
+## Commands
+
+Run these inside `game/`.
+
+| Command               | What it does                                              |
+| --------------------- | --------------------------------------------------------- |
+| `npm test`            | Runs every test once                                      |
+| `npm run test:watch`  | Runs tests again as you edit                              |
+| `npm run lint`        | Checks code rules and formatting                          |
+| `npm run format`      | Fixes formatting                                          |
+| `npm run typecheck`   | Checks types in every package                             |
+| `npm run determinism` | Plays a fixed game and checks it ends exactly as expected |
+| `npm run build`       | Builds the client into `apps/client/dist`                 |
+| `npm run dev`         | Runs the game at http://localhost:5173                    |
+
+Lint, type check and tests must all pass before a task is done.
+
+## Folders
+
+| Folder            | What it holds                                    |
+| ----------------- | ------------------------------------------------ |
+| `packages/data`   | Design data, its types and its loader            |
+| `packages/sim`    | The simulation and the civilisation AI           |
+| `packages/hex`    | Hex grid maths                                   |
+| `packages/mapgen` | Map generator                                    |
+| `packages/net`    | Multiplayer messages                             |
+| `apps/client`     | The map and interface, in the browser            |
+| `apps/server`     | The multiplayer server                           |
+| `tools`           | Headless runner, balance harness, replay checker |
+| `test`            | Tests of the workspace itself                    |
+
+Import a package by name, for example `import { ... } from '@alive/hex'`.
+
+## The map
+
+`npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
+shows frames per second, time per frame and draw calls. `/?towns` opens the map with
+villages and towns, and `/?grid=25x18` a larger one for speed tests.
+
+Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
+all in both themes. Colours are in `apps/client/src/theme.ts`.
+
+The look comes from the Stone era camp of [mockup 0.1](../docs/mockups/README.md): shapes in
+`sprites/mockup.ts` and `sprites/people.ts`, the living camp in `camp-view.ts`, places on the land
+in `decoration.ts`, borders and fog in `overlay.ts`, names in `labels.ts`. Homes for villages and
+towns, in `sprites/towns.ts`, are new. The fonts come from Google Fonts, as in the mockup. The map
+does not wait for them, and uses a system font when offline.
+
+`sample-map.ts` holds the mockup's two maps, used until the map generator and the simulation
+supply a real one.
+
+## Code that must repeat exactly
+
+The same seed and commands must give the same game on every computer. In
+`sim`, `mapgen` and `hex`, lint rejects `Math.random`, `Date`, timers and other
+outside input. The full rules are in
+[ENGINE_DESIGN.md](../docs/ENGINE_DESIGN.md#determinism-rules).
+
+Amounts use fixed-point numbers (`fx(1.5)` is stored as 1500), and luck comes from the
+seeded streams in `world.rng`. `hashWorld` gives a fingerprint of the whole state, and refuses
+fractions and unsorted tables.
+
+### The same-result test
+
+`npm run determinism` plays a fixed game of 100 days and compares its fingerprint for every day
+with `tools/determinism.golden.json`. GitHub runs it on Windows and Linux.
+
+If it fails and you did not mean to change the simulation, you have found a bug: the message
+names the first day that differs. If you did mean to change it:
+
+1. Run `npm run determinism -- --update`.
+2. Commit the new `determinism.golden.json` together with the change, and say in the commit
+   message why the result changed.
+
+## Versions
+
+Versions are pinned exactly. Vite 6, Vitest 4 and ESLint 9 are used because the
+next major versions need a newer Node.js than 22.11.
+
+## The panels
+
+The panels of mockup 0.1 are small Preact components in `apps/client/src/panels`. They read the
+game only through `SessionView`, in `session/session-view.ts`, and change it only by sending
+commands. `MockSession` plays a sample game behind it. One line in `main.ts` picks the session, so
+the real simulation can take its place.
+
+The commands are in `packages/sim/src/commands.ts`, each with its rules, and `check-command.ts`
+checks them. The panels and the simulation use the same check.

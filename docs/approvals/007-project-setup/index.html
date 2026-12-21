@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 007</title>
+<meta name="claude:search" content="Approval report for the project setup (task A01) of the ALIVE browser game: the eight parts of the game folder, the automatic checks, test results, known problems and a decision record. Has a clip of the checks running. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/16}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 007 · Revision 1</div>
+<h1>The project setup</h1>
+<p>This report covers task A01, the first task of version 0.2: the empty project that the whole game will be built inside, with checks that catch mistakes. There is no game to see yet.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd class="ok">9 of 9 passed</dd></div><div><dt>Known problems</dt><dd>3, none blocking</dd></div><div><dt>Date</dt><dd>December 19, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div></dl>
+<p class="soft">Numbers 005 and 006 were used for the team page and the decision guide.</p>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>40 seconds. This is real output from a clean copy, replayed with the waiting cut out and folder paths shortened. The numbered labels are only in the clip.</figcaption></figure>
+<h2>Try it yourself</h2>
+<p>Open a terminal in the ALIVE folder and run these one at a time:</p>
+<pre><code>cd game
+npm install
+npm test</code></pre>
+<p class="soft">It should end with “13 passed”. Warnings about the Node.js version during the install are expected.</p>
+<h2>What A01 is</h2>
+<p>“A” is the simulation area of the build plan, and “01” is the task number. It is 1 of 15 tasks in version 0.2, and 1 of 86 in the whole plan.</p>
+<p>It makes one folder, <code>game</code>, with a place for each part of the game. All eight are empty for now:</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>What will go there</th><th>First filled by</th></tr></thead><tbody><tr><td><b>data</b></td><td>Your resources, buildings and technologies</td><td>A03, version 0.2</td></tr><tr><td><b>sim</b></td><td>The rules of the world, and the AI that runs each civilization</td><td>A05, version 0.2</td></tr><tr><td><b>hex</b></td><td>The maths of the hex map</td><td>B03, version 0.2</td></tr><tr><td><b>mapgen</b></td><td>A new map for every game</td><td>B05, version 0.3</td></tr><tr><td><b>client</b></td><td>What the player sees: the map and the panels</td><td>B01, version 0.2</td></tr><tr><td><b>net</b></td><td>Multiplayer messages</td><td>Version 0.7</td></tr><tr><td><b>server</b></td><td>Multiplayer games</td><td>Version 0.7</td></tr><tr><td><b>tools</b></td><td>Helpers for testing and balancing</td><td>Later tasks</td></tr></tbody></table></div>
+<h2>How the checks work</h2>
+<ol><li><b>The same start must always give the same game.</b> Saves, replays and multiplayer depend on it.</li><li><b>Two things would break that:</b> uncontrolled randomness, and reading the computer’s clock. The checks refuse both inside the simulation and the map.</li><li><b>The screen is free to use them,</b> because drawing does not change what happens in the game.</li><li><b>Every task must pass all the checks</b> before it comes to you.</li></ol>
+<h2>Look closely at these</h2>
+<ol><li><b>Do you want a report like this for every task,</b> or one report for each group of tasks until there is something to see? The next few tasks also have nothing on screen.</li><li><b>Do the eight parts make sense to you?</b> They follow the engine design document.</li></ol>
+<h2>How it looks</h2>
+<div class="shots"><figure><img src="look1.jpg" alt="All 13 tests passing"><figcaption>All 13 tests passing</figcaption></figure><figure><img src="look2.jpg" alt="Uncontrolled randomness is refused"><figcaption>Uncontrolled randomness is refused</figcaption></figure><figure><img src="look3.jpg" alt="Text where a number belongs is refused"><figcaption>Text where a number belongs is refused</figcaption></figure><figure><img src="look4.jpg" alt="Clean again after removing the mistakes"><figcaption>Clean again after removing the mistakes</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>Install</td><td>A clean copy installs with one command, in 13 seconds</td><td class="ok">Passed</td></tr><tr><td>Tests</td><td>13 of 13 pass: all 8 parts can be found by name, and 5 tests cover the rule that blocks outside input</td><td class="ok">Passed</td></tr><tr><td>Code rules and formatting</td><td>No problems found</td><td class="ok">Passed</td></tr><tr><td>Type check</td><td>No problems in any of the 8 parts</td><td class="ok">Passed</td></tr><tr><td>Mistake on purpose: uncontrolled randomness</td><td>Stopped, with a message saying what to use instead</td><td class="ok">Passed</td></tr><tr><td>Mistake on purpose: reading the clock</td><td>Stopped, with a message pointing to the rules</td><td class="ok">Passed</td></tr><tr><td>Mistake on purpose: text where a number belongs</td><td>Stopped, with the file and line</td><td class="ok">Passed</td></tr><tr><td>Mistakes removed</td><td>The code rules pass again</td><td class="ok">Passed</td></tr><tr><td>The old prototype</td><td>None of its code or tests changed</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Tested on this Windows computer, with Node.js 22.11. Not tested: Linux, a Mac, or anyone else’s computer.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches our documents:</b> the eight parts, the tools used, and the two banned things.</li><li><b>New, and my addition:</b> timers and other ways of reading outside information are banned too, and files are stored the same way on every computer.</li><li><b>New, and my choice:</b> slightly older versions of three tools, because the newest ones need a later Node.js than yours.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>There is nothing to see</td><td>Starting the game only prints a message</td><td>Task B01, the eighth task of version 0.2, opens the first page</td></tr><tr><td>It has not been tested on Linux</td><td>A difference between computers could go unnoticed</td><td>Task A02, the fourth task, tests Windows and Linux on every change</td></tr><tr><td>One tool, ESLint 9, is no longer supported</td><td>It works, but gets no more fixes</td><td>Update it when you update Node.js</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 007</kbd> A01 is finished and A05 starts.</li><li><kbd>Approve 007 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 007</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 19, 2026</td></tr><tr><th>Your exact words</th><td>“Yes that's right, approve 007”</td></tr><tr><th>Version covered</th><td>The <code>game</code> folder, commit <code>b03f5bb</code></td></tr><tr><th>Next if approved</th><td>A05: exact numbers, so amounts never drift between computers, and repeatable randomness, so one starting number always gives the same map and events</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main></body></html>

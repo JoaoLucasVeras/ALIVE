@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report example</title>
+<meta name="claude:search" content="Example approval report for one build step of the ALIVE browser game: three order slots. Shows a clip, screenshots, test results, differences from the plan, known problems and a decision record. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.277fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots figure:last-child{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+</style></head><body><main>
+<div class="note">This is an example. It uses the order system already in the mockup, with real test results, so you can judge the report format.</div>
+<div class="soft">ALIVE · Approval report 000 · Revision 1</div>
+<h1>Three order slots</h1>
+<p>You are asked to approve how a player gives orders in single player: up to three at once, typed or picked from a suggestion, then confirmed before they start.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd class="ok">10 of 10 passed</dd></div><div><dt>Known problems</dt><dd>3, none blocking</dd></div><div><dt>Date</dt><dd>December 18, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div></dl>
+
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>26 seconds. A typed order for tin, from the order box to the tin arriving. The orange ring shows each click.</figcaption></figure>
+
+<h2>Look closely at these</h2>
+<ol><li><b>Is it clear</b> that you can only have three orders at once?</li><li><b>Does the confirm card</b> tell you enough before you agree?</li><li><b>Is the speed right?</b> You already said orders feel slightly too fast. That is not changed yet.</li></ol>
+
+<h2>How it looks</h2>
+<div class="shots"><figure><img src="desktop.jpg" alt="The game on a desktop screen in the light theme"><figcaption>Desktop, light</figcaption></figure><figure><img src="dark.jpg" alt="The game on a desktop screen in the dark theme"><figcaption>Desktop, dark</figcaption></figure><figure><img src="phone.jpg" alt="The orders panel open at phone size"><figcaption>Phone size</figcaption></figure></div>
+
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: Firefox, Safari, a real phone, or whether a new player understands it without help. Typed orders are matched by keywords. There is no AI model yet.</p>
+
+<h2>What differs from the plan</h2>
+<ul><li><b>Orders replace map directives.</b> The design documents have three directives that point at the map. The team still has to agree to this change.</li><li><b>Orders can move workers.</b> The design documents say players never do this. Recommended: remove it.</li><li><b>The tin trade is one trip per order.</b> Before, it repeated every season.</li></ul>
+
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>Orders feel slightly too fast</td><td>Less time to enjoy watching them</td><td>Slow them in the opening step</td></tr>
+<tr><td>The minimap covers the bottom of the settlement panel</td><td>About 23 pixels are hidden on desktop</td><td>Fix in the opening step</td></tr>
+<tr><td>The order box knows six kinds of order</td><td>Anything else gets “I am not sure what you want done”</td><td>The AI model comes in phase 4</td></tr></tbody></table></div>
+
+<section class="sign"><h2>Your decision</h2>
+<p>Reply in our chat with one of these:</p>
+<ul><li><kbd>Approve 000</kbd> The step is finished and the next one starts.</li><li><kbd>Approve 000 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 000</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<p style="margin-top:14px">Nothing moves forward without one of these replies. Silence or “looks good so far” does not count as approval.</p>
+<div class="scroll"><table><tbody><tr><th>Decision</th><td>Not decided</td></tr><tr><th>Your exact words</th><td>Added after you reply</td></tr><tr><th>Date</th><td>Added after you reply</td></tr><tr><th>Version covered</th><td><code>alive_game_concept.html</code>, fingerprint <code>0d517dbc</code></td></tr><tr><th>Next if approved</th><td>Report 001: the story over the foggy map</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision. Changes to the game’s rules also need the team’s agreement.</p></section>
+</main><script>{
+const T=[['The game pauses while you order','Nothing moved for 4.5 seconds'],['Typed orders are understood','5 of 5 sample phrases gave the right order'],['Unknown orders are handled','It says it is not sure and offers suggestions'],['War is refused','“Attack Korran” gets a refusal and other ideas'],['Three orders is the limit','With three active, the order button goes away'],['Costs are taken','Food went from 412 to 392 when the caravan left'],['Cancelling midway is fair','The 20 grain came back and the slot opened'],['Orders pay out','10 tin arrived and Korran’s trust rose to 25'],['The slot opens again','The finished order left the list'],['No errors','None on desktop, or at phone size']];
+document.getElementById('tests').innerHTML=T.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td class="ok">Passed</td></tr>`).join('');
+}</script></body></html>
