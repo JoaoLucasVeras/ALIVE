@@ -184,7 +184,7 @@ Run the `npm` commands inside `game/`. Details: [game/README.md](game/README.md)
 | Version | A numbered build teammates can play, such as 0.1 or 0.2. Listed on the versions page |
 | Approval report | The page Joao approves a step from, numbered 001, 002, …, in `docs/approvals/` |
 | Region | One hex on the map, about 15 km across. Unit for territory, resources and fog |
-| Settlement | A place that grows through tiers: camp, village, town, city. It spreads over more regions as it grows (proposed: camp 1, village 1–2, town 2–4, city 4–7) |
+| Settlement | A place that grows through tiers: camp, village, town, city. It spreads over more regions as it grows (camp 1, village 1–2, town 2–4, city 4–7; see docs/SETTLEMENT_DESIGN.md) |
 | Stage | How a whole civilisation is organised: band, tribe, chiefdom, kingdom, empire. Being designed |
 | War | Conflict the player decides and the simulation settles; no units are moved. Being designed |
 | Role | A settlement's speciality: Farming, Timber, Mining, Trade port, Learning, Culture |

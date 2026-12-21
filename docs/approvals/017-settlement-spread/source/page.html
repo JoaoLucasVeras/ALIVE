@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>How a place spreads</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"><style>
+:root{color-scheme:light dark}*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:var(--ui-solid);color:var(--ink);font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif}
+.game{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 340px;position:relative}
+#map{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+aside{border-left:1px solid var(--line);padding:16px 18px;overflow-y:auto;scrollbar-gutter:stable}
+#cap{position:absolute;inset:0 340px auto 0;background:#12221c;color:#fff;font:600 24px/1.3 "Space Grotesk",sans-serif;padding:14px 24px;min-height:84px;display:flex;align-items:center;z-index:2}#cap[hidden]{display:none}
+button{font:600 14.5px Inter,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--ui-solid);color:var(--ink);cursor:pointer;padding:6px 12px}
+button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}button:focus-visible,#map:focus-visible{outline:3px solid var(--accent);outline-offset:1px}button:disabled{opacity:.45;cursor:default}
+#examples{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#examples button{padding:4px 6px;font-size:13.5px;line-height:1.2}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:6px}#play{grid-column:1/-1;background:var(--accent-ink);color:var(--ui-solid);border-color:transparent}
+h1{font:600 22px/1.15 "Space Grotesk",sans-serif;margin:16px 0 2px;display:flex;justify-content:space-between;align-items:baseline}h1 span{font:600 14px Inter,sans-serif;color:var(--accent-ink)}
+p{margin:0}.soft{color:var(--muted);font-size:14px}#about{margin-top:8px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0;font-variant-numeric:tabular-nums}dt{color:var(--muted);font-size:13px}dd{margin:0;font-weight:600;font-size:18px}
+.bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+#state{min-height:44px;margin:4px 0 8px;font-weight:500}#state.bad{color:var(--danger)}
+h2{font:600 15px "Space Grotesk",sans-serif;margin:16px 0 4px}#best{min-height:62px}ul{list-style:none;margin:0;padding:0;font-size:14px}li{padding:6px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.game{grid-template-columns:1fr;grid-template-rows:44% 1fr}aside{border-left:0;border-top:1px solid var(--line);padding:12px 14px}#cap{inset:0 0 auto;font-size:18px;min-height:60px}h1{margin-top:12px}}
+#ways{display:grid;gap:6px;margin-top:12px;padding:12px;border-radius:10px;background:var(--accent-soft)}#ways[hidden]{display:none}#ways button{text-align:left}#ways small{display:block;font-weight:400;font-size:13px;color:var(--muted)}#ways p{font-size:13px}
+</style></head><body><div class="game"><canvas id="map" tabindex="0" aria-label="The land around the place. Tap a region to order growth that way."></canvas><div id="cap" hidden></div>
+<aside><div id="examples" role="group" aria-label="Where the place stands"></div><p id="about" class="soft"></p>
+<h1><b id="name"></b><span id="tier"></span></h1>
+<dl><div><dt>People</dt><dd id="people"></dd></div><div><dt>Regions</dt><dd id="regions"></dd></div><div><dt>Year</dt><dd id="year"></dd></div></dl>
+<div class="bar"><i id="bar"></i></div><p id="room" class="soft"></p><p id="state"></p>
+<div class="go"><button type="button" id="play"></button><button type="button" id="famine">A year of famine</button><button type="button" id="again">Start again</button></div>
+<div id="ways" hidden><b>Both peoples claim this land. How will you win it?</b><button type="button" data-way="claim">Border claim<small>Faster, but costs 5 trust</small></button><button type="button" data-way="influence">Culture and trade<small>Slower, no cost in trust</small></button><button type="button" disabled>Border treaty<small>You must be Partners first</small></button><button type="button" data-way="none">Leave it</button><p class="soft">Here you always win, after 15 or 30 days. In the game the rival can win it too.</p></div>
+<h2>Where it goes next</h2><p id="best" class="soft"></p><p class="soft">The numbers on the map are points. The highest wins. Tap a region to order growth that way, striped land too.</p>
+<h2>What happened</h2><ul id="log" aria-live="polite"></ul></aside></div>
+<script>/*code*/</script></body></html>

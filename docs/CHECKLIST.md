@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 20 done, 0 now, 88 left to do (108 items).
+Count on 2026-12-21: 21 done, 0 now, 89 left to do (110 items).
 
 ## Done
 
@@ -77,6 +77,9 @@ Count on 2026-12-21: 20 done, 0 now, 88 left to do (108 items).
 - [x] **17. How large the world is:** small 800 land regions with 2 rivals, medium 1,800 with 4,
   large 3,250 with 6, and an optional huge 8,000 with 15, after a speed test with stand-ins for the
   rules. Report 016, approved with changes 2026-12-21.
+- [x] **18. Settlements over several regions:** one region per 100 people, camp 1, village 1 to 2,
+  town 2 to 4, city 4 to 7, and what happens when a place is full, starving or beside a rival.
+  [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md), report 017, approved with changes 2026-12-21.
 
 ## Now
 
@@ -88,8 +91,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **18. Settlements over several regions:** the rules for how a place spreads (proposed: camp
-  1 region, village 1 to 2, town 2 to 4, city 4 to 7).
 - [ ] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire. What each stage
   unlocks, how the next is reached, its way of ruling, and how stages and eras fit together
   (for example, castles and tiled roofs come with eras, not stages).
@@ -250,3 +251,12 @@ which eras.
   drawing it, speed up the simulation, and tell the player it needs a fast computer when they choose
   it (item 40). Added 2026-12-21, in Lucas's words: "i want to keep the option for players to have
   the too large world as well".
+
+### Open items from report 017
+
+- [ ] **109. What an empty region of a place looks like,** after a famine. Needs a mockup. Before
+  item 50.
+- [ ] **110. Ordering growth onto contested land:** selecting a striped region opens an order card with
+  the ways to win it that are open, such as a border claim or a treaty. Once the land is won, the
+  place spreads there. Needs a mockup of the card. With items 62, 70 and 75. Added 2026-12-21, in
+  Lucas's words: "i like that change. lets put it down in the design plans/checklist".
