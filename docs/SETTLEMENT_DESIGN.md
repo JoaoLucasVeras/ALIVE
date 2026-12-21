@@ -1,6 +1,6 @@
 # ALIVE: how a settlement spreads
 
-Status: waiting for Lucas's decision in
+Status: approved by Lucas on 2026-12-21, with the change in section 5, in
 [approval report 017](approvals/017-settlement-spread/index.html). Checklist item 18.
 
 A place covers more regions as it grows: a camp 1, a village 1 to 2, a town 2 to 4, a city 4 to 7.
@@ -8,7 +8,7 @@ This note says when it spreads, where to, and what stops it. It adds to "How set
 "How territory spreads" in [GAME_VISION.md](GAME_VISION.md) and is built in items 50 (layouts),
 61 (tiers), 62 (territory) and 63 (founding) of the [checklist](CHECKLIST.md).
 
-Numbers and rules marked **(new)** are proposals of this note. All are starting values for playtesting.
+Numbers and rules marked **(new)** first appeared in this note. All are starting values for playtesting.
 
 ## 1. In short
 
@@ -16,7 +16,8 @@ Numbers and rules marked **(new)** are proposals of this note. All are starting 
    region, up to the most its tier allows.
 2. It takes the **best free region beside it**, by a short list of points. An order from the player
    counts most.
-3. It never takes water, mountains, another place's land, or land a rival owns or also claims.
+3. It never takes water, mountains, another place's land, or land a rival owns or also claims. The player
+   can order it to win land that both claim.
 4. **Full with nowhere to go,** it gets crowded and grows half as fast.
 5. **After a famine** it keeps its land. The newest regions stand empty and fill again first.
 
@@ -76,11 +77,34 @@ region number, so every computer picks the same one.
 **An order steers, it does not force.** The player points at the map or picks a suggestion, as with
 every other order, and the place turns that way when it next spreads. It does not spread sooner. The
 order is done when that region is covered, and is dropped if the region goes to somebody else.
+Contested land is in section 5.
 
 **Spreading is daily work, not a big step.** It happens inside your own border, so it needs no order
 and no High priority ([AI_DESIGN.md](AI_DESIGN.md), section 5).
 
-## 5. What a covered region means
+## 5. Ordering growth onto contested land
+
+Added with Lucas's approval: "i like that change. lets put it down in the design plans/checklist".
+
+A place cannot build on contested land, shown striped, but the player can select it for an order:
+
+1. The order card says who else claims it and offers **the ways to win it that are open now**:
+   - **Culture and trade:** the influence there grows over time, at no cost in trust;
+   - **Border claim:** influence there grows twice as fast for a season, for 5 trust;
+   - **Border treaty,** once the two are Partners;
+   - **War,** once item 20 has designed it.
+2. A way that is not open yet is shown with the reason, such as "You must be Partners first".
+3. The order takes one of the three slots and waits while the land is contested. **Nothing that costs
+   trust starts unless the player picks it.**
+4. When the land is the player's alone, the order goes on as in section 4: 3 points in that direction,
+   the next time the place needs room.
+5. If the rival wins the land, the order ends and the Envoy says so.
+
+The costs and effects are those in [GAME_VISION.md](GAME_VISION.md); nothing about them changes. The
+order card gets its own mockup before it is built (item 110). The report's demo is simplified: there
+the player always wins, after 15 or 30 days.
+
+## 6. What a covered region means
 
 - **It is protected (new).** The rule that a region with a settlement never changes hands by influence
   now counts for every region a place covers. War is designed in item 20.
@@ -94,7 +118,7 @@ and no High priority ([AI_DESIGN.md](AI_DESIGN.md), section 5).
 **New settlements start at least 4 regions from the centre of your other places (new),** as in mockup
 0.2, so both have room to grow. This is for item 63.
 
-## 6. Crowded
+## 7. Crowded
 
 A place is crowded when it has more people than room and no new region is on its way: its tier allows
 no more, nothing around it is free, or it is a city on 7 regions. Then:
@@ -106,7 +130,7 @@ no more, nothing around it is free, or it is a city on 7 regions. Then:
 
 It ends as soon as there is room again. A place that cannot spread can still reach every tier.
 
-## 7. After a famine
+## 8. After a famine
 
 - The place keeps every region and its tier. Its people fill the oldest regions first, so the
   **newest ones stand empty**.
@@ -116,7 +140,7 @@ It ends as soon as there is room again. A place that cannot spread can still rea
 What an empty region looks like is not in mockup 0.2. **It needs a mockup** before it is built (new
 item 109).
 
-## 8. Worked examples
+## 9. Worked examples
 
 On the map of mockup 0.2, with the game's growth of 0.5% a day, enough food and homes, and every
 tier's needs met. One year is 60 days, 2 minutes at normal speed.
@@ -137,7 +161,7 @@ stays a city, 2 regions stand empty, and about 2 years after the food is back it
 
 The model behind these numbers is in `docs/approvals/017-settlement-spread/source/`.
 
-## 9. Rules for the build
+## 10. Rules for the build
 
 - **State:** a place keeps its list of regions, oldest first, and the days spent on the next one.
   Room, crowding and empty regions are worked out from these, never stored.
@@ -146,7 +170,7 @@ The model behind these numbers is in `docs/approvals/017-settlement-spread/sourc
 - **Order of the day:** tiers first, then spreading, then claims. Two places that want the same
   region: the one with the lower number goes first.
 
-## 10. Found while writing this
+## 11. Found while writing this
 
 | What | Why it matters | Where it belongs |
 | --- | --- | --- |

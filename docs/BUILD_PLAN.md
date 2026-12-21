@@ -634,7 +634,8 @@ speed.
    sensible spot (sawmill by forest, dock on the coast).
 2. [ ] Layout comes from the region seed plus the building list, so it
    stays stable as buildings are added.
-3. [ ] Capitals and cities spread into a second region.
+3. [ ] Places spread over 1 to 7 regions, each with its own part, and empty
+   regions after a famine (look: item 109 of the checklist).
 
 **Needs:** B08, A17. **Done when:** a settlement grows visibly and stably as
 its buildings change.
@@ -743,24 +744,30 @@ research, tiers, roles, claims, founding, decisions and advisors.
 #### A22 · Tiers and roles
 1. [ ] Tier check daily: population plus requirements from the data;
    upgrade when met; never demote.
-2. [ ] Roles from village tier on; a second role at town; changing role
+2. [ ] Spreading: 100 people a region, the points, crowding and empty
+   regions, as in [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md).
+3. [ ] Roles from village tier on; a second role at town; changing role
    takes time.
 
 **Needs:** A17, A20. **Done when:** a test settlement goes from camp to
 town with the right requirements.
 
 #### A23 · Territory and influence
-1. [ ] Claims grow in worked regions; reach by tier.
+1. [ ] Claims grow in worked regions; reach by tier, measured from every
+   region a place covers.
 2. [ ] Contested regions: shared deposits at reduced yield; influence from
    distance, tier, work, culture and trade; regions tip slowly.
-3. [ ] Regions with a settlement never change hands (unless the optional
+3. [ ] Regions a settlement covers never change hands (unless the optional
    setting is on).
+4. [ ] An order on a contested region waits until the land is won, then steers
+   the place there.
 
 **Needs:** A08, A22. **Done when:** two test civilisations contest a region
 and it tips to the one with more influence.
 
 #### A24 · Founding settlements
-1. [ ] Settlers (10 people) travel as a mover to a known, unclaimed region.
+1. [ ] Settlers (10 people) travel as a mover to a known, unclaimed region,
+   at least 4 regions from the centre of the civilisation's other places.
 2. [ ] On arrival they found a camp with starting stores.
 
 **Needs:** A23. **Done when:** the AI can found a camp 3 regions away.

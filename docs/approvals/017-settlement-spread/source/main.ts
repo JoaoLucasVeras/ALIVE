@@ -1,7 +1,7 @@
 import { currentThemeName, onThemeChange, shareWithStyles, THEMES } from '../../../../game/apps/client/src/theme.ts';
 import { type Frame, LEFT, type Look, Painter, TOP, WORLD_H, WORLD_W } from '../../011-larger-world/source/draw.ts';
 import { CELLS, corner, idAt, R, WIDE } from '../../011-larger-world/source/land.ts';
-import { EXAMPLES, type Example, nextDay, outlook, refusalAt, type Sim, start } from './examples.ts';
+import { contestFor, EXAMPLES, type Example, nextDay, outlook, refusalAt, type Sim, start } from './examples.ts';
 import { type Choice, lived, type No, RULES, type State } from './model.ts';
 import { keyOf, sceneAt, setFields } from './worlds.ts';
 
@@ -9,11 +9,12 @@ const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) 
 const painter = new Painter($<HTMLCanvasElement>('map'));
 const { canvas } = painter;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 760px)');
 const TIERS = ['Camp', 'Village', 'Town', 'City'];
 const LAND: Record<string, string> = { plains: 'open plains', forest: 'forest', hills: 'hills', wetland: 'wetland', desert: 'desert', tundra: 'tundra' };
 const WHY: Record<No, string> = {
   mountain: 'Mountains cannot be built on.', water: 'A place cannot spread over water.', far: `That is more than ${RULES.reach} regions from the centre.`,
-  taken: 'Another place already stands there.', theirs: 'That land belongs to Korran.', contested: 'Korran claims it too. Settle the border first.', free: 'Your people do not own that land yet. Borders grow with the place.',
+  taken: 'Another place already stands there.', theirs: 'That land belongs to Korran.', contested: 'Korran claims it too.', free: 'Your people do not own that land yet. Borders grow with the place.',
 };
 const PARTS: Record<Choice['reasons'][number]['what'], string> = { ground: 'ground', touch: 'touches', water: 'water', step: 'distance', worked: 'fields or timber', order: 'your order' };
 
@@ -27,6 +28,8 @@ let clock = 0;
 let time = 0;
 let frozen = false;
 let notes: string[] = [];
+/** The striped region whose order card is open. */
+let asked: number | undefined;
 const cam: Look = { x: 0, y: 0, z: 1 };
 
 const when = (): string => `Year ${Math.floor(sim.day / 60) + 1}`;
@@ -57,6 +60,7 @@ function choose(example: Example): void {
   key = 0;
   running = false;
   famine = 0;
+  asked = undefined;
   notes = [];
   note(`Ten people settle at ${example.name}.`);
   look();
@@ -66,6 +70,7 @@ function choose(example: Example): void {
 function day(): void {
   const old = sim.place;
   const was = outlook(sim);
+  const won = sim.won.length;
   sim = nextDay(sim, famine > 0);
   if (famine) { famine--; if (!famine) note(`Food is back. ${sim.place.people} people are left.`); }
   const { place } = sim;
@@ -75,9 +80,10 @@ function day(): void {
     const best = was.next.find((c) => c.id === id);
     note(`It spreads to ${LAND[CELLS[id]!.t]}: ${best ? sum(best) : ''}`);
     // The order is done once its region is covered, or nothing can be built there any more.
-    if (place.order !== undefined && ['taken', 'theirs', 'contested'].includes(refusalAt(sim, place.order) ?? '')) sim = { ...sim, place: { ...place, order: undefined } };
+    if (place.order !== undefined && ['taken', 'theirs'].includes(refusalAt(sim, place.order) ?? '')) sim = { ...sim, place: { ...place, order: undefined } };
     if (place.order === id) sim = { ...sim, place: { ...place, order: undefined } };
   }
+  if (sim.won.length > won) note('The striped region is yours now. Your place spreads there when it needs the room.');
   const now = outlook(sim);
   if (now.crowded && !was.crowded) note(now.state === 'boxedIn' ? 'Full, and every region around it is closed. It grows half as fast.' : 'It has reached its largest size. It grows half as fast.');
   if (sim.place.people >= 900) running = false;
@@ -109,6 +115,7 @@ function show(): void {
   ($('play') as HTMLButtonElement).disabled = place.people >= 900;
   ($('famine') as HTMLButtonElement).disabled = famine > 0 || place.people < 20;
   $('best').textContent = place.tier === 0 ? 'A camp stays on one region.' : place.span.length >= RULES.most[3] ? 'Nowhere. A city covers 7 regions at most.' : next[0] ? `Next would be ${LAND[CELLS[next[0].id]!.t]}: ${sum(next[0])}` : 'No free region is left around it.';
+  $('ways').hidden = asked === undefined;
   $('log').innerHTML = notes.map((n) => `<li>${n}</li>`).join('');
 }
 
@@ -145,6 +152,7 @@ function marks(): void {
     tag(choice.id, String(choice.points), k === 0);
   });
   if (place.order !== undefined) tag(place.order, 'Order', true, 26);
+  if (asked !== undefined) tag(asked, 'Win this?', true);
   function tag(id: number, text: string, strong: boolean, dy = 0): void {
     // On a small screen the marks stand higher, clear of the place's name.
     const [x, y] = painter.toScreen(CELLS[id]!.x, CELLS[id]!.y - (cam.z < 0.8 ? 26 : 0), cam);
@@ -177,6 +185,18 @@ $('famine').onclick = () => {
   running = true;
   show();
 };
+$('ways').onclick = (e) => {
+  const way = (e.target as HTMLElement).closest('button')?.dataset.way;
+  if (asked === undefined || !way) return;
+  if (way === 'claim' || way === 'influence') {
+    sim = contestFor(sim, asked, way);
+    note(way === 'claim' ? 'You order a border claim. Trust with Korran falls by 5.' : 'You order culture and trade near the striped region, to win it over time.');
+  }
+  asked = undefined;
+  redraw(false);
+  show();
+  if (phone.matches) canvas.scrollIntoView();
+};
 $('again').onclick = () => choose(sim.example);
 canvas.onclick = (e) => {
   const box = canvas.getBoundingClientRect();
@@ -187,7 +207,11 @@ canvas.onclick = (e) => {
   const id = near.sort((a, b) => Math.hypot(CELLS[a]!.x - x, CELLS[a]!.y - y) - Math.hypot(CELLS[b]!.x - x, CELLS[b]!.y - y))[0];
   if (id === undefined || sim.place.span.includes(id)) return;
   const no = refusalAt(sim, id);
-  if (no && no !== 'free' && no !== 'far') note(WHY[no]);
+  asked = undefined;
+  if (no === 'contested') {
+    asked = id;
+    running = false;
+  } else if (no && no !== 'free' && no !== 'far') note(WHY[no]);
   else {
     const same = sim.place.order === id;
     sim = { ...sim, place: { ...sim.place, order: same ? undefined : id } };
@@ -240,5 +264,6 @@ Object.assign(window, {
     at: (id: number) => { const [x, y] = painter.toScreen(CELLS[id]!.x, CELLS[id]!.y, cam); return [x, y]; },
     get sim() { return sim; },
     outlook: () => outlook(sim),
+    striped: () => sim.place.span.flatMap((i) => CELLS[i]!.nb).filter((i) => refusalAt(sim, i) === 'contested').sort((a, b) => a - b)[0],
   },
 });

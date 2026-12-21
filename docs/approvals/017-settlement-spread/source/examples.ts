@@ -44,16 +44,27 @@ export interface Sim {
   day: number;
   /** Days without food so far. */
   hungry: number;
+  /** Striped regions that have become ours. */
+  won: number[];
+  /** The striped region we are trying to win, and the days until the demo gives it to us. */
+  contest?: { id: number; left: number };
 }
+/**
+ * Ways to win striped land. The days are for this demo only: in the game, land tips by influence, and
+ * it can also go to the rival.
+ */
+export const WAYS = { claim: 15, influence: 30 } as const;
+export const contestFor = (sim: Sim, id: number, way: keyof typeof WAYS): Sim =>
+  ({ ...sim, contest: { id, left: WAYS[way] }, place: { ...sim.place, order: id } });
 export const start = (example: Example): Sim => ({
-  example, day: 0, part: 0, hungry: 0,
+  example, day: 0, part: 0, hungry: 0, won: [],
   place: { span: [example.centre], people: 10, tier: 0, building: 0 },
 });
 
 const cell = (i: number) => CELLS[i]!;
 /** Land a place claims: its own region, then one ring around all its regions, then two. */
 const RINGS = [0, 1, 2, 2];
-export function landOf({ example, place }: Pick<Sim, 'example' | 'place'>): Land {
+export function landOf({ example, place, won = [] }: Pick<Sim, 'example' | 'place'> & { won?: number[] }): Land {
   const others = [...example.own, ...example.rival].flatMap((o) => o.span);
   const near = (from: number[], i: number): number => Math.min(99, ...from.map((o) => steps(cell(o), cell(i))));
   return {
@@ -65,6 +76,7 @@ export function landOf({ example, place }: Pick<Sim, 'example' | 'place'>): Land
     taken: (i) => others.includes(i),
     worked: (i) => example.worked.includes(i),
     holder: (i) => {
+      if (won.includes(i)) return 'ours';
       const ours = near(place.span, i) <= (RINGS[place.tier] ?? 0) || example.own.some((o) => near(o.span, i) <= 1);
       const theirs = near(example.rival.flatMap((o) => o.span), i) <= 2;
       return ours && theirs ? 'contested' : ours ? 'ours' : theirs ? 'theirs' : 'free';
@@ -80,7 +92,10 @@ export function nextDay(sim: Sim, famine = false): Sim {
   const change = !famine ? growth(land, sim.place) : hungry > 5 ? -sim.place.people * 10 : 0;
   const total = sim.place.people * 1000 + sim.part + change;
   const people = Math.floor(total / 1000);
-  return { ...sim, day: sim.day + 1, hungry, part: total - people * 1000, place: settle(land, { ...sim.place, people }) };
+  const left = (sim.contest?.left ?? 0) - 1;
+  const won = sim.contest && left <= 0 ? [...sim.won, sim.contest.id] : sim.won;
+  const contest = sim.contest && left > 0 ? { ...sim.contest, left } : undefined;
+  return { ...sim, won, contest, day: sim.day + 1, hungry, part: total - people * 1000, place: settle(land, { ...sim.place, people }) };
 }
 
 export const outlook = (sim: Sim): { state: State; crowded: boolean; next: ReturnType<typeof choices> } => {

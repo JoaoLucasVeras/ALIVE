@@ -91,10 +91,10 @@ what it can do, **steady growth** inside each tier keeps the map changing, and
 
 | Tier | Roughly | Unlocks | Looks like |
 | --- | --- | --- | --- |
-| Camp | Just founded, one region | Gathering, huts, a fire pit | A few huts around a fire |
-| Village | ~50 people | Farms, storehouse, settlers, a first role | Houses, fields, a well |
-| Town | ~150 people | Market, workshops, trade routes, a second role | A market square, workshops, edge of a wall |
-| City | ~400 people | Landmarks and wonders, strong influence; grows across 2–3 regions | A dense centre spreading into neighbouring regions |
+| Camp | Just founded, 1 region | Gathering, huts, a fire pit | A few huts around a fire |
+| Village | ~50 people, 1–2 regions | Farms, storehouse, settlers, a first role | Houses, fields, a well |
+| Town | ~150 people, 2–4 regions | Market, workshops, trade routes, a second role | A market square, workshops, edge of a wall |
+| City | ~400 people, 4–7 regions | Landmarks and wonders, strong influence | A dense centre spreading into neighbouring regions |
 
 Moving up a tier needs more than people. This ties settlement growth to the
 economy and the technology eras. Each settlement shows what it still needs
@@ -107,7 +107,7 @@ economy and the technology eras. Each settlement shows what it still needs
 | Camp | Starts with 10 | Founded by settlers | Its own region | No |
 | Village | 50 | A storehouse; food stores for one season | Neighbouring regions (1 ring) | Yes, 10 people each |
 | Town | 150 | A market; one claimed neighbouring region; a technology from the second era | 2 rings | Yes |
-| City | 400 | A landmark; buildings for two roles; a technology from the fourth era | 2 rings, plus the regions it spans | Yes |
+| City | 400 | A landmark; buildings for two roles; a technology from the fourth era | 2 rings | Yes |
 
 Default rules:
 
@@ -117,6 +117,14 @@ Default rules:
   the latest era available.
 - **No demotion:** a settlement never drops a tier. If its population falls,
   its buildings stand partly unused and it stops growing until it recovers.
+
+#### Spreading over regions
+
+One region has room for 100 people. A place with more spreads to the best free region beside it, up
+to the most its tier allows. Full with nowhere to go, it is crowded and grows half as fast. After a
+famine it keeps its land and the edges stand empty. Fields and forest it builds over give half as
+much. Claims are measured from every region it covers. All the rules are in
+[SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md).
 
 #### Steady growth inside a tier
 
@@ -186,7 +194,10 @@ map. Non-violent pressure acts here: trade deals, cultural projects, border
 claims and embargoes all push the meter. Two civilisations can also settle a
 border by treaty at any time.
 
-**Protected core:** by default, a region with a settlement in it never
+The player can select a contested region for an order. The order card then offers the ways to win it
+that are open, and the place spreads there once the land is theirs alone.
+
+**Protected core:** by default, a region covered by a settlement never
 changes hands this way, so players cannot lose their towns. Only the land
 between settlements moves.
 
@@ -739,3 +750,8 @@ To settle in the design document:
 | 2026-12-21 | Rivals are true to character, with small surprises | Only close choices can go either way |
 | 2026-12-21 | A trained rival is an optional experiment after version 0.6 | Reinforcement learning sets a rival's guidance; the rule-based AI carries it out. Checklist item 106 |
 | 2026-12-21 | Four world sizes: small 800 land regions with 2 rivals, medium 1,800 with 4, large 3,250 with 6, and an optional huge 8,000 with 15 | Replaces 80, 200 and 450. The huge world is a choice for players with fast computers. Report 016. Can be adjusted once the real rules run |
+| 2026-12-21 | A place spreads to one more region for every 100 people | Camp 1 region, village 1–2, town 2–4, city 4–7. This and the next four rows: details in [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md), report 017. Replaces "Large settlements can span two or three regions". May change after playtesting |
+| 2026-12-21 | After a famine a place keeps its land, and its edges stand empty | They fill again first |
+| 2026-12-21 | A full place with nowhere to spread is crowded and grows half as fast | |
+| 2026-12-21 | Fields and forest that a place builds over give half as much | Mines and quarries keep working |
+| 2026-12-21 | The player can order growth onto contested land | The order card offers the ways to win it, and the place spreads there once it is theirs. Nothing that costs trust starts unless the player picks it. Checklist item 110 |

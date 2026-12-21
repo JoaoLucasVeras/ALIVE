@@ -17,12 +17,14 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0;font-variant-n
 #state{min-height:44px;margin:4px 0 8px;font-weight:500}#state.bad{color:var(--danger)}
 h2{font:600 15px "Space Grotesk",sans-serif;margin:16px 0 4px}#best{min-height:62px}ul{list-style:none;margin:0;padding:0;font-size:14px}li{padding:6px 0;border-top:1px solid var(--line)}
 @media(max-width:760px){.game{grid-template-columns:1fr;grid-template-rows:44% 1fr}aside{border-left:0;border-top:1px solid var(--line);padding:12px 14px}#cap{inset:0 0 auto;font-size:18px;min-height:60px}h1{margin-top:12px}}
+#ways{display:grid;gap:6px;margin-top:12px;padding:12px;border-radius:10px;background:var(--accent-soft)}#ways[hidden]{display:none}#ways button{text-align:left}#ways small{display:block;font-weight:400;font-size:13px;color:var(--muted)}#ways p{font-size:13px}
 </style></head><body><div class="game"><canvas id="map" tabindex="0" aria-label="The land around the place. Tap a region to order growth that way."></canvas><div id="cap" hidden></div>
 <aside><div id="examples" role="group" aria-label="Where the place stands"></div><p id="about" class="soft"></p>
 <h1><b id="name"></b><span id="tier"></span></h1>
 <dl><div><dt>People</dt><dd id="people"></dd></div><div><dt>Regions</dt><dd id="regions"></dd></div><div><dt>Year</dt><dd id="year"></dd></div></dl>
 <div class="bar"><i id="bar"></i></div><p id="room" class="soft"></p><p id="state"></p>
 <div class="go"><button type="button" id="play"></button><button type="button" id="famine">A year of famine</button><button type="button" id="again">Start again</button></div>
-<h2>Where it goes next</h2><p id="best" class="soft"></p><p class="soft">The numbers on the map are points. The highest wins. Tap a region to order growth that way.</p>
+<div id="ways" hidden><b>Both peoples claim this land. How will you win it?</b><button type="button" data-way="claim">Border claim<small>Faster, but costs 5 trust</small></button><button type="button" data-way="influence">Culture and trade<small>Slower, no cost in trust</small></button><button type="button" disabled>Border treaty<small>You must be Partners first</small></button><button type="button" data-way="none">Leave it</button><p class="soft">Here you always win, after 15 or 30 days. In the game the rival can win it too.</p></div>
+<h2>Where it goes next</h2><p id="best" class="soft"></p><p class="soft">The numbers on the map are points. The highest wins. Tap a region to order growth that way, striped land too.</p>
 <h2>What happened</h2><ul id="log" aria-live="polite"></ul></aside></div>
 <script>/*code*/</script></body></html>

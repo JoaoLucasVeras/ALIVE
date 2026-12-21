@@ -11,7 +11,7 @@ const keys = new Map<string, number>();
 /** The number of this exact place, as the painter knows it. The same place always gets the same one. */
 export function keyOf(sim: Sim): number {
   const { example, place } = sim;
-  const name = `${example.id} ${place.tier} ${place.span.join()}`;
+  const name = `${example.id} ${place.tier} ${place.span.join()} ${sim.won.join()}`;
   const known = keys.get(name);
   if (known !== undefined) return known;
   const land = landOf(sim);

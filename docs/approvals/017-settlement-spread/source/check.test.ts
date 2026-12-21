@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CELLS, steps } from '../../011-larger-world/source/land.ts';
-import { EXAMPLES, type Example, landOf, nextDay, outlook, refusalAt, type Sim, start } from './examples.ts';
+import { contestFor, EXAMPLES, type Example, landOf, nextDay, outlook, refusalAt, type Sim, start } from './examples.ts';
 import { choices, growth, lived, type Place, RULES, settle, stateOf, wanted } from './model.ts';
 
 const named = (id: string): Example => EXAMPLES.find((e) => e.id === id)!;
@@ -55,6 +55,17 @@ test('beside a rival it never takes land the rival holds or claims too', () => {
   }
   const near = new Set(sim.place.span.flatMap((id) => CELLS[id]!.nb));
   assert.ok([...near].some((id) => refusalAt(sim, id) === 'contested'));
+});
+test('an order on striped land waits until it is won, and then the place spreads there', () => {
+  let sim = until(start(named('border')), 160);
+  const striped = [...new Set(sim.place.span.flatMap((id) => CELLS[id]!.nb))].filter((id) => refusalAt(sim, id) === 'contested').sort((a, b) => a - b)[0]!;
+  sim = contestFor(sim, striped, 'claim');
+  const asked = run(sim, 14);
+  assert.equal(refusalAt(asked, striped), 'contested');
+  assert.ok(!asked.place.span.includes(striped));
+  const won = run(asked, 1);
+  assert.equal(refusalAt(won, striped), undefined);
+  assert.ok(until(won, 215).place.span.includes(striped));
 });
 test('a famine empties the newest regions, but never takes land or a tier, and they fill again', () => {
   const full = until(start(named('valley')), 720);
