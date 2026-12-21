@@ -1,7 +1,7 @@
 # ALIVE: how a civilisation thinks
 
-Status: finished, waiting for Lucas's decision on
-[approval report 014](approvals/014-ai-design/index.html). Checklist item 15, 2026-12-21.
+Status: approved by Lucas on 2026-12-21 in
+[approval report 014](approvals/014-ai-design/index.html). Checklist item 15.
 
 One AI carries out the player's guidance and runs every rival. This note says how it plans, scores
 its choices and explains itself. It follows [GAME_VISION.md](GAME_VISION.md) and

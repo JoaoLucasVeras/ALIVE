@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 17 done, 1 now, 88 left to do (106 items).
+Count on 2026-12-21: 18 done, 0 now, 88 left to do (106 items).
 
 ## Done
 
@@ -69,11 +69,13 @@ Count on 2026-12-21: 17 done, 1 now, 88 left to do (106 items).
   Linux, and `main` is protected, so a change that fails the game checks cannot be merged.
   Changes to documents only pass without running the tests. Report 013, approved 2026-12-21.
   (A02, steps 3 and 4)
+- [x] **15. The AI design note:** how the civilisation's AI plans, scores its choices and gives
+  advisors their reasons, worked through three examples. [AI_DESIGN.md](AI_DESIGN.md),
+  report 014, approved 2026-12-21. (C04)
 
 ## Now
 
-- [ ] **15. The AI design note:** how the civilisation's AI plans, scores its choices and gives
-  advisors their reasons, worked through three examples. (C04)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
