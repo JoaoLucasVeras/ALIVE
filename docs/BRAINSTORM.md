@@ -26,10 +26,10 @@ now [mockup 0.2](mockups/ALIVE-mockup-0.2.html). This approves the look only. Th
 
 ### Still open
 
-- How large the large map is. Speed must be tested early; the simulation and rival AIs do more work.
+- ~~How large the large map is.~~ Decided 2026-12-21 (report 016): 800, 1,800, 3,250 and an optional 8,000 land regions. Moved to the decision log.
 - The stages of the people layer in detail: what each one unlocks, and how the next is reached.
 - Conflict in detail.
 - Which win conditions exist, now that conquest is possible, and how the player customises them.
 - How this changes the version plan in BUILD_PLAN.
 
-These open points are items 17 to 24 on the [completion checklist](CHECKLIST.md).
+The points still open are items 18 to 24 on the [completion checklist](CHECKLIST.md).

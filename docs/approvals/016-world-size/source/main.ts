@@ -108,7 +108,7 @@ function show(): void {
     button.setAttribute('aria-pressed', String(Number(button.dataset['times']) === heavier));
   });
   const places = world.settlements.filter((place) => place.civ >= 0).length;
-  $('facts').textContent = `${size.land.toLocaleString('en')} land regions, you and ${size.civs - 1} rivals, ${places} settlements when the land is full.`;
+  $('facts').textContent = `${size.land.toLocaleString('en')} land regions, you and ${size.civs - 1} rivals, ${places} settlements when the land is full.${size.land > 3250 ? ' Drawn at a smaller scale than the others, to fit.' : ''}`;
   $<HTMLButtonElement>('run').disabled = running;
   const result = results.get(picked);
   if (!result) {

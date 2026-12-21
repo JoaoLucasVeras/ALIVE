@@ -437,8 +437,9 @@ region tooltip (C05).
    (main terrain plus patches).
 4. [ ] Rivers from high ground downhill along region edges to the sea or a
    lake; at least 2 rivers per 100 regions.
-5. [ ] Map sizes: small (about 80 land regions), standard (about 200), large
-   (about 450).
+5. [ ] Map sizes: small (about 800 land regions), medium, the standard (about
+   1,800), large (about 3,250) and the optional huge (about 8,000). Decided
+   2026-12-21 in report 016.
 
 **Needs:** B03, A05. **Done when:** 100 seeds of each type and size
 generate without errors in under 300 ms each, and the same seed always gives

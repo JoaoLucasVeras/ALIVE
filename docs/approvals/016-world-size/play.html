@@ -24,7 +24,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // ../../../../game/packages/data/src/fx.ts
+  // game/packages/data/src/fx.ts
   var SCALE = 1e3;
   function checked(value) {
     if (!Number.isSafeInteger(value)) {
@@ -73,7 +73,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return a >= b ? a : b;
   }
 
-  // ../../../../game/packages/data/src/reader.ts
+  // game/packages/data/src/reader.ts
   var GameDataError = class extends Error {
     problems;
     constructor(problems) {
@@ -168,7 +168,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     }
   };
 
-  // ../../../../game/packages/data/src/check-rules.ts
+  // game/packages/data/src/check-rules.ts
   function checkRules(data2, problems) {
     checkIds(data2, problems);
     checkEras(data2, problems);
@@ -290,12 +290,12 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return void 0;
   }
 
-  // ../../../../game/packages/data/src/types.ts
+  // game/packages/data/src/types.ts
   var RESOURCE_GROUPS = ["food", "fuel", "luxury", "material"];
   var FOOD_GROUPS = ["staple", "protein", "extras"];
   var BRANCHES = ["land", "craft", "society"];
 
-  // ../../../../game/packages/data/src/load-game-data.ts
+  // game/packages/data/src/load-game-data.ts
   var SCHEMA_VERSION = 1;
   function loadGameData(json) {
     const problems = [];
@@ -490,7 +490,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/packages/data/game_data.json
+  // game/packages/data/game_data.json
   var game_data_default = {
     schemaVersion: 1,
     eras: [
@@ -6634,7 +6634,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     }
   };
 
-  // ../../../../game/packages/sim/src/guidance.ts
+  // game/packages/sim/src/guidance.ts
   var FOCUS_AREAS = [
     "expansion",
     "exploration",
@@ -6663,7 +6663,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/packages/sim/src/canonical.ts
+  // game/packages/sim/src/canonical.ts
   function canonical(value, path = "world") {
     switch (typeof value) {
       case "number":
@@ -6710,7 +6710,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     );
   }
 
-  // ../../../../game/packages/sim/src/hash.ts
+  // game/packages/sim/src/hash.ts
   function fnv1a64(text) {
     let high = 3421674724;
     let low = 2216829733;
@@ -6726,12 +6726,12 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return high.toString(16).padStart(8, "0") + low.toString(16).padStart(8, "0");
   }
 
-  // ../../../../game/packages/sim/src/hash-world.ts
+  // game/packages/sim/src/hash-world.ts
   function hashWorld(world) {
     return fnv1a64(canonical(world));
   }
 
-  // ../../../../game/packages/sim/src/rng.ts
+  // game/packages/sim/src/rng.ts
   var rng_exports = {};
   __export(rng_exports, {
     STREAM_NAMES: () => STREAM_NAMES,
@@ -6794,7 +6794,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return result;
   }
 
-  // ../../../../game/packages/sim/src/systems/apply-commands.ts
+  // game/packages/sim/src/systems/apply-commands.ts
   function applyCommands(world, commands) {
     for (const command of commands) {
       if (command.type !== "Dummy") continue;
@@ -6805,7 +6805,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     }
   }
 
-  // ../../../../game/packages/sim/src/systems/dummy.ts
+  // game/packages/sim/src/systems/dummy.ts
   function runDummy(world) {
     const stream = world.rng.events;
     world.dummy = world.dummy.map((value, slot) => {
@@ -6816,7 +6816,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     if (chance(stream, fx(0.1))) world.dummy = shuffle(stream, world.dummy);
   }
 
-  // ../../../../game/packages/sim/src/systems/index.ts
+  // game/packages/sim/src/systems/index.ts
   var notBuiltYet = () => void 0;
   var SYSTEMS = [
     { name: "commands", every: "tick", run: applyCommands },
@@ -6843,7 +6843,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     { name: "dummy", every: "tick", run: runDummy }
   ];
 
-  // ../../../../game/packages/sim/src/step.ts
+  // game/packages/sim/src/step.ts
   var TICKS_PER_DAY = 20;
   function step(world, commands = [], systems = SYSTEMS) {
     const tickOfDay = world.tick % TICKS_PER_DAY;
@@ -6865,7 +6865,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     world.tick += 1;
   }
 
-  // ../../../../game/packages/sim/src/world.ts
+  // game/packages/sim/src/world.ts
   function createWorld(settings, data2) {
     return {
       dataVersion: data2.schemaVersion,
@@ -6884,7 +6884,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/tools/src/speed/catalogue.ts
+  // game/tools/src/speed/catalogue.ts
   var TERRAINS = [
     "water",
     "plains",
@@ -6947,7 +6947,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/tools/src/speed/quick-hash.ts
+  // game/tools/src/speed/quick-hash.ts
   function quickHash(value) {
     const state = [2166136261, 16777619];
     mix(state, value);
@@ -6978,7 +6978,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     state[1] = Math.imul((state[1] ?? 0) + word, 2654435761) ^ a >>> 7;
   }
 
-  // ../../../../game/tools/src/speed/rules/economy.ts
+  // game/tools/src/speed/rules/economy.ts
   var EATEN = fx(0.4);
   var ROOM = fx(1e3);
   function assignWork(settlement) {
@@ -7098,7 +7098,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     store.change[good] = sub(after, before);
   }
 
-  // ../../../../game/packages/hex/src/coordinates.ts
+  // game/packages/hex/src/coordinates.ts
   var odd = (row) => row & 1;
   function cellToAxial({ col, row }) {
     return { q: col - (row - odd(row)) / 2, r: row };
@@ -7116,7 +7116,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return axialToCell(cube);
   }
 
-  // ../../../../game/packages/hex/src/grid.ts
+  // game/packages/hex/src/grid.ts
   function isInside(size, { col, row }) {
     return col >= 0 && row >= 0 && col < size.cols && row < size.rows;
   }
@@ -7132,7 +7132,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return { col, row: (id - col) / size.cols };
   }
 
-  // ../../../../game/packages/hex/src/neighbours.ts
+  // game/packages/hex/src/neighbours.ts
   var DIRECTIONS = [
     { q: 1, r: 0, s: -1 },
     { q: 0, r: 1, s: -1 },
@@ -7159,14 +7159,14 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return DIRECTIONS.map((_, edge) => move(cell, edge));
   }
 
-  // ../../../../game/packages/hex/src/area.ts
+  // game/packages/hex/src/area.ts
   function distance(a, b) {
     const from = cellToCube(a);
     const to = cellToCube(b);
     return Math.max(Math.abs(from.q - to.q), Math.abs(from.r - to.r), Math.abs(from.s - to.s));
   }
 
-  // ../../../../game/packages/hex/src/layout.ts
+  // game/packages/hex/src/layout.ts
   var HEX_HALF_WIDTH = 97;
   var HEX_RADIUS = 112;
   var CORNERS = [
@@ -7178,7 +7178,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     { x: 0, y: -HEX_RADIUS }
   ];
 
-  // ../../../../game/tools/src/speed/rules/movers.ts
+  // game/tools/src/speed/rules/movers.ts
   var COST = {
     water: 3,
     plains: 2,
@@ -7284,7 +7284,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return top;
   }
 
-  // ../../../../game/tools/src/speed/rules/plan.ts
+  // game/tools/src/speed/rules/plan.ts
   var MOST_GOALS = 40;
   var MOST_WAYS = 5;
   var LOOK_AHEAD = 15;
@@ -7434,7 +7434,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return scored;
   }
 
-  // ../../../../game/tools/src/speed/rules/relations.ts
+  // game/tools/src/speed/rules/relations.ts
   function keepDeals(world, civ) {
     for (const deal of world.deals) {
       if (deal.from !== civ.id) continue;
@@ -7483,7 +7483,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     civ.score = score;
   }
 
-  // ../../../../game/tools/src/speed/ground.ts
+  // game/tools/src/speed/ground.ts
   var LAND_PERCENT = 48;
   function makeGround(land, seed) {
     const total = Math.ceil(land * 100 / LAND_PERCENT);
@@ -7538,7 +7538,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return result;
   }
 
-  // ../../../../game/tools/src/speed/test-world.ts
+  // game/tools/src/speed/test-world.ts
   var LAND_PER_SETTLEMENT = 14;
   var LAND_PER_INDEPENDENT = 25;
   var PEOPLE = [14, 80, 240, 560];
@@ -7707,7 +7707,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return found;
   }
 
-  // ../../../../game/tools/src/speed/rules/territory.ts
+  // game/tools/src/speed/rules/territory.ts
   var INFLUENCE = [1, 2, 3, 4];
   var SIGHT = [2, 3, 4, 5];
   function findNearby(world, ground) {
@@ -7764,7 +7764,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     if (region.fertility < fx(0.5)) region.fertility = fx(1);
   }
 
-  // ../../../../game/tools/src/speed/rules/index.ts
+  // game/tools/src/speed/rules/index.ts
   var test = (world) => world;
   function sliced(name, rows, run) {
     return {
@@ -7799,7 +7799,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     ];
   }
 
-  // ../../../../game/tools/src/speed/measure.ts
+  // game/tools/src/speed/measure.ts
   function measure(game, catalogue2, clock, { warmUpDays, days } = { warmUpDays: 60, days: 60 }) {
     const { world } = game;
     const systems = standIns(game, catalogue2);
@@ -7870,7 +7870,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     }
   }
 
-  // worker.ts
+  // docs/approvals/016-world-size/source/worker.ts
   var data = loadGameData(game_data_default);
   var catalogue = compile(data);
   self.onmessage = ({ data: { land, civs } }) => {
@@ -7885,7 +7885,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // ../../../../game/packages/data/src/fx.ts
+  // game/packages/data/src/fx.ts
   var SCALE = 1e3;
   function checked(value) {
     if (!Number.isSafeInteger(value)) {
@@ -7934,7 +7934,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return a >= b ? a : b;
   }
 
-  // ../../../../game/packages/data/src/reader.ts
+  // game/packages/data/src/reader.ts
   var GameDataError = class extends Error {
     problems;
     constructor(problems) {
@@ -8029,7 +8029,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     }
   };
 
-  // ../../../../game/packages/data/src/check-rules.ts
+  // game/packages/data/src/check-rules.ts
   function checkRules(data2, problems) {
     checkIds(data2, problems);
     checkEras(data2, problems);
@@ -8151,12 +8151,12 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return void 0;
   }
 
-  // ../../../../game/packages/data/src/types.ts
+  // game/packages/data/src/types.ts
   var RESOURCE_GROUPS = ["food", "fuel", "luxury", "material"];
   var FOOD_GROUPS = ["staple", "protein", "extras"];
   var BRANCHES = ["land", "craft", "society"];
 
-  // ../../../../game/packages/data/src/load-game-data.ts
+  // game/packages/data/src/load-game-data.ts
   var SCHEMA_VERSION = 1;
   function loadGameData(json) {
     const problems = [];
@@ -8351,7 +8351,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/packages/data/game_data.json
+  // game/packages/data/game_data.json
   var game_data_default = {
     schemaVersion: 1,
     eras: [
@@ -14495,7 +14495,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     }
   };
 
-  // ../../../../game/packages/sim/src/guidance.ts
+  // game/packages/sim/src/guidance.ts
   var FOCUS_AREAS = [
     "expansion",
     "exploration",
@@ -14524,7 +14524,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/packages/sim/src/hash.ts
+  // game/packages/sim/src/hash.ts
   function fnv1a64(text) {
     let high = 3421674724;
     let low = 2216829733;
@@ -14540,7 +14540,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return high.toString(16).padStart(8, "0") + low.toString(16).padStart(8, "0");
   }
 
-  // ../../../../game/packages/sim/src/rng.ts
+  // game/packages/sim/src/rng.ts
   var rng_exports = {};
   __export(rng_exports, {
     STREAM_NAMES: () => STREAM_NAMES,
@@ -14603,7 +14603,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return result;
   }
 
-  // ../../../../game/packages/sim/src/systems/apply-commands.ts
+  // game/packages/sim/src/systems/apply-commands.ts
   function applyCommands(world, commands) {
     for (const command of commands) {
       if (command.type !== "Dummy") continue;
@@ -14614,7 +14614,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     }
   }
 
-  // ../../../../game/packages/sim/src/systems/dummy.ts
+  // game/packages/sim/src/systems/dummy.ts
   function runDummy(world) {
     const stream = world.rng.events;
     world.dummy = world.dummy.map((value, slot) => {
@@ -14625,7 +14625,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     if (chance(stream, fx(0.1))) world.dummy = shuffle(stream, world.dummy);
   }
 
-  // ../../../../game/packages/sim/src/systems/index.ts
+  // game/packages/sim/src/systems/index.ts
   var notBuiltYet = () => void 0;
   var SYSTEMS = [
     { name: "commands", every: "tick", run: applyCommands },
@@ -14652,7 +14652,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     { name: "dummy", every: "tick", run: runDummy }
   ];
 
-  // ../../../../game/packages/sim/src/step.ts
+  // game/packages/sim/src/step.ts
   var TICKS_PER_DAY = 20;
   function step(world, commands = [], systems = SYSTEMS) {
     const tickOfDay = world.tick % TICKS_PER_DAY;
@@ -14674,7 +14674,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     world.tick += 1;
   }
 
-  // ../../../../game/packages/sim/src/world.ts
+  // game/packages/sim/src/world.ts
   function createWorld(settings, data2) {
     return {
       dataVersion: data2.schemaVersion,
@@ -14693,7 +14693,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/tools/src/speed/catalogue.ts
+  // game/tools/src/speed/catalogue.ts
   var TERRAINS = [
     "water",
     "plains",
@@ -14756,7 +14756,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     };
   }
 
-  // ../../../../game/tools/src/speed/rules/economy.ts
+  // game/tools/src/speed/rules/economy.ts
   var EATEN = fx(0.4);
   var ROOM = fx(1e3);
   function assignWork(settlement) {
@@ -14876,7 +14876,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     store.change[good] = sub(after, before);
   }
 
-  // ../../../../game/packages/hex/src/coordinates.ts
+  // game/packages/hex/src/coordinates.ts
   var odd = (row) => row & 1;
   function cellToAxial({ col, row }) {
     return { q: col - (row - odd(row)) / 2, r: row };
@@ -14894,7 +14894,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return axialToCell(cube);
   }
 
-  // ../../../../game/packages/hex/src/grid.ts
+  // game/packages/hex/src/grid.ts
   function isInside(size, { col, row }) {
     return col >= 0 && row >= 0 && col < size.cols && row < size.rows;
   }
@@ -14910,7 +14910,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return { col, row: (id - col) / size.cols };
   }
 
-  // ../../../../game/packages/hex/src/neighbours.ts
+  // game/packages/hex/src/neighbours.ts
   var DIRECTIONS = [
     { q: 1, r: 0, s: -1 },
     { q: 0, r: 1, s: -1 },
@@ -14937,14 +14937,14 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return DIRECTIONS.map((_, edge) => move(cell, edge));
   }
 
-  // ../../../../game/packages/hex/src/area.ts
+  // game/packages/hex/src/area.ts
   function distance(a, b) {
     const from = cellToCube(a);
     const to = cellToCube(b);
     return Math.max(Math.abs(from.q - to.q), Math.abs(from.r - to.r), Math.abs(from.s - to.s));
   }
 
-  // ../../../../game/packages/hex/src/layout.ts
+  // game/packages/hex/src/layout.ts
   var HEX_HALF_WIDTH = 97;
   var HEX_RADIUS = 112;
   var CORNERS = [
@@ -14956,7 +14956,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     { x: 0, y: -HEX_RADIUS }
   ];
 
-  // ../../../../game/tools/src/speed/rules/movers.ts
+  // game/tools/src/speed/rules/movers.ts
   var COST = {
     water: 3,
     plains: 2,
@@ -15062,7 +15062,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return top;
   }
 
-  // ../../../../game/tools/src/speed/rules/plan.ts
+  // game/tools/src/speed/rules/plan.ts
   var MOST_GOALS = 40;
   var MOST_WAYS = 5;
   var LOOK_AHEAD = 15;
@@ -15212,7 +15212,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return scored;
   }
 
-  // ../../../../game/tools/src/speed/rules/relations.ts
+  // game/tools/src/speed/rules/relations.ts
   function keepDeals(world, civ) {
     for (const deal of world.deals) {
       if (deal.from !== civ.id) continue;
@@ -15261,7 +15261,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     civ.score = score;
   }
 
-  // ../../../../game/tools/src/speed/ground.ts
+  // game/tools/src/speed/ground.ts
   var LAND_PERCENT = 48;
   function makeGround(land, seed) {
     const total = Math.ceil(land * 100 / LAND_PERCENT);
@@ -15316,7 +15316,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return result;
   }
 
-  // ../../../../game/tools/src/speed/test-world.ts
+  // game/tools/src/speed/test-world.ts
   var LAND_PER_SETTLEMENT = 14;
   var LAND_PER_INDEPENDENT = 25;
   var PEOPLE = [14, 80, 240, 560];
@@ -15485,7 +15485,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     return found;
   }
 
-  // ../../../../game/tools/src/speed/rules/territory.ts
+  // game/tools/src/speed/rules/territory.ts
   var INFLUENCE = [1, 2, 3, 4];
   var SIGHT = [2, 3, 4, 5];
   function findNearby(world, ground) {
@@ -15542,7 +15542,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     if (region.fertility < fx(0.5)) region.fertility = fx(1);
   }
 
-  // ../../../../game/tools/src/speed/rules/index.ts
+  // game/tools/src/speed/rules/index.ts
   var test = (world) => world;
   function sliced(name, rows, run2) {
     return {
@@ -15577,7 +15577,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
     ];
   }
 
-  // ../../../../game/apps/client/src/theme.ts
+  // game/apps/client/src/theme.ts
   var light = {
     ui: "rgba(255,255,255,0.92)",
     uiSolid: "#ffffff",
@@ -15657,18 +15657,18 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
   };
   var THEMES = { light, dark };
 
-  // sizes.ts
+  // docs/approvals/016-world-size/source/sizes.ts
   var SIZES = [
     { name: "Small", land: 800, civs: 3 },
     { name: "Medium", land: 1800, civs: 5 },
     { name: "Large", land: 3250, civs: 7 },
-    { name: "Too large", land: 8e3, civs: 16 }
+    { name: "Huge", land: 8e3, civs: 16 }
   ];
   var AVERAGE_LIMIT = 4;
   var WORST_LIMIT = 10;
   var FAST_STEP = 50;
 
-  // main.ts
+  // docs/approvals/016-world-size/source/main.ts
   var $ = (id) => document.getElementById(id);
   var data = loadGameData(game_data_default);
   var catalogue = compile(data);
@@ -15766,7 +15766,7 @@ canvas{display:block;width:100%;border-radius:10px}.row{display:grid;grid-templa
       button.setAttribute("aria-pressed", String(Number(button.dataset["times"]) === heavier));
     });
     const places = world.settlements.filter((place) => place.civ >= 0).length;
-    $("facts").textContent = `${size.land.toLocaleString("en")} land regions, you and ${size.civs - 1} rivals, ${places} settlements when the land is full.`;
+    $("facts").textContent = `${size.land.toLocaleString("en")} land regions, you and ${size.civs - 1} rivals, ${places} settlements when the land is full.${size.land > 3250 ? " Drawn at a smaller scale than the others, to fit." : ""}`;
     $("run").disabled = running;
     const result = results.get(picked);
     if (!result) {

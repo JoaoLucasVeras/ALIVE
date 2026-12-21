@@ -3,7 +3,7 @@ export const SIZES = [
   { name: 'Small', land: 800, civs: 3 },
   { name: 'Medium', land: 1800, civs: 5 },
   { name: 'Large', land: 3250, civs: 7 },
-  { name: 'Too large', land: 8000, civs: 16 },
+  { name: 'Huge', land: 8000, civs: 16 },
 ];
 /** The design's limits, in milliseconds. */
 export const AVERAGE_LIMIT = 4;
