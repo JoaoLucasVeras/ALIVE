@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@alive/hex": "0.2.0",
-    "pixi.js": "8.24.0"
+    "@alive/sim": "0.2.0",
+    "pixi.js": "8.24.0",
+    "preact": "11.3.0"
   }
 }

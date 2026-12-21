@@ -120,8 +120,8 @@ export function campMap(): SampleMap {
   const size = { cols: COLS, rows: ROWS };
   return {
     size,
-    start: { x: 563.5, y: 534, zoom: 1.45 },
-    phoneStart: { x: 533.5, y: 544, zoom: 1.2 },
+    start: { x: 515, y: 534, zoom: 1.45 },
+    phoneStart: { x: 485, y: 544, zoom: 1.2 },
     regions: Array.from({ length: COLS * ROWS }, (_, id): SampleRegion => {
       const cell = idToCell(size, id);
       const away = distance(cell, HOME);

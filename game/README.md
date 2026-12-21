@@ -91,3 +91,13 @@ names the first day that differs. If you did mean to change it:
 
 Versions are pinned exactly. Vite 6, Vitest 4 and ESLint 9 are used because the
 next major versions need a newer Node.js than 22.11.
+
+## The panels
+
+The panels of mockup 0.1 are small Preact components in `apps/client/src/panels`. They read the
+game only through `SessionView`, in `session/session-view.ts`, and change it only by sending
+commands. `MockSession` plays a sample game behind it. One line in `main.ts` picks the session, so
+the real simulation can take its place.
+
+The commands are in `packages/sim/src/commands.ts`, each with its rules, and `check-command.ts`
+checks them. The panels and the simulation use the same check.

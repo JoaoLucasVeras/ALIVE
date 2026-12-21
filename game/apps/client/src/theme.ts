@@ -89,6 +89,14 @@ export function currentThemeName(): ThemeName {
   return systemIsDark().matches ? 'dark' : 'light';
 }
 
+/** Gives the panels the same colours as the map, as `--accent`, `--ui-solid` and so on. */
+export function shareWithStyles(theme: Theme): void {
+  for (const [name, colour] of Object.entries(theme)) {
+    const property = `--${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
+    document.documentElement.style.setProperty(property, colour);
+  }
+}
+
 /** Calls back when the system switches theme. Returns a function that stops listening. */
 export function onThemeChange(callback: (name: ThemeName) => void): () => void {
   const query = systemIsDark();

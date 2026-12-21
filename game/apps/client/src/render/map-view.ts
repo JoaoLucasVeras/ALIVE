@@ -3,6 +3,7 @@ import { HEX_HALF_WIDTH } from '@alive/hex';
 import { Container, Graphics, Sprite } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Bounds, Camera, ZoomLevel } from './camera.ts';
+import type { HutProgress } from './camp-view.ts';
 import { CampView } from './camp-view.ts';
 import type { Walker } from './decoration.ts';
 import { decorate, TOWN_SCALE } from './decoration.ts';
@@ -153,6 +154,10 @@ export class MapView {
     const old = this.#tin.texture;
     this.#tin.texture = tinMark(theme);
     if (old.source.resource) old.destroy(true);
+  }
+
+  showHuts(progress: HutProgress): void {
+    this.#camp?.showHuts(progress);
   }
 
   showLevel(level: ZoomLevel): void {

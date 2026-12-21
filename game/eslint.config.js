@@ -21,7 +21,7 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.strict,
   {
-    files: ['**/*.ts'],
+    files: ['**/*.{ts,tsx}'],
     // TypeScript already reports unknown names, and knows each package's environment.
     rules: { 'no-undef': 'off' },
   },

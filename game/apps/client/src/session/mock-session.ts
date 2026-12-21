@@ -1,0 +1,311 @@
+import type { FocusArea, Guidance, OrderKind, PlayerCommand, Speed } from '@alive/sim';
+import { checkCommand, FOCUS_AREAS, startingGuidance } from '@alive/sim';
+import { FOCUS_NAMES, LEVEL_NAMES, LIFE } from '../panels/words.ts';
+import type { SampleDecision } from './sample-game.ts';
+import { FOOD_GATHERED, LIFE_ADVISORS, newcomers, OUTWARD, SAMPLE_ORDERS } from './sample-game.ts';
+import type {
+  Advisor,
+  GameState,
+  Good,
+  Message,
+  OrderOffer,
+  RunningOrder,
+  SessionView,
+} from './session-view.ts';
+
+const DAY = 2; // seconds at normal speed
+const DAYS_IN_SEASON = 15;
+const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'] as const;
+const DONE_SHOWN = 4; // seconds a finished order keeps its slot
+const GAIN_SHOWN = 6;
+const DECISION_AFTER = 10; // days after the first order
+const MESSAGES_KEPT = 30;
+const PEOPLE = 10;
+const WORKERS = 6;
+// Default numbers: a worker gathers 1.2 food a day, and a person eats 0.4.
+const GATHERED = 1.2;
+const EATEN = 0.4;
+
+interface Running {
+  id: number;
+  order: OrderKind;
+  /** Game seconds when it began. */
+  since: number;
+  /** Real seconds since it finished. */
+  done?: number;
+}
+
+/**
+ * A made-up game that follows the mockup's Stone era camp. It stands in for the simulation, so
+ * the panels can be built and tried first.
+ */
+export class MockSession implements SessionView {
+  #civ = 'Ashvale';
+  /** Game seconds since the start, at normal speed. */
+  #time = 0;
+  #speed: Speed = 1;
+  #guidance = startingGuidance();
+  #stores = { food: 60, wood: 10, stone: 5 };
+  #gained: { good: Good; amount: number; left: number }[] = [];
+  #orders: Running[] = [];
+  #finished = new Set<OrderKind>();
+  #ordersFinished = 0;
+  #messages: Message[] = [];
+  /** Game seconds when the one sample decision comes. The first order sets it. */
+  #decisionAt: number | undefined;
+  #decision: { id: number; card: SampleDecision } | undefined;
+  #nextId = 1;
+  #listeners = new Set<() => void>();
+  #state: GameState;
+
+  /** Begins the game, and keeps it going. */
+  static start(): MockSession {
+    const session = new MockSession();
+    let last = performance.now();
+    setInterval(() => {
+      const now = performance.now();
+      // After the computer sleeps, the game goes on from where it was.
+      session.advance(Math.min(0.25, (now - last) / 1000));
+      last = now;
+    }, 100);
+    return session;
+  }
+
+  constructor() {
+    this.#say('Steward', 'Ten of us, three tents and a few baskets of food. We are ready.');
+    this.#say('Pathfinder', 'There is still smoke in the east. Someone else lives there.');
+    this.#state = this.#describe();
+  }
+
+  subscribe(listener: () => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  getState(): GameState {
+    return this.#state;
+  }
+
+  send(command: PlayerCommand): void {
+    if (checkCommand(command, this.#state.guidance)) return;
+    this.#apply(command);
+    this.#changed();
+  }
+
+  /** Lets time pass. `seconds` are real ones; the game's own time follows its speed. */
+  advance(seconds: number): void {
+    const moved = this.#decision ? 0 : seconds * this.#speed;
+    this.#time += moved;
+    const work = this.#guidance.wayOfLife.work;
+    const gatherers = [5, 3, 1][work] ?? 0;
+    const perDay = gatherers * GATHERED - PEOPLE * EATEN;
+    this.#stores.food = Math.max(0, this.#stores.food + (perDay * moved) / DAY);
+
+    for (const running of this.#orders) {
+      const { days } = SAMPLE_ORDERS[running.order];
+      if (running.done !== undefined) running.done += seconds;
+      else if (this.#time - running.since >= days * DAY) this.#finish(running);
+    }
+    const kept = this.#orders.filter(({ done = 0 }) => done < DONE_SHOWN);
+    const gained = this.#gained.filter((gain) => (gain.left -= seconds) > 0);
+    const tidied = kept.length + gained.length < this.#orders.length + this.#gained.length;
+    this.#orders = kept;
+    this.#gained = gained;
+    if (this.#decisionAt !== undefined && this.#time >= this.#decisionAt) {
+      this.#decisionAt = Infinity;
+      this.#decision = { id: this.#nextId++, card: newcomers(this.#civ) };
+    }
+    if (moved > 0 || tidied) this.#changed();
+  }
+
+  #apply(command: PlayerCommand): void {
+    switch (command.type) {
+      case 'SetFocus': {
+        const { area, level } = command;
+        this.#guidance.focus = { ...this.#guidance.focus, [area]: level };
+        const now = `${FOCUS_NAMES[area]} is now ${LEVEL_NAMES[level]}.`;
+        return this.#say('Steward', `${now} I will shift workers within 5 days.`);
+      }
+      case 'SetWayOfLife': {
+        const { area, choice } = command;
+        this.#guidance.wayOfLife = { ...this.#guidance.wayOfLife, [area]: choice };
+        const { name, choices } = LIFE[area];
+        const [title, gives, costs] = choices[choice];
+        const but = costs.charAt(0).toLowerCase() + costs.slice(1);
+        return this.#say(LIFE_ADVISORS[area], `${name} is now “${title}”. ${gives}, but ${but}.`);
+      }
+      case 'GiveOrder':
+        this.#orders.push({ id: this.#nextId++, order: command.order, since: this.#time });
+        this.#decisionAt ??= this.#time + DECISION_AFTER * DAY;
+        return;
+      case 'CancelOrder': {
+        const running = this.#orders.find(({ id }) => id === command.id);
+        if (!running || running.done !== undefined) return;
+        this.#orders = this.#orders.filter((order) => order !== running);
+        const { advisor, title, cancelled } = SAMPLE_ORDERS[running.order];
+        return this.#say(advisor, `Order cancelled: ${title}. ${cancelled}`);
+      }
+      case 'AnswerDecision': {
+        const option = this.#decision?.card.options[command.option];
+        this.#decision = undefined;
+        return option && this.#say(...option.answer);
+      }
+      case 'SetSpeed':
+        this.#speed = command.speed;
+        return;
+      case 'ProposeDeal':
+      case 'RespondDeal':
+        return; // The sample game has no deals.
+    }
+  }
+
+  #finish(running: Running): void {
+    running.done = 0;
+    this.#ordersFinished += 1;
+    const { advisor, ended, onceOnly } = SAMPLE_ORDERS[running.order];
+    if (onceOnly) this.#finished.add(running.order);
+    if (running.order === 'gatherFood') {
+      this.#stores.food += FOOD_GATHERED;
+      this.#gained.push({ good: 'food', amount: FOOD_GATHERED, left: GAIN_SHOWN });
+    }
+    this.#say(advisor, ended);
+  }
+
+  #say(advisor: Advisor, text: string): void {
+    this.#messages = [{ id: this.#nextId++, advisor, text }, ...this.#messages].slice(
+      0,
+      MESSAGES_KEPT,
+    );
+  }
+
+  #changed(): void {
+    this.#state = this.#describe();
+    for (const listener of this.#listeners) listener();
+  }
+
+  #describe(): GameState {
+    const day = Math.floor(this.#time / DAY + 1e-6);
+    const offers = this.#offers();
+    const guidance: Guidance = {
+      ...this.#guidance,
+      orders: this.#orders.map(({ id, order }) => ({ id, order })),
+      onOffer: offers.filter(({ blocked }) => !blocked).map(({ order }) => order),
+      ...(this.#decision && {
+        decision: { id: this.#decision.id, options: this.#decision.card.options.length },
+      }),
+    };
+    return {
+      civ: this.#civ,
+      era: 'Stone era',
+      date: {
+        year: 1 + Math.floor(day / (DAYS_IN_SEASON * 4)),
+        season: SEASONS[Math.floor(day / DAYS_IN_SEASON) % 4] ?? 'Spring',
+        day: 1 + (day % DAYS_IN_SEASON),
+      },
+      speed: this.#speed,
+      settlement: {
+        name: this.#civ,
+        tier: 'Camp',
+        title: 'first home',
+        people: PEOPLE,
+        regions: 1,
+        next: {
+          tier: 'Village',
+          people: 50,
+          needs: 'a storehouse (20 wood) and food for one season',
+        },
+        homes: this.#finished.has('buildHuts') ? '2 huts, with room for 10 people' : 'Three tents',
+        huts: this.#huts(),
+        workers: this.#workers(),
+        others: 'The other four are children and elders.',
+        stores: { ...this.#stores, food: Math.round(this.#stores.food) },
+        gained: Object.fromEntries(this.#gained.map(({ good, amount }) => [good, amount])),
+        neighbours: this.#finished.has('scoutEast')
+          ? ['Korran · camp in the east · Strangers no more']
+          : [],
+      },
+      guidance,
+      orders: this.#orders.map((order) => this.#describeOrder(order)),
+      offers,
+      ordersFinished: this.#ordersFinished,
+      messages: this.#messages,
+      ...(this.#decision && {
+        decision: { ...this.#decision.card, id: this.#decision.id },
+      }),
+    };
+  }
+
+  #describeOrder({ id, order, since, done }: Running): RunningOrder {
+    const { title, advisor, days, steps } = SAMPLE_ORDERS[order];
+    const progress = done === undefined ? Math.min(1, (this.#time - since) / (days * DAY)) : 1;
+    return {
+      id,
+      order,
+      title,
+      advisor,
+      step: steps.filter(([from]) => progress >= from).at(-1)?.[1] ?? '',
+      daysLeft: Math.max(1, Math.ceil(days * (1 - progress) - 1e-6)),
+      progress,
+      done: done !== undefined,
+    };
+  }
+
+  #offers(): OrderOffer[] {
+    const { focus } = this.#guidance;
+    const high = FOCUS_AREAS.filter((area) => focus[area] === 'high');
+    const outward = high.find((area: FocusArea) => OUTWARD.includes(area));
+    const ranked: OrderKind[] = outward
+      ? ['scoutEast', 'buildHuts', 'gatherFood']
+      : ['buildHuts', 'gatherFood', 'scoutEast'];
+    return ranked.map((order) => {
+      const { title, costs, brings, days, advisor, why } = SAMPLE_ORDERS[order];
+      const running = this.#orders.some((other) => other.order === order);
+      const blocked = this.#finished.has(order)
+        ? 'That is already done.'
+        : running
+          ? 'We are already working on that order.'
+          : undefined;
+      const because =
+        order === 'scoutEast' && outward
+          ? `Because ${outward} is High, we should find out who lit those fires.`
+          : why;
+      return {
+        order,
+        title,
+        costs,
+        brings,
+        days,
+        advisor,
+        why: because,
+        ...(blocked && { blocked }),
+      };
+    });
+  }
+
+  /** The first third of the order is cutting wood; then one hut goes up after the other. */
+  #huts(): [number, number] {
+    if (this.#finished.has('buildHuts')) return [1, 1];
+    const running = this.#orders.find(({ order }) => order === 'buildHuts');
+    if (!running) return [0, 0];
+    const { progress } = this.#describeOrder(running);
+    const share = (from: number): number => Math.min(1, Math.max(0, progress * 3 - from));
+    return [share(1), share(2)];
+  }
+
+  /** Who does what, as in the mockup: orders take workers from daily work. */
+  #workers(): { job: string; people: number }[] {
+    const active = (kind: OrderKind): boolean =>
+      this.#orders.some(({ order, done }) => order === kind && done === undefined);
+    const scouting = active('scoutEast') ? 2 : 0;
+    const home = WORKERS - scouting;
+    const usual = [5, 3, 1][this.#guidance.wayOfLife.work] ?? 0;
+    let gathering = Math.min(home, usual);
+    if (active('gatherFood')) gathering = home - (active('buildHuts') ? 2 : 0);
+    else if (active('buildHuts')) gathering = Math.min(gathering, home - 4);
+    return [
+      { job: 'Gathering', people: gathering },
+      { job: 'Building', people: home - gathering },
+      { job: 'Scouting', people: scouting },
+    ].filter(({ people }) => people > 0);
+  }
+}

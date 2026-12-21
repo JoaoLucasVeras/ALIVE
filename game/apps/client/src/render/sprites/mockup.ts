@@ -10,6 +10,16 @@ function tree(pen: Pen): void {
   pen.circle(pen.t.tree2, -2.4, -2.4, 4.4);
 }
 
+/** The poles of a hut going up. `top` is how high they reach. */
+const poles = (top: number, beam = false): Sprite => ({
+  box: [-23, -29, 28, 20],
+  draw(pen) {
+    pen.ellipse(pen.t.shadow, 4, 11, 21, 6);
+    for (const x of [-15, -5, 5, 15]) pen.line(pen.t.roof2, 2, x, 10, x * 0.25, top);
+    if (beam) pen.line(pen.t.roof2, 2, -12, 0, 12, 0);
+  },
+});
+
 /** The drawings of the mockup's Stone era camp, shape for shape. */
 export const FROM_MOCKUP = {
   /** Drawn with a radius of 8, and shrunk on the map. */
@@ -85,6 +95,10 @@ export const FROM_MOCKUP = {
       for (const x of [-11, -4, 4, 11]) pen.line(pen.t.shadow, 1.2, x * 0.25, -20, x, 0);
     },
   },
+  /** A hut going up, in three steps. */
+  hutPoles1: poles(-0.9),
+  hutPoles2: poles(-14.5),
+  hutPoles3: poles(-24, true),
   houseFrame: {
     box: [-13, -23, 13, 3],
     draw(pen) {

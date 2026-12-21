@@ -82,9 +82,14 @@ interface Villager {
   phase: number;
 }
 
+/** How far each hut is, from 0 to 1. */
+export type HutProgress = readonly [first: number, second: number];
+const POLES = ['hutPoles1', 'hutPoles2', 'hutPoles3'] as const;
+
 export class CampView {
   readonly root = new Container();
   #atlas: Atlas;
+  #huts: Sprite[];
   #people: Villager[];
   #crowd = new Container({ sortableChildren: true });
   #visitor: Sprite;
@@ -101,7 +106,7 @@ export class CampView {
       sprite.scale.set(size / ATLAS_SCALE);
       return this.root.addChild(sprite);
     };
-    for (const spot of HUTS) add('hut', spot);
+    this.#huts = HUTS.map((spot) => add('hut', spot));
     for (const [left, top, size] of TENTS) add('tent', [left, top], size);
     this.#glow = add('fireGlow', [0, 4]);
     add('firewood', [0, 0]);
@@ -126,6 +131,15 @@ export class CampView {
       sprite.scale.set(1 / ATLAS_SCALE);
       this.#crowd.addChild(sprite);
       return { sprite, x: left, y: top, phase: phaseOf(i) };
+    });
+  }
+
+  showHuts(progress: HutProgress): void {
+    this.#huts.forEach((sprite, i) => {
+      const done = progress[i] ?? 0;
+      sprite.visible = done > 0;
+      const poles = POLES[Math.min(2, Math.floor(done * 3))] ?? 'hutPoles1';
+      sprite.texture = this.#atlas.textures[done < 1 ? poles : 'hut'];
     });
   }
 
