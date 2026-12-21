@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 12 done, 2 now, 89 left to do (103 items).
+Count on 2026-12-21: 13 done, 1 now, 89 left to do (103 items).
 
 ## Done
 
@@ -52,12 +52,12 @@ Count on 2026-12-21: 12 done, 2 now, 89 left to do (103 items).
 - [x] **101. The work is on GitHub.** Everything that was only on Lucas's computer, including reports
   009 to 011, is in `main`, and the README opens with the mockups. 2026-12-21, in Lucas's words:
   "you can just merge to main", then "you can leave the reports on github, add everything needed".
+- [x] **12. This checklist, and the documents brought up to date** for the decisions of
+  2026-12-21: the game goes past the Medieval era, and there is no fixed release date. Approved
+  2026-12-21, in Lucas's words: "the checklist looks good, it can be adjusted later as we go".
 
 ## Now
 
-- [ ] **12. This checklist, and the documents brought up to date** for the decisions of
-  2026-12-21: the game goes past the Medieval era, and there is no fixed release date. Waiting
-  for Lucas to review.
 - [ ] **13. Load the design data into the game:** export the resources, goods, recipes,
   buildings, technologies and default numbers from `tech_tree.py` as JSON, and a loader that
   checks every reference. Suggested as the next step in report 011; its breakdown waits for
