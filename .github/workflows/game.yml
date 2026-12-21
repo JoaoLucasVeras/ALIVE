@@ -2,8 +2,8 @@ name: Game checks
 on:
   push:
     paths: ['game/**', 'docs/design/**', 'docs/TECH_TREE.md', '.github/workflows/game.yml']
+  # No path filter here: main requires these checks, and a check that never starts blocks the merge.
   pull_request:
-    paths: ['game/**', 'docs/design/**', 'docs/TECH_TREE.md', '.github/workflows/game.yml']
 permissions:
   contents: read
 jobs:
@@ -19,17 +19,37 @@ jobs:
         working-directory: game
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # A pull request that changes none of the game's files skips the steps below and passes.
+      - name: Does this change the game?
+        id: game
+        shell: bash
+        run: |
+          changed=yes
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only HEAD^1 HEAD -- :/game :/docs/design :/docs/TECH_TREE.md :/.github/workflows/game.yml)
+            [ -n "$files" ] || changed=no
+          fi
+          echo "changed=$changed" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.game.outputs.changed == 'yes'
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: game/package-lock.json
       - run: npm ci
+        if: steps.game.outputs.changed == 'yes'
       - run: npm run lint
+        if: steps.game.outputs.changed == 'yes'
       - run: npm run typecheck
+        if: steps.game.outputs.changed == 'yes'
       - run: npm test
+        if: steps.game.outputs.changed == 'yes'
       - name: Same result on every computer
+        if: steps.game.outputs.changed == 'yes'
         run: npm run determinism
       # Needs no packages, so it runs with the Python that is already on the computer.
       - name: Design data is up to date
+        if: steps.game.outputs.changed == 'yes'
         run: python ../docs/design/tech_tree.py --check
