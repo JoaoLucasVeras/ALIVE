@@ -1,7 +1,7 @@
 # ALIVE: game vision
 
 Status: working draft for the team to edit. Started 2026-11-16.
-Target: playable release by the end of April 2027.
+Target: no fixed release date; finish as early as quality allows (changed 2026-12-21).
 
 This document describes where ALIVE is going next: from an AI settlement
 sandbox to a real-time civilization-building game. It supersedes the product
@@ -396,8 +396,10 @@ civilisation forward.
 
 ### Eras
 
-All seven eras are planned now. They are built in order, aiming for four by
-April and adding more if time permits. Each era after Stone opens with a
+All seven eras are designed now, and they are built in order. The complete
+game goes past the Medieval era; which of the Renaissance, Industrial and
+Modern eras it includes is still open (changed 2026-12-21, see the
+[open questions](#open-questions)). Each era after Stone opens with a
 signature technology, which becomes available once six technologies of the
 previous era are known.
 
@@ -509,7 +511,7 @@ technology can actually be reached with the goods available at that point.
 Goods, recipes, buildings, technologies and their effects are defined in data
 files, not code. The engine only needs to understand the dozen effect types
 above. Adding a later era then means adding data and art, not rewriting the
-engine, which is what makes "four by April, more if time permits" realistic.
+engine, which is what makes eras past the Medieval era realistic.
 
 ## Ways to win
 
@@ -598,7 +600,7 @@ experiment for one role, not as the main point.
 | Networking | WebSockets | The server sends changes about 10 times a second; guidance is sent instantly |
 | Drawing | Fast 2D rendering in the browser, separate from the simulation | Smooth on integrated graphics; the view can be replaced later |
 | Art | Clean illustrated | Readable, theme-aware and producible without a dedicated artist |
-| Platform | Browser only for April | A desktop app can wrap it later |
+| Platform | Browser only for the first release | A desktop app can wrap it later |
 | Design data | Generated from `docs/design/tech_tree.py` | Eras, goods and technologies are data, not code |
 
 Today's Python engine is replaced rather than ported line by line; its ideas
@@ -608,48 +610,50 @@ The step-by-step plan, built by one person and tested by the team, is in
 [BUILD_PLAN.md](BUILD_PLAN.md), and the target look is the
 [concept mockup](mockups/ALIVE-mockup-0.1.html).
 
-## Scope for April 2027
+## Scope of the first release
 
 Everything above is several years of work for a commercial studio, so the
-April release is a focused, polished core built to grow:
+first release is a focused, polished core built to grow. It has no fixed date
+(changed 2026-12-21): the aim is to finish as early as quality allows.
+Everything needed is listed in [CHECKLIST.md](CHECKLIST.md).
 
-- **Eras:** all seven eras are designed, then built in order. The target is
-  four well-made eras (Stone, Bronze, Iron, Medieval) by April, with
-  Renaissance and beyond added if time permits or after release.
+- **Eras:** all seven eras are designed, then built in order. The game goes
+  past the Medieval era: Stone, Bronze, Iron and Medieval, then later eras.
+  Which later eras are in is still to be decided.
 - **Multiplayer:** designed in from the start, because it decides how the
   engine is built (one shared simulation on a server that players connect to),
   but shipped as a small version for 2–4 players late in the schedule.
 - **AI:** scripted personalities first; reinforcement learning stays an
-  experiment. Training a learner to play a game this large well in five months
-  is unlikely, and today's learner does not yet beat the simple rules.
+  experiment. Training a learner to play a game this large well is unlikely
+  in this project, and today's learner does not yet beat the simple rules.
 - **Content:** a short campaign of 3–4 chapters and about 6 scenarios.
 - **Living map:** building layouts inside regions are generated automatically
   from the simulation, so there is no placement interface to build. Villagers
   are illustrated, not simulated individually.
 
-### Not in the April release
+### Not in the first release
 
-- Eras beyond the first four, unless time permits.
+- Later eras that are not chosen for it (see the open questions).
 - Large multiplayer games or matchmaking.
 - Playing as an individual villager.
 - Battles with units the player moves.
 
 ## Roadmap
 
-| When | Focus |
-| --- | --- |
-| Late Nov – Dec 2026 | Design document; real-time engine built for multiplayer; generated map and new map view |
-| January 2027 | Data-driven economy (goods, recipes, tools); buildings and founding settlements; the AI that carries out guidance; Stone and Bronze eras |
-| February 2027 | Diplomacy and non-violent pressure; AI personalities; decisions and advisors; scenario system |
-| March 2027 | Campaign; multiplayer; Iron and Medieval eras (Renaissance if ahead of schedule) |
-| April 2027 | Balancing, playtesting with real players, polish and release |
+There are no target dates (changed 2026-12-21). The order of work is the
+[build order](BUILD_PLAN.md#build-order), and what is done, being done now and
+left to do is in [CHECKLIST.md](CHECKLIST.md). The month-by-month roadmap of
+2026-11-16 is no longer used.
 
 ## Open questions
 
 To settle in the design document:
 
+- **Eras after Medieval:** the game goes past the Medieval era. Which of the
+  Renaissance, Industrial and Modern eras the complete game includes is not
+  decided yet (raised 2026-12-21).
 - **Beyond top-down 2D:** whether to move to an isometric or 3D view after
-  April.
+  the first release.
 - **Guidance and diplomacy balance:** tuning the default limits, trust
   values and decision frequency through playtesting.
 - **Region size:** confirm the defaults in
@@ -726,3 +730,6 @@ To settle in the design document:
 | 2026-12-19 | Way of life replaces policy slots | Six areas, three choices each, all from the start; later eras add choices. A change takes one season to settle in. Open borders and embargoes become part of diplomacy |
 | 2026-12-19 | Typed orders will be read by an open-source model on our server | After the base game works. Until then, suggestions and key words. The game must always work without the model |
 | 2026-12-19 | Multiplayer comes after the base game | The same-start, same-result rule applies from the first task, so it can be added |
+| 2026-12-21 | The game goes past the Medieval era | Which later eras (Renaissance, Industrial, Modern) is still open. Replaces "aiming for four eras by April" |
+| 2026-12-21 | No fixed release date: finish as early as quality allows | Replaces "Target the end of April 2027" and the target dates in BUILD_PLAN |
+| 2026-12-21 | A completion checklist tracks the work: Done, Now, Left to do | In CHECKLIST.md. Every breakdown and approval report says where its step sits on it, and the list is updated whenever a step is approved, started or added. See WORKFLOW.md |

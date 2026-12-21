@@ -14,8 +14,9 @@ spread over several regions as they grow, and civilisations grow the way real
 ones did, from bands to empires. Conflict is **decided, not fought**: the
 player chooses war and its goal, the simulation settles it, and no units are
 moved. A game has no time limit and ends when a win condition the player chose
-is met. Release target: **April 30, 2027**, with the Stone, Bronze, Iron and
-Medieval eras.
+is met. There is **no fixed release date**: the aim is to finish as early as
+quality allows. The game goes **past the Medieval era**; which later eras it
+includes is still to be decided.
 
 The repository contains two things:
 
@@ -49,20 +50,22 @@ documents, and send ideas to Joao instead of building them.
 1. **This file.**
 2. [docs/START_HERE.md](docs/START_HERE.md): the newest version of
    everything, and the status of every approval report.
-3. [docs/WORKFLOW.md](docs/WORKFLOW.md): how each step is built, reported and
+3. [docs/CHECKLIST.md](docs/CHECKLIST.md): everything needed to complete the
+   game, in three groups: Done, Now and Left to do.
+4. [docs/WORKFLOW.md](docs/WORKFLOW.md): how each step is built, reported and
    approved, the fixed report format and the art rules.
-4. [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md): the
+5. [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md): the
    [build order](docs/BUILD_PLAN.md#build-order), every task, its steps and
    its **Done when** test.
-5. [docs/GAME_VISION.md](docs/GAME_VISION.md): what the game is. The
+6. [docs/GAME_VISION.md](docs/GAME_VISION.md): what the game is. The
    decision log at its end is the source of truth and wins over older text.
-6. [docs/BRAINSTORM.md](docs/BRAINSTORM.md): ideas Joao has agreed in chat
+7. [docs/BRAINSTORM.md](docs/BRAINSTORM.md): ideas Joao has agreed in chat
    and their open questions.
-7. [docs/ENGINE_DESIGN.md](docs/ENGINE_DESIGN.md): architecture, packages,
+8. [docs/ENGINE_DESIGN.md](docs/ENGINE_DESIGN.md): architecture, packages,
    determinism, systems, multiplayer, rendering and speed budgets.
-8. [docs/TECH_TREE.md](docs/TECH_TREE.md): eras, resources, goods, recipes,
+9. [docs/TECH_TREE.md](docs/TECH_TREE.md): eras, resources, goods, recipes,
    technologies and **default numbers**. Generated; see section 5.
-9. The target look: [docs/mockups/ALIVE-mockup-0.1.html](docs/mockups/ALIVE-mockup-0.1.html),
+10. The target look: [docs/mockups/ALIVE-mockup-0.1.html](docs/mockups/ALIVE-mockup-0.1.html),
    opened in a browser. Copy the art of its **Stone era camp**, not its mid
    game view: see [which part to copy](docs/mockups/README.md).
 
@@ -79,11 +82,14 @@ replace those; their details are still being designed.
 
 1. Open [docs/START_HERE.md](docs/START_HERE.md). If a report is waiting for
    Joao's decision, nothing new starts until they answer.
-2. Otherwise the next task is the first one in the
+2. Otherwise open [docs/CHECKLIST.md](docs/CHECKLIST.md). The next step is
+   the item in its **Now** group. If Now is empty, it is the first item in
+   **Left to do** that can start; for build tasks, that is the first one in the
    [build order](docs/BUILD_PLAN.md#build-order) whose heading in BUILD_PLAN
    has no ✅ and whose **Needs** tasks all have ✅.
 3. Give Joao a short breakdown of the step (what it is, why the game needs
-   it, what they will see) and wait for the go-ahead before writing code.
+   it, what they will see, and **where it sits on the checklist**: its item
+   numbers and group) and wait for the go-ahead before writing code.
 
 ## 5. Rules
 
@@ -146,6 +152,8 @@ A step is done only when **every** item is true:
    the report's decision table and in START_HERE.md.
 5. In BUILD_PLAN the task's step boxes are ticked and ✅ is added to the end
    of its heading, for example `#### B05 · Map generator ✅`.
+6. In [docs/CHECKLIST.md](docs/CHECKLIST.md) the step's items move to Done,
+   with the report number and date, and the report shows that change.
 
 ## 7. Stop and ask when
 

@@ -209,11 +209,11 @@ few commands is far cheaper than sending the world's state.
 
 **Known trade-off:** every browser holds the whole world, so a determined
 player could read past the fog of war. For a non-combat game of 2–4 players
-this is acceptable in April; hiding state per player would need a different
+this is acceptable for the first release; hiding state per player would need a different
 model later.
 
 **Rooms:** a host creates a room and shares an invite code. No accounts in
-April. The host controls speed and pause; decisions do not pause the game
+the first release. The host controls speed and pause; decisions do not pause the game
 (30-second timer, as in the vision).
 
 ## Saves and replays
@@ -260,7 +260,7 @@ is cosmetic, so it lives in the renderer, not the simulation.
 - **PixiJS** (WebGL) draws the map, with batched sprites so thousands of
   trees, houses and villagers stay fast on integrated graphics.
 - **Clean illustrated sprites are drawn by code** from simple shapes into a
-  texture atlas when the game loads. No artist is needed for April, and light
+  texture atlas when the game loads. No artist is needed for the first release, and light
   and dark themes come from the same shapes.
 - **Layers:** terrain, rivers and roads, fields and forests, buildings,
   villagers and carts, borders and claims, fog of war, labels and icons.
@@ -316,6 +316,8 @@ The headless runner measures the simulation budget in CI on every change.
 ## Order of work
 
 The detailed tasks, owners and hand-offs are in [BUILD_PLAN.md](BUILD_PLAN.md).
+The months below are from the first draft and are no longer targets
+(changed 2026-12-21); progress is in [CHECKLIST.md](CHECKLIST.md).
 
 | When | Milestone | Done when |
 | --- | --- | --- |
@@ -334,7 +336,7 @@ The detailed tasks, owners and hand-offs are in [BUILD_PLAN.md](BUILD_PLAN.md).
 | Determinism bugs | Fixed-point state, daily hashes, determinism tests in CI from the first week |
 | The AI makes poor choices | Scored actions with visible reasons; the balance harness catches stalls early |
 | Rendering slows with many sprites | Batching, culling and cached terrain, measured from the map milestone on |
-| Scope | Eras are data; Renaissance and later only if ahead of schedule |
+| Scope | Eras are data, so the eras after Medieval are added as data and art |
 | Team new to TypeScript | Strict types and small packages; the simulation is plain functions over plain data |
 
 ## Open questions
@@ -344,7 +346,7 @@ The detailed tasks, owners and hand-offs are in [BUILD_PLAN.md](BUILD_PLAN.md).
   TypeScript once the engine exists.
 - **Region size:** confirm the defaults above in the first playable map.
 - **Fog of war and cheating:** whether lockstep's trade-off is acceptable
-  beyond April.
+  after the first release.
 
 ## Decision log
 

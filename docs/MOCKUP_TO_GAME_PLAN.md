@@ -5,6 +5,10 @@ Status: decided 2026-12-19. The order of work, versions and dates are now in
 and dates below. Still in use here: what the player experiences, how we stay
 close to the mockup, and the new tasks.
 
+Since 2026-12-21 there is no fixed release date and the game goes past the
+Medieval era, so the April dates and cuts below are a record only. Progress is
+in [CHECKLIST.md](CHECKLIST.md).
+
 **The idea:** build the game in the order a player meets it, and compare every
 step with the [mockup](mockups/ALIVE-mockup-0.1.html). The task IDs are the
 ones in BUILD_PLAN, where each has its own steps and "Done when" test. Tasks

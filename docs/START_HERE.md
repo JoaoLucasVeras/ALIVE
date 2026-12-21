@@ -1,6 +1,6 @@
 # Start here: the newest version of everything
 
-Updated 2026-12-20. If another file disagrees with this page, this page is right.
+Updated 2026-12-21. If another file disagrees with this page, this page is right.
 
 | What | Newest | Where |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Updated 2026-12-20. If another file disagrees with this page, this page is right
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.1** | [versions/0.1](versions/0.1/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | Building **0.2** | [`game/`](../game/README.md), started with `npm run dev` |
+| **The completion checklist** | Done, Now and Left to do, of 2026-12-21. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-19 | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |

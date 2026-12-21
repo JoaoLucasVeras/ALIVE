@@ -22,35 +22,50 @@ change and asks first.
 
 ## 3. The cycle for every step
 
-1. **Breakdown.** A few lines: what the step is, why the game needs it, what Joao will see. Wait for
-   the go-ahead.
+1. **Breakdown.** A few lines: what the step is, why the game needs it, what Joao will see, and
+   where it sits on the [checklist](CHECKLIST.md) (its item numbers and group). Wait for the
+   go-ahead. When work starts, its items move to **Now** on the checklist.
 2. **Build and test.** Lint, types and every test pass. For anything visible, compare it with the
    approved look (section 5).
 3. **Report.** Make the approval report in the fixed format (section 4) and update its private page.
 4. **Decision.** Joao answers "Approve NNN", "Approve NNN with changes" or "Reject NNN".
 5. **Record.** Write Joao's exact words, the date and the commit into the report's decision table,
-   and update [START_HERE.md](START_HERE.md). Only then does the next step begin.
+   update [START_HERE.md](START_HERE.md), and move the step's items to **Done** on the
+   [checklist](CHECKLIST.md) with the report number and date. Only then does the next step begin.
 
 A step with nothing on screen still gets a full report, never a chat summary.
+
+### The completion checklist
+
+[CHECKLIST.md](CHECKLIST.md) lists everything needed to complete the game, in three groups:
+**Done**, **Now** and **Left to do**. Read it before proposing work.
+
+- **Every breakdown and every approval report says where the step sits on the checklist**: the
+  item numbers and their group.
+- The checklist is updated whenever a step is approved, started or added, and the report shows
+  the change: which items moved, and which were added.
+- Item numbers never change. A new item gets the next free number.
+- There is no fixed release date. The aim is to finish as early as quality allows, so the
+  checklist tracks what is left, not dates.
 
 ## 4. The approval report: one fixed format
 
 Each report lives in `docs/approvals/NNN-short-name/` and has a private claude.ai page.
 **Start from the newest report's files and change the content; never write one from scratch.** The
-newest is [report 009](approvals/009-visible-map/index.html). Its sections, in this order:
+newest is [report 011](approvals/011-larger-world/index.html). Its sections, in this order:
 
 | # | Section | What it holds |
 | --- | --- | --- |
 | 1 | Header | "ALIVE · Approval report NNN · Revision N", the title, one paragraph on what this is |
 | 2 | What changed | Only from revision 2 on: what Joao asked, and what changed because of it |
-| 3 | Facts | Status, Tests (passed of total), Known problems, Date, Built and tested by, Approver |
+| 3 | Facts | Status, Tests (passed of total), Known problems, Date, Built and tested by, Approver, Checklist (where the step sits: item numbers and group) |
 | 4 | Watch it | A short clip with captions |
 | 5 | Try it yourself | The thing itself, playable in the page |
 | 6 | How it works | Table: Piece · What it does · Why the game needs it |
 | 7 | Look closely at these | At most three questions for Joao |
 | 8 | How it looks | Side by side with the approved look, plus dark theme and phone size |
 | 9 | What was tested | Table: Check · What happened · Result, then what was not tested |
-| 10 | What matches the plan, and what is new | Matches the documents, new, earlier or later than planned, new rules (normally none) |
+| 10 | What matches the plan, and what is new | Matches the documents, new, earlier or later than planned, new rules (normally none), and the change to the checklist: items moved and items added |
 | 11 | Known problems | Table: Problem · Effect · Plan |
 | 12 | Decision | The three answers, then a table: each revision with Joao's exact words, the version (commit) covered, what comes next if approved |
 
@@ -85,7 +100,8 @@ Rules for reports:
 
 Before doing anything else:
 
-1. Read this file, [START_HERE.md](START_HERE.md) and [BRAINSTORM.md](BRAINSTORM.md).
+1. Read this file, [START_HERE.md](START_HERE.md), [CHECKLIST.md](CHECKLIST.md) and
+   [BRAINSTORM.md](BRAINSTORM.md).
 2. Open the newest report's decision table to see what is approved and what is waiting.
 3. Check `git status` and `git log` for the real state of the work.
 4. If anything is unclear, ask Joao. Do not guess from a summary.
@@ -95,6 +111,7 @@ Before doing anything else:
 | What | Where |
 | --- | --- |
 | Newest version of everything, and each report's status | [START_HERE.md](START_HERE.md) |
+| Everything needed to complete the game: Done, Now, Left to do | [CHECKLIST.md](CHECKLIST.md) |
 | Steps, versions and progress ticks | [BUILD_PLAN.md](BUILD_PLAN.md) |
 | Design decisions that are final | The decision log at the end of [GAME_VISION.md](GAME_VISION.md) |
 | Ideas and decisions from brainstorms, not yet in the design documents | [BRAINSTORM.md](BRAINSTORM.md) |

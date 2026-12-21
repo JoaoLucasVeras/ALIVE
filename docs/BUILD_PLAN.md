@@ -22,8 +22,9 @@ How to use this plan:
   Done when is true and merged.
 - Tick the boxes as you go. Move a task to another person by changing its
   letter and noting it in the [change log](#change-log).
-- Dates are targets. If a milestone slips, cut scope from the end of that
-  milestone, never from the Done when of a task.
+- There are no target dates (changed 2026-12-21). The aim is to finish as
+  early as quality allows, never by cutting the Done when of a task. What is
+  done, being done now and left to do is in [CHECKLIST.md](CHECKLIST.md).
 
 ### For AI agents working on this plan
 
@@ -51,16 +52,16 @@ How to use this plan:
 - [Who owns which files](#who-owns-which-files)
 - [Ways of working](#ways-of-working)
 - [Calendar](#calendar)
-- [Milestone 0: Foundations](#milestone-0-foundations) (Nov 16 – Nov 29)
-- [Milestone 1: Map](#milestone-1-map) (Nov 30 – Dec 13)
-- [Milestone 2: First economy](#milestone-2-first-economy) (Dec 14 – Jan 3)
-- [Milestone 3: Stone and Bronze](#milestone-3-stone-and-bronze) (Jan 4 – Jan 31)
-- [Milestone 4: Rivals and diplomacy](#milestone-4-rivals-and-diplomacy) (Feb 1 – Feb 28)
-- [Milestone 5: Multiplayer and more eras](#milestone-5-multiplayer-and-more-eras) (Mar 1 – Apr 4)
-- [Milestone 6: Release](#milestone-6-release) (Apr 5 – Apr 30)
+- [Milestone 0: Foundations](#milestone-0-foundations)
+- [Milestone 1: Map](#milestone-1-map)
+- [Milestone 2: First economy](#milestone-2-first-economy)
+- [Milestone 3: Stone and Bronze](#milestone-3-stone-and-bronze)
+- [Milestone 4: Rivals and diplomacy](#milestone-4-rivals-and-diplomacy)
+- [Milestone 5: Multiplayer and more eras](#milestone-5-multiplayer-and-more-eras)
+- [Milestone 6: Release](#milestone-6-release)
 - [Hand-offs between people](#hand-offs-between-people)
 - [Concept parity](#concept-parity)
-- [If ahead of schedule](#if-ahead-of-schedule)
+- [Extras](#extras)
 
 ## Build order
 
@@ -72,21 +73,26 @@ a person.
 
 Nothing is cut. The work is delivered as versions, in this order:
 
-| Version | Target dates | What a player gets | Tasks | In order |
-| --- | --- | --- | --- | --- |
-| **0.2** Foundations | Dec 20 – Jan 2 | An empty game that looks like the mockup, and a simulation that always gives the same result | 15 | A01, A05, A06, A02, A07, A03, A04, B01, B03, B02, B04, C03, C01, C02, C04 |
-| **0.3** The opening on a real map | Jan 3 – 17 | The story, your choices, and a camp on a newly generated map each time | 16 | A08, B05, B06, A09, A10, A34, A11, A19, C12, B07, B08, B09, C05, C08, C06, C25 |
-| **0.4** A living camp | Jan 18 – Feb 3 | People eat, work, build and grow. Compare the three food settings here | 16 | A12, A13, A14, A15, A16, A17, A18, B14, B11, B13, B12, B10, C07, C09, C10, C11 |
-| **0.5** Orders: the base game | Feb 4 – 9 | Give, follow and cancel orders. The Stone era is playable from start to end | 2 | A35, C26 |
-| **0.6** Stone to Bronze, with a rival | Feb 10 – Mar 3 | The whole mockup, for real | 19 | A20, A21, A22, A23, A24, B15, B16, B17, C13, A25, A26, A27, C14, C15, C16, C17, B19, C18, B18 |
-| **0.7** More eras and multiplayer | Mar 4 – 22 | Iron and Medieval eras, victory, and 2–4 players online | 11 | A28, C19, A32, B22, C24, A30, A31, C21, A33, B23, B24 |
-| **0.8** More ways to play | Mar 23 – Apr 8 | Sea travel, map editor, scenarios, campaign, and the model that reads typed orders | 7 | A29, B20, B21, C20, C23, C22, C27 |
-| **1.0** Release | Apr 9 – 30 | Balanced, polished and released | 8 | R01–R08 |
+| Version | What a player gets | Tasks | In order |
+| --- | --- | --- | --- |
+| **0.2** Foundations | An empty game that looks like the mockup, and a simulation that always gives the same result | 15 | A01, A05, A06, A02, A07, A03, A04, B01, B03, B02, B04, C03, C01, C02, C04 |
+| **0.3** The opening on a real map | The story, your choices, and a camp on a newly generated map each time | 16 | A08, B05, B06, A09, A10, A34, A11, A19, C12, B07, B08, B09, C05, C08, C06, C25 |
+| **0.4** A living camp | People eat, work, build and grow. Compare the three food settings here | 16 | A12, A13, A14, A15, A16, A17, A18, B14, B11, B13, B12, B10, C07, C09, C10, C11 |
+| **0.5** Orders: the base game | Give, follow and cancel orders. The Stone era is playable from start to end | 2 | A35, C26 |
+| **0.6** Stone to Bronze, with a rival | The whole mockup, for real | 19 | A20, A21, A22, A23, A24, B15, B16, B17, C13, A25, A26, A27, C14, C15, C16, C17, B19, C18, B18 |
+| **0.7** More eras and multiplayer | Iron and Medieval eras, victory, and 2–4 players online | 11 | A28, C19, A32, B22, C24, A30, A31, C21, A33, B23, B24 |
+| **0.8** More ways to play | Sea travel, map editor, scenarios, campaign, and the model that reads typed orders | 7 | A29, B20, B21, C20, C23, C22, C27 |
+| **1.0** Release | Balanced, polished and released | 8 | R01–R08 |
 
-- **Pace:** 86 tasks in 110 days, or about 5 to 6 a week, every week. No task
-  has been built yet, so this is a target, not a forecast.
-- **Check the pace on January 2,** when 0.2 is due. If it is late, choose then:
-  move the release date, or ask teammates to take tasks.
+- **No target dates** (changed 2026-12-21). The aim is to finish as early as
+  quality allows. Progress is tracked in [CHECKLIST.md](CHECKLIST.md): Done,
+  Now and Left to do.
+- **Past the Medieval era** (decided 2026-12-21): the game goes on after the
+  Medieval era. Which later eras, and their tasks and versions, are written
+  once that is decided (checklist items 22 and 85 to 87).
+- **The decisions of 2026-12-20** (large worlds, stages of a people, war,
+  no time limit) change some tasks below; their new tasks are still to be
+  written (checklist items 17 to 24).
 - **Each version** is played and approved by the builder first, then shared
   with notes on what changed.
 - **Multiplayer rules from day one:** the determinism rules apply to every
@@ -148,53 +154,14 @@ B, B reviews A. Interfaces between two people are reviewed by both.
 
 ## Calendar
 
-```mermaid
-gantt
-  title ALIVE build plan, Nov 2026 – Apr 2027
-  dateFormat YYYY-MM-DD
-  axisFormat %b %d
-  section Milestones
-  Foundations            :m0, 2026-11-16, 14d
-  Map                    :m1, 2026-11-30, 14d
-  First economy          :m2, 2026-12-14, 21d
-  Stone and Bronze       :m3, 2027-01-04, 28d
-  Rivals and diplomacy   :m4, 2027-02-01, 28d
-  Multiplayer and eras   :m5, 2027-03-01, 35d
-  Release                :m6, 2027-04-05, 26d
-  section A Simulation
-  Workspace, data, tick loop    :2026-11-16, 14d
-  Map state, fog, deposits      :2026-11-30, 14d
-  Economy core, worker, saves   :2026-12-14, 21d
-  Tech effects, tiers, territory:2027-01-04, 28d
-  Diplomacy rules, victory      :2027-02-01, 28d
-  Server, lockstep, eras 3-4    :2027-03-01, 35d
-  Balancing, release build      :2027-04-05, 26d
-  section B World
-  Client, camera, hex, sprites  :2026-11-16, 14d
-  Map generation and rendering  :2026-11-30, 14d
-  Settlements and living map    :2026-12-14, 21d
-  Era and territory visuals     :2027-01-04, 28d
-  Routes, sea, map editor       :2027-02-01, 28d
-  Late-era visuals, polish      :2027-03-01, 35d
-  Art pass, performance         :2027-04-05, 26d
-  section C Player
-  UI shell, mock session, AI note :2026-11-16, 14d
-  Setup, panels, interaction    :2026-11-30, 14d
-  AI v1, guidance, advisors     :2026-12-14, 21d
-  AI v2, decisions, onboarding  :2027-01-04, 28d
-  Personalities, diplomacy UI   :2027-02-01, 28d
-  Lobby, campaign, scenarios    :2027-03-01, 35d
-  Tutorial, text, settings      :2027-04-05, 26d
-```
-
-Week 6 (Dec 21–27) and week 7 (Dec 28 – Jan 3) are planned at half
-capacity for the holidays.
+Removed on 2026-12-21: there are no target dates. The order of work is the
+[build order](#build-order), and progress is in [CHECKLIST.md](CHECKLIST.md).
 
 ---
 
 ## Milestone 0: Foundations
 
-**Nov 16 – Nov 29.** Goal: a workspace everyone can build in, the design
+Goal: a workspace everyone can build in, the design
 data loading into a deterministic tick loop, an empty map that pans and
 zooms, and the interface shell with sample data.
 
@@ -414,7 +381,7 @@ interface shell shows sample data like the concept.
 
 ## Milestone 1: Map
 
-**Nov 30 – Dec 13.** Goal: generated maps of every type and size, drawn
+Goal: generated maps of every type and size, drawn
 with semantic zoom and fog of war, and a setup screen that starts a game.
 
 ### A · Simulation
@@ -582,7 +549,7 @@ game screen starts a world; selecting regions shows correct information.
 
 ## Milestone 2: First economy
 
-**Dec 14 – Jan 3** (holidays at half capacity). Goal: one civilisation
+Goal: one civilisation
 gathers, crafts, builds, eats and grows; focus priorities visibly steer it;
 the simulation runs in a worker; saves and replays work.
 
@@ -750,7 +717,7 @@ like the concept's Regional and Close views.
 
 ## Milestone 3: Stone and Bronze
 
-**Jan 4 – Jan 31.** Goal: play from the Stone era into the Bronze era with
+Goal: play from the Stone era into the Bronze era with
 research, tiers, roles, claims, founding, decisions and advisors.
 
 ### A · Simulation
@@ -884,7 +851,7 @@ harness shows healthy pacing.
 
 ## Milestone 4: Rivals and diplomacy
 
-**Feb 1 – Feb 28.** Goal: AI rivals with personalities that trade, teach,
+Goal: AI rivals with personalities that trade, teach,
 contest borders and apply pressure; a diplomacy screen; scenarios; victory.
 
 ### A · Simulation
@@ -981,7 +948,7 @@ a victory screen.
 
 ## Milestone 5: Multiplayer and more eras
 
-**Mar 1 – Apr 4.** Goal: 2–4 players online without desync; Iron and
+Goal: 2–4 players online without desync; Iron and
 Medieval eras; campaign and six scenarios.
 
 ### A · Simulation
@@ -1078,18 +1045,18 @@ scenarios are playable.
 
 ## Milestone 6: Release
 
-**Apr 5 – Apr 30.** Goal: balanced, polished and released.
+Goal: balanced, polished and released.
 
 | ID | Owner | Task | Done when |
 | --- | --- | --- | --- |
 | R01 | A | Tune default numbers with the harness: short 20–40 min, medium 1–2 h | 50-game runs hit the targets |
-| R02 | All | Playtest rounds on Apr 9, Apr 16 and Apr 23 with outside players; triage feedback the next day | Each round's top 5 issues fixed |
+| R02 | All | Three playtest rounds with outside players; triage feedback the next day | Each round's top 5 issues fixed |
 | R03 | B | Final art pass, colour-blind check, contrast check in both themes | Passes on every screen |
 | R04 | B | Final performance check on the target laptop | Budgets in ENGINE_DESIGN met |
 | R05 | C | Tutorial and advisor text pass; settings (speed, decisions pause, theme) | Playtesters understand every message |
 | R06 | A | Save compatibility, bug bash, release build, server hosting | A clean install plays single and multiplayer |
 | R07 | A | Update the public site with a playable single-player build | Site live |
-| R08 | All | Release checklist and announcement | Released by Apr 30 |
+| R08 | All | Release checklist and announcement | Released |
 
 ---
 
@@ -1145,11 +1112,12 @@ Every feature in the concept mockup and the task that delivers it:
 | Light and dark themes | B01, C01 |
 | Phone layout | C01 |
 
-## If ahead of schedule
+## Extras
 
-In order: the Renaissance era (A, B, C each take their part), knowledge
-projects for every era, a fifth and sixth rival personality, more scenarios,
-an isometric view prototype.
+Not yet planned as tasks: knowledge projects for every era (checklist item
+23), a fifth and sixth rival personality, more scenarios, an isometric view
+prototype. The eras after Medieval are now part of the game (decided
+2026-12-21); which ones is checklist item 22.
 
 ## Change log
 
@@ -1157,3 +1125,4 @@ an isometric view prototype.
 | --- | --- | --- |
 | 2026-11-16 | First draft | — |
 | 2026-12-19 | One builder instead of three; build order by version; orders replace directives; way of life replaces policies | A |
+| 2026-12-21 | No target dates; the game goes past the Medieval era; progress tracked in CHECKLIST.md | Lucas |

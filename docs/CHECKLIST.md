@@ -1,0 +1,220 @@
+# Completion checklist
+
+Updated 2026-12-21. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+**Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
+
+How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
+
+- Every item has a number that never changes. A new item gets the next free number, so numbers
+  are not always in order within a group.
+- **Every breakdown and every approval report says where its step sits on this list** (the item
+  numbers and their group) and shows what changed on the list.
+- The list is updated whenever a step is approved (it moves to Done, with the report and date),
+  started (it moves to Now) or added (it joins Left to do, or Now).
+- Only Lucas approves an item as done. Items move to Done only with an approved report or Lucas's
+  own words.
+- The task codes in brackets point to [BUILD_PLAN.md](BUILD_PLAN.md), which keeps each task's steps
+  and its "Done when" test. In chat, items are named in plain words and by number.
+- "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
+  before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
+
+Count on 2026-12-21: 11 done, 2 now, 90 left to do (103 items).
+
+## Done
+
+- [x] **1. The game's design.** What the game is, how the engine is built, and the eras, goods,
+  recipes and technologies of all seven eras as data. 2026-11-16, in
+  [GAME_VISION.md](GAME_VISION.md), [ENGINE_DESIGN.md](ENGINE_DESIGN.md) and
+  [TECH_TREE.md](TECH_TREE.md).
+- [x] **2. Mockup 0.1: the opening, the Stone era camp and the panels.** Reports 001 to 004,
+  approved 2026-12-18. [Mockup 0.1](mockups/ALIVE-mockup-0.1.html).
+- [x] **3. The build order by version, with one builder.** Orders replace map directives, way of
+  life replaces policies. 2026-12-19, in [BUILD_PLAN.md](BUILD_PLAN.md#build-order) and the
+  decision log.
+- [x] **4. Project setup: the game workspace.** Report 007, approved 2026-12-19. (A01)
+- [x] **5. The simulation's foundation:** fixed-point numbers, seeded random numbers, the world
+  state and tick loop, and the same-result test on Windows and Linux. Report 008, approved
+  2026-12-19. (A05, A06, A07, and steps 1 and 2 of A02)
+- [x] **6. The visible map:** the game window, camera, hex maths and the Stone era camp's art
+  drawn by code. Report 009, approved 2026-12-20 (revision 3). (B01, B02, B03, B04)
+- [x] **7. The panels:** the top bar, orders and priorities, the camp, advisors, decisions and the
+  small map around the map, with a sample game behind them. Report 010, approved 2026-12-20.
+  (C01, C02, C03)
+- [x] **8. The rule book and brainstorm notes.** [WORKFLOW.md](WORKFLOW.md) and
+  [BRAINSTORM.md](BRAINSTORM.md), 2026-12-20.
+- [x] **9. The decisions of 2026-12-20:** large worlds with settlements over several regions,
+  band to empire, war that is decided not fought, no time limit, art and feel first. In the
+  [decision log](GAME_VISION.md#decision-log).
+- [x] **10. Mockup 0.2: the larger world.** About 3,250 land regions, places over several regions,
+  the five stages of a people. Report 011, approved 2026-12-20.
+  [Mockup 0.2](mockups/ALIVE-mockup-0.2.html). Approves the look only, not the size or any rule.
+- [x] **11. Version 0.1 for teammates.** The [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j).
+
+## Now
+
+- [ ] **12. This checklist, and the documents brought up to date** for the decisions of
+  2026-12-21: the game goes past the Medieval era, and there is no fixed release date. Waiting
+  for Lucas to review.
+- [ ] **13. Load the design data into the game:** export the resources, goods, recipes,
+  buildings, technologies and default numbers from `tech_tree.py` as JSON, and a loader that
+  checks every reference. Suggested as the next step in report 011; its breakdown waits for
+  Lucas's go-ahead. (A03, A04)
+
+## Left to do
+
+### Finish version 0.2, Foundations
+
+- [ ] **14. The full automatic checks on GitHub:** add the design data check, and protect `main`
+  so a change that fails cannot be merged. Protecting `main` is a GitHub setting and needs
+  Lucas's OK. (A02, steps 3 and 4)
+- [ ] **15. The AI design note:** how the civilisation's AI plans, scores its choices and gives
+  advisors their reasons, worked through three examples. (C04)
+- [ ] **16. Share version 0.2 with teammates** on the versions page, with notes on what changed.
+
+### Design the decisions of 2026-12-20, then fit them into the build order
+
+Each is designed with Lucas step by step, and anything visible gets a mockup first.
+
+- [ ] **17. How large the world is:** a speed test of the simulation and rival AIs on a large
+  world, then the map sizes.
+- [ ] **18. Settlements over several regions:** the rules for how a place spreads (proposed: camp
+  1 region, village 1 to 2, town 2 to 4, city 4 to 7).
+- [ ] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire. What each stage
+  unlocks, how the next is reached, its way of ruling, and how stages and eras fit together
+  (for example, castles and tiled roofs come with eras, not stages).
+- [ ] **20. War, decided not fought:** declaring war, its goal as an order, how hard to push,
+  how the simulation settles it, raids, sieges, moving borders, peace terms, tribute, vassals
+  and alliances, and how it shows on the map. Needs a mockup.
+- [ ] **21. Winning with no time limit:** which win conditions exist now that conquest is
+  possible, and how the player customises them at setup. Replaces the timed Score victory and
+  the timed short game. Needs a mockup of the setup screen.
+- [ ] **22. Which eras after Medieval are in the complete game.** Open question: Renaissance,
+  Industrial and Modern are all designed as data; which of them the complete game includes is
+  not decided.
+- [ ] **23. A knowledge project for every era,** so games that end before the Modern era have a
+  Knowledge victory (for example a Great Library for the Medieval era).
+- [ ] **24. Rewrite the build order for items 17 to 23:** new tasks, the tasks they change
+  (territory, diplomacy, victory, the Iron and Medieval eras), and where each fits among the
+  versions below.
+- [ ] **25. Optional: each people builds in its own way,** instead of differing only in colour.
+  A mockup, if Lucas wants it.
+
+### Version 0.3, The opening on a real map
+
+- [ ] **26. Map state:** regions, terrain and what each holds. (A08)
+- [ ] **27. The map generator,** a new map each game. Must follow item 17. (B05)
+- [ ] **28. Resources and fair starts.** (B06)
+- [ ] **29. Deposits** that run down as they are worked. (A09)
+- [ ] **30. Fog of war.** (A10)
+- [ ] **31. Opening choices** (way of life and priorities) become part of the new world's
+  settings. (A34)
+- [ ] **32. Saved games.** (A11)
+- [ ] **33. The simulation in its own thread in the browser.** (A19)
+- [ ] **34. Live game data for the panels,** replacing the sample game of report 010. (C12)
+- [ ] **35. Terrain drawn from the generated map.** Look: mockups 0.1 and 0.2. (B07)
+- [ ] **36. Forests, hills, mountains and rivers.** (B08)
+- [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)
+- [ ] **38. Clicking and pointing on the map.** (C05)
+- [ ] **39. The top bar with real numbers.** (C08)
+- [ ] **40. The new game screen.** Needs a mockup, together with item 21. (C06)
+- [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:
+  mockup 0.1. (C25)
+
+### Version 0.4, A living camp
+
+- [ ] **42. People: births, deaths, food and growth.** Compare the three food settings here. (A12)
+- [ ] **43. Work: who does which job.** (A13)
+- [ ] **44. Gathering and tools.** (A14)
+- [ ] **45. Stores, roads and spoilage.** (A15)
+- [ ] **46. Crafting.** (A16)
+- [ ] **47. Building.** (A17)
+- [ ] **48. Replays and the replay checker.** (A18)
+- [ ] **49. Drawing from the simulation's changes.** (B14)
+- [ ] **50. Settlement layouts** generated from the simulation, over several regions (item 18).
+  (B11)
+- [ ] **51. Roads on the map.** (B13)
+- [ ] **52. A living map:** people, smoke and caravans that show real work. (B12)
+- [ ] **53. First speed check.** (B10)
+- [ ] **54. The settlement panel with real data.** (C07)
+- [ ] **55. The civilisation's AI, first version.** (C09)
+- [ ] **56. The guidance panel.** (C10)
+- [ ] **57. Advisors, first version.** (C11)
+
+### Version 0.5, Orders: the base game
+
+- [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
+- [ ] **59. Order cards and the order box,** working with suggestions only. The Stone era is
+  playable from start to end. (C26)
+
+### Version 0.6, Stone to Bronze, with a rival
+
+- [ ] **60. Research and what technologies do.** (A20, A21)
+- [ ] **61. Settlement tiers and roles.** (A22)
+- [ ] **62. Territory and influence,** changed by items 18 and 19. (A23)
+- [ ] **63. Founding new settlements.** (A24)
+- [ ] **64. Bronze era art:** buildings and places in the Stone era camp's style. Needs a mockup.
+  (B15)
+- [ ] **65. Territory on the map,** including the stages of a people. Look: mockup 0.2. (B16)
+- [ ] **66. The technology tree screen.** Needs a mockup. (B17)
+- [ ] **67. The civilisation's AI, second version.** (C13)
+- [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
+- [ ] **69. Rival civilisations and independent peoples.** (A26)
+- [ ] **70. Diplomacy rules,** changed by item 20, war. (A27)
+- [ ] **71. Decisions, first version.** (C14)
+- [ ] **72. Every panel complete for the Stone and Bronze eras.** (C15)
+- [ ] **73. First-time hints.** (C16)
+- [ ] **74. Rival personalities.** (C17)
+- [ ] **75. Diplomacy on the map.** (B19)
+- [ ] **76. The diplomacy screen.** Needs a mockup. (C18)
+- [ ] **77. Second speed check.** (B18)
+
+### Version 0.7, Iron and Medieval eras, winning, multiplayer
+
+- [ ] **78. Winning,** as designed in item 21. (A28)
+- [ ] **79. Decisions, second version.** (C19)
+- [ ] **80. The Iron and Medieval eras:** guilds, water mills, council votes, landmarks, cities
+  over several regions. (A32)
+- [ ] **81. Iron and Medieval art.** Needs a mockup. (B22)
+- [ ] **82. The civilisation's AI, third version,** reaching the Medieval era. (C24)
+- [ ] **83. Multiplayer:** the server, keeping every browser in step, the lobby and a load test.
+  The lobby needs a mockup. (A30, A31, C21, A33)
+- [ ] **84. Polish and third speed check.** (B23, B24)
+
+### The eras after Medieval
+
+New, 2026-12-21: the game goes past the Medieval era. These items fill in once item 22 decides
+which eras.
+
+- [ ] **85. The later eras in the simulation:** what each technology does, and new rules such as
+  printing, banking and ocean trade for the Renaissance.
+- [ ] **86. The later eras' art.** Needs a mockup for each era.
+- [ ] **87. The AI plays the later eras** and a test game reaches the end of the last one.
+
+### Version 0.8, More ways to play
+
+- [ ] **88. Sea travel.** (B20)
+- [ ] **89. Scenarios:** the scenario format and six scenarios. (A29, C20, C23)
+- [ ] **90. The map editor.** Needs a mockup. (B21)
+- [ ] **91. The campaign.** (C22)
+- [ ] **92. Orders typed in your own words,** read by an open-source model; the game still works
+  without it. (C27)
+
+### Version 1.0, Complete
+
+- [ ] **93. Tune the numbers** with the balance harness. (R01)
+- [ ] **94. Playtest rounds with outside players,** fixing each round's top problems. (R02)
+- [ ] **95. Final art, colour-blind and contrast checks** in both themes. (R03)
+- [ ] **96. Final speed check** on the target laptop. (R04)
+- [ ] **97. Tutorial, advisor text and settings.** (R05)
+- [ ] **98. Saves that still load, bug fixing, the release build and server hosting.** (R06)
+- [ ] **99. The public site** with a playable build. (R07)
+- [ ] **100. Release checklist and announcement.** (R08)
+
+### Open items from earlier reports
+
+- [ ] **101. Push the work that is only on Lucas's computer** (reports 009 to 011 and their
+  code) to GitHub. Needs Lucas's OK.
+- [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
+  Needs Lucas's OK.
+- [ ] **103. The old prototype's check on GitHub is red** (report 008): leave it or switch it off.
+  Lucas to decide.
