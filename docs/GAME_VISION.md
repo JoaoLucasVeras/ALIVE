@@ -733,3 +733,4 @@ To settle in the design document:
 | 2026-12-21 | The game goes past the Medieval era | Which later eras (Renaissance, Industrial, Modern) is still open. Replaces "aiming for four eras by April" |
 | 2026-12-21 | No fixed release date: finish as early as quality allows | Replaces "Target the end of April 2027" and the target dates in BUILD_PLAN |
 | 2026-12-21 | A completion checklist tracks the work: Done, Now, Left to do | In CHECKLIST.md. Every breakdown and approval report says where its step sits on it, and the list is updated whenever a step is approved, started or added. See WORKFLOW.md |
+| 2026-12-21 | Bricks, planks, cut stone and iron can be made by hand once their technology is known, four times slower | Lets a people pay for the first buildings of an era, which cost what only they make. How the Industrial and Modern eras do this is open |

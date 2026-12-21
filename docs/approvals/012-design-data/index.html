@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 012</title>
+<meta name="claude:search" content="Approval report for loading the design data into the ALIVE browser game: resources, goods, recipes, buildings, technologies and default numbers, and the loader that checks them. Has a clip, a page to try, test results, known problems and a decision. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 012 · Revision 1</div>
+<h1>The design data in the game</h1>
+<p>The game’s code can now read everything we designed: the resources, goods, recipes, buildings, technologies and default numbers. It checks all of it each time it loads. Nothing changes on the game’s screen yet. The data also showed a problem in our building costs, which needs your choice below.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved with changes</dd></div><div><dt>Tests</dt><dd>169 of 169 passed</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 21, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div><div><dt>Checklist</dt><dd>Item 13, now Done</dd></div></dl>
+<p class="note"><b>Changed after your answer.</b> You chose your own rule for question 1: once a people knows how, it can make bricks, planks, cut stone and iron by hand, four times slower. It is in the data now, and a new test shows that every technology and building up to the Renaissance can be reached without trade. The Industrial and Modern eras wait until you decide which later eras are in the game. The sections below are as you saw them, except the page to try, which now shows the by-hand times, and the number of tests above.</p>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>33 seconds, as a series of still pictures with captions. This page was made for the report and is not part of the game.</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Open the design data</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. Look up any good and follow the links to what it is made from. Then make a mistake in the data and see the game refuse it. It runs the game’s real loader on the real data.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody><tr><td><b>One source</b></td><td>The design file you already had now writes the data for the game, the technology tree document and its graph together</td><td>The document and the game cannot disagree</td></tr><tr><td><b>Recipes as data</b></td><td>“copper ore x2, tin ore, charcoal” becomes amounts the game can count, including “or” and “wears out”</td><td>Crafting needs exact amounts, not sentences</td></tr><tr><td><b>Buildings as their own list</b></td><td>54 buildings, each with its cost, days, workers and recipes</td><td>Construction and crafting both read it</td></tr><tr><td><b>The loader</b></td><td>Checks every reference, amount and order, and lists every mistake with its place</td><td>A typing mistake is found at once, not in the middle of a game</td></tr><tr><td><b>Exact numbers</b></td><td>Amounts become the whole thousandths approved in report 008</td><td>The same game on every computer</td></tr><tr><td><b>The freshness check</b></td><td>Fails if someone changes the design and forgets to update the game’s data</td><td>Old data cannot slip in</td></tr></tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>How should the first buildings of an era be paid for?</b> Today a brickworks costs 15 bricks, but only a brickworks makes bricks. The same happens in the Iron, Industrial and Modern eras. As designed, a people working alone could build nothing beyond the Stone era’s buildings. My suggestion: <b>a building can also be paid for with the previous era’s materials</b>. I tested that rule on the data, and all 76 technologies, 54 buildings and 56 goods can then be reached. I have not changed anything.</li>
+<li><b>Did I read “2 workers for mines and mills” as you meant it?</b> I gave 2 workers to every building with “mill” in its name: the quern that later becomes a mill, sawmill, paper mill, textile mill, steel mill and wire mill.</li>
+<li><b>Are these food groups right?</b> Cheese and smoked or salted food are protein. Beer, wine and olive oil are extras. Flour and bread are staples. Olives and grapes spoil like berries.</li></ol>
+<h2>How it looks</h2>
+<p>There is no approved look to compare with, because the game’s screen does not change. These are pictures of the page above.</p>
+<div class="shots"><figure><img src="look1.jpg" alt="The real data is accepted"><figcaption>The real data is accepted</figcaption></figure><figure><img src="look2.jpg" alt="A missing building is refused"><figcaption>A missing building is refused</figcaption></figure></div>
+<div class="pair"><figure><img src="dark.jpg" alt="Dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="Phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>All code tests</td><td>167 of 167, of which 44 cover the data and its loader</td><td class="ok">Passed</td></tr><tr><td>The real data loads</td><td>7 eras, 28 resources, 56 goods, 56 recipes, 54 buildings and 76 technologies, in about 2 thousandths of a second</td><td class="ok">Passed</td></tr><tr><td>Broken data is refused</td><td>27 different mistakes, each refused with the expected message</td><td class="ok">Passed</td></tr><tr><td>Nothing changed on the way</td><td>A separate script compared all 160 resources, goods and technologies with the document from before this step. No difference</td><td class="ok">Passed</td></tr><tr><td>The freshness check</td><td>It fails after a changed number, a misspelled good and a hand edit of the data, and passes with Windows line endings</td><td class="ok">Passed</td></tr><tr><td>Same game every time</td><td>The fixed game of report 008 now starts from the real data and still matches on all 100 days</td><td class="ok">Passed</td></tr><tr><td>Style, types and build</td><td>No errors, and the game still builds</td><td class="ok">Passed</td></tr><tr><td>The page above</td><td>All 84 entries, the links and every button, at 1440 × 860, 1000 × 700 and 390 × 844, without errors</td><td class="ok">Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Tested on Linux with Chromium. Not tested: Windows, the checks on GitHub (they run once this is pushed), Firefox, Safari, a real phone or a screen reader.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches our documents:</b> every name, amount and number. Only the introduction of the technology tree document changed, to mention the new file.</li>
+<li><b>Moved:</b> the exact numbers of report 008 now live beside the data, because the loader needs them. They work the same.</li>
+<li><b>Earlier than planned:</b> the design data check for GitHub, part of item 14, is written here because this step needed it.</li>
+<li><b>Later, as planned:</b> what a technology does is still a sentence. The numbers behind it come with item 60.</li>
+<li><b>No new game rules.</b> Where the design gives no number, the data says “not decided”.</li>
+<li><b>Checklist, moved:</b> item 13 stays in Now, built and waiting for you. Item 103, the old prototype’s red check, to Done: “leave it as is”.</li>
+<li><b>Checklist, added:</b> item 104, building costs that can never be paid, and item 105, the missing numbers. It now has 14 done, 1 now and 90 left, 105 in all.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>Some buildings need what only they can make</td><td>Without trade, nothing after the Stone era’s buildings can be built</td><td>Your choice in question 1. Item 104, before building is made</td></tr><tr><td>No batch time for the Industrial and Modern eras</td><td>Those recipes cannot run by hand yet</td><td>Item 105, before those eras are built</td></tr><tr><td>No size for forests, game herds and fishing grounds</td><td>They cannot run low yet</td><td>Item 105, before deposits, item 29</td></tr><tr><td>Farms, pastures, plantations and coal mines are not in the building list</td><td>They have no cost or workers</td><td>Item 105, before building, item 47</td></tr><tr><td>Coffee, sugar, and potatoes and maize have no spoiling rate, and canned food has no food group</td><td>They cannot spoil or count toward a varied diet correctly</td><td>Item 105</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved with changes</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 012</kbd> This step is finished. My suggestion in question 1 becomes the rule, and you get the breakdown of the next step.</li><li><kbd>Approve 012 with changes</kbd> List the changes. They are made and shown in the next report, and work continues.</li><li><kbd>Reject 012</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved with changes, December 21, 2026</td></tr><tr><th>Your exact words</th><td>“I like what we have so far. as for the design problem, maybe we can have certain resources be able to be made by hand prior so like for the bricks. First the people need to gain the knowledge of bricks, then they can make it by hand but a much slower speed which then allows them to gain the brick needed to make the brickworks”<br>Then, asked whether to record the approval with this rule at four times slower, commit it and open a pull request: “Yes you can”</td></tr><tr><th>Version covered</th><td>Commit <code>4e3b7f7</code>, which includes the by-hand rule</td></tr><tr><th>The checklist after this</th><td>Items 13 and 104 move to Done. 16 done, 0 now, 89 left, 105 in all</td></tr><tr><th>Next</th><td>Item 14, protecting <code>main</code> on GitHub, then item 15, the note on how the civilisation’s AI thinks</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+document.getElementById('open').onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML='<div><b>ALIVE · design data</b><button>Close the data</button></div><iframe src="play.html" title="The design data"></iframe>';const close=()=>{box.remove();document.body.style.overflow='';document.getElementById('open').focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()};
+</script></body></html>

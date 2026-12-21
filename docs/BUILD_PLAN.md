@@ -201,40 +201,40 @@ clone on Windows.
 1. [x] Add `.github/workflows/game.yml` running on pushes and pull requests
    that touch `game/**` or `docs/design/**`.
 2. [x] Matrix: `ubuntu-latest` and `windows-latest`, Node 22.
-3. [ ] Steps: install, lint, type check, test, data freshness check (A03),
+3. [x] Steps: install, lint, type check, test, data freshness check (A03),
    determinism test (A07).
 4. [ ] Protect `main`: require the workflow to pass before merging.
 
-Left open: the data check in step 3 waits for A03; step 4 waits for the builder
+Left open: step 4 waits for the builder
 to agree to the GitHub setting.
 
 **Needs:** A01. **Done when:** a pull request shows green checks on both
 operating systems.
 
-#### A03 · Export the design data as JSON
-1. [ ] Extend `docs/design/tech_tree.py` to write
+#### A03 · Export the design data as JSON ✅
+1. [x] Extend `docs/design/tech_tree.py` to write
    `game/packages/data/game_data.json` with a `schemaVersion` field.
-2. [ ] Turn recipe text into structure: `"copper ore x2, tin ore, charcoal"`
+2. [x] Turn recipe text into structure: `"copper ore x2, tin ore, charcoal"`
    becomes `[{good: "copper ore", qty: 2}, {good: "tin ore", qty: 1},
    {good: "charcoal", qty: 1}]`; support "or" alternatives and "(wear)".
-3. [ ] Give every good, resource, building and technology a stable id
+3. [x] Give every good, resource, building and technology a stable id
    (`copper_ore`, `bronze_working`).
-4. [ ] Add buildings as their own table (name, era, cost from the default
+4. [x] Add buildings as their own table (name, era, cost from the default
    building table, workers, recipes it runs).
-5. [ ] Export all default numbers (time, people, yields, deposits,
+5. [x] Export all default numbers (time, people, yields, deposits,
    spoilage, tools, research, building costs).
-6. [ ] Add `--check`: exit with an error if the committed JSON differs from
+6. [x] Add `--check`: exit with an error if the committed JSON differs from
    a fresh export. Run it in CI.
 
 **Needs:** A01. **Done when:** the JSON is committed, CI fails if someone
 edits the tree without regenerating, and every recipe parses.
 
-#### A04 · Data types and loader
-1. [ ] Write TypeScript types for every table in `game_data.json`.
-2. [ ] Write `loadGameData(json)`: checks every id reference, that
+#### A04 · Data types and loader ✅
+1. [x] Write TypeScript types for every table in `game_data.json`.
+2. [x] Write `loadGameData(json)`: checks every id reference, that
    prerequisites have no cycles, that every era has one signature technology,
    and converts numbers to fixed point.
-3. [ ] Add tests with a valid fixture and several broken ones (missing id,
+3. [x] Add tests with a valid fixture and several broken ones (missing id,
    cycle, bad quantity).
 
 **Needs:** A03, A05. **Done when:** the real data loads and every broken

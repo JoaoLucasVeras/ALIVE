@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The design data</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--red:light-dark(#b0392a,#ff9a86);--rt:light-dark(#fbe9e5,#40211c)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:auto;padding:24px}body.clip main{padding-top:104px}
+#counts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:20px;color:var(--soft);font-size:14.5px}#counts b{display:block;color:var(--ink);font:600 24px/1.2 "Space Grotesk",sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.c{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+label,.lead{display:block;font-size:14px;color:var(--soft);margin:0 0 6px}select{display:block;width:100%;min-height:44px;font:600 16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+h2{font:600 22px/1.2 "Space Grotesk",sans-serif;margin:16px 0 4px}h2:focus{outline:none}dl{margin:0}dl div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--line)}dt{color:var(--soft);font-size:14.5px}dd{margin:0}
+.link{font:inherit;color:var(--green);background:none;border:0;padding:0;min-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#mistakes{display:flex;flex-wrap:wrap;gap:8px}#mistakes button{font:600 14.5px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}#mistakes button:first-child{background:var(--green);border-color:var(--green);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#result{margin-top:14px;border-radius:10px;padding:14px 16px;min-height:200px;overflow-wrap:anywhere}#result.ok{background:var(--tint);color:var(--green)}#result.no{background:var(--rt);color:var(--red)}#result ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+@media(max-width:640px){main{padding:14px}.two{grid-template-columns:1fr}.c{padding:12px}dl div{grid-template-columns:104px 1fr}}
+</style></head><body><main><div id="counts"></div>
+<div class="two"><section class="c"><label for="pick">Look up a resource or good</label><select id="pick"></select><div id="card"></div></section>
+<section class="c"><p class="lead">Make a mistake in a copy of the data, then load it</p><div id="mistakes"></div><div id="result" role="status"></div></section></div></main>
+<script>/*code*/</script></body></html>
