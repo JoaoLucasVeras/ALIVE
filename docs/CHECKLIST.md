@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 20 done, 0 now, 88 left to do (108 items).
+Count on 2026-12-21: 20 done, 1 now, 88 left to do (109 items).
 
 ## Done
 
@@ -80,7 +80,9 @@ Count on 2026-12-21: 20 done, 0 now, 88 left to do (108 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **18. Settlements over several regions:** the rules for how a place spreads: camp 1 region,
+  village 1 to 2, town 2 to 4, city 4 to 7. [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md), report 017,
+  waiting for Lucas's decision.
 
 ## Left to do
 
@@ -88,8 +90,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **18. Settlements over several regions:** the rules for how a place spreads (proposed: camp
-  1 region, village 1 to 2, town 2 to 4, city 4 to 7).
 - [ ] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire. What each stage
   unlocks, how the next is reached, its way of ruling, and how stages and eras fit together
   (for example, castles and tiled roofs come with eras, not stages).
@@ -250,3 +250,8 @@ which eras.
   drawing it, speed up the simulation, and tell the player it needs a fast computer when they choose
   it (item 40). Added 2026-12-21, in Lucas's words: "i want to keep the option for players to have
   the too large world as well".
+
+### Open items from report 017
+
+- [ ] **109. What an empty region of a place looks like,** after a famine. Needs a mockup. Before
+  item 50.

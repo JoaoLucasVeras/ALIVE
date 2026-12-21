@@ -33,6 +33,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [014](approvals/014-ai-design/index.html) | How a civilisation thinks | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/NS57rbAuY8AJ2RhRcxbzrJ)) |
 | [015](approvals/015-version-0-2/index.html) | Version 0.2 for teammates | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/8QpKk8ZecSzDDHc1vrcWjC)) |
 | [016](approvals/016-world-size/index.html) | How large the world is | Approved with changes, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/LWYSP5eS3rX8gnqMcQXwxp)) |
+| [017](approvals/017-settlement-spread/index.html) | How a place spreads | **Waiting for Lucas's decision** (revision 1) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
