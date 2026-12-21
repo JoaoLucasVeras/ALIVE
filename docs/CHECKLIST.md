@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 16 done, 0 now, 89 left to do (105 items).
+Count on 2026-12-21: 16 done, 1 now, 88 left to do (105 items).
 
 ## Done
 
@@ -68,16 +68,14 @@ Count on 2026-12-21: 16 done, 0 now, 89 left to do (105 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **14. The full automatic checks on GitHub:** the design data check runs there on Windows and
+  Linux, and `main` is protected, so a change that fails the game checks cannot be merged. Built,
+  waiting for Lucas's decision on report 013. (A02, steps 3 and 4)
 
 ## Left to do
 
 ### Finish version 0.2, Foundations
 
-- [ ] **14. The full automatic checks on GitHub:** the design data check is written with item 13
-  and first runs on GitHub when that is pushed. Left: protect `main` so a change that fails
-  cannot be merged. Protecting `main` is a GitHub setting and needs Lucas's OK. (A02, steps 3
-  and 4)
 - [ ] **15. The AI design note:** how the civilisation's AI plans, scores its choices and gives
   advisors their reasons, worked through three examples. (C04)
 - [ ] **16. Share version 0.2 with teammates** on the versions page, with notes on what changed.
