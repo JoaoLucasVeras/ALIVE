@@ -23,7 +23,7 @@ Updated 2026-12-20. If another file disagrees with this page, this page is right
 | [007](approvals/007-project-setup/index.html) | Project setup | Approved |
 | [008](approvals/008-simulation-foundation/index.html) | The simulation's foundation | Approved |
 | [009](approvals/009-visible-map/index.html) | The visible map | Approved, December 20, 2026 (revision 3) |
-| [010](approvals/010-panels/index.html) | The panels | **Waiting for Joao's decision** (revision 1, [online page](https://claude.ai/artifact/E4nwctT7WceN7WoM5pJz6h)) |
+| [010](approvals/010-panels/index.html) | The panels | Approved, December 20, 2026 (revision 1, [online page](https://claude.ai/artifact/E4nwctT7WceN7WoM5pJz6h)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

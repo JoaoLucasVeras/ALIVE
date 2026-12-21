@@ -362,35 +362,35 @@ both themes and loads in under 300 ms.
 
 ### C · Player experience and AI
 
-#### C01 · Interface shell
-1. [ ] Add Preact to the client; one root component with the concept's
+#### C01 · Interface shell ✅
+1. [x] Add Preact to the client; one root component with the concept's
    layout: top bar, guidance panel (left), settlement panel (right),
    advisors feed and decision card (bottom), minimap slot (bottom right).
-2. [ ] Share colour tokens with B's `theme.ts`.
-3. [ ] Responsive rules from the concept: panels become toggles under 860
+2. [x] Share colour tokens with B's `theme.ts`.
+3. [x] Responsive rules from the concept: panels become toggles under 860
    px wide; short screens shrink the feed.
-4. [ ] Keyboard focus styles, and every button reachable by keyboard.
+4. [x] Keyboard focus styles, and every button reachable by keyboard.
 
 **Needs:** B01. **Done when:** the shell over B's canvas looks like the
 concept's panels at 1440×860 and at phone width.
 
-#### C02 · Mock session
-1. [ ] With A, define the `SessionView` interface the interface reads:
+#### C02 · Mock session ✅
+1. [x] With A, define the `SessionView` interface the interface reads:
    `subscribe(listener)`, `getState()`, `send(command)`.
-2. [ ] Build `MockSession` that serves the concept's sample civilisation
+2. [x] Build `MockSession` that serves the concept's sample civilisation
    (Ashvale, Riverbend, Korran) and changes a little each second.
-3. [ ] Make every panel read only from `SessionView`.
+3. [x] Make every panel read only from `SessionView`.
 
 **Needs:** C01. **Done when:** the shell runs fully on mock data and can be
 switched to a real session by changing one line.
 
-#### C03 · Command types
-1. [ ] Write `packages/sim/src/commands.ts`: `SetFocus`, `GiveOrder`,
+#### C03 · Command types ✅
+1. [x] Write `packages/sim/src/commands.ts`: `SetFocus`, `GiveOrder`,
    `CancelOrder`, `SetWayOfLife`, `AnswerDecision`, `ProposeDeal`,
    `RespondDeal`, `SetSpeed`.
-2. [ ] For each, list the validation rules (for example, at most two High
+2. [x] For each, list the validation rules (for example, at most two High
    focus areas; an order about a place needs a known region).
-3. [ ] A reviews and owns the validation code; C owns the list.
+3. [x] A reviews and owns the validation code; C owns the list.
 
 **Needs:** A06. **Done when:** types are merged and every rule is written
 down.

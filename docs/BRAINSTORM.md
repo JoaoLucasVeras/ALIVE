@@ -26,4 +26,3 @@ larger or camps and towns could span over multiple tiles."
 - Conflict in detail, and how much of it fits by April 30. Something else may move after April.
 - Which win conditions exist, now that conquest is possible, and how the player customises them.
 - How this changes the version plan in BUILD_PLAN.
-- Report 009 revision 3 is still waiting for Joao's decision.
