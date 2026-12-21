@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 16 done, 1 now, 88 left to do (105 items).
+Count on 2026-12-21: 17 done, 0 now, 88 left to do (105 items).
 
 ## Done
 
@@ -65,12 +65,14 @@ Count on 2026-12-21: 16 done, 1 now, 88 left to do (105 items).
   can make bricks, planks, cut stone and iron by hand, four times slower, to pay for the first
   buildings. Decided 2026-12-21, in the data with report 012. The Industrial and Modern eras are
   part of item 105.
+- [x] **14. The full automatic checks on GitHub:** the design data check runs there on Windows and
+  Linux, and `main` is protected, so a change that fails the game checks cannot be merged.
+  Changes to documents only pass without running the tests. Report 013, approved 2026-12-21.
+  (A02, steps 3 and 4)
 
 ## Now
 
-- [ ] **14. The full automatic checks on GitHub:** the design data check runs there on Windows and
-  Linux, and `main` is protected, so a change that fails the game checks cannot be merged. Built,
-  waiting for Lucas's decision on report 013. (A02, steps 3 and 4)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
