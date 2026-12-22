@@ -5,8 +5,8 @@ Status: approved by Lucas on 2026-12-21 in
 
 Places grow through tiers: camp, village, town, city. The people as a whole grows through **stages:
 band, tribe, chiefdom, kingdom, empire.** This note says how a people moves up, what each stage gives,
-how it is ruled and how it can fall back. It is built in items 62 (territory) and 65 (territory on the
-map) of the [checklist](CHECKLIST.md), and items 20, 21 and 24 build on it.
+how it is ruled and how it can fall back. It is built in items 121 and 126 (the stages) and 65 and 111 (how they
+look) of the [checklist](CHECKLIST.md), and items 20, 21 and 24 build on it.
 
 The five decisions in section 2 are Lucas's. Every number, and every rule marked **(new)**, first
 appeared in this note. All are starting values for playtesting.

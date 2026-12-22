@@ -5,7 +5,7 @@ Status: approved by Lucas on 2026-12-21 in
 
 A game has no clock. It ends when a people reaches one of the goals chosen at the start. This note says what
 the goals are, how they are set up, how a rival can win and what happens afterwards. It is built in items 40
-(the new game screen) and 78 (winning) of the [checklist](CHECKLIST.md).
+(the new game screen), 78 (winning), 133 (the council), 131 (rivals) and 113 (on the screen) of the [checklist](CHECKLIST.md).
 
 The six decisions in section 2 are Lucas's. The rules marked **(new)** first appeared here and were approved with
 the report. All numbers are starting values for playtesting.

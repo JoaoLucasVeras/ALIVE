@@ -135,10 +135,9 @@ one 18 days. With the Iron goal it costs 5 days, so it is a real choice.
 
 ## 9. Where it goes in the plan
 
-- The rows join the game's own design data when winning is built (item 78). The World knowledge project then stops being a
+- The rows join the game's own design data with item 130, in version 0.8, just before winning (item 78). The World knowledge project then stops being a
   technology and is a project like the others. Its row in the tech tree stays until then.
-- The projects themselves are built with their eras: items 60, 80 and 85, and drawn with items 64, 81 and 86.
-- Item 24 writes the order.
+- Item 130 builds the first three, Bronze to Medieval, and all six drawings. The last three open with their eras, item 85.
 
 The rules and their checks are in `docs/approvals/023-knowledge-projects/source/`.
 

@@ -6,7 +6,7 @@ Status: approved by Lucas on 2026-12-21 in
 One AI carries out the player's guidance and runs every rival. This note says how it plans, scores
 its choices and explains itself. It follows [GAME_VISION.md](GAME_VISION.md) and
 [ENGINE_DESIGN.md](ENGINE_DESIGN.md#the-civilisation-ai). It is built in steps: items 55 (camp),
-57 (advisors), 58 (orders), 67 (Bronze), 74 (rivals) and 82 (Medieval) of the
+57 (advisors), 58 (orders), 67 (Stone), 125 (Bronze), 74 and 131 (rivals), 82 (Medieval) and 87 (later eras) of the
 [checklist](CHECKLIST.md).
 
 Numbers marked **(new)** are proposals of this note. All are starting values for playtesting.

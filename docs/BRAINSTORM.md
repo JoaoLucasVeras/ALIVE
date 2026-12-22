@@ -31,9 +31,7 @@ now [mockup 0.2](mockups/ALIVE-mockup-0.2.html). This approves the look only. Th
 - ~~The stages of the people layer in detail.~~ Decided 2026-12-21 (report 018). In [STAGES_DESIGN.md](STAGES_DESIGN.md) and the decision log.
 - ~~Conflict in detail.~~ Decided 2026-12-21 (report 019). In [WAR_DESIGN.md](WAR_DESIGN.md) and the decision log.
 - ~~Which win conditions exist, now that conquest is possible, and how the player customises them.~~ Decided 2026-12-21 (report 020). In [WINNING_DESIGN.md](WINNING_DESIGN.md) and the decision log.
-- How this changes the version plan in BUILD_PLAN.
-
-The points still open are items 22 to 24 on the [completion checklist](CHECKLIST.md).
+- ~~How this changes the version plan in BUILD_PLAN.~~ In the new [build order](BUILD_PLAN.md#build-order), report 024.
 
 ## 2026-12-21: different paths for nations
 

@@ -5,8 +5,8 @@ Status: approved by Lucas on 2026-12-21, with the change in section 5, in
 
 A place covers more regions as it grows: a camp 1, a village 1 to 2, a town 2 to 4, a city 4 to 7.
 This note says when it spreads, where to, and what stops it. It adds to "How settlements grow" and
-"How territory spreads" in [GAME_VISION.md](GAME_VISION.md) and is built in items 50 (layouts),
-61 (tiers), 62 (territory) and 63 (founding) of the [checklist](CHECKLIST.md).
+"How territory spreads" in [GAME_VISION.md](GAME_VISION.md) and is built in items 61 (tiers),
+62 (claims), 63 (founding), 109 (how it looks) and 119 (spreading) of the [checklist](CHECKLIST.md).
 
 Numbers and rules marked **(new)** first appeared in this note. All are starting values for playtesting.
 
@@ -114,7 +114,7 @@ the player always wins, after 15 or 30 days.
 - **Fields and forest there give half as much:** half the harvest, and half the forest's size. Mines
   and quarries keep working.
 - **Each region gets its own part of the place,** such as the market or the workshops, as in mockup
-  0.2. Item 50 builds this.
+  0.2. Item 109 builds this.
 
 **New settlements start at least 4 regions from the centre of your other places (new),** as in mockup
 0.2, so both have room to grow. This is for item 63.

@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 28 done, 0 now, 89 left to do (117 items).
+Count on 2026-12-21: 29 done, 0 now, 106 left to do (135 items).
 
 ## Done
 
@@ -105,6 +105,8 @@ Count on 2026-12-21: 28 done, 0 now, 89 left to do (117 items).
   a drawing. Any of the six can be the Knowledge goal, and the others can be built for their reward.
   [PROJECTS_DESIGN.md](PROJECTS_DESIGN.md) and [mockup 0.5](mockups/ALIVE-mockup-0.5.html), report 023, approved
   2026-12-21.
+- [x] **24. The build order rewritten for items 17 to 23 and 117:** 13 versions, new tasks, the tasks that change, and
+  where each fits. [BUILD_PLAN.md](BUILD_PLAN.md#build-order), report 024, approved 2026-12-21.
 
 ## Now
 
@@ -112,27 +114,22 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
-### Design the decisions of 2026-12-20, then fit them into the build order
-
-Each is designed with Lucas step by step, and anything visible gets a mockup first.
-
-- [ ] **24. Rewrite the build order for items 17 to 23:** new tasks, the tasks they change
-  (territory, diplomacy, victory, the Iron and Medieval eras), and where each fits among the
-  versions below.
-- [ ] **25. Optional: each people builds in its own way,** instead of differing only in colour.
-  A mockup, if Lucas wants it.
+In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
 - [ ] **26. Map state:** regions, terrain and what each holds. (A08)
 - [ ] **27. The map generator,** a new map each game, with a small land across the ocean on every world
-  (item 115). Must follow item 17. (B05)
+  (item 115). (B05)
 - [ ] **28. Resources and fair starts,** with the six new resources of item 117. (B06)
 - [ ] **29. Deposits** that run down as they are worked. (A09)
 - [ ] **30. Fog of war.** (A10)
 - [ ] **31. Opening choices** (way of life and priorities) become part of the new world's
   settings. (A34)
 - [ ] **32. Saved games.** (A11)
+- [ ] **107. A faster fingerprint of the world.** Once a game day the game makes a short code of the
+  whole world, to prove that two computers agree. On a large world it takes about 200 ms, a visible
+  hitch (report 016). (A36)
 - [ ] **33. The simulation in its own thread in the browser.** (A19)
 - [ ] **34. Live game data for the panels,** replacing the sample game of report 010. (C12)
 - [ ] **35. Terrain drawn from the generated map.** Look: mockups 0.1 and 0.2. (B07)
@@ -143,10 +140,12 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 - [ ] **40. The new game screen.** Look: [mockup 0.5](mockups/ALIVE-mockup-0.5.html). (C06)
 - [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:
   mockup 0.1. (C25)
+- [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
+  Needs Lucas's OK. (C28)
 
 ### Version 0.4, A living camp
 
-- [ ] **42. People: births, deaths, food and growth.** Compare the three food settings here. (A12)
+- [ ] **42. People: births, deaths, food and growth,** and winter. Compare the three food settings here. (A12)
 - [ ] **43. Work: who does which job.** (A13)
 - [ ] **44. Gathering and tools.** (A14)
 - [ ] **45. Stores, roads and spoilage.** (A15)
@@ -154,8 +153,7 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 - [ ] **47. Building.** (A17)
 - [ ] **48. Replays and the replay checker.** (A18)
 - [ ] **49. Drawing from the simulation's changes.** (B14)
-- [ ] **50. Settlement layouts** generated from the simulation, over several regions (item 18).
-  (B11)
+- [ ] **50. Settlement layouts** generated from the simulation, on one region. Several regions are item 109. (B11)
 - [ ] **51. Roads on the map.** (B13)
 - [ ] **52. A living map:** people, smoke and caravans that show real work. (B12)
 - [ ] **53. First speed check.** (B10)
@@ -164,32 +162,48 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 - [ ] **56. The guidance panel.** (C10)
 - [ ] **57. Advisors, first version.** (C11)
 
-### Version 0.5, Orders: the base game
+### Version 0.5, The Stone era
 
+- [ ] **60. Research, and what the Stone technologies do.** (A20, A21)
+- [ ] **118. Droughts and floods.** Needs a mockup, and rules decided with Lucas. (A37)
+- [ ] **61. Settlement tiers and roles.** (A22)
+- [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
+- [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
+- [ ] **63. Founding new settlements.** (A24)
+- [ ] **120. Scouts.** (A40)
+- [ ] **71. Decisions, first version.** (C14)
+- [ ] **121. From band to tribe,** the first step of item 19. (A39)
+- [ ] **66. The technology tree screen.** Needs a mockup. (B17)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
-- [ ] **59. Order cards and the order box,** working with suggestions only. The Stone era is
-  playable from start to end. (C26)
+- [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
+- [ ] **67. The civilisation's AI, second version,** for the whole Stone era. (C13)
+- [ ] **59. Order cards and the order box,** working with suggestions only. (C26)
+- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
+  region needs a mockup. (B25)
+- [ ] **65. Territory on the map,** with the border of a tribe. Look: mockup 0.2. (B16)
+- [ ] **73. First-time hints.** (C16)
 
 ### Version 0.6, Stone to Bronze, with a rival
 
-- [ ] **60. Research and what technologies do,** with the crossroads and ways of item 117. (A20, A21)
-- [ ] **61. Settlement tiers and roles.** (A22)
-- [ ] **62. Territory and influence,** changed by items 18 and 19. (A23)
-- [ ] **63. Founding new settlements.** (A24)
+- [ ] **122. What the Bronze technologies do.** (A41)
+- [ ] **123. Crossroads and ways,** by the rules of item 117, with the Bronze crossroads. (A42)
+- [ ] **25. Optional: each people builds in its own way,** instead of differing only in colour.
+  A mockup, if Lucas wants it. Decided no later than item 64.
 - [ ] **64. Bronze era art:** buildings and places in the Stone era camp's style. Needs a mockup.
   (B15)
-- [ ] **65. Territory on the map,** including the stages of a people. Look: mockup 0.2. (B16)
-- [ ] **66. The technology tree screen.** Needs a mockup. (B17)
-- [ ] **67. The civilisation's AI, second version.** (C13)
-- [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
 - [ ] **69. Rival civilisations and independent peoples.** (A26)
-- [ ] **70. Diplomacy rules,** with war as in [WAR_DESIGN.md](WAR_DESIGN.md). (A27)
-- [ ] **71. Decisions, first version.** (C14)
-- [ ] **72. Every panel complete for the Stone and Bronze eras.** (C15)
-- [ ] **73. First-time hints.** (C16)
+- [ ] **124. Contested land and influence.** (A43)
+- [ ] **70. Diplomacy rules:** trust, deals and pressure. War is item 127. (A27)
+- [ ] **125. The civilisation's AI in the Bronze era.** (C29)
 - [ ] **74. Rival personalities.** (C17)
-- [ ] **75. Diplomacy on the map.** (B19)
+- [ ] **79. Decisions, second version:** offers from rivals. (C19)
+- [ ] **72. Every panel complete for the Stone and Bronze eras.** (C15)
+- [ ] **75. Diplomacy on the map.** Embargoes and alliances need a mockup. (B19)
 - [ ] **76. The diplomacy screen.** Needs a mockup. (C18)
+- [ ] **110. Ordering growth onto contested land:** selecting a striped region opens an order card with
+  the ways to win it that are open, such as a border claim or a treaty. Once the land is won, the
+  place spreads there. Needs a mockup of the card. Added 2026-12-21, in
+  Lucas's words: "i like that change. lets put it down in the design plans/checklist". (C30)
 - [ ] **77. Second speed check.** (B18)
 
 ### After version 0.6, optional
@@ -199,34 +213,64 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
   joins the game only if it is better and more fun than the rule-based rivals. Needs items 68, 69
   and 74. Added 2026-12-21, in Lucas's words: "yes add it".
 
-### Version 0.7, Iron and Medieval eras, winning, multiplayer
+### Version 0.7, Iron and Medieval eras
 
-- [ ] **78. Winning,** as designed in item 21. (A28)
-- [ ] **79. Decisions, second version.** (C19)
-- [ ] **80. The Iron and Medieval eras:** guilds, water mills, council votes, landmarks, cities
-  over several regions. (A32)
-- [ ] **81. Iron and Medieval art.** Needs a mockup. (B22)
+- [ ] **88. Sea travel.** Harbours and sea routes need a mockup. (A44, B20)
+- [ ] **126. Chiefdom, kingdom and empire,** the later steps of item 19. (A45)
+- [ ] **80. The Iron and Medieval eras:** guilds, water mills, landmarks, cities
+  over several regions. The council is item 133. (A32, A50)
+- [ ] **81. Iron and Medieval art.** Needs a mockup. (B22, B29)
+- [ ] **111. The stages of a people on the map,** and how the seat looks in each era: a Bronze or Iron era kingdom and
+  empire have no approved look, because mockup 0.2 shows a castle. Needs a mockup. (B28)
 - [ ] **82. The civilisation's AI, third version,** reaching the Medieval era. (C24)
-- [ ] **83. Multiplayer:** the server, keeping every browser in step, the lobby and a load test.
-  The lobby needs a mockup. (A30, A31, C21, A33)
 - [ ] **84. Polish and third speed check.** (B23, B24)
 
-### The eras after Medieval
+### Version 0.8, War and winning
 
-Renaissance, Industrial and Modern, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Item 24 decides
-where each fits among the versions. Each era can be finished on its own.
+- [ ] **127. War,** by the rules of item 20. War over water needs rules decided with Lucas. (A46)
+- [ ] **128. Loyal peoples, and allies in war.** (A47)
+- [ ] **129. Places that can change sides,** the optional setting. Its rules are decided with Lucas first. (A48)
+- [ ] **130. Great projects,** by the rules of item 23, with the six approved drawings. (A49, B26)
+- [ ] **78. Winning** by Prosperity, Knowledge and Conquest, as designed in item 21. Influence is item 133. (A28)
+- [ ] **133. The council, and winning by Influence.** (A51)
+- [ ] **131. Rivals at war and in the race to win.** (C31)
+- [ ] **132. War on the map.** Look: [mockup 0.3](mockups/ALIVE-mockup-0.3.html). (B27)
+- [ ] **116. How fighters look in the later eras,** from the Iron era on. Needs a mockup. With
+  items 132 and 86.
+- [ ] **112. The war cards:** declaring war with its goal, reason, push and forecast; a siege; the offer
+  of peace; the last home. Needs a mockup. (C32)
+- [ ] **113. Winning on the screen:** how far you and the others are, the messages of a last
+  year, great projects, and the victory screen. Needs a mockup. (C33)
+- [ ] **108. The huge world runs well enough to offer:** 8,000 land regions with 15 rivals. Test
+  drawing it, speed up the simulation, and tell the player it needs a fast computer when they choose
+  it. Added 2026-12-21, in Lucas's words: "i want to keep the option for players to have
+  the too large world as well". (B30)
 
+### Versions 0.9, 0.10 and 0.11: Renaissance, Industrial and Modern
+
+One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each can be finished on its own.
+
+- [ ] **114. The new rules of the later eras:** ocean crossings and overseas crops for the Renaissance;
+  pollution, factories and railways for the Industrial era; power, oil, runoff and dense cities for the Modern
+  era. Designed with Lucas, one era at a time, each before its part of item 85.
 - [ ] **85. The later eras in the simulation:** what each of the 31 technologies does, and the new rules
-  of item 114. Renaissance, then Industrial, then Modern.
-- [ ] **86. The later eras' art:** 20 kinds of building. Needs a mockup for each era.
-- [ ] **87. The AI plays the later eras** and a test game reaches the end of the Modern era.
+  of item 114. Renaissance, then Industrial, then Modern. (A53, A54, A55)
+- [ ] **86. The later eras' art:** 20 kinds of building. Needs a mockup for each era. (B31, B32, B33)
+- [ ] **87. The AI plays the later eras** and a test game reaches the end of the Modern era. (C34, C35, C36)
+- [ ] **135. Speed check with all seven eras.** (B34)
 
-### Version 0.8, More ways to play
+### Version 0.12, Playing together
 
-- [ ] **88. Sea travel.** (B20)
+- [ ] **83. Multiplayer:** the server, keeping every browser in step, the lobby and a load test.
+  The lobby needs a mockup. (A30, A31, C21, A33)
+- [ ] **134. Rules for several players:** decisions without a pause, war and votes between players, and what
+  happens when somebody leaves. (A52)
+
+### Version 0.13, More ways to play
+
 - [ ] **89. Scenarios:** the scenario format and six scenarios. (A29, C20, C23)
 - [ ] **90. The map editor.** Needs a mockup. (B21)
-- [ ] **91. The campaign.** (C22)
+- [ ] **91. The campaign,** seven chapters, one for each era. (C22)
 - [ ] **92. Orders typed in your own words,** read by an open-source model; the game still works
   without it. (C27)
 
@@ -241,57 +285,10 @@ where each fits among the versions. Each era can be finished on its own.
 - [ ] **99. The public site** with a playable build. (R07)
 - [ ] **100. Release checklist and announcement.** (R08)
 
-### Open items from earlier reports
+### Across several versions
 
-- [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
-  Needs Lucas's OK.
-
-### Open items from report 012
-
-- [ ] **105. Numbers the design does not give yet:** how long a batch takes in the Industrial and
-  Modern eras; how large forests, game herds and fishing grounds are (before item 29); how fast
-  coffee, sugar, and potatoes and maize spoil; the food group of canned food; and what farms,
-  pastures, plantations and coal mines cost (before item 47); and how the first buildings of the
-  Industrial and Modern eras are paid for: decided in item 22, still to go into the data.
-
-### Open items from report 016
-
-- [ ] **107. A faster fingerprint of the world.** Once a game day the game makes a short code of the
-  whole world, to prove that two computers agree. On a large world it takes about 200 ms, a visible
-  hitch. Before item 33.
-- [ ] **108. The huge world runs well enough to offer:** 8,000 land regions with 15 rivals. Test
-  drawing it, speed up the simulation, and tell the player it needs a fast computer when they choose
-  it (item 40). Added 2026-12-21, in Lucas's words: "i want to keep the option for players to have
-  the too large world as well".
-
-### Open items from report 017
-
-- [ ] **109. What an empty region of a place looks like,** after a famine. Needs a mockup. Before
-  item 50.
-- [ ] **110. Ordering growth onto contested land:** selecting a striped region opens an order card with
-  the ways to win it that are open, such as a border claim or a treaty. Once the land is won, the
-  place spreads there. Needs a mockup of the card. With items 62, 70 and 75. Added 2026-12-21, in
-  Lucas's words: "i like that change. lets put it down in the design plans/checklist".
-
-### Open items from report 018
-
-- [ ] **111. How the seat of a people looks in each era:** a Bronze or Iron era kingdom and empire have no
-  approved look, because mockup 0.2 shows a castle. Needs a mockup. With items 64, 65 and 81.
-
-### Open items from report 019
-
-- [ ] **112. The look of the war cards:** declaring war with its goal, reason, push and forecast; a siege; the offer
-  of peace; the last home. Needs a mockup. With items 71, 75 and 76.
-
-### Open items from report 020
-
-- [ ] **113. The look of winning during a game:** how far you and the others are, the messages of a last
-  year, and the victory screen. Needs a mockup. With item 78.
-
-### Open items from report 021
-
-- [ ] **114. The new rules of the later eras:** ocean crossings and overseas crops for the Renaissance;
-  pollution, factories and railways for the Industrial era; power, oil, runoff and dense cities for the Modern
-  era. Designed with Lucas, one era at a time. Before item 85.
-- [ ] **116. How fighters look in the later eras,** and perhaps in the Iron and Medieval eras. Needs a mockup. With
-  items 81 and 86.
+- [ ] **105. Numbers the design does not give yet:** how large forests, game herds and fishing grounds are (before
+  item 29); what farms, pastures, plantations and coal mines cost (before item 47); how fast coffee, sugar, and
+  potatoes and maize spoil (with the Renaissance); the food group of canned food, how long a batch takes in the
+  Industrial and Modern eras, and how their first buildings are paid for, decided in item 22 and still to go
+  into the data (with those eras).

@@ -135,6 +135,8 @@ without simulating individuals.
 | 14 | Decisions: create, time out | Daily |
 | 15 | Winning check | Daily |
 
+Since then the design notes added more daily work. In order: tiers, spreading, claims, stages, war, winning.
+
 Each system is a pure function of the state, so it can be tested alone.
 
 ### Technology effects
