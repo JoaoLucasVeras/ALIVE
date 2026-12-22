@@ -34,63 +34,11 @@ randomness.
   person C (you help C with the minimap and tree screen placement)
 - The old Python sandbox in `src/alive/` → nobody changes it
 
-## Your tasks, in order
+## Your tasks
 
-Full steps and **Done when** tests are in
-[BUILD_PLAN.md](../BUILD_PLAN.md); search for the task id.
-
-| Week of | Task | Needs first |
-| --- | --- | --- |
-| Nov 16 | B01 Client app | A01 |
-| Nov 16 | B03 Hex maths | A01 |
-| Nov 23 | B02 Camera | B01 |
-| Nov 23 | B04 Sprite atlas drawn by code | B01 |
-| Nov 30 | B05 Map generator | B03, A05 |
-| Dec 7 | B06 Resources and fair starts | B05 |
-| Dec 7 | B07 Terrain rendering | B02, B04, B05 |
-| Dec 7 | B08 Natural features | B07 |
-| Dec 7 | B09 Borders, fog and minimap | B07, A10 |
-| Dec 7 | B10 Performance pass 1 | B07–B09 |
-| Dec 14 | B13 Roads | A15 |
-| Dec 14 | B11 Settlement layouts | B08, A17 |
-| Dec 21 | B14 Rendering from worker changes | A19 |
-| Dec 28 | B12 A living map | B11, A19 |
-| Jan 4 | B15 Era, tier and role visuals | B11, A22 |
-| Jan 18 | B17 Technology tree screen | A20 |
-| Jan 18 | B16 Territory visuals | B09, A23, A24 |
-| Jan 25 | B18 Performance pass 2 | B15, B16 |
-| Feb 1 | B21 Map editor | B05, A29 |
-| Feb 8 | B19 Diplomacy on the map | A27 |
-| Feb 15 | B20 Sea travel | A27 |
-| Mar 1 | B23 Polish | B12 |
-| Mar 15 | B22 Iron and Medieval visuals | A32 |
-| Mar 29 | B24 Performance pass 3 | B22 |
-| Apr 5 | R03 Final art pass; R04 final performance check | Everything above |
-
-If you are waiting on A, build against the mocks in the
-[hand-offs table](../BUILD_PLAN.md#hand-offs-between-people): render from a
-fixture world (a hand-written JSON world in your tests) until A's state is
-ready.
-
-## What you hand to others (and by when)
-
-| You provide | To | By |
-| --- | --- | --- |
-| Hex maths | A, C | Nov 25 |
-| Theme tokens (`theme.ts`) | C | Nov 22 |
-| Map generator (`generateMap(settings, rng)`) | A | Dec 6 |
-| Map editor | C, for campaign maps | Feb 28 |
-
-## What you receive
-
-| You need | From | By | Until then |
-| --- | --- | --- | --- |
-| Fixed-point and RNG helpers | A | Nov 22 | Do not start B05 |
-| `game_data.json` (terrain, resources) | A | Nov 27 | A hand-written fixture |
-| Fog and region state | A | Dec 9 | Fixture world |
-| Worker change format | A | Dec 18 | Render from full state each tick |
-| Buildings and settlements in state | A | Dec 28 | Fixture settlements |
-| Scenario format | A | Feb 19 | — |
+The tasks, their order and what each needs first are in the
+[build order](../BUILD_PLAN.md#build-order). One person builds all of them, so there are no
+hand-offs or dates (changed 2026-12-21).
 
 ## The documents you need most
 
@@ -114,11 +62,3 @@ ready.
 - Measure performance on the target laptop. If you cannot run it yourself
   (for example as an AI agent), ask your human to run the F3 overlay and
   report frame times.
-
-## First session checklist
-
-1. Confirm with your human that you are role B.
-2. Read AGENTS.md, this brief, then BUILD_PLAN "Milestone 0".
-3. If A01 is not merged yet, start B03 (hex maths) in a temporary folder and
-   move it into `game/packages/hex` once A01 lands.
-4. Then B01 on branch `b/B01-client-app`.

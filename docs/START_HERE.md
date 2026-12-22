@@ -11,7 +11,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.2** is finished, **0.3** is next | [`game/`](../game/README.md), started with `npm run dev` |
 | **The completion checklist** | Done, Now and Left to do, of 2026-12-21. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
-| **The plan** | Build order of 2026-12-19 | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
+| **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
 | **The design** | Decision log | [GAME_VISION.md](GAME_VISION.md), [TECH_TREE.md](TECH_TREE.md), [ENGINE_DESIGN.md](ENGINE_DESIGN.md) |
@@ -49,6 +49,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [021](approvals/021-seven-eras/index.html) | The seven eras | Approved with changes, December 21, 2026 (revision 2, [online page](https://claude.ai/artifact/Lt1cceHH1g76Bex8GixX7E)) |
 | [022](approvals/022-paths/index.html) | Different paths for nations | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/LGkpvPhN53fDu8Ukh7ptCn)) |
 | [023](approvals/023-knowledge-projects/index.html) | A great project for every era | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/3CqxfPM8GeNwXcT9Y5UzSd)). **This is mockup 0.5** |
+| [024](approvals/024-build-order/index.html) | The new build order | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/YSHNMGZ4x347Y5FGXnbAD4)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

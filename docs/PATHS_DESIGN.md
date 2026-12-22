@@ -94,5 +94,5 @@ Two checks compare the size of today's set, 12 ways and 64 nations, so they are 
 
 ## 7. Where it goes in the plan
 
-The rows join the game's own design data when research is built (item 60). Resources have to be known before item 28,
-which places them on the map. The art goes with each era's mockup (items 64, 81 and 86). The new build order, item 24, places it.
+The rows join the game's own design data with item 123, in version 0.6. Later crossroads open with their eras. Resources have to be known before item 28,
+which places them on the map. The art goes with each era's mockup (items 64, 81 and 86).

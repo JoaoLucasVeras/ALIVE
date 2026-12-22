@@ -70,9 +70,9 @@ continent, the usual setting, these 3 of 76 technologies could never be learned.
 | **War** | Strength counts tools, so it works in every era. Fighters with spears do not fit the later ones: their look is new item 116 |
 | **Cities** | A region has room for 100 people. Sanitation and Concrete change that, by how much is part of item 114 |
 | **Stages of a people** | Nothing. Band to empire does not ask for an era |
-| **Order of work** | Ocean crossings build on sea travel (item 88), so that comes before the Renaissance. Item 24 writes the order |
+| **Order of work** | Ocean crossings build on sea travel (item 88), which comes in version 0.7. The Renaissance is 0.9, the Industrial era 0.10 and the Modern era 0.11 (report 024) |
 | **Speed** | The speed test of report 016 used stand-ins and none of the later eras' rules. Items 77, 84 and 96 test again |
-| **Campaign** | Planned as four chapters, one for each era. Whether it grows to seven is for item 24 |
+| **Campaign** | Seven chapters, one for each era. Lucas chose this on 2026-12-21 (report 024) |
 
 ## 6. How soon
 

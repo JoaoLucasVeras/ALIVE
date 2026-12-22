@@ -2,8 +2,8 @@
 
 Status: decided 2026-12-19. The order of work, versions and dates are now in
 [BUILD_PLAN.md](BUILD_PLAN.md#build-order), which replaces the phases, people
-and dates below. Still in use here: what the player experiences, how we stay
-close to the mockup, and the new tasks.
+and dates below. Still in use here: what the player experiences, and how we stay
+close to the mockup. Since 2026-12-21 the new tasks are in BUILD_PLAN too.
 
 Since 2026-12-21 there is no fixed release date and the game goes past the
 Medieval era, so the April dates and cuts below are a record only. Progress is
@@ -167,7 +167,7 @@ from the mockup's example numbers.
 
 ## New tasks
 
-These are not in BUILD_PLAN yet.
+These are now in [BUILD_PLAN.md](BUILD_PLAN.md), which wins where the two differ.
 
 | ID | Task | Needs | Done when |
 | --- | --- | --- | --- |

@@ -649,7 +649,7 @@ Everything needed is listed in [CHECKLIST.md](CHECKLIST.md).
 - **AI:** scripted personalities first; reinforcement learning stays an
   experiment. Training a learner to play a game this large well is unlikely
   in this project, and today's learner does not yet beat the simple rules.
-- **Content:** a short campaign of 3–4 chapters and about 6 scenarios.
+- **Content:** a campaign of seven chapters, one for each era, and about 6 scenarios.
 - **Living map:** building layouts inside regions are generated automatically
   from the simulation, so there is no placement interface to build. Villagers
   are illustrated, not simulated individually.
@@ -790,3 +790,6 @@ To settle in the design document:
 | 2026-12-21 | Great projects that are not the goal can be built for a lasting reward | The reward goes with the place, to whoever holds it |
 | 2026-12-21 | Every people can build its own | A rival's Great Library never stops yours |
 | 2026-12-21 | The look of the six great projects | The drawings of report 023. The setup screens with all six eras are now [mockup 0.5](mockups/ALIVE-mockup-0.5.html) |
+| 2026-12-21 | War and winning are built after the Medieval era | Version 0.7 brings the Iron and Medieval eras, 0.8 war and all four ways to win. This and the next two rows: [BUILD_PLAN.md](BUILD_PLAN.md#build-order), report 024 |
+| 2026-12-21 | Online play is built after all seven eras | Replaces its place beside the Iron and Medieval eras. The same-start, same-result rule still applies from the first task |
+| 2026-12-21 | The campaign has seven chapters, one for each era | Replaces "a short campaign of 3–4 chapters" |
