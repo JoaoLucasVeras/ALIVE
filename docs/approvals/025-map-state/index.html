@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 025</title>
+<meta name="claude:search" content="Approval report for the map state of the ALIVE browser game: what every region remembers, with a small test map to try, a clip, test results, known problems and a decision to make. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 025 · Revision 1</div>
+<h1>The map’s regions and terrain</h1>
+<p>The game can now remember a world: every region, what it is made of, who holds it, who claims it and who has seen it. This is groundwork. The game on screen looks the same as before, and the land is one small test map until the map generator is built.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>218 of 218</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 21, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div><div><dt>Checklist</dt><dd>Item 26, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>36 seconds, without sound</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Open the test world</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. Choose a region to read everything the game knows about it. Make the world again to see that the same settings give the same fingerprint, a short code of the whole world. This runs the game’s own code.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody><tr><td>Region</td><td>Holds its place, kinds of ground with their shares, climate, rivers, coast and special site</td><td>Food, resources, travel and spreading all depend on the land</td></tr><tr><td>Holder and claims</td><td>Who holds the region, and how strong each people’s claim is</td><td>Borders, contested land and influence</td></tr><tr><td>What each people has seen</td><td>For each people: unknown, seen before, or in sight</td><td>Fog of war, for you and for rivals</td></tr><tr><td>Peoples</td><td>A list with priorities, way of life, orders, technologies, research and trust. All at their starting values</td><td>Later steps fill it in</td></tr><tr><td>Settlements</td><td>An empty list, with a place ready for each settlement’s size, regions, people, roles, buildings and work</td><td>Later steps fill it in</td></tr><tr><td>Map check</td><td>Refuses a map whose regions do not agree with each other, and names every mistake</td><td>A fault in the generator or in a hand-made map is caught at the start of a game</td></tr><tr><td>Test map</td><td>14 by 10 regions made by hand, with all nine kinds of ground, two rivers, a lake and three special sites</td><td>Something to build on until the generator is ready</td></tr></tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Are these climates right?</b> The design asks for temperature and rainfall zones, but does not list them. I used four temperatures, cold, mild, warm and tropical, because your resources already speak of cold coasts, warm hills and tropical lands. Rain is dry, medium or wet.</li>
+<li><b>A lake is not a coast.</b> Lake and sea are two kinds of water, and only land beside the sea counts as coast. So salt and sand, which are found on coasts, would not appear beside a lake.</li>
+<li><b>Three special sites for now:</b> fertile delta, mountain pass and sacred grove, the examples in your design. What each one gives is not decided, and more can be added.</li></ol>
+<h2>How it looks</h2>
+<p>There is no approved look to compare with. This page only shows what the game remembers. Its flat hexes, discs and stars are not how the game will look: the terrain is drawn later, in items 35 and 36, from mockups 0.1 and 0.2.</p>
+<div class="shots"><figure><img src="new.jpg" alt="A new world with the delta chosen"><figcaption>A new world: nobody holds or has seen anything</figcaption></figure><figure><img src="changed.jpg" alt="Regions held by People 1"><figcaption>People 1 holds five regions, and People 2 claims two of them</figcaption></figure><figure><img src="fog.jpg" alt="The same world as People 1 knows it"><figcaption>The same world as People 1 knows it. Pale regions were seen before</figcaption></figure><figure><img src="dark.jpg" alt="The dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="Phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>All tests of the game</td><td>218 of 218 passed, 40 of them new. Style and types pass too, and the game still builds</td><td class=ok>Passed</td></tr><tr><td>The same settings give the same world</td><td>Four worlds were made in Node.js and in a browser, Chromium. Every fingerprint was the same</td><td class=ok>Passed</td></tr><tr><td>Another setting gives another fingerprint</td><td>A different world number or number of peoples changes it</td><td class=ok>Passed</td></tr><tr><td>Every part counts</td><td>Ten small changes were tried, such as one river, one claim or one people’s view. Each changed the fingerprint</td><td class=ok>Passed</td></tr><tr><td>Two worlds never share anything</td><td>Changing one world left the other, and the map, untouched</td><td class=ok>Passed</td></tr><tr><td>Mistakes in a map</td><td>21 kinds of mistake were tried, such as a river on one bank only. Each was refused, with its place</td><td class=ok>Passed</td></tr><tr><td>The fixed game of 100 days</td><td>It gives the same result each day. Its saved fingerprints were renewed, because the world now holds a map</td><td class=ok>Passed</td></tr><tr><td>Starting a large world</td><td>Under 10 ms at the large size and about 22 ms at the huge size, on a cloud computer, with the test map repeated</td><td class=ok>Passed</td></tr><tr><td>The speed test</td><td>It now uses the real regions. With 450 land regions, 30 days end exactly as before the change</td><td class=ok>Passed</td></tr><tr><td>The page</td><td>All 140 regions opened, every button used, and five screen sizes from 320 to 1,920 wide. No errors, nothing cut off</td><td class=ok>Passed</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: Windows. The automatic check there runs once the work is sent to GitHub. Speed was not measured on your laptop. The page was not opened in Firefox, Safari or on a real phone.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> all three parts of this step are built as written: the regions, the lists of peoples and settlements, and a new world that starts from a finished map.</li>
+<li><b>New, beyond the plan:</b> the check that refuses a broken map.</li>
+<li><b>Chosen by me, because the design does not say:</b> the names of the climates, and lake and sea as separate kinds of ground. See “Look closely”.</li>
+<li><b>New game rules:</b> none. Nothing grows, spreads or moves yet.</li>
+<li><b>Earlier or later than planned:</b> nothing.</li>
+<li><b>Checklist:</b> item 26 moved from Left to do to Now. No items were added. With your approval it moved to Done. That makes 30 done, 0 now and 105 left, 135 in all.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>The daily fingerprint takes about half as long again</td><td>On a large world it went from about 80 to 124 ms on a cloud computer. Your laptop was slower than that before, about 200 ms</td><td>Already planned: item 107, a faster fingerprint, in this version</td></tr><tr><td>Each step of the game takes a little longer</td><td>On a large world 1.7 ms instead of 1.4 on average, in the speed test. The limit is 4 on a medium world, which takes 0.75</td><td>Measured again as each rule is built</td></tr><tr><td>Every new world has the same land</td><td>The world number does not change the map yet</td><td>The map generator, item 27, is next</td></tr><tr><td>The page to try in report 016 can no longer be rebuilt from its source</td><td>The finished page still works. Only its source expects the old test regions</td><td>Left as it is, because reports keep the game as it was on their day</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 025</kbd> I record your decision, move item 26 to Done, and ask before I send it to <code>main</code>.</li><li><kbd>Approve 025 with changes</kbd> Tell me what to change, for example a climate. I change it and test again.</li><li><kbd>Reject 025</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 21, 2026</td></tr><tr><th>Your exact words</th><td>“I approve. Also when I approve you merge to main without asking”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>d586388</code>. Only this decision, its records and your new merge rule were added afterwards. First saved in the commit titled “Report 025 approved: the map’s regions and terrain”</td></tr><tr><th>Next</th><td>The map generator, item 27. It needs one decision from you first: how large the land across the ocean is, and what is there</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','play.html','the test world');
+</script></body></html>

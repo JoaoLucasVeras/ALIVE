@@ -13,6 +13,19 @@ is an empire, everybody has seen the whole map, and a quarter of the neighbours 
   civilisations.
 - When a real rule is built, replace its stand-in and measure again.
 
+The regions, claims and fog are the game's own since 2026-12-21 (report 025); peoples, places and
+every rule are still stand-ins. The regions hold more now, which costs time. Before and after, on
+one cloud computer with Node.js 22, in milliseconds (averages of two runs; 8,000 x 16 ran once):
+
+| Land regions | Civilisations | Average tick | `hashWorld`, once a day |
+| ------------ | ------------- | ------------ | ----------------------- |
+| 800          | 3             | 0.26 to 0.29 | 19 to 29                |
+| 1,800        | 5             | 0.66 to 0.75 | 44 to 63                |
+| 3,250        | 7             | 1.4 to 1.7   | 80 to 124               |
+| 8,000        | 16            | 5.5 to 7.2   | 220 to 306              |
+
+The target laptop was not measured again. The table below is from before the change.
+
 ## Results, 2026-12-21
 
 Ryzen 7 5825U (the target laptop), Node.js 22 in a Linux virtual machine, one game year. Milliseconds.

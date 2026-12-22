@@ -1,12 +1,14 @@
 import { distance } from '@alive/hex';
+import type { Terrain } from '@alive/mapgen';
+import { mainTerrain } from '@alive/mapgen';
 import { add, fx, rng } from '@alive/sim';
-import type { Terrain } from '../catalogue.ts';
 import type { Ground } from '../ground.ts';
 import type { Mover, TestWorld } from '../test-world.ts';
 
 /** How hard each kind of land is to cross. Chosen for the test. */
 const COST: Record<Terrain, number> = {
-  water: 3,
+  sea: 3,
+  lake: 3,
   plains: 2,
   forest: 3,
   hills: 3,
@@ -23,7 +25,7 @@ export function moveAll(world: TestWorld, ground: Ground): void {
     if (!here) continue;
     // About two regions a day over plains.
     mover.progress = add(mover.progress, fx(0.2));
-    if (mover.progress < COST[here.terrain] * 500) continue;
+    if (mover.progress < COST[mainTerrain(here)] * 500) continue;
     mover.progress = fx(0);
     mover.at += 1;
     if (mover.at >= mover.route.length - 1) arrive(world, ground, mover);

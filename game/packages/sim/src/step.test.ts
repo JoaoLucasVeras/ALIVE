@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createCivilisation } from './civilisation.ts';
 import type { Command } from './commands.ts';
 import { fx } from './fx.ts';
 import { hashWorld } from './hash-world.ts';
@@ -8,7 +9,8 @@ import { SYSTEMS } from './systems/index.ts';
 import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
-const data = { schemaVersion: 1 };
+const newWorld = (seed: number): World =>
+  createWorld({ seed, civilisations: 2 }, { schemaVersion: 1 });
 
 function run(world: World, ticks: number): World {
   for (let i = 0; i < ticks; i++) step(world);
@@ -17,38 +19,38 @@ function run(world: World, ticks: number): World {
 
 describe('the same start gives the same game', () => {
   it('two runs of 10,000 ticks with one seed match, and another seed differs', () => {
-    const first = hashWorld(run(createWorld({ seed: 1 }, data), 10_000));
-    const second = hashWorld(run(createWorld({ seed: 1 }, data), 10_000));
-    const other = hashWorld(run(createWorld({ seed: 2 }, data), 10_000));
+    const first = hashWorld(run(newWorld(1), 10_000));
+    const second = hashWorld(run(newWorld(1), 10_000));
+    const other = hashWorld(run(newWorld(2), 10_000));
     expect(second).toBe(first);
     expect(other).not.toBe(first);
   });
 
   it('a game saved half way and loaded again ends the same', () => {
-    const whole = run(createWorld({ seed: 5 }, data), 1000);
-    const half = run(createWorld({ seed: 5 }, data), 500);
+    const whole = run(newWorld(5), 1000);
+    const half = run(newWorld(5), 500);
     const loaded = run(JSON.parse(JSON.stringify(half)) as World, 500);
     expect(hashWorld(loaded)).toBe(hashWorld(whole));
   });
 
   it('one changed command changes the fingerprint', () => {
-    const left = createWorld({ seed: 1 }, data);
-    const right = createWorld({ seed: 1 }, data);
+    const left = newWorld(1);
+    const right = newWorld(1);
     step(left, [{ type: 'Dummy', slot: 0, amount: fx(5) }]);
     step(right, [{ type: 'Dummy', slot: 0, amount: fx(6) }]);
     expect(hashWorld(left)).not.toBe(hashWorld(right));
   });
 
   it('a change of one thousandth changes the fingerprint', () => {
-    const left = createWorld({ seed: 1 }, data);
-    const right = createWorld({ seed: 1 }, data);
+    const left = newWorld(1);
+    const right = newWorld(1);
     right.dummy[0] = fx(100.001);
     expect(hashWorld(left)).not.toBe(hashWorld(right));
   });
 
   it('ignores illegal commands', () => {
-    const left = createWorld({ seed: 1 }, data);
-    const right = createWorld({ seed: 1 }, data);
+    const left = newWorld(1);
+    const right = newWorld(1);
     step(left, [
       { type: 'Dummy', slot: 99, amount: fx(5) },
       { type: 'Dummy', slot: 0, amount: 0.5 } as unknown as Command,
@@ -82,8 +84,8 @@ describe('when systems run', () => {
   });
 
   it('every tick, once a day, and one slice at a time', () => {
-    const world = createWorld({ seed: 1 }, data);
-    world.civilisations = [{ id: 0 }, { id: 3 }, { id: 23 }];
+    const world = newWorld(1);
+    world.civilisations = [0, 3, 23].map(createCivilisation);
     const log: string[] = [];
     const systems: System[] = [
       { name: 'tick', every: 'tick', run: () => void log.push('tick') },

@@ -1,4 +1,5 @@
-import { add, div, fx, min, mul, sub } from '@alive/sim';
+import { isWater } from '@alive/mapgen';
+import { add, div, FOG, fx, min, mul, sub } from '@alive/sim';
 import type { Ground } from '../ground.ts';
 import type { Civilisation, Region, TestWorld } from '../test-world.ts';
 import { around } from '../test-world.ts';
@@ -34,37 +35,43 @@ export function findNearby(world: TestWorld, ground: Ground): Nearby {
 
 /** Stand-in for territory: every claim on a region is added up again, and the strongest owns it. */
 export function settleOwner(world: TestWorld, nearby: Nearby, region: Region): void {
-  if (region.terrain === 'water') return;
+  if (isWater(region)) return;
   const claims: Region['claims'] = [];
   for (const { settlement: id, steps } of nearby.reachedBy[region.id] ?? []) {
     const settlement = world.settlements[id];
     if (!settlement || settlement.civ < 0) continue;
     const strength = div(mul(settlement.people, fx(1.5)), fx(1 + steps * steps));
     const own = claims.find((claim) => claim.civ === settlement.civ);
-    if (own) own.influence = add(own.influence, strength);
-    else claims.push({ civ: settlement.civ, influence: strength });
+    if (own) own.strength = add(own.strength, strength);
+    else claims.push({ civ: settlement.civ, strength });
   }
   claims.sort((a, b) => a.civ - b.civ);
   // The meter tips slowly from what it was.
   for (const claim of claims) {
-    const before = region.claims.find((old) => old.civ === claim.civ)?.influence ?? claim.influence;
-    claim.influence = add(mul(before, fx(0.95)), mul(claim.influence, fx(0.05)));
+    const before = region.claims.find((old) => old.civ === claim.civ)?.strength ?? claim.strength;
+    claim.strength = add(mul(before, fx(0.95)), mul(claim.strength, fx(0.05)));
   }
   region.claims = claims;
-  const [first, second] = [...claims].sort((a, b) => b.influence - a.influence || a.civ - b.civ);
-  region.owner = first?.civ ?? -1;
-  region.contested = !!first && !!second && second.influence * 10 > first.influence * 7;
+  const [first, second] = [...claims].sort((a, b) => b.strength - a.strength || a.civ - b.civ);
+  region.owner = first?.civ ?? null;
+  region.contested = !!first && !!second && second.strength * 10 > first.strength * 7;
 }
 
 /** Stand-in for fog: what was seen turns to "seen before", then every place looks around. */
 export function lookAround(world: TestWorld, nearby: Nearby, civ: Civilisation): void {
-  for (let id = 0; id < civ.fog.length; id++) if (civ.fog[id] === 2) civ.fog[id] = 1;
+  const see = (id: number): void => {
+    const region = world.regions[id];
+    if (region) region.fog[civ.id] = FOG.visible;
+  };
+  for (const { fog } of world.regions) {
+    if (fog[civ.id] === FOG.visible) fog[civ.id] = FOG.seen;
+  }
   for (const settlement of world.settlements) {
     if (settlement.civ !== civ.id) continue;
-    for (const id of nearby.sight[settlement.id] ?? []) civ.fog[id] = 2;
+    for (const id of nearby.sight[settlement.id] ?? []) see(id);
   }
   for (const mover of world.movers) {
-    if (mover.civ === civ.id) civ.fog[mover.route[mover.at] ?? 0] = 2;
+    if (mover.civ === civ.id) see(mover.route[mover.at] ?? 0);
   }
 }
 
@@ -73,6 +80,6 @@ export function regrow(region: Region): void {
   for (const deposit of region.deposits) {
     deposit.left = min(deposit.size, add(deposit.left, mul(deposit.size, fx(0.01))));
   }
-  region.fertility = region.owner >= 0 ? sub(region.fertility, fx(0.001)) : fx(1);
+  region.fertility = region.owner !== null ? sub(region.fertility, fx(0.001)) : fx(1);
   if (region.fertility < fx(0.5)) region.fertility = fx(1);
 }

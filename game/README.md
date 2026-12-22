@@ -33,17 +33,17 @@ Lint, type check and tests must all pass before a task is done.
 
 ## Folders
 
-| Folder            | What it holds                                    |
-| ----------------- | ------------------------------------------------ |
-| `packages/data`   | Design data, its types and its loader            |
-| `packages/sim`    | The simulation and the civilisation AI           |
-| `packages/hex`    | Hex grid maths                                   |
-| `packages/mapgen` | Map generator                                    |
-| `packages/net`    | Multiplayer messages                             |
-| `apps/client`     | The map and interface, in the browser            |
-| `apps/server`     | The multiplayer server                           |
-| `tools`           | Headless runner, balance harness, replay checker |
-| `test`            | Tests of the workspace itself                    |
+| Folder            | What it holds                                                 |
+| ----------------- | ------------------------------------------------------------- |
+| `packages/data`   | Design data, its types and its loader                         |
+| `packages/sim`    | The simulation and the civilisation AI                        |
+| `packages/hex`    | Hex grid maths                                                |
+| `packages/mapgen` | What a map is, its check, a test map, and later the generator |
+| `packages/net`    | Multiplayer messages                                          |
+| `apps/client`     | The map and interface, in the browser                         |
+| `apps/server`     | The multiplayer server                                        |
+| `tools`           | Headless runner, balance harness, replay checker              |
+| `test`            | Tests of the workspace itself                                 |
 
 Import a package by name, for example `import { ... } from '@alive/hex'`.
 
@@ -64,6 +64,29 @@ does not wait for them, and uses a system font when offline.
 
 `sample-map.ts` holds the mockup's two maps, used until the map generator and the simulation
 supply a real one.
+
+## The world's regions
+
+`createWorld(settings, data, map)` in `@alive/sim` starts a game. The settings are the world number
+(`seed`) and how many peoples play. The map is a `GameMap` from `@alive/mapgen`, generated or made by
+hand. Until the map generator exists it is `testMap()`, 14 by 10 regions, whatever the seed.
+
+A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people did with it
+(`Region`, in `sim/src/region.ts`):
+
+| Field                     | What it holds                                                       |
+| ------------------------- | ------------------------------------------------------------------- |
+| `id`, `col`, `row`        | Its place. The id counts the map row by row                         |
+| `mix`                     | Kinds of ground and their shares, the largest first, adding up to 1 |
+| `temperature`, `rainfall` | Its climate                                                         |
+| `rivers`                  | Edges a river runs along. The region across lists the same river    |
+| `coast`                   | Land that touches the sea. A lake shore does not count              |
+| `site`                    | A special site, or `null`                                           |
+| `owner`                   | The civilisation that holds it, or `null`                           |
+| `claims`                  | How strong each claim is. Change it with `setClaim`                 |
+| `fog`                     | For each civilisation: unknown, seen before or in sight (`FOG`)     |
+
+`checkMap` refuses a map whose regions do not agree with each other, and lists every problem.
 
 ## The design data
 

@@ -13,7 +13,7 @@ export interface FixedGame {
 
 /** Plays a whole game from a seed. The commands come from the seed too. */
 export function playFixedGame(seed = 2027, ticks = 2000): FixedGame {
-  const world = createWorld({ seed }, loadGameData(gameData));
+  const world = createWorld({ seed, civilisations: 3 }, loadGameData(gameData));
   const commandLuck = rng.createStream(seed, 'test commands');
   const days: string[] = [];
   for (let i = 0; i < ticks; i++) {

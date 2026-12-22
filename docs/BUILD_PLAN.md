@@ -350,6 +350,326 @@ switched to a real session by changing one line.
 
 The first version with a world of its own. The camp stands on the map but does not live yet.
 
+#### B05 · Map generator ✅`.
+5. Follow the steps in order. If one is ambiguous or conflicts with another
+   document, stop and ask.
+6. After changing this plan, run its check:
+   `node --test docs/approvals/024-build-order/source/check.test.ts`.
+
+## Contents
+
+- [Build order](#build-order) (start here)
+- [Building in versions](#building-in-versions)
+- [Where each design note is built](#where-each-design-note-is-built)
+- [Version 0.2: Foundations](#version-02-foundations)
+- [Version 0.3: The opening on a real map](#version-03-the-opening-on-a-real-map)
+- [Version 0.4: A living camp](#version-04-a-living-camp)
+- [Version 0.5: The Stone era](#version-05-the-stone-era)
+- [Version 0.6: Stone to Bronze, with a rival](#version-06-stone-to-bronze-with-a-rival)
+- [Version 0.7: Iron and Medieval eras](#version-07-iron-and-medieval-eras)
+- [Version 0.8: War and winning](#version-08-war-and-winning)
+- [Version 0.9: The Renaissance era](#version-09-the-renaissance-era)
+- [Version 0.10: The Industrial era](#version-010-the-industrial-era)
+- [Version 0.11: The Modern era](#version-011-the-modern-era)
+- [Version 0.12: Playing together](#version-012-playing-together)
+- [Version 0.13: More ways to play](#version-013-more-ways-to-play)
+- [Version 1.0: Release](#version-10-release)
+- [Concept parity](#concept-parity)
+- [Optional](#optional)
+
+## Build order
+
+133 tasks in 13 versions. Of these, 15 are done and 39 are new since the plan of 2026-12-19.
+
+| Version | What a player gets | Tasks | In order |
+| --- | --- | --- | --- |
+| **0.2** Foundations | An empty game that looks like the mockup, and a simulation that always gives the same result | 15 | A01, A05, A06, A02, A07, A03, A04, B01, B03, B02, B04, C03, C01, C02, C04 |
+| **0.3** The opening on a real map | The story, your choices, and a camp on a newly made map each time | 18 | A08, B05, B06, A09, A10, A34, A11, A36, A19, C12, B07, B08, B09, C05, C08, C06, C25, C28 |
+| **0.4** A living camp | People eat, work, build and grow. Compare the three food settings here | 16 | A12, A13, A14, A15, A16, A17, A18, B14, B11, B13, B12, B10, C07, C09, C10, C11 |
+| **0.5** The Stone era | The whole Stone era: learn, grow into a village, spread, found new camps, become a tribe, and give orders | 18 | A20, A21, A37, A22, A38, A23, A24, A40, C14, A39, B17, A35, A25, C13, C26, B25, B16, C16 |
+| **0.6** Stone to Bronze, with a rival | Metal, towns and neighbours: trade, treaties, contested borders and the first crossroads | 14 | A41, A42, B15, A26, A43, A27, C29, C17, C19, C15, B19, C18, C30, B18 |
+| **0.7** Iron and Medieval eras | Four eras, ships, cities, and a people that grows into a kingdom and an empire | 11 | A44, B20, A45, A32, B22, B28, A50, B29, C24, B23, B24 |
+| **0.8** War and winning | The first whole game, from the first camp to a win: war, great projects, the council, and all four ways to win | 12 | A46, A47, A48, A49, B26, A28, A51, C31, B27, C32, C33, B30 |
+| **0.9** The Renaissance era | Ocean crossings, crops from overseas, printing and banking | 3 | A53, B31, C34 |
+| **0.10** The Industrial era | Steam, factories, railways and pollution | 3 | A54, B32, C35 |
+| **0.11** The Modern era | Electricity, oil and data: the whole game, Stone to Modern | 4 | A55, B33, C36, B34 |
+| **0.12** Playing together | 2 to 4 players in one world, online | 5 | A30, A31, A52, C21, A33 |
+| **0.13** More ways to play | Scenarios, a map editor, a campaign, and orders in your own words | 6 | A29, C20, B21, C23, C22, C27 |
+| **1.0** Release | The complete game, balanced and polished | 8 | R01, R02, R03, R04, R05, R06, R07, R08 |
+
+What decided this order:
+
+- **The Stone era is whole in 0.5.** The old plan promised that, but had research,
+  villages, borders and new camps only in 0.6.
+- **War and winning come after the Medieval era** (Lucas, 2026-12-21). So 0.8 is the first
+  whole game, and all four ways to win come together, because the council needs the Iron era.
+- **Sea travel opens 0.7,** because the Iron era's Shipbuilding and Sea traders need it, and
+  later war over water and Conquest on islands.
+- **Kingdoms and empires come with the Iron and Medieval eras.** A tribe holds only 5 places
+  well, too few for four eras, and war needs these stages.
+- **Multiplayer comes after all seven eras** (Lucas, 2026-12-21). The rules for the same
+  result everywhere still apply to every task from the first one.
+- **The last three eras come one at a time,** each a version that can be finished on its
+  own.
+
+## Building in versions
+
+- **Each version ends by sharing it:** Lucas plays and approves it, then teammates get it
+  on the versions page with notes on what changed.
+- **The setup screen offers only what the version can play.** A choice that is not built
+  yet is shown as "comes later" and cannot be picked:
+
+| Choice on the setup screen | Can be picked from |
+| --- | --- |
+| One continent; small, medium and large worlds; world number | 0.3 |
+| Number of rivals | 0.6 |
+| Several continents and islands | 0.7 |
+| Calm, normal or fierce rivals; places can change sides; length; all four ways to win, with Knowledge up to the Medieval era; whether rivals can win; huge worlds | 0.8 |
+| Knowledge in the Renaissance, Industrial and Modern eras | 0.9, 0.10, 0.11 |
+
+- **A technology is not offered before its effect works.** Nobody learns something that
+  does nothing.
+- **Definition of done for every task:** tests added, all checks pass on Windows and Linux,
+  no new warnings, and any design change recorded in the decision log.
+- **The same result everywhere:** inside `sim`, `mapgen`, `hex` and `ai` no floating-point
+  numbers in state, no `Math.random`, no clocks, no iteration over unordered collections.
+- **The order of a day** in the simulation: tiers, spreading, claims, stages, war, winning.
+
+## Where each design note is built
+
+| Design note | Part | Built in |
+| --- | --- | --- |
+| [Settlements](SETTLEMENT_DESIGN.md) | 3. When it spreads; 4. Which region it takes | A38 |
+| | 5. Ordering growth onto contested land | A43, C30, C32 |
+| | 6. What a covered region means | A23, A24, A38, B25 |
+| | 7. Crowded; 8. After a famine | A38, B25, C13 |
+| [Stages](STAGES_DESIGN.md) | 3. The five stages; 4. Taking the step | A39, A45, B16, B28 |
+| | 5. Ways to rule | A45 |
+| | 6. Falling back | A39 |
+| | 7. Stages and eras | B28, B29 |
+| [War](WAR_DESIGN.md) | 3. Declaring war; 4. How it is settled; 5. How a war ends | A46, C32 |
+| | 6. Loyal peoples; 7. Alliances | A47, C32 |
+| | 8. Rivals | C31 |
+| | 9. How it looks | B27 |
+| [Winning](WINNING_DESIGN.md) | 3. The goals; 4. The last year; 7. After a win | A28, A51, C33 |
+| | 5. Who can win | A28, C31 |
+| | 6. Seeing how far you are | C33 |
+| | 8. Setting up a game | C06, A52 |
+| [Eras](ERAS_DESIGN.md) | 2. What each era adds | A53, A54, A55 |
+| | 3. The first buildings of a late era | A54, A55 |
+| | 4. A land across the ocean | B05, A53 |
+| [Paths](PATHS_DESIGN.md) | 2. The ways; 4. The rules | A42, A32, A50, A53, A54, A55 |
+| | 3. The new resources | B06, A42 |
+| [Great projects](PROJECTS_DESIGN.md) | 3. The six projects; 4. What they cost; 5. The rules | A49, A53, A54, A55 |
+| | 6. How they look | B26, C33 |
+| | 7. Setting up a game | C06 |
+| [How a civilisation thinks](AI_DESIGN.md) | 3. Goals; 4. Scoring; 5. Choosing | C09, C13, C29, C24, C34, C35, C36 |
+| | 6. Way of life | C09, C10 |
+| | 7. How advisors explain it | C11 |
+| | 8. Rivals | C17, C31 |
+
+---
+
+## Version 0.2: Foundations
+
+**What a player gets:** An empty game that looks like the mockup, and a simulation that always gives the same result.
+
+Finished and shared with teammates (report 015).
+
+#### A01 · Create the workspace ✅
+1. [x] Create `game/package.json` with npm workspaces for
+   `packages/*`, `apps/*` and `tools`.
+2. [x] Add `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`,
+   ES2022 target, module resolution `bundler`).
+3. [x] Create empty packages `data`, `sim`, `net`, `hex` (handed to B),
+   `mapgen` (handed to B), and apps `client`, `server`, plus `tools`.
+4. [x] Add ESLint (with a rule banning `Math.random` and `Date` in
+   `sim`, `mapgen` and `ai`), Prettier and Vitest.
+5. [x] Root scripts: `npm run build`, `test`, `lint`, `typecheck`, `dev`.
+6. [x] Write `game/README.md`: how to install and run everything.
+
+**Needs:** nothing. **Done when:** `npm install && npm test` passes on a fresh
+clone on Windows.
+
+#### A05 · Fixed-point numbers and random numbers ✅
+1. [x] `fx.ts`: values are integers in thousandths. Functions `fx(1.5)`,
+   `add`, `sub`, `mul`, `div` (rounding toward zero, documented),
+   `percent`, `min`, `max`, `toNumber` (for display only).
+2. [x] `rng.ts`: a small seeded generator (for example sfc32) with
+   `int(max)`, `chance(fx)`, `pick(array)`, `shuffle(array)` and named,
+   independent streams (`map`, `events`, `ai`).
+3. [x] Tests: known sequences for a known seed; `mul`/`div` edge cases;
+   overflow guard (values stay below 2^53).
+
+**Needs:** A01. **Done when:** tests pass and the same seed gives the same
+sequence on Windows and Linux CI.
+
+#### A06 · World state and tick loop ✅
+1. [x] `createWorld(settings, data)` returns plain data: tick, seed, tables
+   (empty for now).
+2. [x] `step(world, commands)` advances one tick and runs systems in the
+   order from ENGINE_DESIGN, each marked "every tick" or "daily".
+3. [x] Daily systems run in slices: civilisation *n* plans on tick
+   `n mod 20`, so work is spread across the day.
+4. [x] `hashWorld(world)`: canonical serialisation (sorted keys, arrays in
+   id order) hashed with FNV-1a 64-bit.
+5. [x] A dummy system that changes state using the RNG, for testing.
+
+**Needs:** A05. **Done when:** two runs of 10,000 ticks with the same seed
+give the same hash, and a different seed gives a different one.
+
+#### A02 · Continuous integration ✅
+1. [x] Add `.github/workflows/game.yml` running on pushes and pull requests
+   that touch `game/**` or `docs/design/**`.
+2. [x] Matrix: `ubuntu-latest` and `windows-latest`, Node 22.
+3. [x] Steps: install, lint, type check, test, data freshness check (A03),
+   determinism test (A07).
+4. [x] Protect `main`: require the workflow to pass before merging. The
+   workflow starts on every pull request, and skips its steps when no game
+   or design files changed.
+
+**Needs:** A01. **Done when:** a pull request shows green checks on both
+operating systems.
+
+#### A07 · Determinism test in CI ✅
+1. [x] `tools/determinism.ts`: create a world, apply a seeded random stream
+   of commands for 2,000 ticks, print the hash.
+2. [x] Commit the expected hash as a golden file.
+3. [x] Run it on both operating systems in CI; fail on any difference.
+4. [x] Document how to update the golden hash on purpose.
+
+**Needs:** A06, A02. **Done when:** CI runs it on Windows and Linux and
+both match.
+
+#### A03 · Export the design data as JSON ✅
+1. [x] Extend `docs/design/tech_tree.py` to write
+   `game/packages/data/game_data.json` with a `schemaVersion` field.
+2. [x] Turn recipe text into structure: `"copper ore x2, tin ore, charcoal"`
+   becomes `[{good: "copper ore", qty: 2}, {good: "tin ore", qty: 1},
+   {good: "charcoal", qty: 1}]`; support "or" alternatives and "(wear)".
+3. [x] Give every good, resource, building and technology a stable id
+   (`copper_ore`, `bronze_working`).
+4. [x] Add buildings as their own table (name, era, cost from the default
+   building table, workers, recipes it runs).
+5. [x] Export all default numbers (time, people, yields, deposits,
+   spoilage, tools, research, building costs).
+6. [x] Add `--check`: exit with an error if the committed JSON differs from
+   a fresh export. Run it in CI.
+
+**Needs:** A01. **Done when:** the JSON is committed, CI fails if someone
+edits the tree without regenerating, and every recipe parses.
+
+#### A04 · Data types and loader ✅
+1. [x] Write TypeScript types for every table in `game_data.json`.
+2. [x] Write `loadGameData(json)`: checks every id reference, that
+   prerequisites have no cycles, that every era has one signature technology,
+   and converts numbers to fixed point.
+3. [x] Add tests with a valid fixture and several broken ones (missing id,
+   cycle, bad quantity).
+
+**Needs:** A03, A05. **Done when:** the real data loads and every broken
+fixture is rejected with a clear message.
+
+#### B01 · Client app ✅
+1. [x] Create `apps/client` with Vite and TypeScript; install PixiJS (pin
+   an exact version).
+2. [x] Full-screen canvas that resizes with the window and handles device
+   pixel ratio.
+3. [x] `theme.ts`: copy the colour tokens from the concept mockup (light and
+   dark), follow `prefers-color-scheme`, expose a change event.
+4. [x] A frame-time overlay (toggle with F3): fps, frame ms, draw calls.
+
+**Needs:** A01. **Done when:** `npm run dev` opens a themed, full-screen
+canvas that switches with the system theme.
+
+#### B03 · Hex maths ✅
+1. [x] `packages/hex`: offset (odd-row), axial and cube coordinates and
+   conversions.
+2. [x] Neighbours, distance, rings, spirals, lines, region-to-pixel and
+   pixel-to-region, corners and edges (edge index to neighbour direction).
+3. [x] Integer-only so the simulation can use it.
+4. [x] Tests for every function, including wrap-free map edges.
+
+**Needs:** A01. **Done when:** 100% of functions are tested and A has
+reviewed it for use inside the simulation.
+
+#### B02 · Camera ✅
+1. [x] Pan by drag, zoom by wheel (around the cursor), pinch on touch,
+   and keyboard (arrows, + and −).
+2. [x] Limits: zoom 0.3–2.6; keep the map partly on screen.
+3. [x] Semantic zoom levels: Strategic below 0.6, Regional 0.6–1.35, Close
+   above 1.35 (as in the concept); emit an event when the level changes.
+4. [x] Smooth zoom (ease over 150 ms) that respects reduced motion.
+
+**Needs:** B01. **Done when:** panning and zooming a test grid of 450 hexes
+holds 60 fps on the target laptop.
+
+#### B04 · Sprite atlas drawn by code ✅
+1. [x] Draw each sprite with Canvas 2D in the clean illustrated style of the
+   concept: 4 tree variants, hills, mountains with snow, waves, reeds,
+   fields, houses for each tier (camp hut, village house, town house, city
+   house), storehouse, market, kiln, smithy, mill, dock, landmark, cart,
+   boat, villager, smoke puff, resource icons (one per raw resource), tier
+   and role icons.
+2. [x] Pack into a texture atlas at load; one atlas per theme.
+3. [x] A sprite gallery page (`/gallery.html`) showing all sprites in both
+   themes.
+
+**Needs:** B01. **Done when:** the gallery matches the concept's look in
+both themes and loads in under 300 ms.
+
+#### C03 · Command types ✅
+1. [x] Write `packages/sim/src/commands.ts`: `SetFocus`, `GiveOrder`,
+   `CancelOrder`, `SetWayOfLife`, `AnswerDecision`, `ProposeDeal`,
+   `RespondDeal`, `SetSpeed`.
+2. [x] For each, list the validation rules (for example, at most two High
+   focus areas; an order about a place needs a known region).
+3. [x] A reviews and owns the validation code; C owns the list.
+
+**Needs:** A06. **Done when:** types are merged and every rule is written
+down.
+
+#### C01 · Interface shell ✅
+1. [x] Add Preact to the client; one root component with the concept's
+   layout: top bar, guidance panel (left), settlement panel (right),
+   advisors feed and decision card (bottom), minimap slot (bottom right).
+2. [x] Share colour tokens with B's `theme.ts`.
+3. [x] Responsive rules from the concept: panels become toggles under 860
+   px wide; short screens shrink the feed.
+4. [x] Keyboard focus styles, and every button reachable by keyboard.
+
+**Needs:** B01. **Done when:** the shell over B's canvas looks like the
+concept's panels at 1440×860 and at phone width.
+
+#### C02 · Mock session ✅
+1. [x] With A, define the `SessionView` interface the interface reads:
+   `subscribe(listener)`, `getState()`, `send(command)`.
+2. [x] Build `MockSession` that serves the concept's sample civilisation
+   (Ashvale, Riverbend, Korran) and changes a little each second.
+3. [x] Make every panel read only from `SessionView`.
+
+**Needs:** C01. **Done when:** the shell runs fully on mock data and can be
+switched to a real session by changing one line.
+
+#### C04 · AI design note ✅
+1. [x] Write `docs/AI_DESIGN.md`: the planning loop, candidate actions by
+   category, the scoring formula (need × focus weight × personality),
+   budgets, how reasons are recorded for advisors, and how personalities set
+   guidance.
+2. [x] Work through three examples from the concept (tools running out,
+   expansion toward tin, trade with Korran).
+3. [x] Review with A for determinism and cost.
+
+**Needs:** nothing. **Done when:** A and B have reviewed and the note is merged.
+
+---
+
+## Version 0.3: The opening on a real map
+
+**What a player gets:** The story, your choices, and a camp on a newly made map each time.
+
+The first version with a world of its own. The camp stands on the map but does not live yet.
+
 #### A08 · Map state
 1. [ ] Region table: coordinates, terrain mix (fixed-point fractions),
    climate, river edges, coast flag, special site, owner, claim strength

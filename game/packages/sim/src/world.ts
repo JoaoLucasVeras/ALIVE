@@ -1,8 +1,16 @@
 import type { GameData } from '@alive/data';
+import type { GridSize } from '@alive/hex';
+import type { GameMap } from '@alive/mapgen';
+import { checkMap, testMap } from '@alive/mapgen';
+import type { Civilisation } from './civilisation.ts';
+import { createCivilisation } from './civilisation.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
+import type { Region } from './region.ts';
+import { createRegion } from './region.ts';
 import type { RngStreams } from './rng.ts';
 import { createStreams } from './rng.ts';
+import type { Settlement } from './settlement.ts';
 
 /** A row of a table. Tables are always sorted by id. Later tasks add each table's fields. */
 export interface Row {
@@ -11,6 +19,8 @@ export interface Row {
 
 export interface WorldSettings {
   seed: number;
+  /** How many peoples play, rivals included. */
+  civilisations: number;
 }
 
 /**
@@ -23,10 +33,13 @@ export interface World {
   /** Ticks finished since the game began. 20 ticks make a day. */
   tick: number;
   rng: RngStreams;
-  regions: Row[];
+  /** The map's size. A region's id is its place on it, read row by row. */
+  size: GridSize;
+  regions: Region[];
   deposits: Row[];
-  civilisations: Row[];
-  settlements: Row[];
+  /** Their ids count up from 0, without gaps. */
+  civilisations: Civilisation[];
+  settlements: Settlement[];
   stores: Row[];
   movers: Row[];
   deals: Row[];
@@ -35,15 +48,29 @@ export interface World {
   dummy: Fx[];
 }
 
-export function createWorld(settings: WorldSettings, data: Pick<GameData, 'schemaVersion'>): World {
+/**
+ * A new world: every region of the map as nature made it, and peoples who hold nothing and have
+ * seen nothing. The same settings and map always give the same world.
+ */
+export function createWorld(
+  settings: WorldSettings,
+  data: Pick<GameData, 'schemaVersion'>,
+  map: GameMap = testMap(),
+): World {
+  const { seed, civilisations } = settings;
+  if (!Number.isSafeInteger(civilisations) || civilisations < 1) {
+    throw new RangeError(`A world needs at least one civilisation: ${civilisations}`);
+  }
+  checkMap(map);
   return {
     dataVersion: data.schemaVersion,
-    seed: settings.seed,
+    seed,
     tick: 0,
-    rng: createStreams(settings.seed),
-    regions: [],
+    rng: createStreams(seed),
+    size: { cols: map.size.cols, rows: map.size.rows },
+    regions: map.regions.map((land) => createRegion(land, civilisations)),
     deposits: [],
-    civilisations: [],
+    civilisations: Array.from({ length: civilisations }, (_, id) => createCivilisation(id)),
     settlements: [],
     stores: [],
     movers: [],

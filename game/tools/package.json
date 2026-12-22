@@ -10,6 +10,7 @@
   "dependencies": {
     "@alive/data": "0.2.0",
     "@alive/hex": "0.2.0",
+    "@alive/mapgen": "0.2.0",
     "@alive/sim": "0.2.0"
   }
 }

@@ -1,6 +1,8 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { distance } from '@alive/hex';
+import { isWater } from '@alive/mapgen';
+import type { Region } from '@alive/sim';
 import { hashWorld, step, TICKS_PER_DAY } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
 import { compile } from './catalogue.ts';
@@ -8,16 +10,16 @@ import { measure } from './measure.ts';
 import { quickHash } from './quick-hash.ts';
 import { standIns } from './rules/index.ts';
 import { findWay } from './rules/movers.ts';
-import { LAND_PER_SETTLEMENT, makeTestGame } from './test-world.ts';
+import { asWorld, LAND_PER_SETTLEMENT, makeTestGame } from './test-world.ts';
 
 const data = loadGameData(gameData);
 const catalogue = compile(data);
-const isLand = (region: { terrain: string }): boolean => region.terrain !== 'water';
+const isLand = (region: Region): boolean => !isWater(region);
 
 function played(land: number, civs: number, days: number) {
   const game = makeTestGame(land, civs, data, catalogue);
   const systems = standIns(game, catalogue);
-  for (let i = 0; i < days * TICKS_PER_DAY; i++) step(game.world, [], systems);
+  for (let i = 0; i < days * TICKS_PER_DAY; i++) step(asWorld(game.world), [], systems);
   return game;
 }
 
@@ -44,7 +46,9 @@ describe('the test world', () => {
   it('stays a full late game while it runs, so the measured work is real', () => {
     const { world } = played(450, 8, 60);
     const land = world.regions.filter(isLand);
-    expect(land.filter((region) => region.owner >= 0).length).toBeGreaterThan(land.length * 0.7);
+    expect(land.filter((region) => region.owner !== null).length).toBeGreaterThan(
+      land.length * 0.7,
+    );
     expect(world.movers.some((mover) => mover.route.length > 10)).toBe(true);
     const amounts = world.stores.flatMap((store) => store.amounts);
     expect(amounts.filter((amount) => amount > 0).length).toBeGreaterThan(amounts.length * 0.6);
@@ -54,7 +58,7 @@ describe('the test world', () => {
   it('gives the same result every time, on every computer', () => {
     const { world } = played(200, 4, 10);
     // hashWorld also refuses fractions and unsorted tables.
-    expect(hashWorld(world)).toBe('e75b1c6ba2997dbb');
+    expect(hashWorld(asWorld(world))).toBe('945958662d17f874');
   });
 });
 
@@ -74,7 +78,7 @@ it('the quick fingerprint notices any change', () => {
   const before = quickHash(world);
   expect(quickHash(structuredClone(world))).toBe(before);
   const region = world.regions.at(-1);
-  if (region) region.owner += 1;
+  if (region) region.owner = 1;
   expect(quickHash(world)).not.toBe(before);
 });
 

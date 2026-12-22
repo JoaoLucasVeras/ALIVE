@@ -4,6 +4,7 @@ import type { Catalogue } from './catalogue.ts';
 import { quickHash } from './quick-hash.ts';
 import { standIns } from './rules/index.ts';
 import type { TestGame, TestWorld } from './test-world.ts';
+import { asWorld } from './test-world.ts';
 
 export interface Measured {
   /** Milliseconds. */
@@ -38,12 +39,12 @@ export function measure(
 ): Measured {
   const { world } = game;
   const systems = standIns(game, catalogue);
-  for (let i = 0; i < warmUpDays * TICKS_PER_DAY; i++) step(world, [], systems);
+  for (let i = 0; i < warmUpDays * TICKS_PER_DAY; i++) step(asWorld(world), [], systems);
 
   const ticks: number[] = [];
   for (let i = 0; i < days * TICKS_PER_DAY; i++) {
     const start = clock();
-    step(world, [], systems);
+    step(asWorld(world), [], systems);
     ticks.push(clock() - start);
   }
   const total = ticks.reduce((sum, time) => sum + time, 0);
@@ -53,11 +54,11 @@ export function measure(
   const spent: Record<string, number> = {};
   const timed = systems.map((system) => timedSystem(system, clock, spent));
   const profileDays = Math.max(1, Math.round(days / 4));
-  for (let i = 0; i < profileDays * TICKS_PER_DAY; i++) step(world, [], timed);
+  for (let i = 0; i < profileDays * TICKS_PER_DAY; i++) step(asWorld(world), [], timed);
   for (const name of Object.keys(spent))
     spent[name] = (spent[name] ?? 0) / (profileDays * TICKS_PER_DAY);
 
-  const hashes = repeat(5, clock, () => hashWorld(world));
+  const hashes = repeat(5, clock, () => hashWorld(asWorld(world)));
   const quick = repeat(5, clock, () => quickHash(world));
   const copies = repeat(TICKS_PER_DAY, clock, (tick) => structuredClone(changes(world, tick)));
   return {

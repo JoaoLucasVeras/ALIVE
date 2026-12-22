@@ -6,5 +6,9 @@
   "exports": "./src/index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@alive/data": "0.2.0",
+    "@alive/hex": "0.2.0"
   }
 }
