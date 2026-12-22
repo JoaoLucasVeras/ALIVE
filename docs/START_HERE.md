@@ -6,7 +6,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | --- | --- | --- |
 | **The mockup of the world** (places, peoples, borders, the large map) | **0.2**, approved 2026-12-20 | [mockups/ALIVE-mockup-0.2.html](mockups/ALIVE-mockup-0.2.html) |
 | **The mockup of war on the map** | **0.3**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.3.html](mockups/ALIVE-mockup-0.3.html) |
-| **The mockup of setting up a game** | **0.4**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.4.html](mockups/ALIVE-mockup-0.4.html) |
+| **The mockup of setting up a game** | **0.5**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.5.html](mockups/ALIVE-mockup-0.5.html) |
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.2** is finished, **0.3** is next | [`game/`](../game/README.md), started with `npm run dev` |
@@ -21,6 +21,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | **How a game is won** | The winning note, approved 2026-12-21 | [WINNING_DESIGN.md](WINNING_DESIGN.md) |
 | **The seven eras** | The eras note, approved 2026-12-21 | [ERAS_DESIGN.md](ERAS_DESIGN.md) |
 | **The different paths a nation can take** | The paths note, approved 2026-12-21 | [PATHS_DESIGN.md](PATHS_DESIGN.md) |
+| **The great project of each era** | The projects note, approved 2026-12-21 | [PROJECTS_DESIGN.md](PROJECTS_DESIGN.md) |
 | **How a civilisation thinks** | The AI design note, approved 2026-12-21 | [AI_DESIGN.md](AI_DESIGN.md) |
 
 ## Approval reports
@@ -44,9 +45,10 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [017](approvals/017-settlement-spread/index.html) | How a place spreads | Approved with changes, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/5Zh3Dn37znn6ZUCktSUpLr)) |
 | [018](approvals/018-people-stages/index.html) | From band to empire | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/PB3Jmpq8NonnwxH9yYwiMe)) |
 | [019](approvals/019-war/index.html) | War that is decided, not fought | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/P85hVVQxfFcHX6N4krdWmz)). **This is mockup 0.3** |
-| [020](approvals/020-winning/index.html) | Winning with no time limit, and setting up a game | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/NuwofoGfd8mbAJaeVXQJWA)). **This is mockup 0.4** |
+| [020](approvals/020-winning/index.html) | Winning with no time limit, and setting up a game | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/NuwofoGfd8mbAJaeVXQJWA)). This was mockup 0.4 |
 | [021](approvals/021-seven-eras/index.html) | The seven eras | Approved with changes, December 21, 2026 (revision 2, [online page](https://claude.ai/artifact/Lt1cceHH1g76Bex8GixX7E)) |
 | [022](approvals/022-paths/index.html) | Different paths for nations | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/LGkpvPhN53fDu8Ukh7ptCn)) |
+| [023](approvals/023-knowledge-projects/index.html) | A great project for every era | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/3CqxfPM8GeNwXcT9Y5UzSd)). **This is mockup 0.5** |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

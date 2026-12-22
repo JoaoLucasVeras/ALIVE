@@ -36,14 +36,13 @@ Lucas chose these on 2026-12-21, on decision cards.
 | Way | Goal | Short | Medium | Long | Can be set to |
 | --- | --- | --- | --- | --- | --- |
 | **Prosperity** | This many people, with every place eating from all three food groups, held for a year | 600 | 1,500 | 4,000 | 300 to 10,000 |
-| **Knowledge** | Finish the great project of this era | Iron | Medieval | Last era | Bronze, Iron, Medieval, last era |
+| **Knowledge** | Finish the great project of this era | Iron | Medieval | Modern | Any era from Bronze to Modern |
 | **Influence** | Win this share of the council's votes | 50% | 60% | 66% | 50% to 75% |
 | **Conquest** | Every rival is gone or loyal to you | Same | Same | Same | |
 
 - The Prosperity and Influence numbers are the ones already in [GAME_VISION.md](GAME_VISION.md). The Knowledge
   eras for short and medium are **(new)**, because a short game no longer has fewer eras.
-- **"Last era"** is the last era the game has. It is the Modern era, as decided on
-  2026-12-21 (report 021).
+- **The great project of each era** is in [PROJECTS_DESIGN.md](PROJECTS_DESIGN.md) (report 023).
 - The length only sets goals. It never sets a time limit, the world's size or the game's speed.
 - At least one way always stays on.
 
@@ -65,7 +64,8 @@ If nobody else is left in the world at all, Conquest is won at once.
 - A great project costs three times its era's base research, as in GAME_VISION, and takes **at least a year**.
   Without the year, 1,000 people would finish the Medieval one in about 18 days.
 - It stands in one place, so rivals can see it and it can be lost in war.
-- What the projects are, which goods they use and how they look is item 23.
+- What the projects are, which goods they use and how they look is in [PROJECTS_DESIGN.md](PROJECTS_DESIGN.md).
+- Only the project of the goal's era wins. The others can be built for a reward, and warn nobody.
 
 ### Influence
 
@@ -130,7 +130,7 @@ With peoples of equal size, you need this many allies:
 ## 8. Setting up a game
 
 Two screens come before the opening story, in the style of mockup 0.1. Their look is
-[mockup 0.4](mockups/ALIVE-mockup-0.4.html).
+[mockup 0.5](mockups/ALIVE-mockup-0.5.html).
 
 | Screen | What you choose |
 | --- | --- |
@@ -172,6 +172,6 @@ larger numbers add little. Homes, food, goods and rivals will slow this down, by
 | What | Why it matters | Where it belongs |
 | --- | --- | --- |
 | **Long is hardly longer than short** | The choice of length means little until growth is tuned | Items 68 and 93 |
-| **The World knowledge project costs 1,800** in the design data, but three times its era's base is 3,600 | One of the two is wrong | Item 23 |
+| **The World knowledge project costs 1,800** in the design data, but three times its era's base is 3,600 | Solved in report 023: it costs 3,600 | Item 23, done |
 | **War over water has no rules** | Conquest on islands or several continents cannot be won before sea travel | Item 88 |
 | **How places change sides is not designed** | The switch on the first screen has no rules behind it | Item 70 |

@@ -65,8 +65,8 @@ continent, the usual setting, these 3 of 76 technologies could never be learned.
 
 | Where | What changes |
 | --- | --- |
-| **Winning** | "Last era" in [WINNING_DESIGN.md](WINNING_DESIGN.md) means Modern. Its project is the World knowledge project, which costs 1,800 in the data and 3,600 by the rule of three times the base. Item 23 settles which |
-| **Knowledge goals** | The setup screen offers Bronze, Iron, Medieval and last era. Whether Renaissance and Industrial join them is for item 23 |
+| **Winning** | "Last era" in [WINNING_DESIGN.md](WINNING_DESIGN.md) means Modern. Its project is the World knowledge project, which costs 3,600 (report 023) |
+| **Knowledge goals** | The setup screen offers all six eras from Bronze to Modern, each with its own project: [PROJECTS_DESIGN.md](PROJECTS_DESIGN.md) |
 | **War** | Strength counts tools, so it works in every era. Fighters with spears do not fit the later ones: their look is new item 116 |
 | **Cities** | A region has room for 100 people. Sanitation and Concrete change that, by how much is part of item 114 |
 | **Stages of a people** | Nothing. Band to empire does not ask for an era |

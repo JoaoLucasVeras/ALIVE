@@ -5833,19 +5833,19 @@
         "concrete",
         "data_centres"
       ],
-      "research": 1800,
+      "research": 3600,
       "needs": [
         {
           "good": "data",
-          "qty": 80
+          "qty": 240
         },
         {
           "good": "electronics",
-          "qty": 80
+          "qty": 240
         },
         {
           "good": "concrete",
-          "qty": 80
+          "qty": 240
         }
       ],
       "needsRegion": null,

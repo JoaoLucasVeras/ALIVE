@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 27 done, 0 now, 90 left to do (117 items).
+Count on 2026-12-21: 28 done, 0 now, 89 left to do (117 items).
 
 ## Done
 
@@ -90,7 +90,7 @@ Count on 2026-12-21: 27 done, 0 now, 90 left to do (117 items).
 - [x] **21. Winning with no time limit:** four ways to win (Prosperity, Knowledge, Influence, Conquest),
   any mix of them on, short, medium or long goals that can be fine-tuned, and the look of the two screens
   that set up a game. Replaces the timed Score victory and the timed short game.
-  [WINNING_DESIGN.md](WINNING_DESIGN.md) and [mockup 0.4](mockups/ALIVE-mockup-0.4.html), report 020,
+  [WINNING_DESIGN.md](WINNING_DESIGN.md) and [mockup 0.4](archive/mockups/ALIVE-mockup-0.4.html), report 020,
   approved 2026-12-21.
 - [x] **22. Which eras after Medieval are in the complete game:** all seven, up to Modern, and a rule for paying for
   the first Industrial and Modern buildings. [ERAS_DESIGN.md](ERAS_DESIGN.md), report 021, approved with changes
@@ -101,6 +101,10 @@ Count on 2026-12-21: 27 done, 0 now, 90 left to do (117 items).
   resources that make some ways stronger. Built as rows, so more can be added. [PATHS_DESIGN.md](PATHS_DESIGN.md),
   report 022, approved 2026-12-21. Added the same day, in Lucas's words: "it would be more interesting if there
   were different paths a nation could take".
+- [x] **23. A knowledge project for every era:** six great projects, Bronze to Modern, each with a price, a reward and
+  a drawing. Any of the six can be the Knowledge goal, and the others can be built for their reward.
+  [PROJECTS_DESIGN.md](PROJECTS_DESIGN.md) and [mockup 0.5](mockups/ALIVE-mockup-0.5.html), report 023, approved
+  2026-12-21.
 
 ## Now
 
@@ -112,8 +116,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **23. A knowledge project for every era,** so games that end before the Modern era have a
-  Knowledge victory (for example a Great Library for the Medieval era).
 - [ ] **24. Rewrite the build order for items 17 to 23:** new tasks, the tasks they change
   (territory, diplomacy, victory, the Iron and Medieval eras), and where each fits among the
   versions below.
@@ -138,7 +140,7 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 - [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)
 - [ ] **38. Clicking and pointing on the map.** (C05)
 - [ ] **39. The top bar with real numbers.** (C08)
-- [ ] **40. The new game screen.** Look: [mockup 0.4](mockups/ALIVE-mockup-0.4.html). (C06)
+- [ ] **40. The new game screen.** Look: [mockup 0.5](mockups/ALIVE-mockup-0.5.html). (C06)
 - [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:
   mockup 0.1. (C25)
 

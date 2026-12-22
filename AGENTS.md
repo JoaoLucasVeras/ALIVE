@@ -196,6 +196,7 @@ Run the `npm` commands inside `game/`. Details: [game/README.md](game/README.md)
 | Advisor | Steward (economy), Pathfinder (expansion), Scholar (technology), Envoy (trade, diplomacy, culture); explains what the AI did and why |
 | Claim, contested, influence | How territory spreads; overlapping claims are contested and influence decides the owner |
 | Ways to win | Prosperity, Knowledge, Influence, Conquest: any mix on, first one reached wins, no time limit. See docs/WINNING_DESIGN.md |
+| Great project | One building for each era from Bronze on. The goal era's wins by Knowledge, the others give a lasting reward. See docs/PROJECTS_DESIGN.md |
 | Trust | Score between two civilisations, −100 to +100; levels Rivals, Strangers, Contacts, Partners, Allies |
 | Tick | 1/20 of a game day; 10 ticks per second at normal speed |
 | Game day | 2 seconds at normal speed; 60 days make a year |

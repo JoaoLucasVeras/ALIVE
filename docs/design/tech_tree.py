@@ -364,6 +364,7 @@ BUILD_RULES = [
 ]
 ERA_COST = [30, 80, 160, 300, 500, 800, 1200]   # research for a first-column technology
 NEED_QTY = [10, 20, 30, 40, 50, 60, 80]          # units of each listed good to experiment
+PROJECT_TIMES = 3                                # a great project costs this many times its era's base and goods
 
 
 def era_depth(t):
@@ -371,13 +372,22 @@ def era_depth(t):
     return 1 + max(era_depth(p) for p in same) if same else 0
 
 
+def is_project(t):
+    return 'victory' in TECH[t][6]
+
+
 def cost(t):
+    if is_project(t): return PROJECT_TIMES * ERA_COST[TECH[t][1]]
     v = ERA_COST[TECH[t][1]] * (1 + 0.1 * era_depth(t)) * (1.5 if TECH[t][7] else 1)
     return int(round(v / 5) * 5)
 
 
+def need_qty(t):
+    return NEED_QTY[TECH[t][1]] * (PROJECT_TIMES if is_project(t) else 1)
+
+
 def need_text(t):
-    q = NEED_QTY[TECH[t][1]]
+    q = need_qty(t)
     return ', '.join(n.lstrip('*') if n.startswith('*') else f'{n} {q}' for n in TECH[t][4]) or '—'
 
 
@@ -516,7 +526,7 @@ def export_technologies(era_ids):
         land = [n for n in needs if n.startswith('*')]
         rows.append({'id': slug(name), 'name': name, 'era': era_ids[era], 'branch': slug(branch), 'signature': bool(sig),
                      'requires': sorted(slug(TECH[p][0]) for p in pre), 'research': cost(t),
-                     'needs': [{'good': material(n), 'qty': NEED_QTY[era]} for n in needs if n not in land],
+                     'needs': [{'good': material(n), 'qty': need_qty(t)} for n in needs if n not in land],
                      'needsRegion': {'continent': 'another', 'climate': LAND_NEEDS[land[0]]} if land else None,
                      'effectTypes': types, 'effect': effect})
     return by_id(rows)
@@ -581,7 +591,8 @@ def numbers_md():
     o += ['', '### Research\n', '| Rule | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in RESEARCH]
     o += ['', 'Technology cost: the era base below, +10% for each column deeper in its era, and x1.5 for a ★ '
-          'technology. Each good a technology needs must be in stores in the era amount below; it is used up.\n',
+          'technology. Each good a technology needs must be in stores in the era amount below; it is used up. '
+          f'The World knowledge project is a great project: it costs {PROJECT_TIMES} times the base and the amount of its era.\n',
           '| Era | Base research | Amount of each needed good |\n| --- | --- | --- |']
     o += [f'| {ERAS[e]} | {ERA_COST[e]} | {NEED_QTY[e]} |' for e in range(len(ERAS))]
     o.append('')
@@ -632,7 +643,7 @@ if __name__ == '__main__':
     here = Path(__file__).resolve().parent
     graph = {'eras': ERAS,
              'tech': {t: {'n': v[0], 'e': v[1], 'b': v[2], 'p': v[3], 'nd': [x.lstrip('*') for x in v[4]], 'f': v[5], 's': v[7],
-                          'c': cost(t), 'q': NEED_QTY[v[1]]} for t, v in TECH.items()},
+                          'c': cost(t), 'q': need_qty(t)} for t, v in TECH.items()},
              'goods': {g: {'i': v[0], 'b': v[1], 'by': v[2]} for g, v in GOODS.items()},
              'raw': {r: {'g': v[0], 'w': v[1], 'by': v[2], 'y': YIELD[r]} for r, v in RAW.items()}}
     try: data = game_data()
