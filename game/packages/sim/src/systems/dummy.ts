@@ -1,5 +1,5 @@
 import { add, div, fx, mul, percent } from '../fx.ts';
-import * as rng from '../rng.ts';
+import * as rng from '@alive/data/rng';
 import type { World } from '../world.ts';
 
 /**

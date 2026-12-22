@@ -84,9 +84,32 @@ describe('checkMap', () => {
   });
 
   it('refuses a map with a region missing, or without a size', () => {
-    const { size, regions } = testMap();
-    expect(problemsOf({ size, regions: regions.slice(1) })[0]).toContain('has 139 regions');
-    expect(problemsOf({ size: { cols: 0, rows: 5 }, regions: [] })[0]).toContain('not possible');
+    const { size, regions, overseas } = testMap();
+    expect(problemsOf({ size, regions: regions.slice(1), overseas })[0]).toContain(
+      'has 139 regions',
+    );
+    expect(problemsOf({ size: { cols: 0, rows: 5 }, regions: [], overseas })[0]).toContain(
+      'not possible',
+    );
+  });
+
+  it.each<[string, (map: GameMap) => void, string]>([
+    ['sea overseas', (map) => map.overseas.push(0), 'region 0 is overseas, and is not land'],
+    ['a region that is not there', (map) => map.overseas.push(900), 'region 900 is overseas'],
+    ['overseas out of order', (map) => map.overseas.push(46, 45), 'are not in order'],
+    ['overseas beside home', (map) => map.overseas.push(45), 'touches region 46, which is not'],
+    ['a cold land overseas', (map) => map.overseas.push(...coldIsland(map)), 'no warm region'],
+  ])('refuses %s', (_name, change, message) => {
+    const map = testMap();
+    change(map);
+    expect(problemsOf(map).join('\n')).toContain(message);
+  });
+
+  it('accepts a warm land overseas', () => {
+    const map = testMap();
+    map.overseas = coldIsland(map);
+    for (const id of map.overseas) (map.regions[id] as Land).temperature = 'warm';
+    expect(problemsOf(map)).toEqual([]);
   });
 
   it('lists every problem at once', () => {
@@ -101,4 +124,12 @@ describe('checkMap', () => {
 
 function part(terrain: Land['mix'][number]['terrain'], share: number): Land['mix'][number] {
   return { terrain, share: fx(share) };
+}
+
+/** Makes one region of land in the open sea, in the north-east corner. */
+function coldIsland({ regions }: GameMap): number[] {
+  const land = regions[12] as Land;
+  land.mix = [part('plains', 1)];
+  land.coast = true;
+  return [12];
 }

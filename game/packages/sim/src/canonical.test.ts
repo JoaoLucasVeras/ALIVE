@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { canonical } from './canonical.ts';
-import { fnv1a64 } from './hash.ts';
+import { fnv1a64 } from '@alive/data/hash';
 
 describe('fnv1a64', () => {
   it.each([

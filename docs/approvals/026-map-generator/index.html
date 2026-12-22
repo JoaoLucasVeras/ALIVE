@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 026</title>
+<meta name="claude:search" content="Approval report for the map generator of the ALIVE browser game: maps to look through and a page that makes new ones, a clip, test results, known problems and a decision to make. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 026 · Revision 1</div>
+<h1>The map generator</h1>
+<p>Every new game can now have its own world. The generator makes one continent, several continents or islands, in the four sizes you approved. Each world gets mountains, rivers, lakes and climates, and a small warm land across the ocean. The maps here are plain on purpose. The painted look comes later.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>252 of 252</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 21, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Joao Lucas Veras</dd></div><div><dt>Checklist</dt><dd>Item 27, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>42 seconds, without sound</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Make some maps</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. Choose a size and a kind of land, then press Next map, or look at 12 at once. Drag and zoom, and choose a region to read about it. This runs the game’s own generator, so a world number gives the same map here as in the game.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody><tr><td>Land</td><td>Grows each continent or island from one point until it has exactly its number of regions</td><td>The size you choose is the size you get</td></tr><tr><td>Land across the ocean</td><td>5% of all land: 40, 90, 163 or 400 regions by size. In the warm south, with at least 6 regions of sea around it</td><td>Crops from overseas in the Renaissance</td></tr><tr><td>Mountains and hills</td><td>Long ranges with hills beside them. Mountains are 8% of each land and hills 14%</td><td>Stone and ores, and natural borders</td></tr><tr><td>Rivers</td><td>Start on high ground wherever they can and run between regions to the sea, a lake or a larger river</td><td>Clay, reeds, fish and good farmland</td></tr><tr><td>Climate</td><td>Cold in the north, tropical in the south, colder on mountains. A quarter of the land is dry, and three tenths is wet</td><td>What grows where</td></tr><tr><td>Ground</td><td>Gives each region its main ground from height and climate, and up to two smaller patches</td><td>Resources, food and travel</td></tr></tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Is the land across the ocean right?</b> I took your “Yes” as agreeing to both suggestions: about 5% of the land, and warm with the overseas crops and nobody living there. The 6 regions of sea around it are my number.</li>
+<li><b>Do the kinds of land feel different enough?</b> A medium world has one continent, 3 or 4 continents, or 26 to 29 islands of 13 to 225 regions. The land across the ocean is not counted in these. At least 3 regions of sea lie between continents, and 2 between islands.</li>
+<li><b>Is this the mix of ground you want?</b> About 29% forest, 28% plains, 14% hills, 10% desert, 8% mountains, 6% tundra and 5% wetland.</li></ol>
+<h2>How it looks</h2>
+<p>There is no approved look to compare with here. Flat hexes only show what the generator made. The game’s own terrain is drawn later, in items 35 and 36, and will be compared with mockups 0.1 and 0.2.</p>
+<div class="shots"><figure><img src="continent.jpg" alt="A medium world with one continent"><figcaption>Medium, one continent</figcaption></figure><figure><img src="continents.jpg" alt="A medium world with three continents"><figcaption>Medium, several continents</figcaption></figure><figure><img src="islands.jpg" alt="A medium world of islands"><figcaption>Medium, islands</figcaption></figure><figure><img src="twelve.jpg" alt="Twelve worlds side by side"><figcaption>Twelve worlds, numbers 1 to 12</figcaption></figure><figure><img src="heat.jpg" alt="The first world coloured by temperature"><figcaption>The first world by temperature</figcaption></figure><figure><img src="rain.jpg" alt="The first world coloured by rain"><figcaption>The first world by rain</figcaption></figure><figure><img src="small.jpg" alt="A small world"><figcaption>Small</figcaption></figure><figure><img src="huge.jpg" alt="A huge world"><figcaption>Huge</figcaption></figure><figure><img src="dark.jpg" alt="The first world in the dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="The page at phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody><tr><td>All tests of the game</td><td>252 of 252 passed, 34 of them new. Style and types pass too, and the game still builds</td><td class=ok>Passed</td></tr><tr><td>100 maps of each of the 12 kinds</td><td>All 1,200 were made without an error, and no two of a kind are the same</td><td class=ok>Passed</td></tr><tr><td>Every map is as planned</td><td>Each has the exact number of land regions, at least 2 rivers for every 100 of them, no river that ends nowhere, and enough sea between lands</td><td class=ok>Passed</td></tr><tr><td>The land across the ocean</td><td>On all 1,200 maps it has its exact size, is warm or tropical everywhere, and is at least 6 regions of sea from any other land</td><td class=ok>Passed</td></tr><tr><td>One continent can be crossed on foot</td><td>On 325 maps, at least 99% of its land that is not mountain is connected without crossing a mountain</td><td class=ok>Passed</td></tr><tr><td>The same map on every computer</td><td>All 1,200 maps have the same fingerprints on Linux in the cloud and on Windows on your laptop</td><td class=ok>Passed</td></tr><tr><td>The same map in a browser</td><td>36 maps, up to world number 123,456,789, are the same in Chromium and in Node.js</td><td class=ok>Passed</td></tr><tr><td>The fixed game of 100 days</td><td>Same result each day. Its saved fingerprints were renewed, because a world now also lists its land across the ocean. Without that list, the old fingerprints still match</td><td class=ok>Passed</td></tr><tr><td>The page</td><td>Every control used, regions chosen while zoomed and moved, and five screen sizes from 320 to 1,920 wide. No errors, nothing cut off</td><td class=ok>Passed</td></tr></tbody></table></div>
+<h3 style="margin:22px 0 8px">Time to make one map</h3>
+<div class="scroll"><table><thead><tr><th>Size</th><th>Cloud computer, middle and slowest</th><th>Your laptop, middle and slowest</th></tr></thead><tbody><tr><td>Small</td><td>7 to 8 ms, 93 ms</td><td>23 to 27 ms, 184 ms</td></tr><tr><td>Medium</td><td>15 to 17 ms, 49 ms</td><td>47 to 58 ms, 111 ms</td></tr><tr><td>Large</td><td>26 to 31 ms, 67 ms</td><td>83 to 103 ms, 194 ms</td></tr><tr><td>Huge</td><td>68 to 82 ms, 130 ms</td><td>214 to 282 ms, 429 ms</td></tr></tbody></table></div>
+<p class="soft" style="margin-top:12px">The plan’s limit is 300 ms. The slowest is of 300 maps, 100 for each kind of land. Not tested: Firefox, Safari and a real phone. Nobody has played on these maps yet, so how good they are for a game is not known.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> all seven parts of this step: a new map for each game, three kinds of land, climate, ground, rivers, four sizes and the land across the ocean.</li>
+<li><b>Does not fully match:</b> the plan asks for every map in under 300 ms. Huge maps meet that on the cloud computer, but not always on your laptop.</li>
+<li><b>Chosen by me, because the design does not say:</b> how much of a map is sea, the distances between lands, the number of continents and islands, and the shares of each ground, rain and temperature. They are all easy to change.</li>
+<li><b>New, beyond the plan:</b> lakes in every world, and a test that makes 1,200 maps, which GitHub will run on Windows and Linux.</li>
+<li><b>New game rules:</b> only the one you agreed to, about the land across the ocean. It is now in the decision log and the eras note.</li>
+<li><b>Earlier or later than planned:</b> nothing. Special sites, resources and independent peoples come with item 28, as planned.</li>
+<li><b>Checklist:</b> item 27 moved from Left to do to Now. No items were added. That makes 30 done, 1 now and 104 left, 135 in all. With your approval it moved to Done. That makes 31 done, 0 now and 104 left.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>A huge map can take longer than 300 ms on your laptop</td><td>On Windows, 64 of 300 huge maps went over, and the slowest took 429 ms. It is a short wait once, when a game begins. The other sizes stay under 200 ms</td><td>Huge is the optional size for fast computers. Its speed is item 108</td></tr><tr><td>A small world of several continents can lack tundra</td><td>1 of 100 had none, because no land reached far enough north</td><td>Left as it is, unless a resource turns out to need tundra. Item 28 will show that</td></tr><tr><td>Coasts can run straight for a stretch</td><td>Where land reaches the edge of the map or meets another land</td><td>Smoother coasts come with the drawn terrain, item 35</td></tr><tr><td>The game on screen does not use these maps yet</td><td>It still shows the sample map</td><td>Items 33 to 37, later in this version</td></tr></tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 026</kbd> I record your decision, move item 27 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 026 with changes</kbd> Tell me what to change, for example more desert or fewer islands. I change it and test again.</li><li><kbd>Reject 026</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 21, 2026</td></tr><tr><th>Your exact words</th><td>“I approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>7205cdb</code> and saved in the commit <code>a4e86f2</code>. Only this decision and its records were added afterwards</td></tr><tr><th>Next</th><td>Resources and fair starts, item 28</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','play.html','new maps');
+</script></body></html>

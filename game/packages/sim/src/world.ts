@@ -1,15 +1,15 @@
 import type { GameData } from '@alive/data';
 import type { GridSize } from '@alive/hex';
-import type { GameMap } from '@alive/mapgen';
-import { checkMap, testMap } from '@alive/mapgen';
+import type { GameMap, LandShape, MapSize } from '@alive/mapgen';
+import { checkMap, generateMap, USUAL_MAP } from '@alive/mapgen';
 import type { Civilisation } from './civilisation.ts';
 import { createCivilisation } from './civilisation.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Region } from './region.ts';
 import { createRegion } from './region.ts';
-import type { RngStreams } from './rng.ts';
-import { createStreams } from './rng.ts';
+import type { RngStreams } from '@alive/data/rng';
+import { createStreams } from '@alive/data/rng';
 import type { Settlement } from './settlement.ts';
 
 /** A row of a table. Tables are always sorted by id. Later tasks add each table's fields. */
@@ -21,6 +21,10 @@ export interface WorldSettings {
   seed: number;
   /** How many peoples play, rivals included. */
   civilisations: number;
+  /** How large the generated map is. Medium when left out. */
+  size?: MapSize;
+  /** How its land lies. One continent when left out. */
+  shape?: LandShape;
 }
 
 /**
@@ -36,6 +40,8 @@ export interface World {
   /** The map's size. A region's id is its place on it, read row by row. */
   size: GridSize;
   regions: Region[];
+  /** The regions of the land across the ocean, in order. Nobody starts there. */
+  overseas: number[];
   deposits: Row[];
   /** Their ids count up from 0, without gaps. */
   civilisations: Civilisation[];
@@ -50,25 +56,29 @@ export interface World {
 
 /**
  * A new world: every region of the map as nature made it, and peoples who hold nothing and have
- * seen nothing. The same settings and map always give the same world.
+ * seen nothing. The map is generated from the seed, unless a map made by hand is given. The same
+ * settings and map always give the same world.
  */
 export function createWorld(
   settings: WorldSettings,
   data: Pick<GameData, 'schemaVersion'>,
-  map: GameMap = testMap(),
+  handMade?: GameMap,
 ): World {
-  const { seed, civilisations } = settings;
+  const { seed, civilisations, size = USUAL_MAP.size, shape = USUAL_MAP.shape } = settings;
   if (!Number.isSafeInteger(civilisations) || civilisations < 1) {
     throw new RangeError(`A world needs at least one civilisation: ${civilisations}`);
   }
+  const rng = createStreams(seed);
+  const map = handMade ?? generateMap({ size, shape }, rng.map);
   checkMap(map);
   return {
     dataVersion: data.schemaVersion,
     seed,
     tick: 0,
-    rng: createStreams(seed),
+    rng,
     size: { cols: map.size.cols, rows: map.size.rows },
     regions: map.regions.map((land) => createRegion(land, civilisations)),
+    overseas: [...map.overseas],
     deposits: [],
     civilisations: Array.from({ length: civilisations }, (_, id) => createCivilisation(id)),
     settlements: [],

@@ -4,8 +4,8 @@ import { cellToId, idToCell, neighboursInside, oppositeEdge, move } from '@alive
 import type { GameMap, Land, Rainfall, Site, Temperature, Terrain } from './land.ts';
 
 /**
- * A small map made by hand, with some of everything a map can hold. Every new world uses it until
- * the map generator (B05) exists. After that it stays for tests.
+ * A small map made by hand, with some of everything a map can hold except a land across the ocean.
+ * It is for tests. A real game starts on a map from `generateMap`.
  */
 const PICTURE = [
   '~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~',
@@ -102,7 +102,7 @@ export function testMap(): GameMap {
       site: SITES[id] ?? null,
     };
   });
-  return { size, regions };
+  return { size, regions, overseas: [] };
 }
 
 /** Land takes a patch of up to two other kinds of ground that lie beside it. */

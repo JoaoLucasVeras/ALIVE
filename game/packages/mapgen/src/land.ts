@@ -50,6 +50,11 @@ export interface Land extends Cell {
 export interface GameMap {
   size: GridSize;
   regions: Land[];
+  /**
+   * The regions of the land across the ocean, in order. Nobody starts or lives there, and crops from
+   * overseas grow only there. Empty on a hand-made map without one.
+   */
+  overseas: number[];
 }
 
 export function mainTerrain({ mix }: Pick<Land, 'mix'>): Terrain {

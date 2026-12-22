@@ -1,5 +1,14 @@
 import { SCALE } from '@alive/data/fx';
-import { cellToId, DIRECTIONS, idToCell, isInside, move, oppositeEdge, sameCell } from '@alive/hex';
+import {
+  cellToId,
+  DIRECTIONS,
+  idToCell,
+  isInside,
+  move,
+  neighboursInside,
+  oppositeEdge,
+  sameCell,
+} from '@alive/hex';
 import type { GameMap, Land } from './land.ts';
 import { isWater, mainTerrain, RAINFALLS, SITES, TEMPERATURES, TERRAINS } from './land.ts';
 
@@ -16,7 +25,7 @@ export class MapError extends Error {
 
 /** Throws a `MapError` unless every region is complete and agrees with the regions around it. */
 export function checkMap(map: GameMap): void {
-  const { size, regions } = map;
+  const { size, regions, overseas } = map;
   if (![size.cols, size.rows].every((side) => Number.isSafeInteger(side) && side > 0)) {
     throw new MapError([`the size ${size.cols} by ${size.rows} is not possible`]);
   }
@@ -35,6 +44,12 @@ export function checkMap(map: GameMap): void {
         problems.push(`region ${land.id} ${problem}`);
     }
   }
+  overseas.forEach((id, i) => {
+    const land = regions[id];
+    if (!land || isWater(land)) problems.push(`region ${id} is overseas, and is not land`);
+    if (id <= (overseas[i - 1] ?? -1)) problems.push('the regions overseas are not in order');
+  });
+  if (problems.length === 0) problems.push(...acrossTheOcean(map));
   if (problems.length > 0) throw new MapError(problems);
 }
 
@@ -90,5 +105,23 @@ function withNeighbours({ size, regions }: GameMap, land: Land): string[] {
   });
   const coast = !isWater(land) && touchesSea;
   if (land.coast !== coast) problems.push(coast ? 'touches the sea' : 'is not on the sea');
+  return problems;
+}
+
+/** The land across the ocean touches no other land, and has somewhere warm for its crops. */
+function acrossTheOcean({ size, regions, overseas }: GameMap): string[] {
+  if (overseas.length === 0) return [];
+  const problems: string[] = [];
+  const far = new Set(overseas);
+  for (const id of overseas) {
+    for (const cell of neighboursInside(size, idToCell(size, id))) {
+      const other = regions[cellToId(size, cell)];
+      if (other && !isWater(other) && !far.has(other.id)) {
+        problems.push(`region ${id} is overseas, and touches region ${other.id}, which is not`);
+      }
+    }
+  }
+  const warm = overseas.some((id) => ['warm', 'tropical'].includes(regions[id]?.temperature ?? ''));
+  if (!warm) problems.push('the land overseas has no warm region');
   return problems;
 }

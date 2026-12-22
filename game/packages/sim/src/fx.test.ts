@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Fx } from './fx.ts';
 import { add, div, fx, max, min, mul, percent, sub, toNumber } from './fx.ts';
-import * as rng from './rng.ts';
+import * as rng from '@alive/data/rng';
 
 const raw = (value: number): Fx => value as Fx;
 

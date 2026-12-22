@@ -2,6 +2,7 @@ import type { GameData } from '@alive/data';
 import { distance } from '@alive/hex';
 import type { Land, Terrain } from '@alive/mapgen';
 import type { Region as RealRegion, Fx, Guidance, Row, World } from '@alive/sim';
+import { testMap } from '@alive/mapgen';
 import { createRegion, createWorld, FOG, fx, rng, startingGuidance } from '@alive/sim';
 import type { Catalogue } from './catalogue.ts';
 import type { Ground } from './ground.ts';
@@ -95,7 +96,7 @@ export function makeTestGame(
   seed = 2027,
 ): TestGame {
   const ground = makeGround(land, seed);
-  const base = createWorld({ seed, civilisations: civs }, data);
+  const base = createWorld({ seed, civilisations: civs }, data, testMap());
   const luck = rng.createStream(seed, 'test world');
   const settlements = placeSettlements(ground, civs, luck, catalogue);
   const world: TestWorld = {

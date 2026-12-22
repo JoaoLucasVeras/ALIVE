@@ -5,7 +5,7 @@ export * from './fx.ts';
 export * from './guidance.ts';
 export { hashWorld } from './hash-world.ts';
 export * from './region.ts';
-export * as rng from './rng.ts';
+export * as rng from '@alive/data/rng';
 export * from './settlement.ts';
 export { step, TICKS_PER_DAY } from './step.ts';
 export * from './system.ts';

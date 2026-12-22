@@ -362,22 +362,23 @@ The first version with a world of its own. The camp stands on the map but does n
 **Needs:** A06, B03. **Done when:** a world created from settings contains a
 full region table and its hash is stable.
 
-#### B05 · Map generator
-1. [ ] `createWorld` calls the generator with the map stream of the RNG.
-2. [ ] Fixed-point noise (value or simplex) using the map RNG stream.
-3. [ ] Height and moisture fields; map types: one continent, several
+#### B05 · Map generator ✅
+1. [x] `createWorld` calls the generator with the map stream of the RNG.
+2. [x] Fixed-point noise (value or simplex) using the map RNG stream.
+3. [x] Height and moisture fields; map types: one continent, several
    continents, islands (shape masks with tunable land share).
-4. [ ] Climate bands from latitude and height; terrain mix per region
+4. [x] Climate bands from latitude and height; terrain mix per region
    (main terrain plus patches).
-5. [ ] Rivers from high ground downhill along region edges to the sea or a
+5. [x] Rivers from high ground downhill along region edges to the sea or a
    lake; at least 2 rivers per 100 regions.
-6. [ ] Map sizes: small (about 800 land regions), medium, the standard (about
+6. [x] Map sizes: small (about 800 land regions), medium, the standard (about
    1,800), large (about 3,250) and the optional huge (about 8,000). Decided
    2026-12-21 in report 016.
-7. [ ] On every world a small land across the ocean, with at least one warm
+7. [x] On every world a small land across the ocean, with at least one warm
    region and no start on it, as in [ERAS_DESIGN.md](ERAS_DESIGN.md).
 
-**Decide with Lucas first:** how large the land across the ocean is and what else is there.
+**Decided with Lucas 2026-12-21:** the land across the ocean is about 5% of all land, warm, with the
+overseas crops, and nobody lives there.
 
 **Needs:** B03, A05, A08. **Done when:** 100 seeds of each type and size
 generate without errors in under 300 ms each, and the same seed always gives
@@ -393,7 +394,8 @@ the same map on both operating systems.
    start; distance to the nearest tin equal within 1 region.
 5. [ ] Retry with the next sub-seed if the check fails (at most 20 tries,
    then relax the rule and log it).
-6. [ ] Special sites and independent peoples (1 per 25 regions).
+6. [ ] Special sites and independent peoples (1 per 25 regions), and none of those peoples across
+   the ocean.
 
 **Needs:** B05. **Done when:** 300 test seeds of every size pass the fairness check, and each new
 resource is found only where its row says.
