@@ -544,19 +544,18 @@ engine, which is what makes eras past the Medieval era realistic.
 
 ## Ways to win
 
-Conquest and the end of the time limit are being designed (changed 2026-12-20, see the decision log). The host chooses which victory counts at game
-setup; the others are off for that game. Scenarios set their own.
+There is no time limit. There are four ways to win, any mix of them can be on, and the first people to reach one
+wins. All the rules are in [WINNING_DESIGN.md](WINNING_DESIGN.md). Scenarios set their own goals.
 
-| Victory | How it is won (defaults) | Short | Medium | Long |
+| Way | What it needs (defaults) | Short | Medium | Long |
 | --- | --- | --- | --- | --- |
-| Prosperity | Reach the population target while every settlement eats from all three food groups, and hold it for one year | 600 people | 1,500 | 4,000 |
-| Knowledge | Complete the knowledge project of the game's final era (in a full game, the World knowledge project); it costs 3x that era's base research | Final era of the game | Final era | Modern |
-| Influence | Win a council vote: from the Iron era a council meets every 5 years, votes are weighted by population, and allies vote together | 50% of votes | 60% | 66% |
-| Score | Highest score when time runs out | 30 minutes | 90 minutes | Era limit |
+| Prosperity | This many people, with every settlement eating from all three food groups, held for one year | 600 | 1,500 | 4,000 |
+| Knowledge | Finish the great project of this era; it costs 3x that era's base research and takes at least a year | Iron | Medieval | The game's last era |
+| Influence | Win this share of the votes in the council, which meets every 5 years from the Iron era | 50% | 60% | 66% |
+| Conquest | Every rival is gone or loyal to you | Same | Same | Same |
 
-**Score (defaults):** 1 per person, 20 per technology, 10 per claimed region,
-50 per landmark, 5 per active trade agreement, and 2 per point of trust
-above 40 with each civilisation.
+Each number can be changed when the game is set up. Every win is known a year before it happens. Rivals race for the
+same goals, unless that is switched off. After a win the player can keep playing, with nothing left to win.
 
 ## Modes
 
@@ -570,13 +569,9 @@ above 40 with each civilisation.
 
 ## Flexible game length
 
-One game, configured at setup (like Civilization's game settings):
-
-| Length | Typical setup |
-| --- | --- |
-| Short, 20–40 minutes | Small map, a few eras, fast speed, timed score |
-| Medium, 1–2 hours | Medium map, full victory conditions |
-| Long, many sessions | Large or huge map, every era, saved games |
+One game, configured at setup (like Civilization's game settings). The length only sets how large the goals
+are. The world's size and the speed are chosen apart from it, and there is no time limit (changed 2026-12-21).
+How long each length takes is not known until playtesting.
 
 ## The AI's role
 
@@ -785,3 +780,10 @@ To settle in the design document:
 | 2026-12-21 | Peace terms are limited by what was won | Keep what you hold, tribute, goods or loyalty, paid with points. Then a truce of two years |
 | 2026-12-21 | Rivals can start wars against the player | Always with 15 days of warning. A calm setting turns it off |
 | 2026-12-21 | The look of war on the map | Fighters, banners, stakes, sieges and the peace fire of report 019, now [mockup 0.3](mockups/ALIVE-mockup-0.3.html). The war cards still need a mockup, checklist item 112 |
+| 2026-12-21 | Four ways to win: Prosperity, Knowledge, Influence and Conquest | Replaces the Score victory. This and the next five rows: details and starting numbers in [WINNING_DESIGN.md](WINNING_DESIGN.md), report 020. May change after playtesting |
+| 2026-12-21 | Conquest means every rival is gone or loyal to you | Allies count as rivals |
+| 2026-12-21 | Any mix of ways can be on, and the first one reached wins | Replaces "The host chooses which victory counts". At least one stays on. Every win is known a year before |
+| 2026-12-21 | Short, medium or long sets the goals, and each number can be changed | Never a time limit |
+| 2026-12-21 | A switch at setup decides if rivals can win | On at first |
+| 2026-12-21 | After a win the player can keep playing | With nothing left to win |
+| 2026-12-21 | The look of setting up a game | Two screens before the opening story, now [mockup 0.4](mockups/ALIVE-mockup-0.4.html). The look of progress and the victory screen needs a mockup, checklist item 113 |

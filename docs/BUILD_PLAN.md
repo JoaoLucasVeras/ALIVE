@@ -511,12 +511,14 @@ results recorded.
 from world state.
 
 #### C06 · New game screen
-1. [ ] Options: map type, size, number of rivals, game length, which victory
-   counts, seed (random by default), optional rule "settlements can change
-   sides" (off).
+1. [ ] Two screens before the opening story (look:
+   [mockup 0.4](mockups/ALIVE-mockup-0.4.html)): size, land, number and
+   behaviour of rivals, optional rule "places can change sides" (off), world
+   number (random by default); then length, the four ways to win with their
+   numbers, and whether rivals can win.
 2. [ ] Starts a world through `SessionView`; remembers the last settings
    locally.
-3. [ ] A "Quick start" button with defaults.
+3. [ ] "Quick start" with the usual settings.
 
 **Needs:** C02, A08. **Done when:** every option reaches `createWorld`
 settings and a game starts.
@@ -887,11 +889,13 @@ harness without errors.
 
 **Needs:** A26. **Done when:** every trust event and deal type has a test.
 
-#### A28 · Victory and score
-1. [ ] Prosperity, Knowledge, Influence (council votes from the Iron era),
-   Score; the setup choice decides which counts.
-2. [ ] Thresholds per game length from the vision.
-3. [ ] End-of-game summary data.
+#### A28 · Winning
+1. [ ] Prosperity, Knowledge, Influence and Conquest, any mix on, first one
+   reached wins, with the last year before each, as in
+   [WINNING_DESIGN.md](WINNING_DESIGN.md).
+2. [ ] The council and its votes; goals from the setup; rivals can win or not.
+3. [ ] What rivals aim for; the early word and the last-year messages.
+4. [ ] End-of-game summary data, and playing on after a win.
 
 **Needs:** A27. **Done when:** each victory can be reached in a test
 scenario.

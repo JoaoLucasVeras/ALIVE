@@ -6,7 +6,7 @@ Status: approved by Lucas on 2026-12-21 in
 The player decides on war like on diplomacy: whether, why, for what, and how hard. The simulation settles
 it. No units are ever moved. This note says how a war starts, runs and ends, and what it leaves behind. It
 is built with items 62 (territory), 69 and 74 (rivals), 70 (diplomacy), 71 (decisions) and 75 (diplomacy on the map) of the
-[checklist](CHECKLIST.md). Winning the game by war belongs to item 21.
+[checklist](CHECKLIST.md). Winning the game by war is in [WINNING_DESIGN.md](WINNING_DESIGN.md).
 
 The six decisions in section 2 are Lucas's. The other rules and every number were approved with the report,
 as starting values for playtesting.

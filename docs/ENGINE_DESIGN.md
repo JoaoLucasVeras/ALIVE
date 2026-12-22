@@ -133,7 +133,7 @@ without simulating individuals.
 | 12 | Diplomacy: deals run, trust changes and drift | Daily |
 | 13 | Environment: regrowth, depletion, events such as droughts | Daily |
 | 14 | Decisions: create, time out | Daily |
-| 15 | Victory check and score | Daily |
+| 15 | Winning check | Daily |
 
 Each system is a pure function of the state, so it can be tested alone.
 
