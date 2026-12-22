@@ -1,10 +1,11 @@
 # The mockups
 
-Two mockups are current, and each covers a different part of the game:
+Three mockups are current, and each covers a different part of the game:
 
 | Mockup | Approved | Use it for |
 | --- | --- | --- |
 | [0.2](ALIVE-mockup-0.2.html) | Report 011, 2026-12-20 | The larger world: places over several regions, the five stages of a people, borders, and the look of the whole map. Its names, numbers and leaders are examples, and the final world size is still open |
+| [0.3](ALIVE-mockup-0.3.html) | Report 019, 2026-12-21 | War on the map: fighters, banners, stakes, camps, sieges, a taken place and peace. Its side panel and cards only explain the rules and are not an approved look |
 | [0.1](ALIVE-mockup-0.1.html) | Report 004, 2026-12-18 | The opening, the Stone era camp and the panels, which 0.2 does not contain |
 
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in

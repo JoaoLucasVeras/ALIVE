@@ -881,6 +881,9 @@ harness without errors.
    border treaties, alliances.
 3. [ ] Pressure: embargo (routes blocked), border claim, outbidding,
    withholding knowledge.
+4. [ ] War: declaring, the five goals, strength, clashes, sieges, points, peace
+   terms, loyal peoples and allies, as in [WAR_DESIGN.md](WAR_DESIGN.md). Item 24
+   may make this its own task.
 
 **Needs:** A26. **Done when:** every trust event and deal type has a test.
 
@@ -906,6 +909,8 @@ scenario.
 1. [ ] Trade routes with caravans; embargo markers; alliance borders; shared
    fog.
 2. [ ] Strategic zoom shows trade routes as lines.
+3. [ ] War on the map: fighters, banners, stakes, sieges and peace (look:
+   [mockup 0.3](mockups/ALIVE-mockup-0.3.html)).
 
 **Needs:** A27. **Done when:** every deal and pressure tool is visible on
 the map.
@@ -928,6 +933,8 @@ the map.
 2. [ ] Each sets its guidance every season and judges deals by value ×
    trust × personality.
 3. [ ] Rivals propose deals to the player.
+4. [ ] When rivals start wars: calm, normal and fierce, with warnings, as in
+   [WAR_DESIGN.md](WAR_DESIGN.md).
 
 **Needs:** C13, A27. **Done when:** in the harness, personalities produce
 visibly different games.

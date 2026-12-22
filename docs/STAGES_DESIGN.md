@@ -85,7 +85,7 @@ The elders lead a band, and a council at the standing stones leads a tribe. Then
 - Only the present stage's way works. An older one ends when the next stage begins, and comes back
   if the people falls back.
 - It can be changed once a year.
-- War will give some of these more meaning, such as the war chief. That is item 20.
+- In war, a war chief makes your fighters a tenth stronger, as in [WAR_DESIGN.md](WAR_DESIGN.md).
 
 ## 6. Falling back
 

@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 22 done, 0 now, 89 left to do (111 items).
+Count on 2026-12-21: 23 done, 0 now, 89 left to do (112 items).
 
 ## Done
 
@@ -83,6 +83,10 @@ Count on 2026-12-21: 22 done, 0 now, 89 left to do (111 items).
 - [x] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire: what each stage gives,
   how the next is reached, two ways to rule, falling back, and stages apart from eras.
   [STAGES_DESIGN.md](STAGES_DESIGN.md), report 018, approved 2026-12-21.
+- [x] **20. War, decided not fought:** declaring war, its goal as an order, how hard to push,
+  how the simulation settles it, raids, sieges, moving borders, peace terms, tribute, loyal peoples
+  and alliances, and how it shows on the map. [WAR_DESIGN.md](WAR_DESIGN.md) and
+  [mockup 0.3](mockups/ALIVE-mockup-0.3.html), report 019, approved 2026-12-21.
 
 ## Now
 
@@ -94,9 +98,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **20. War, decided not fought:** declaring war, its goal as an order, how hard to push,
-  how the simulation settles it, raids, sieges, moving borders, peace terms, tribute, vassals
-  and alliances, and how it shows on the map. Needs a mockup.
 - [ ] **21. Winning with no time limit:** which win conditions exist now that conquest is
   possible, and how the player customises them at setup. Replaces the timed Score victory and
   the timed short game. Needs a mockup of the setup screen.
@@ -171,7 +172,7 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 - [ ] **67. The civilisation's AI, second version.** (C13)
 - [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
 - [ ] **69. Rival civilisations and independent peoples.** (A26)
-- [ ] **70. Diplomacy rules,** changed by item 20, war. (A27)
+- [ ] **70. Diplomacy rules,** with war as in [WAR_DESIGN.md](WAR_DESIGN.md). (A27)
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **72. Every panel complete for the Stone and Bronze eras.** (C15)
 - [ ] **73. First-time hints.** (C16)
@@ -265,3 +266,8 @@ which eras.
 
 - [ ] **111. How the seat of a people looks in each era:** a Bronze or Iron era kingdom and empire have no
   approved look, because mockup 0.2 shows a castle. Needs a mockup. With items 64, 65 and 81.
+
+### Open items from report 019
+
+- [ ] **112. The look of the war cards:** declaring war with its goal, reason, push and forecast; a siege; the offer
+  of peace; the last home. Needs a mockup. With items 71, 75 and 76.
