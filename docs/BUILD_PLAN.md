@@ -362,19 +362,19 @@ The first version with a world of its own. The camp stands on the map but does n
 **Needs:** A06, B03. **Done when:** a world created from settings contains a
 full region table and its hash is stable.
 
-#### B05 · Map generator
-1. [ ] `createWorld` calls the generator with the map stream of the RNG.
-2. [ ] Fixed-point noise (value or simplex) using the map RNG stream.
-3. [ ] Height and moisture fields; map types: one continent, several
+#### B05 · Map generator ✅
+1. [x] `createWorld` calls the generator with the map stream of the RNG.
+2. [x] Fixed-point noise (value or simplex) using the map RNG stream.
+3. [x] Height and moisture fields; map types: one continent, several
    continents, islands (shape masks with tunable land share).
-4. [ ] Climate bands from latitude and height; terrain mix per region
+4. [x] Climate bands from latitude and height; terrain mix per region
    (main terrain plus patches).
-5. [ ] Rivers from high ground downhill along region edges to the sea or a
+5. [x] Rivers from high ground downhill along region edges to the sea or a
    lake; at least 2 rivers per 100 regions.
-6. [ ] Map sizes: small (about 800 land regions), medium, the standard (about
+6. [x] Map sizes: small (about 800 land regions), medium, the standard (about
    1,800), large (about 3,250) and the optional huge (about 8,000). Decided
    2026-12-21 in report 016.
-7. [ ] On every world a small land across the ocean, with at least one warm
+7. [x] On every world a small land across the ocean, with at least one warm
    region and no start on it, as in [ERAS_DESIGN.md](ERAS_DESIGN.md).
 
 **Decided with Lucas 2026-12-21:** the land across the ocean is about 5% of all land, warm, with the

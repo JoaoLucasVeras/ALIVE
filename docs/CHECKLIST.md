@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 30 done, 1 now, 104 left to do (135 items).
+Count on 2026-12-21: 31 done, 0 now, 104 left to do (135 items).
 
 ## Done
 
@@ -109,11 +109,13 @@ Count on 2026-12-21: 30 done, 1 now, 104 left to do (135 items).
   where each fits. [BUILD_PLAN.md](BUILD_PLAN.md#build-order), report 024, approved 2026-12-21.
 - [x] **26. Map state:** what every region holds, who owns, claims and has seen it, the lists of peoples and
   settlements, a check for broken maps and a small test map. Report 025, approved 2026-12-21. (A08)
+- [x] **27. The map generator:** a new map for each game, with one continent, several continents or islands, in
+  the four sizes, and a small warm land across the ocean on every world (item 115). Report 026, approved 2026-12-21.
+  (B05)
 
 ## Now
 
-- [ ] **27. The map generator,** a new map each game, with a small land across the ocean on every world
-  (item 115). (B05) Built, and waiting for Lucas's decision on report 026.
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
