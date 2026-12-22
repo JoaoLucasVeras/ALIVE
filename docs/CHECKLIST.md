@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 23 done, 0 now, 89 left to do (112 items).
+Count on 2026-12-21: 24 done, 0 now, 89 left to do (113 items).
 
 ## Done
 
@@ -87,6 +87,11 @@ Count on 2026-12-21: 23 done, 0 now, 89 left to do (112 items).
   how the simulation settles it, raids, sieges, moving borders, peace terms, tribute, loyal peoples
   and alliances, and how it shows on the map. [WAR_DESIGN.md](WAR_DESIGN.md) and
   [mockup 0.3](mockups/ALIVE-mockup-0.3.html), report 019, approved 2026-12-21.
+- [x] **21. Winning with no time limit:** four ways to win (Prosperity, Knowledge, Influence, Conquest),
+  any mix of them on, short, medium or long goals that can be fine-tuned, and the look of the two screens
+  that set up a game. Replaces the timed Score victory and the timed short game.
+  [WINNING_DESIGN.md](WINNING_DESIGN.md) and [mockup 0.4](mockups/ALIVE-mockup-0.4.html), report 020,
+  approved 2026-12-21.
 
 ## Now
 
@@ -98,9 +103,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **21. Winning with no time limit:** which win conditions exist now that conquest is
-  possible, and how the player customises them at setup. Replaces the timed Score victory and
-  the timed short game. Needs a mockup of the setup screen.
 - [ ] **22. Which eras after Medieval are in the complete game.** Open question: Renaissance,
   Industrial and Modern are all designed as data; which of them the complete game includes is
   not decided.
@@ -129,7 +131,7 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 - [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)
 - [ ] **38. Clicking and pointing on the map.** (C05)
 - [ ] **39. The top bar with real numbers.** (C08)
-- [ ] **40. The new game screen.** Needs a mockup, together with item 21. (C06)
+- [ ] **40. The new game screen.** Look: [mockup 0.4](mockups/ALIVE-mockup-0.4.html). (C06)
 - [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:
   mockup 0.1. (C25)
 
@@ -271,3 +273,8 @@ which eras.
 
 - [ ] **112. The look of the war cards:** declaring war with its goal, reason, push and forecast; a siege; the offer
   of peace; the last home. Needs a mockup. With items 71, 75 and 76.
+
+### Open items from report 020
+
+- [ ] **113. The look of winning during a game:** how far you and the others are, the messages of a last
+  year, and the victory screen. Needs a mockup. With item 78.

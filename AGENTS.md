@@ -195,6 +195,7 @@ Run the `npm` commands inside `game/`. Details: [game/README.md](game/README.md)
 | Decision | An event card with 2–3 options; about one every 3–5 minutes |
 | Advisor | Steward (economy), Pathfinder (expansion), Scholar (technology), Envoy (trade, diplomacy, culture); explains what the AI did and why |
 | Claim, contested, influence | How territory spreads; overlapping claims are contested and influence decides the owner |
+| Ways to win | Prosperity, Knowledge, Influence, Conquest: any mix on, first one reached wins, no time limit. See docs/WINNING_DESIGN.md |
 | Trust | Score between two civilisations, −100 to +100; levels Rivals, Strangers, Contacts, Partners, Allies |
 | Tick | 1/20 of a game day; 10 ticks per second at normal speed |
 | Game day | 2 seconds at normal speed; 60 days make a year |
