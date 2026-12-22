@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 21 done, 0 now, 89 left to do (110 items).
+Count on 2026-12-21: 22 done, 0 now, 89 left to do (111 items).
 
 ## Done
 
@@ -80,6 +80,9 @@ Count on 2026-12-21: 21 done, 0 now, 89 left to do (110 items).
 - [x] **18. Settlements over several regions:** one region per 100 people, camp 1, village 1 to 2,
   town 2 to 4, city 4 to 7, and what happens when a place is full, starving or beside a rival.
   [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md), report 017, approved with changes 2026-12-21.
+- [x] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire: what each stage gives,
+  how the next is reached, two ways to rule, falling back, and stages apart from eras.
+  [STAGES_DESIGN.md](STAGES_DESIGN.md), report 018, approved 2026-12-21.
 
 ## Now
 
@@ -91,9 +94,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **19. The stages of a people:** band, tribe, chiefdom, kingdom, empire. What each stage
-  unlocks, how the next is reached, its way of ruling, and how stages and eras fit together
-  (for example, castles and tiled roofs come with eras, not stages).
 - [ ] **20. War, decided not fought:** declaring war, its goal as an order, how hard to push,
   how the simulation settles it, raids, sieges, moving borders, peace terms, tribute, vassals
   and alliances, and how it shows on the map. Needs a mockup.
@@ -260,3 +260,8 @@ which eras.
   the ways to win it that are open, such as a border claim or a treaty. Once the land is won, the
   place spreads there. Needs a mockup of the card. With items 62, 70 and 75. Added 2026-12-21, in
   Lucas's words: "i like that change. lets put it down in the design plans/checklist".
+
+### Open items from report 018
+
+- [ ] **111. How the seat of a people looks in each era:** a Bronze or Iron era kingdom and empire have no
+  approved look, because mockup 0.2 shows a castle. Needs a mockup. With items 64, 65 and 81.

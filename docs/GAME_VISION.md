@@ -126,6 +126,14 @@ famine it keeps its land and the edges stand empty. Fields and forest it builds 
 much. Claims are measured from every region it covers. All the rules are in
 [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md).
 
+#### The stages of a people
+
+Beside the tiers of its places, the people as a whole grows from band to tribe, chiefdom, kingdom and
+empire. When it has enough people and places, a decision card asks whether to take the step. Each stage
+holds more places well and opens something new, and from chiefdom on the player picks one of two ways to
+rule. A people far too small for its stage for a whole year falls back one stage. Stages never ask for an
+era. All the rules are in [STAGES_DESIGN.md](STAGES_DESIGN.md).
+
 #### Steady growth inside a tier
 
 Between tiers, buildings and houses keep appearing as population and stores
@@ -166,10 +174,10 @@ stages:
 
 #### Claiming
 
-A settlement's reach grows with its tier: a camp works only its own region, a
-village reaches neighbouring regions, a town and a city reach further. Claims
-grow toward wherever the player's orders point ("expand toward this
-valley").
+A band claims only the regions it stands on. From the tribe on, a settlement's
+reach grows with its tier: a camp works only its own region, a village
+reaches neighbouring regions, a town and a city reach further. Claims grow
+toward wherever the player's orders point ("expand toward this valley").
 
 #### Founding
 
@@ -269,7 +277,7 @@ requirements:
 | Tool | Default limit |
 | --- | --- |
 | Focus priorities | Six areas: expansion, exploration, trade, diplomacy, technology, culture. Each is Low, Normal or High; at most two can be High |
-| Orders | Up to 3 active at once; each lasts until done or cancelled. An order sets a goal and never moves individual workers |
+| Orders | Up to 3 active at once, 4 under a strong crown; each lasts until done or cancelled. An order sets a goal and never moves individual workers |
 | Way of life | Six areas (daily work, food, land, learning, newcomers, neighbours) with three choices each, all from the start; later eras add choices. A change takes one season (15 days) to settle in |
 | Decisions at key moments | See [Decisions](#decisions) |
 
@@ -755,3 +763,8 @@ To settle in the design document:
 | 2026-12-21 | A full place with nowhere to spread is crowded and grows half as fast | |
 | 2026-12-21 | Fields and forest that a place builds over give half as much | Mines and quarries keep working |
 | 2026-12-21 | The player can order growth onto contested land | The order card offers the ways to win it, and the place spreads there once it is theirs. Nothing that costs trust starts unless the player picks it. Checklist item 110 |
+| 2026-12-21 | A people moves up a stage when it is large enough and the player decides to | A decision card asks, and "Not yet" is always there. This and the next four rows: details and starting numbers in [STAGES_DESIGN.md](STAGES_DESIGN.md), report 018. May change after playtesting |
+| 2026-12-21 | A higher stage holds more places well and opens something new | A border, tribute, royal roads, provinces. Places past the limit grow half as fast |
+| 2026-12-21 | From chiefdom on, the player picks one of two ways to rule at each stage | Each has a strength and a price |
+| 2026-12-21 | A people can fall back a stage, slowly and with warnings | One stage, after a whole year far too small. Places keep their tier |
+| 2026-12-21 | Stages and eras are separate | Stages come from people and places, eras from technology. A Bronze era kingdom is possible and needs its own look, checklist item 111 |
