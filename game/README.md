@@ -25,6 +25,7 @@ Run these inside `game/`.
 | `npm run format`      | Fixes formatting                                          |
 | `npm run typecheck`   | Checks types in every package                             |
 | `npm run determinism` | Plays a fixed game and checks it ends exactly as expected |
+| `npm run maps`        | Makes 1,200 maps, checks and times them                   |
 | `npm run speed`       | Times the simulation on worlds of different sizes         |
 | `npm run build`       | Builds the client into `apps/client/dist`                 |
 | `npm run dev`         | Runs the game at http://localhost:5173                    |
@@ -33,17 +34,17 @@ Lint, type check and tests must all pass before a task is done.
 
 ## Folders
 
-| Folder            | What it holds                                                 |
-| ----------------- | ------------------------------------------------------------- |
-| `packages/data`   | Design data, its types and its loader                         |
-| `packages/sim`    | The simulation and the civilisation AI                        |
-| `packages/hex`    | Hex grid maths                                                |
-| `packages/mapgen` | What a map is, its check, a test map, and later the generator |
-| `packages/net`    | Multiplayer messages                                          |
-| `apps/client`     | The map and interface, in the browser                         |
-| `apps/server`     | The multiplayer server                                        |
-| `tools`           | Headless runner, balance harness, replay checker              |
-| `test`            | Tests of the workspace itself                                 |
+| Folder            | What it holds                                              |
+| ----------------- | ---------------------------------------------------------- |
+| `packages/data`   | Design data and its loader, fixed point, seeded luck, hash |
+| `packages/sim`    | The simulation and the civilisation AI                     |
+| `packages/hex`    | Hex grid maths                                             |
+| `packages/mapgen` | The map generator, what a map is, its check and a test map |
+| `packages/net`    | Multiplayer messages                                       |
+| `apps/client`     | The map and interface, in the browser                      |
+| `apps/server`     | The multiplayer server                                     |
+| `tools`           | Headless runner, balance harness, replay checker           |
+| `test`            | Tests of the workspace itself                              |
 
 Import a package by name, for example `import { ... } from '@alive/hex'`.
 
@@ -67,9 +68,10 @@ supply a real one.
 
 ## The world's regions
 
-`createWorld(settings, data, map)` in `@alive/sim` starts a game. The settings are the world number
-(`seed`) and how many peoples play. The map is a `GameMap` from `@alive/mapgen`, generated or made by
-hand. Until the map generator exists it is `testMap()`, 14 by 10 regions, whatever the seed.
+`createWorld(settings, data)` in `@alive/sim` starts a game. The settings are the world number
+(`seed`), how many peoples play, the `size` of the world and the `shape` of its land. It makes a new
+map with the map stream of the seed. A map made by hand can be given as a third value: tests use
+`testMap()`, 14 by 10 regions.
 
 A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people did with it
 (`Region`, in `sim/src/region.ts`):
@@ -87,6 +89,26 @@ A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people 
 | `fog`                     | For each civilisation: unknown, seen before or in sight (`FOG`)     |
 
 `checkMap` refuses a map whose regions do not agree with each other, and lists every problem.
+
+### The map generator
+
+`generateMap({ size, shape }, luck)` in `@alive/mapgen` makes a `GameMap`, in this order:
+
+| Step        | File            | What it does                                                        |
+| ----------- | --------------- | ------------------------------------------------------------------- |
+| Land        | `shape-land.ts` | Grows each land from one region, then digs lakes                    |
+| Height      | `heights.ts`    | Mountains in ranges, hills around them, lower toward the sea        |
+| Rivers      | `rivers.ts`     | From high corners down to the sea, a lake or another river          |
+| Climate     | `climate.ts`    | Temperature from north to south and height, rain from noise and sea |
+| Ground      | `ground.ts`     | The main ground of each region and up to two patches                |
+| Smooth luck | `noise.ts`      | Random numbers that change little from one region to the next       |
+
+How much land, sea and rivers a map has is in `settings.ts`. The land regions of a size are exact.
+`map.overseas` lists the land across the ocean, where nobody starts or lives.
+
+`npm run maps` makes 100 maps of each of the twelve kinds, checks them, times them, and compares them
+with `tools/maps.golden.json`. If you change the generator on purpose, run
+`npm run maps -- --update` and commit the new file.
 
 ## The design data
 

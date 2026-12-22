@@ -1,0 +1,1198 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>New maps</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1360px;margin:auto;padding:14px 20px;display:grid;grid-template-columns:minmax(0,3.3fr) minmax(250px,1fr);gap:12px 22px;align-items:start}
+#top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}label{font-size:14px;color:var(--soft)}input,select{display:block;margin-top:3px;min-height:44px;font:600 16px Inter,sans-serif;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#seed{width:112px}
+button{font:600 14.5px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}#next{background:var(--green);border-color:var(--green);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#box{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1.68}#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+#many{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#many button{padding:0 0 4px;min-height:0;overflow:hidden;font-weight:500;font-size:13.5px;color:var(--soft)}#many canvas{display:block;width:100%;margin-bottom:4px}
+#key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:8px}#key i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid var(--line);margin-right:5px;vertical-align:-2px}
+h1{font:600 20px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}section h1:not(:first-child){margin-top:20px}dl{margin:0}dl div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--line)}dt{color:var(--soft);font-size:14.5px}dd{margin:0}
+#cap{position:fixed;left:38%;bottom:22px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 23px/1.3 "Space Grotesk",sans-serif;padding:11px 22px;border-radius:12px;width:max-content;max-width:66%;text-align:center}[hidden]{display:none!important}
+.all main{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px}#many{grid-template-columns:1fr 1fr}#box{aspect-ratio:1.15}}
+</style></head><body><main>
+<div id="top"><label>Size<select id="size"></select></label><label>Land<select id="shape"></select></label><label>World number<input id="seed" inputmode="numeric" value="1"></label><button id="next">Next map</button><button id="twelve">Show 12 at once</button><label>Colours show<select id="view"></select></label></div>
+<div><div id="box"><canvas id="map" tabindex="0" role="img" aria-label="The map"></canvas><div id="zoom"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div></div><div id="many" hidden></div><div id="key"></div></div>
+<section id="side"><h1>This world</h1><dl id="facts" aria-live="polite"></dl><h1>The region you choose</h1><dl id="card" aria-live="polite"></dl></section>
+</main><div id="cap" hidden></div><script>(() => {
+  // game/packages/data/src/fx.ts
+  var SCALE = 1e3;
+
+  // game/packages/hex/src/coordinates.ts
+  var odd = (row) => row & 1;
+  function cellToAxial({ col, row }) {
+    return { q: col - (row - odd(row)) / 2, r: row };
+  }
+  function axialToCell({ q, r }) {
+    return { col: q + (r - odd(r)) / 2, row: r };
+  }
+  function axialToCube({ q, r }) {
+    return { q, r, s: 0 - q - r };
+  }
+  function cellToCube(cell) {
+    return axialToCube(cellToAxial(cell));
+  }
+  function cubeToCell(cube) {
+    return axialToCell(cube);
+  }
+
+  // game/packages/hex/src/grid.ts
+  function isInside(size, { col, row }) {
+    return col >= 0 && row >= 0 && col < size.cols && row < size.rows;
+  }
+  function cellToId(size, cell) {
+    if (!isInside(size, cell)) throw new RangeError(`Outside the map: ${cell.col},${cell.row}`);
+    return cell.row * size.cols + cell.col;
+  }
+  function idToCell(size, id) {
+    if (!Number.isInteger(id) || id < 0 || id >= size.cols * size.rows) {
+      throw new RangeError(`No region has the id ${id}`);
+    }
+    const col = id % size.cols;
+    return { col, row: (id - col) / size.cols };
+  }
+
+  // game/packages/hex/src/neighbours.ts
+  var DIRECTIONS = [
+    { q: 1, r: 0, s: -1 },
+    { q: 0, r: 1, s: -1 },
+    { q: -1, r: 1, s: 0 },
+    { q: -1, r: 0, s: 1 },
+    { q: 0, r: -1, s: 1 },
+    { q: 1, r: -1, s: 0 }
+  ];
+  function direction(index) {
+    const found = DIRECTIONS[index];
+    if (!found) throw new RangeError(`Directions go from 0 to 5: ${index}`);
+    return found;
+  }
+  function oppositeEdge(edge) {
+    direction(edge);
+    return (edge + 3) % 6;
+  }
+  function move(cell, edge, steps = 1) {
+    const from = cellToCube(cell);
+    const step = direction(edge);
+    return cubeToCell({
+      q: from.q + step.q * steps,
+      r: from.r + step.r * steps,
+      s: from.s + step.s * steps
+    });
+  }
+  function neighbours(cell) {
+    return DIRECTIONS.map((_, edge) => move(cell, edge));
+  }
+  function neighboursInside(size, cell) {
+    return neighbours(cell).filter((next2) => isInside(size, next2));
+  }
+
+  // game/packages/hex/src/area.ts
+  function distance(a, b) {
+    const from = cellToCube(a);
+    const to = cellToCube(b);
+    return Math.max(Math.abs(from.q - to.q), Math.abs(from.r - to.r), Math.abs(from.s - to.s));
+  }
+  function ring(centre, radius) {
+    if (!Number.isInteger(radius) || radius < 0) throw new RangeError(`Bad radius: ${radius}`);
+    if (radius === 0) return [{ ...centre }];
+    const cells = [];
+    let cell = move(centre, 4, radius);
+    for (let edge = 0; edge < 6; edge++) {
+      for (let step = 0; step < radius; step++) {
+        cells.push(cell);
+        cell = move(cell, edge);
+      }
+    }
+    return cells;
+  }
+  function spiral(centre, radius) {
+    const cells = ring(centre, 0);
+    for (let i = 1; i <= radius; i++) cells.push(...ring(centre, i));
+    return cells;
+  }
+
+  // game/packages/hex/src/layout.ts
+  var HEX_HALF_WIDTH = 97;
+  var HEX_RADIUS = 112;
+  var CORNERS = [
+    { x: HEX_HALF_WIDTH, y: -HEX_RADIUS / 2 },
+    { x: HEX_HALF_WIDTH, y: HEX_RADIUS / 2 },
+    { x: 0, y: HEX_RADIUS },
+    { x: -HEX_HALF_WIDTH, y: HEX_RADIUS / 2 },
+    { x: -HEX_HALF_WIDTH, y: -HEX_RADIUS / 2 },
+    { x: 0, y: -HEX_RADIUS }
+  ];
+
+  // game/packages/mapgen/src/land.ts
+  function mainTerrain({ mix }) {
+    const [main] = mix;
+    if (!main) throw new RangeError("A region needs at least one terrain");
+    return main.terrain;
+  }
+  function isWater(land) {
+    const terrain = mainTerrain(land);
+    return terrain === "sea" || terrain === "lake";
+  }
+
+  // game/packages/mapgen/src/grid.ts
+  var NONE = -1;
+  function makeGrid(size) {
+    const count2 = size.cols * size.rows;
+    const near = new Int32Array(count2 * 6);
+    for (let id = 0; id < count2; id++) {
+      neighbours(idToCell(size, id)).forEach((cell, edge) => {
+        near[id * 6 + edge] = isInside(size, cell) ? cellToId(size, cell) : NONE;
+      });
+    }
+    return { size, count: count2, near };
+  }
+  function across({ near }, id, edge) {
+    return id === NONE ? NONE : near[id * 6 + edge] ?? NONE;
+  }
+  function stepsFrom(grid, from, limit) {
+    const steps = new Int32Array(grid.count).fill(limit);
+    let edge = [];
+    for (let id = 0; id < grid.count; id++) {
+      if (!from(id)) continue;
+      steps[id] = 0;
+      edge.push(id);
+    }
+    for (let step = 1; step < limit && edge.length > 0; step++) {
+      const next2 = [];
+      for (const id of edge) {
+        for (let side = 0; side < 6; side++) {
+          const other = across(grid, id, side);
+          if (other === NONE || steps[other] !== limit) continue;
+          steps[other] = step;
+          next2.push(other);
+        }
+      }
+      edge = next2;
+    }
+    return steps;
+  }
+
+  // game/packages/data/src/hash.ts
+  function fnv1a64(text) {
+    let high = 3421674724;
+    let low = 2216829733;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      if (code > 127) throw new RangeError(`fnv1a64 needs ASCII text, found code ${code}`);
+      low = (low ^ code) >>> 0;
+      const product = low * 435;
+      const carry = (product - (product >>> 0)) / 2 ** 32;
+      high = high * 435 + carry + low * 256 >>> 0;
+      low = product >>> 0;
+    }
+    return high.toString(16).padStart(8, "0") + low.toString(16).padStart(8, "0");
+  }
+
+  // game/packages/data/src/rng.ts
+  function createStream(seed2, name) {
+    if (!Number.isSafeInteger(seed2) || seed2 < 0) {
+      throw new RangeError(`A seed is a whole number from 0: ${seed2}`);
+    }
+    const start = fnv1a64(`${seed2}:${name}`);
+    const stream = [0, parseInt(start.slice(8), 16), parseInt(start.slice(0, 8), 16), 1];
+    for (let i = 0; i < 12; i++) next(stream);
+    return stream;
+  }
+  function next(stream) {
+    const [a, b, c, counter] = stream;
+    const result = a + b + counter >>> 0;
+    stream[0] = (b ^ b >>> 9) >>> 0;
+    stream[1] = c + (c << 3) >>> 0;
+    stream[2] = (c << 21 | c >>> 11) + result >>> 0;
+    stream[3] = counter + 1 >>> 0;
+    return result;
+  }
+  function int(stream, max) {
+    if (!Number.isInteger(max) || max < 1 || max > 2 ** 32) {
+      throw new RangeError(`int needs a whole number from 1 to 2^32: ${max}`);
+    }
+    const fair = 2 ** 32 - 2 ** 32 % max;
+    let value = next(stream);
+    while (value >= fair) value = next(stream);
+    return value % max;
+  }
+
+  // game/packages/mapgen/src/noise.ts
+  var HALF_COLUMN = 500;
+  var ROW = 866;
+  var ONE = 1e3;
+  var LAYERS = [
+    [1, 54],
+    [2, 28],
+    [4, 18]
+  ];
+  function noise({ size, count: count2 }, luck, wide) {
+    const result = new Int32Array(count2);
+    for (const [part, percent] of LAYERS) {
+      const gap = Math.max(1e3, Math.trunc(wide * ONE / part));
+      const across2 = Math.trunc(size.cols * ONE / gap) + 3;
+      const down = Math.trunc(size.rows * ROW / gap) + 2;
+      const points = Int32Array.from({ length: across2 * down }, () => int(luck, ONE + 1));
+      const places = Int32Array.from({ length: size.cols * 2 }, (_, half) => half * HALF_COLUMN);
+      const lefts = places.map((x) => Math.trunc(x / gap));
+      const rights = places.map((x) => smooth(Math.trunc(x % gap * ONE / gap)));
+      for (let row = 0; row < size.rows; row++) {
+        const y = row * ROW;
+        const line = Math.trunc(y / gap) * across2;
+        const below = smooth(Math.trunc(y % gap * ONE / gap));
+        for (let col = 0; col < size.cols; col++) {
+          const half = 2 * col + (row & 1);
+          const corner = line + lefts[half];
+          const right = rights[half];
+          const top = between(points[corner], points[corner + 1], right);
+          const low = between(
+            points[corner + across2],
+            points[corner + across2 + 1],
+            right
+          );
+          const id = row * size.cols + col;
+          result[id] = result[id] + (between(top, low, below) * percent / 100 | 0);
+        }
+      }
+    }
+    return result;
+  }
+  function between(a, b, part) {
+    return (a * (ONE - part) + b * part) / ONE | 0;
+  }
+  function smooth(part) {
+    return Math.trunc(part * part * (3 * ONE - 2 * part) / (ONE * ONE));
+  }
+
+  // game/packages/mapgen/src/heights.ts
+  var MOUNTAINS = 80;
+  var HILLS = 220;
+  function makeHeights(grid, { lands }, luck) {
+    const range = noise(grid, luck, 11);
+    const rough = noise(grid, luck, 6);
+    const inland = stepsFrom(grid, (id) => lands[id] === NONE, 6);
+    const height = new Int32Array(grid.count);
+    const regions = [];
+    for (let id = 0; id < grid.count; id++) {
+      const land = lands[id] ?? NONE;
+      if (land === NONE) continue;
+      const ridge = Math.max(0, 1e3 - 5 * Math.abs((range[id] ?? 0) - 500));
+      height[id] = 1 + Math.trunc(ridge / 2) + Math.trunc((rough[id] ?? 0) * 2 / 5) + Math.min(inland[id] ?? 0, 5) * 60;
+      (regions[land] ??= []).push(id);
+    }
+    const rank = new Int32Array(grid.count);
+    for (const ids of regions) {
+      ids.sort((a, b) => (height[b] ?? 0) - (height[a] ?? 0) || a - b);
+      ids.forEach((id, place2) => rank[id] = Math.trunc(place2 * 1e3 / ids.length));
+    }
+    return { height, rank };
+  }
+
+  // game/packages/mapgen/src/heap.ts
+  var Heap = class {
+    #keys = [];
+    #ids = [];
+    get size() {
+      return this.#ids.length;
+    }
+    push(key2, id) {
+      let at = this.#ids.length;
+      this.#keys.push(key2);
+      this.#ids.push(id);
+      while (at > 0) {
+        const parent = at - 1 >> 1;
+        if (!this.#before(at, parent)) break;
+        this.#swap(at, parent);
+        at = parent;
+      }
+    }
+    /** The id with the smallest key, taken out. */
+    pop() {
+      const first = this.#ids[0];
+      const last = this.#ids.length - 1;
+      if (last < 0) return void 0;
+      this.#swap(0, last);
+      this.#keys.pop();
+      this.#ids.pop();
+      for (let at = 0; ; ) {
+        const left = 2 * at + 1;
+        if (left >= last) return first;
+        const child = left + 1 < last && this.#before(left + 1, left) ? left + 1 : left;
+        if (!this.#before(child, at)) return first;
+        this.#swap(at, child);
+        at = child;
+      }
+    }
+    #before(a, b) {
+      const difference = this.#keys[a] - this.#keys[b];
+      return difference < 0 || difference === 0 && this.#ids[a] < this.#ids[b];
+    }
+    #swap(a, b) {
+      for (const list of [this.#keys, this.#ids]) {
+        const held2 = list[a];
+        list[a] = list[b];
+        list[b] = held2;
+      }
+    }
+  };
+
+  // game/packages/mapgen/src/settings.ts
+  var MAP_SIZES = ["small", "medium", "large", "huge"];
+  var LAND_SHAPES = ["continent", "continents", "islands"];
+  var LAND_REGIONS = {
+    small: 800,
+    medium: 1800,
+    large: 3250,
+    huge: 8e3
+  };
+  var OVERSEAS_PERCENT = 5;
+  var OCEAN_WIDTH = 6;
+  var SEA_BETWEEN = {
+    continent: 0,
+    continents: 3,
+    islands: 2
+  };
+  var LAND_PERCENT = {
+    continent: 42,
+    continents: 40,
+    islands: 36
+  };
+  var RIVERS_PER_1000 = 25;
+  var LAND_PER_LAKE = 220;
+
+  // game/packages/mapgen/src/shape-land.ts
+  var OVERSEAS = 0;
+  var MARGIN = 2;
+  var OVERSEAS_FROM = 62;
+  var FILL = 38;
+  var CROWDED = 45;
+  var CLEAR = 6;
+  var LARGEST_LAKE = 24;
+  var SHORE = 3;
+  var TWO = -2;
+  function gridSize({ size, shape }) {
+    const total = Math.ceil(LAND_REGIONS[size] * 100 / LAND_PERCENT[shape]);
+    const cols = Math.ceil(Math.sqrt(total * 100 / 68));
+    return { cols, rows: Math.ceil(total / cols) };
+  }
+  function shapeLand(grid, settings2, luck) {
+    const { size, count: count2 } = grid;
+    const { shape } = settings2;
+    const total = LAND_REGIONS[settings2.size];
+    const overseas = Math.round(total * OVERSEAS_PERCENT / 100);
+    const lakes = Math.round(total / LAND_PER_LAKE);
+    const lakeSizes = Array.from({ length: lakes }, () => 1 + int(luck, 4));
+    const wet = lakeSizes.reduce((sum, regions) => sum + regions, 0);
+    const lands = new Int32Array(count2).fill(NONE);
+    const rough = outline(grid, luck);
+    const far = placeOverseas(size, overseas, luck);
+    if (!grow(grid, lands, rough, [far], 0, () => true, luck)) return void 0;
+    const ocean = stepsFrom(grid, (id) => lands[id] === OVERSEAS, OCEAN_WIDTH + 1);
+    const free = (id) => (ocean[id] ?? 0) > OCEAN_WIDTH;
+    const pieces = placeLands(size, shape, total - overseas + wet, free, luck);
+    if (!pieces) return void 0;
+    const order = grow(grid, lands, rough, [far, ...pieces], SEA_BETWEEN[shape], free, luck);
+    if (!order) return void 0;
+    if (!fillInlandSeas(grid, lands, order)) return void 0;
+    if (countLands(grid, lands) !== pieces.length + 1) return void 0;
+    const lake = new Uint8Array(count2);
+    for (const ids of enclosedWater(grid, lands)) for (const id of ids) lake[id] = 1;
+    return dig(grid, lands, lake, lakeSizes, luck) ? { lands, lake } : void 0;
+  }
+  function outline(grid, luck) {
+    const { cols, rows: rows2 } = grid.size;
+    const large = noise(grid, luck, Math.max(8, Math.trunc(cols / 7)));
+    const small = noise(grid, luck, 4);
+    return large.map((value, id) => {
+      const { col, row } = idToCell(grid.size, id);
+      const end = Math.min(col, row, cols - 1 - col, rows2 - 1 - row);
+      return value + Math.trunc((small[id] ?? 0) / 2) - Math.max(0, CLEAR - end) * CROWDED;
+    });
+  }
+  function straight(a, b) {
+    const across2 = 2 * (a.col - b.col) + (a.row & 1) - (b.row & 1);
+    const down = a.row - b.row;
+    return Math.floor(Math.sqrt((across2 * across2 + 3 * down * down) * 25e4));
+  }
+  function reach(regions) {
+    return Math.max(1, Math.floor(Math.sqrt(regions / 3)));
+  }
+  function growing(start, wanted, fromRow = MARGIN) {
+    return { start, radius: reach(wanted), wanted, fromRow, has: 0, edge: new Heap() };
+  }
+  function placeOverseas({ cols, rows: rows2 }, wanted, luck) {
+    const fromRow = Math.ceil(rows2 * OVERSEAS_FROM / 100);
+    const inset = MARGIN + Math.max(1, Math.trunc(Math.sqrt(wanted) / 3));
+    const row = Math.trunc((fromRow + rows2 - MARGIN) / 2) + int(luck, 3) - 1;
+    const west = int(luck, 2) === 0;
+    return growing({ col: west ? inset : cols - 1 - inset, row }, wanted, fromRow);
+  }
+  function placeLands(size, shape, total, free, luck) {
+    const pieces = shape === "continent" ? 1 : shape === "continents" ? 2 + Math.min(3, Math.trunc(total / 1500)) + int(luck, 2) : Math.round(total / 65) + int(luck, 3);
+    const margin = MARGIN + 1 + Math.trunc(reach(Math.trunc(total / pieces)) * 2 / 3);
+    const room = [];
+    for (let id = 0; id < size.cols * size.rows; id++) {
+      const cell = idToCell(size, id);
+      if (free(id) && inMargin(size, cell, shape === "continent" ? MARGIN : margin)) room.push(cell);
+    }
+    if (room.length === 0) return void 0;
+    if (shape === "continent") return [growing(middle(room, luck), total)];
+    const starts = [];
+    while (starts.length < pieces) {
+      let best = pickCell(room, luck);
+      let furthest = -1;
+      for (let i = 0; i < 12; i++) {
+        const cell = pickCell(room, luck);
+        const gap = starts.reduce((least, start) => Math.min(least, distance(start, cell)), 9999);
+        if (gap > furthest) [best, furthest] = [cell, gap];
+      }
+      starts.push(best);
+    }
+    const weights = starts.map(
+      () => shape === "continents" ? 75 + int(luck, 51) : 25 + Math.trunc(int(luck, 13) ** 2)
+    );
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const wanted = weights.map((weight) => Math.trunc(total * weight / sum));
+    const over = total - wanted.reduce((a, b) => a + b, 0);
+    return starts.map((start, i) => growing(start, (wanted[i] ?? 0) + (i < over ? 1 : 0)));
+  }
+  function middle(cells, luck) {
+    const mean = (of) => Math.trunc(cells.reduce((sum, cell) => sum + of(cell), 0) / cells.length);
+    return { col: mean((c) => c.col) + int(luck, 5) - 2, row: mean((c) => c.row) + int(luck, 3) - 1 };
+  }
+  function pickCell(cells, luck) {
+    return cells[int(luck, cells.length)];
+  }
+  function inMargin({ cols, rows: rows2 }, { col, row }, margin) {
+    return col >= margin && row >= margin && col < cols - margin && row < rows2 - margin;
+  }
+  function grow(grid, lands, rough, pieces, apart, free, luck) {
+    const { size } = grid;
+    const order = [];
+    const straits = noise(grid, luck, 5);
+    const near = new Int32Array(grid.count).fill(NONE);
+    const open = (id, piece) => {
+      const cell = idToCell(size, id);
+      const { fromRow } = pieces[piece];
+      const held2 = near[id];
+      return lands[id] === NONE && free(id) && inMargin(size, cell, MARGIN) && cell.row >= fromRow && (held2 === NONE || held2 === piece);
+    };
+    const offer = (id, piece) => {
+      if (id === NONE || !open(id, piece)) return;
+      const { start, radius, edge } = pieces[piece];
+      let sides = 0;
+      for (let side = 0; side < 6; side++) {
+        if (lands[across(grid, id, side)] === piece) sides++;
+      }
+      const far = Math.trunc(straight(start, idToCell(size, id)) * 9 / (20 * radius));
+      edge.push(far - (rough[id] ?? 0) - sides * FILL, id);
+    };
+    const take = (id, piece) => {
+      lands[id] = piece;
+      pieces[piece].has++;
+      order.push(id);
+      const gap = apart > 0 && (straits[id] ?? 0) > 520 ? apart + 1 : apart;
+      for (const cell of spiral(idToCell(size, id), gap)) {
+        const other = inMargin(size, cell, 0) ? cellToId(size, cell) : NONE;
+        if (other === NONE || near[other] === piece) continue;
+        near[other] = near[other] === NONE ? piece : TWO;
+      }
+      for (let side = 0; side < 6; side++) offer(across(grid, id, side), piece);
+    };
+    const turns = new Heap();
+    const wait = (piece) => {
+      const { has, wanted } = pieces[piece];
+      turns.push(Math.trunc(has * 1e4 / wanted), piece);
+    };
+    let left = 0;
+    pieces.forEach(({ start, has, wanted }, piece) => {
+      if (has > 0) return;
+      left += wanted;
+      const id = cellToId(size, start);
+      if (!open(id, piece)) return;
+      take(id, piece);
+      left--;
+      wait(piece);
+    });
+    while (left > 0) {
+      const next2 = turns.pop();
+      if (next2 === void 0) return void 0;
+      const { edge } = pieces[next2];
+      let id = edge.pop();
+      while (id !== void 0 && !open(id, next2)) id = edge.pop();
+      if (id === void 0) continue;
+      take(id, next2);
+      left--;
+      wait(next2);
+    }
+    return order;
+  }
+  function flood(grid, from, seen, inside) {
+    const found = [from];
+    seen[from] = 1;
+    for (let i = 0; i < found.length; i++) {
+      for (let side = 0; side < 6; side++) {
+        const other = across(grid, found[i], side);
+        if (other === NONE || seen[other] === 1 || !inside(other)) continue;
+        seen[other] = 1;
+        found.push(other);
+      }
+    }
+    return found;
+  }
+  function enclosedWater(grid, lands) {
+    const seen = new Uint8Array(grid.count);
+    const isWater2 = (id) => lands[id] === NONE;
+    flood(grid, 0, seen, isWater2);
+    const found = [];
+    for (let id = 0; id < grid.count; id++) {
+      if (seen[id] === 0 && isWater2(id)) found.push(flood(grid, id, seen, isWater2));
+    }
+    return found;
+  }
+  function countLands(grid, lands) {
+    const seen = new Uint8Array(grid.count);
+    let count2 = 0;
+    for (let id = 0; id < grid.count; id++) {
+      if (seen[id] === 1 || lands[id] === NONE) continue;
+      flood(grid, id, seen, (other) => lands[other] === lands[id]);
+      count2++;
+    }
+    return count2;
+  }
+  function fillInlandSeas(grid, lands, order) {
+    for (let round = 0; round < 6; round++) {
+      const large = enclosedWater(grid, lands).filter((ids) => ids.length > LARGEST_LAKE);
+      if (large.length === 0) return true;
+      for (const ids of large) {
+        const shore = ids.flatMap((id) => [0, 1, 2, 3, 4, 5].map((side) => lands[across(grid, id, side)] ?? NONE)).find((land) => land !== NONE);
+        for (const id of ids) lands[id] = shore ?? NONE;
+        for (const id of order.splice(-ids.length)) lands[id] = NONE;
+      }
+    }
+    return false;
+  }
+  function pool(grid, start, wanted, inland, luck) {
+    const wet = [start];
+    while (wet.length < wanted) {
+      const beside = wet.flatMap(
+        (id) => [0, 1, 2, 3, 4, 5].map((side) => across(grid, id, side)).filter((other) => inland[other] === 1 && !wet.includes(other))
+      );
+      if (beside.length === 0) break;
+      wet.push(beside[int(luck, beside.length)]);
+    }
+    return wet;
+  }
+  function dig(grid, lands, lake, sizes, luck) {
+    const steps = stepsFrom(grid, (id) => lands[id] === NONE, SHORE);
+    const inland = Uint8Array.from(
+      steps,
+      (far, id) => far === SHORE && lands[id] !== OVERSEAS ? 1 : 0
+    );
+    let room = [...inland.keys()];
+    for (const wanted of sizes) {
+      let wet = [];
+      while (wet.length < wanted) {
+        room = room.filter((id) => inland[id] === 1);
+        if (room.length === 0) return false;
+        wet = pool(grid, room[int(luck, room.length)], wanted, inland, luck);
+        if (wet.length < wanted) for (const id of wet) inland[id] = 0;
+      }
+      for (const id of wet) {
+        lands[id] = NONE;
+        lake[id] = 1;
+        for (const cell of spiral(idToCell(grid.size, id), SHORE - 1)) {
+          inland[cellToId(grid.size, cell)] = 0;
+        }
+      }
+    }
+    return true;
+  }
+
+  // game/packages/mapgen/src/climate.ts
+  var BELTS = [
+    ["cold", 220],
+    ["mild", 540],
+    ["warm", 800]
+  ];
+  var WANDER = 4;
+  var MOUNTAIN_COLD = 130;
+  var DRY = 240;
+  var WET = 300;
+  var RAIN = { cold: 0, mild: 20, warm: -70, tropical: 90 };
+  function makeClimate(grid, { lands }, { rank }, luck) {
+    const { size, count: count2 } = grid;
+    const wander = noise(grid, luck, 12);
+    const clouds = noise(grid, luck, 9);
+    const fromSea = stepsFrom(grid, (id) => lands[id] === NONE, 5);
+    const temperatures = Array.from({ length: count2 }, (_, id) => {
+      const isLand = lands[id] !== NONE;
+      const south = Math.trunc(Math.trunc(id / size.cols) * 1e3 / (size.rows - 1)) + Math.trunc(((wander[id] ?? 0) - 500) / WANDER) - (isLand && (rank[id] ?? 0) < MOUNTAINS ? MOUNTAIN_COLD : 0);
+      const belt = BELTS.find(([, end]) => south < end)?.[0] ?? "tropical";
+      return lands[id] === OVERSEAS && belt !== "tropical" ? "warm" : belt;
+    });
+    const rain = Int32Array.from({ length: count2 }, (_, id) => {
+      const belt = RAIN[temperatures[id] ?? "mild"];
+      return (clouds[id] ?? 0) + belt + (5 - (fromSea[id] ?? 0)) * 18;
+    });
+    const land = [...rain.keys()].filter((id) => lands[id] !== NONE);
+    const sorted = Int32Array.from(land, (id) => rain[id] ?? 0).sort();
+    const dry = sorted[Math.trunc(sorted.length * DRY / 1e3)] ?? 0;
+    const wet = sorted[Math.trunc(sorted.length * (1e3 - WET) / 1e3)] ?? 0;
+    return temperatures.map((temperature, id) => {
+      const amount = rain[id] ?? 0;
+      return { temperature, rainfall: amount < dry ? "dry" : amount >= wet ? "wet" : "medium" };
+    });
+  }
+
+  // game/packages/mapgen/src/ground.ts
+  var STEP = SCALE / 20;
+  var LOWLAND = 480;
+  function growsHere({ temperature, rainfall }, green) {
+    switch (temperature) {
+      case "cold":
+        return rainfall === "wet" || rainfall === "medium" && green > 560 ? "forest" : "tundra";
+      case "mild":
+        if (rainfall === "medium") return green > 520 ? "forest" : "plains";
+        return rainfall === "wet" ? "forest" : "plains";
+      case "warm":
+        if (rainfall === "dry") return "desert";
+        return rainfall === "wet" && green > 420 ? "forest" : "plains";
+      case "tropical":
+        if (rainfall === "dry") return green > 480 ? "plains" : "desert";
+        return rainfall === "wet" || green > 560 ? "forest" : "plains";
+    }
+  }
+  function makeGround(grid, { lands, lake }, { rank }, climate, rivers, luck) {
+    const green = noise(grid, luck, 5);
+    const besideWater = (id) => {
+      if ((rivers[id]?.length ?? 0) > 0) return true;
+      return [0, 1, 2, 3, 4, 5].some((side) => {
+        const other = across(grid, id, side);
+        return other !== NONE && lands[other] === NONE;
+      });
+    };
+    const grows = climate.map((here, id) => growsHere(here, green[id] ?? 0));
+    const main = grows.map((plants, id) => {
+      if (lands[id] === NONE) return lake[id] === 1 ? "lake" : "sea";
+      const height = rank[id] ?? 0;
+      if (height < MOUNTAINS) return "mountain";
+      if (height < HILLS) return "hills";
+      const { temperature, rainfall } = climate[id];
+      const soaked = rainfall === "wet" && temperature !== "cold" && height > LOWLAND;
+      return soaked && besideWater(id) && (green[id] ?? 0) < 530 ? "wetland" : plants;
+    });
+    return main.map((terrain, id) => {
+      const whole = [{ terrain, share: SCALE }];
+      if (lands[id] === NONE) return whole;
+      const near = [grows[id]];
+      const first = int(luck, 6);
+      for (let turn = 0; turn < 6; turn++) {
+        const other = across(grid, id, (first + turn) % 6);
+        if (other !== NONE && lands[other] !== NONE) near.push(main[other]);
+      }
+      const patches = [...new Set(near)].filter((kind) => kind !== terrain).slice(0, int(luck, 3));
+      const shares = patches.map(() => STEP * (1 + int(luck, 5))).sort((a, b) => b - a);
+      const rest = shares.reduce((left, share) => left - share, SCALE);
+      return [
+        { terrain, share: rest },
+        ...patches.map((kind, i) => ({ terrain: kind, share: shares[i] }))
+      ];
+    });
+  }
+
+  // game/packages/mapgen/src/rivers.ts
+  var TOP = 0;
+  var SOUTH_EAST = 1;
+  var SOUTH_WEST = 2;
+  var WEST = 3;
+  var NORTH_WEST = 4;
+  var NORTH_EAST = 5;
+  function around(grid, corner) {
+    const id = corner >> 1;
+    return corner % 2 === TOP ? [id, across(grid, id, NORTH_WEST), across(grid, id, NORTH_EAST)] : [id, across(grid, id, SOUTH_WEST), across(grid, id, SOUTH_EAST)];
+  }
+  function ways(grid, corner) {
+    const [id, left, right] = around(grid, corner);
+    const top = corner % 2 === TOP;
+    const beyond = across(grid, right, top ? NORTH_WEST : SOUTH_WEST);
+    const turned = (region) => region === NONE ? NONE : region * 2 + (top ? 1 : 0);
+    return [
+      { corner: turned(left), region: id, edge: top ? NORTH_WEST : SOUTH_WEST },
+      { corner: turned(right), region: id, edge: top ? NORTH_EAST : SOUTH_EAST },
+      { corner: turned(beyond), region: right, edge: WEST }
+    ];
+  }
+  function findFlow(grid, lands, height, luck) {
+    const isLand = (id) => id !== NONE && lands[id] !== NONE;
+    const down = new Array(grid.count * 2).fill(void 0);
+    const length = new Int32Array(grid.count * 2).fill(NONE);
+    const level = new Int32Array(grid.count * 2);
+    const edge = new Heap();
+    for (let corner = 0; corner < grid.count * 2; corner++) {
+      const regions = around(grid, corner);
+      const land = regions.filter(isLand);
+      if (land.length < 2) continue;
+      level[corner] = land.reduce((sum, id) => sum + (height[id] ?? 0), int(luck, 240));
+      if (land.length === 3 || regions.includes(NONE)) continue;
+      length[corner] = 0;
+      level[corner] = 0;
+      edge.push(0, corner);
+    }
+    for (let corner = edge.pop(); corner !== void 0; corner = edge.pop()) {
+      for (const way of ways(grid, corner)) {
+        const { corner: up, region, edge: side } = way;
+        if (up === NONE || length[up] !== NONE) continue;
+        if (!isLand(region) || !isLand(across(grid, region, side))) continue;
+        length[up] = (length[corner] ?? 0) + 1;
+        level[up] = Math.max(level[up] ?? 0, level[corner] ?? 0);
+        down[up] = { ...way, corner };
+        edge.push(level[up] ?? 0, up);
+      }
+    }
+    return { down, length };
+  }
+  var ROUNDS = [
+    { least: 5, high: true, apart: true },
+    { least: 3, high: true, apart: true },
+    { least: 3, high: false, apart: true },
+    { least: 2, high: false, apart: false },
+    { least: 1, high: false, apart: false }
+  ];
+  function makeRivers(grid, { lands }, { height, rank }, luck) {
+    const { down, length } = findFlow(grid, lands, height, luck);
+    const sizes = [];
+    for (const land of lands) if (land !== NONE) sizes[land] = (sizes[land] ?? 0) + 1;
+    const total = sizes.reduce((sum, size) => sum + size, 0);
+    const sources = [];
+    for (let corner = 0; corner < grid.count * 2; corner++) {
+      if ((length[corner] ?? NONE) < 1) continue;
+      const regions = around(grid, corner);
+      sources.push({
+        corner,
+        score: regions.reduce((sum, id) => sum + (height[id] ?? 0), int(luck, 900)),
+        high: regions.some((id) => (rank[id] ?? 999) < HILLS),
+        land: lands[regions[0]] ?? 0
+      });
+    }
+    sources.sort((a, b) => b.score - a.score || a.corner - b.corner);
+    const rivers = [];
+    const wet = new Uint8Array(grid.count * 2);
+    const beside = new Uint8Array(grid.count);
+    const run = (source, least) => {
+      const course = [];
+      const corners = [source];
+      for (let way = down[source]; way; way = down[way.corner]) {
+        course.push([way.region, way.edge]);
+        corners.push(way.corner);
+        if (wet[way.corner] === 1) break;
+      }
+      if (course.length < least || wet[source] === 1) return false;
+      const joins = wet[corners.at(-1) ?? source] === 1;
+      for (const corner of corners) wet[corner] = 1;
+      for (const [region, side] of course) {
+        beside[region] = 1;
+        beside[across(grid, region, side)] = 1;
+      }
+      rivers.push({ course, joins });
+      return true;
+    };
+    const wanted = Math.ceil(total * RIVERS_PER_1000 / 1e3);
+    const share = sizes.map((size) => Math.max(1, Math.trunc(size * RIVERS_PER_1000 / 1e3)));
+    for (const shared of [true, false]) {
+      for (const { least, high, apart } of ROUNDS) {
+        for (const source of sources) {
+          if (rivers.length >= wanted) return rivers;
+          if (shared && (share[source.land] ?? 0) <= 0) continue;
+          if (high && !source.high) continue;
+          if (apart && around(grid, source.corner).some((id) => beside[id] === 1)) continue;
+          if (run(source.corner, least)) share[source.land] = (share[source.land] ?? 0) - 1;
+        }
+      }
+    }
+    return rivers;
+  }
+  function riverEdges(grid, rivers) {
+    const edges = Array.from({ length: grid.count }, () => []);
+    for (const { course } of rivers) {
+      for (const [region, edge] of course) {
+        edges[region]?.push(edge);
+        edges[across(grid, region, edge)]?.push(oppositeEdge(edge));
+      }
+    }
+    for (const list of edges) list.sort((a, b) => a - b);
+    return edges;
+  }
+
+  // game/packages/mapgen/src/generate-map.ts
+  var TRIES = 50;
+  function generateMap(settings2, luck) {
+    if (!MAP_SIZES.includes(settings2.size)) throw new RangeError(`No size "${settings2.size}"`);
+    if (!LAND_SHAPES.includes(settings2.shape)) throw new RangeError(`No land "${settings2.shape}"`);
+    const grid = makeGrid(gridSize(settings2));
+    let shape = shapeLand(grid, settings2, luck);
+    for (let i = 1; !shape && i < TRIES; i++) shape = shapeLand(grid, settings2, luck);
+    if (!shape) throw new Error(`The land did not fit in ${TRIES} tries`);
+    const { lands } = shape;
+    const heights = makeHeights(grid, shape, luck);
+    const rivers = riverEdges(grid, makeRivers(grid, shape, heights, luck));
+    const climate = makeClimate(grid, shape, heights, luck);
+    const ground = makeGround(grid, shape, heights, climate, rivers, luck);
+    const isSea = (id) => id !== NONE && lands[id] === NONE && shape.lake[id] === 0;
+    const regions = ground.map((mix, id) => {
+      const { temperature, rainfall } = climate[id] ?? { temperature: "mild", rainfall: "medium" };
+      return {
+        id,
+        ...idToCell(grid.size, id),
+        mix,
+        temperature,
+        rainfall,
+        rivers: rivers[id] ?? [],
+        coast: lands[id] !== NONE && [0, 1, 2, 3, 4, 5].some((side) => isSea(across(grid, id, side))),
+        site: null
+      };
+    });
+    const overseas = [...lands.keys()].filter((id) => lands[id] === OVERSEAS);
+    return { size: grid.size, regions, overseas };
+  }
+
+  // game/tools/src/maps.ts
+  var MAP_KINDS = MAP_SIZES.flatMap(
+    (size) => LAND_SHAPES.map((shape) => ({ size, shape }))
+  );
+  function mapOf(settings2, seed2) {
+    return generateMap(settings2, createStream(seed2, "map"));
+  }
+  function mapPrint(map2) {
+    return fnv1a64(JSON.stringify(map2));
+  }
+  function mapFacts(map2) {
+    const lake = (land) => mainTerrain(land) === "lake";
+    const bySize = (groups2) => groups2.map((ids) => ids.length).sort((a, b) => b - a);
+    const far = new Set(map2.overseas);
+    const others = map2.regions.filter((land) => land.coast && !far.has(land.id));
+    const shore = map2.regions.filter((land) => land.coast && far.has(land.id));
+    const gap = shore.reduce(
+      (least, a) => others.reduce((low, b) => Math.min(low, distance(a, b)), least),
+      Infinity
+    );
+    return {
+      lands: bySize(groups(map2, (land) => !isWater(land))),
+      lakes: bySize(groups(map2, lake)),
+      ...riverFacts(map2),
+      ocean: gap - 1
+    };
+  }
+  function groups(map2, belongs) {
+    const seen = /* @__PURE__ */ new Set();
+    const found = [];
+    for (const start of map2.regions) {
+      if (seen.has(start.id) || !belongs(start)) continue;
+      seen.add(start.id);
+      const group = [start.id];
+      for (const id of group) {
+        for (const cell of neighboursInside(map2.size, map2.regions[id])) {
+          const other = cellToId(map2.size, cell);
+          if (seen.has(other) || !belongs(map2.regions[other])) continue;
+          seen.add(other);
+          group.push(other);
+        }
+      }
+      found.push(group);
+    }
+    return found;
+  }
+  function riverFacts({ size, regions }) {
+    const next2 = /* @__PURE__ */ new Map();
+    const wet = /* @__PURE__ */ new Set();
+    for (const land of regions) {
+      for (const edge of land.rivers.filter((side) => side < 3)) {
+        const across2 = (turn) => cellToId(size, move(land, (edge + turn) % 6));
+        const ends = [1, 5].map((turn) => {
+          const corner = [land.id, across2(0), across2(turn)].sort((a, b) => a - b);
+          const key2 = corner.join();
+          if (corner.some((id) => isWater(regions[id]))) wet.add(key2);
+          return key2;
+        });
+        next2.set(ends[0], [...next2.get(ends[0]) ?? [], ends[1]]);
+        next2.set(ends[1], [...next2.get(ends[1]) ?? [], ends[0]]);
+      }
+    }
+    const reached = new Set(wet);
+    const queue = [...wet];
+    for (const corner of queue) {
+      for (const other of next2.get(corner) ?? []) {
+        if (reached.has(other)) continue;
+        reached.add(other);
+        queue.push(other);
+      }
+    }
+    const sources = [...next2].filter(([corner, ways2]) => ways2.length === 1 && !wet.has(corner));
+    return {
+      rivers: sources.length,
+      lost: sources.filter(([corner]) => !reached.has(corner)).length
+    };
+  }
+
+  // docs/approvals/026-map-generator/source/main.ts
+  var $ = (id) => document.getElementById(id);
+  var GROUND = {
+    plains: ["Plains", "#cfdfa6", "#74874f"],
+    forest: ["Forest", "#83b062", "#456534"],
+    hills: ["Hills", "#dccb98", "#8b7a52"],
+    mountain: ["Mountains", "#958e82", "#aaa396"],
+    desert: ["Desert", "#f2dfa0", "#b39c60"],
+    wetland: ["Wetland", "#8cc2a2", "#3f7a68"],
+    tundra: ["Tundra", "#eef2ec", "#c3cdc6"],
+    lake: ["Lake", "#4f9bd0", "#5aa7dc"],
+    sea: ["Sea", "#a5cbe6", "#1f3d55"]
+  };
+  var HEAT = { cold: ["Cold", "#8fb4dc", "#5f8cc0"], mild: ["Mild", "#a9cf9a", "#5f9460"], warm: ["Warm", "#f0cd78", "#b98f36"], tropical: ["Tropical", "#e08a5f", "#b95d38"] };
+  var RAIN2 = { dry: ["Dry", "#ecd9a4", "#a48a4c"], medium: ["Some rain", "#a9cfc0", "#4f8a78"], wet: ["Much rain", "#4b93b8", "#2f6f96"] };
+  var SIZES = { small: "Small", medium: "Medium", large: "Large", huge: "Huge" };
+  var SHAPES = { continent: "One continent", continents: "Several continents", islands: "Islands" };
+  var EDGE = ["east", "south-east", "south-west", "west", "north-west", "north-east"];
+  var WIDE = Math.sqrt(3);
+  var dark = matchMedia("(prefers-color-scheme: dark)");
+  var tone = (pair) => pair[dark.matches ? 2 : 1];
+  var map;
+  var made = 0;
+  var picked = -1;
+  var zoom = 1;
+  var midX = 0.5;
+  var midY = 0.5;
+  var settings = () => ({ size: $("size").value, shape: $("shape").value });
+  var seed = () => {
+    const box = $("seed");
+    if (!/^\d{1,9}$/.test(box.value)) box.value = "1";
+    return Number(box.value);
+  };
+  var colour = (of, id) => {
+    const land = of.regions[id], view = $("view").value;
+    if (isWater(land) || view === "ground") return tone(GROUND[mainTerrain(land)]);
+    return view === "heat" ? tone(HEAT[land.temperature]) : tone(RAIN2[land.rainfall]);
+  };
+  function paint(canvas2, of, { r, x: left, y: top }) {
+    const g = canvas2.getContext("2d"), { cols } = of.size;
+    g.fillStyle = tone(GROUND.sea);
+    g.fillRect(0, 0, canvas2.width, canvas2.height);
+    const corners = [0, 1, 2, 3, 4, 5].map((i) => {
+      const a = Math.PI / 180 * (60 * i - 30);
+      return [Math.cos(a), Math.sin(a)];
+    });
+    const middle2 = (id) => {
+      const row = Math.trunc(id / cols);
+      return [left + (id % cols + 0.5 + (row & 1) / 2) * WIDE * r, top + r * (1 + row * 1.5)];
+    };
+    const seen = ([x2, y2]) => x2 > -r && y2 > -r && x2 < canvas2.width + r && y2 < canvas2.height + r;
+    const grid = r > 9 * devicePixelRatio;
+    for (const { id } of of.regions) {
+      const at = middle2(id);
+      if (!seen(at) || mainTerrain(of.regions[id]) === "sea") continue;
+      g.fillStyle = colour(of, id);
+      g.beginPath();
+      for (const [x2, y2] of corners) g.lineTo(at[0] + x2 * (r + (grid ? -0.6 : 0.4)), at[1] + y2 * (r + (grid ? -0.6 : 0.4)));
+      g.fill();
+    }
+    g.strokeStyle = dark.matches ? "#7fc4f0" : "#2a6fb0";
+    g.lineWidth = Math.max(0.7 * devicePixelRatio, r * 0.2);
+    g.lineCap = "round";
+    g.beginPath();
+    for (const { id, rivers } of of.regions) {
+      const at = middle2(id);
+      if (rivers.length > 0 && seen(at)) for (const edge of rivers.filter((side) => side < 3)) {
+        const [a, b] = [corners[edge], corners[(edge + 1) % 6]];
+        g.moveTo(at[0] + a[0] * r, at[1] + a[1] * r);
+        g.lineTo(at[0] + b[0] * r, at[1] + b[1] * r);
+      }
+    }
+    g.stroke();
+    if (canvas2.id !== "map") return;
+    const far = of.overseas.map(middle2), x = far.reduce((sum, p) => sum + p[0], 0) / far.length, y = Math.min(...far.map((p) => p[1]));
+    g.font = `600 ${14 * devicePixelRatio}px Inter, sans-serif`;
+    g.textAlign = "center";
+    g.fillStyle = dark.matches ? "#e4ece8" : "#1d2622";
+    const half = g.measureText("Across the ocean").width / 2 + 6;
+    if (x > 0 && x < canvas2.width) g.fillText("Across the ocean", Math.min(canvas2.width - half, Math.max(half, x)), y - r - 8 * devicePixelRatio);
+    if (picked >= 0) {
+      const at = middle2(picked);
+      g.strokeStyle = dark.matches ? "#fff" : "#12221c";
+      g.lineWidth = 2.5 * devicePixelRatio;
+      g.beginPath();
+      for (const [cx, cy] of corners) g.lineTo(at[0] + cx * r, at[1] + cy * r);
+      g.closePath();
+      g.stroke();
+    }
+  }
+  function place() {
+    const { width, height } = $("map"), { cols, rows: rows2 } = map.size;
+    const r = Math.min(width / ((cols + 0.5) * WIDE), height / (rows2 * 1.5 + 0.5)) * zoom, w = (cols + 0.5) * WIDE * r, h = (rows2 * 1.5 + 0.5) * r;
+    const keep = (middle2, whole, view) => whole <= view ? 0.5 : Math.min(1 - view / 2 / whole, Math.max(view / 2 / whole, middle2));
+    midX = keep(midX, w, width);
+    midY = keep(midY, h, height);
+    return { r, x: width / 2 - midX * w, y: height / 2 - midY * h };
+  }
+  function draw() {
+    const canvas2 = $("map"), box = canvas2.getBoundingClientRect();
+    if (box.width === 0) return;
+    canvas2.width = Math.round(box.width * devicePixelRatio);
+    canvas2.height = Math.round(box.height * devicePixelRatio);
+    paint(canvas2, map, place());
+  }
+  var rows = (list) => list.map(([term, text]) => `<div><dt>${term}</dt><dd>${text}</dd></div>`).join("");
+  var count = (n) => n.toLocaleString("en");
+  function facts() {
+    const { lands, lakes, rivers, ocean } = mapFacts(map), home = lands.slice();
+    home.splice(home.indexOf(map.overseas.length), 1);
+    $("facts").innerHTML = rows([
+      ["Land", `${count(LAND_REGIONS[settings().size])} regions of ${count(map.regions.length)}`],
+      ["Lands", home.length === 1 ? `One of ${count(home[0])} regions` : `${home.length}, from ${count(home.at(-1))} to ${count(home[0])} regions`],
+      ["Overseas", `${map.overseas.length} regions, at least ${ocean} regions of sea away`],
+      ["Rivers", String(rivers)],
+      ["Lakes", String(lakes.length)],
+      ["Made in", `${made.toFixed(0)} ms on this device`],
+      ["Fingerprint", mapPrint(map)]
+    ]);
+  }
+  function card() {
+    const land = map.regions[picked];
+    if (!land) {
+      $("card").textContent = "Choose any region on the map.";
+      return;
+    }
+    const water = isWater(land);
+    $("card").innerHTML = rows([
+      ["Ground", land.mix.map(({ terrain, share }) => `${GROUND[terrain][0]} ${share / 10}%`).join(", ")],
+      ["Climate", `${HEAT[land.temperature][0]}, ${RAIN2[land.rainfall][0].toLowerCase()}`],
+      ...water ? [] : [["River", land.rivers.length > 0 ? `Along its ${land.rivers.map((edge) => EDGE[edge]).join(", ")} side` : "None"], ["Coast", land.coast ? "Yes" : "No"], ["Overseas", map.overseas.includes(picked) ? "Yes" : "No"]],
+      ["Region", `${land.id}, column ${land.col}, row ${land.row}`]
+    ]);
+  }
+  function key() {
+    const view = $("view").value, water = [GROUND.lake, GROUND.sea];
+    const list = view === "ground" ? Object.values(GROUND) : [...Object.values(view === "heat" ? HEAT : RAIN2), ...water];
+    $("key").innerHTML = list.map((pair) => `<span><i style="background:${tone(pair)}"></i>${pair[0]}</span>`).join("") + `<span><i style="background:${dark.matches ? "#7fc4f0" : "#2a6fb0"};height:4px;vertical-align:3px"></i>River</span>`;
+  }
+  function make() {
+    const number = seed(), start = performance.now();
+    map = mapOf(settings(), number);
+    made = performance.now() - start;
+    picked = -1;
+    zoom = 1;
+    show(false);
+    facts();
+    card();
+  }
+  function show(many) {
+    $("box").hidden = $("side").hidden = many;
+    $("many").hidden = !many;
+    document.body.classList.toggle("all", many);
+    $("twelve").textContent = many ? "Show one" : "Show 12 at once";
+    key();
+    if (!many) {
+      draw();
+      return;
+    }
+    const first = seed();
+    $("many").replaceChildren(...Array.from({ length: 12 }, (_, i) => {
+      const button = document.createElement("button"), canvas2 = document.createElement("canvas"), one = mapOf(settings(), first + i);
+      const r = 320 * devicePixelRatio / ((one.size.cols + 0.5) * WIDE);
+      canvas2.width = 320 * devicePixelRatio;
+      canvas2.height = Math.round((one.size.rows * 1.5 + 0.5) * r);
+      paint(canvas2, one, { r, x: 0, y: 0 });
+      button.append(canvas2, `World ${first + i}`);
+      button.onclick = () => {
+        $("seed").value = String(first + i);
+        make();
+      };
+      return button;
+    }));
+  }
+  var isMany = () => !$("many").hidden;
+  var options = (id, list, on) => {
+    $(id).innerHTML = Object.entries(list).map(([value, text]) => `<option value="${value}"${value === on ? " selected" : ""}>${text}</option>`).join("");
+  };
+  options("size", SIZES, "medium");
+  options("shape", SHAPES, "continent");
+  options("view", { ground: "Ground", heat: "Temperature", rain: "Rain" }, "ground");
+  for (const id of ["size", "shape", "seed"]) $(id).onchange = () => {
+    const many = isMany();
+    make();
+    if (many) show(true);
+  };
+  $("next").onclick = () => {
+    const many = isMany();
+    $("seed").value = String(seed() + (many ? 12 : 1));
+    make();
+    if (many) show(true);
+  };
+  $("twelve").onclick = () => show(!isMany());
+  $("view").onchange = () => show(isMany());
+  var canvas = $("map");
+  var zoomBy = (by) => {
+    zoom = Math.min(8, Math.max(1, zoom * by));
+    draw();
+  };
+  $("in").onclick = () => zoomBy(1.6);
+  $("out").onclick = () => zoomBy(1 / 1.6);
+  canvas.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    zoomBy(event.deltaY < 0 ? 1.2 : 1 / 1.2);
+  }, { passive: false });
+  var held;
+  canvas.onpointerdown = (event) => {
+    canvas.setPointerCapture(event.pointerId);
+    held = { x: event.clientX, y: event.clientY, midX, midY, moved: false };
+  };
+  canvas.onpointermove = (event) => {
+    if (!held) return;
+    const dx = event.clientX - held.x, dy = event.clientY - held.y;
+    if (!held.moved && Math.hypot(dx, dy) < 6) return;
+    held.moved = true;
+    const { r } = place();
+    midX = held.midX - dx * devicePixelRatio / ((map.size.cols + 0.5) * WIDE * r);
+    midY = held.midY - dy * devicePixelRatio / ((map.size.rows * 1.5 + 0.5) * r);
+    draw();
+  };
+  canvas.onpointerup = (event) => {
+    if (held && !held.moved) {
+      const box = canvas.getBoundingClientRect(), { r, x, y } = place(), px = (event.clientX - box.left) * devicePixelRatio - x, py = (event.clientY - box.top) * devicePixelRatio - y;
+      let best = Infinity;
+      picked = -1;
+      const near = Math.round((py / r - 1) / 1.5);
+      for (let row = Math.max(0, near - 1); row <= Math.min(map.size.rows - 1, near + 1); row++) {
+        const col = Math.round(px / (WIDE * r) - 0.5 - (row & 1) / 2);
+        if (col < 0 || col >= map.size.cols) continue;
+        const gap = Math.hypot(px - (col + 0.5 + (row & 1) / 2) * WIDE * r, py - r * (1 + row * 1.5));
+        if (gap < best && gap <= r) {
+          best = gap;
+          picked = row * map.size.cols + col;
+        }
+      }
+      draw();
+      card();
+    }
+    held = void 0;
+  };
+  canvas.onpointercancel = () => {
+    held = void 0;
+  };
+  canvas.onkeydown = (event) => {
+    const [x, y] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key] ?? [0, 0];
+    if (event.key === "+" || event.key === "=") zoomBy(1.6);
+    else if (event.key === "-") zoomBy(1 / 1.6);
+    else if (x || y) {
+      event.preventDefault();
+      midX += x * 0.15 / zoom;
+      midY += y * 0.15 / zoom;
+      draw();
+    }
+  };
+  addEventListener("resize", () => draw());
+  dark.onchange = () => show(isMany());
+  make();
+})();
+</script></body></html>

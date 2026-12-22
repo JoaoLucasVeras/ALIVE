@@ -49,6 +49,9 @@ jobs:
       - name: Same result on every computer
         if: steps.game.outputs.changed == 'yes'
         run: npm run determinism
+      - name: Same maps on every computer
+        if: steps.game.outputs.changed == 'yes'
+        run: npm run maps
       # Needs no packages, so it runs with the Python that is already on the computer.
       - name: Design data is up to date
         if: steps.game.outputs.changed == 'yes'

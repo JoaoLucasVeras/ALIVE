@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 30 done, 0 now, 105 left to do (135 items).
+Count on 2026-12-21: 30 done, 1 now, 104 left to do (135 items).
 
 ## Done
 
@@ -112,7 +112,8 @@ Count on 2026-12-21: 30 done, 0 now, 105 left to do (135 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **27. The map generator,** a new map each game, with a small land across the ocean on every world
+  (item 115). (B05) Built, and waiting for Lucas's decision on report 026.
 
 ## Left to do
 
@@ -120,8 +121,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **27. The map generator,** a new map each game, with a small land across the ocean on every world
-  (item 115). (B05)
 - [ ] **28. Resources and fair starts,** with the six new resources of item 117. (B06)
 - [ ] **29. Deposits** that run down as they are worked. (A09)
 - [ ] **30. Fog of war.** (A10)

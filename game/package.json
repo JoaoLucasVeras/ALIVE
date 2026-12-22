@@ -20,6 +20,7 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit && npm run typecheck --workspaces",
     "determinism": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/determinism.ts",
+    "maps": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/maps.ts",
     "speed": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/speed.ts"
   },
   "devDependencies": {

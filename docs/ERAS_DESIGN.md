@@ -58,8 +58,10 @@ continent, the usual setting, these 3 of 76 technologies could never be learned.
 - It has at least one warm region, because Plantations ask for one.
 - Nobody starts there. The setup screen promises that on one continent "everybody can be reached on foot".
 - It is reached with Ocean navigation, in the Renaissance.
-- How large it is and what else is there is decided with the map generator (item 27). It has to fit the world sizes of
-  report 016.
+- It is about 5% of the world's land: 40 regions on a small world, 90 on a medium one, 163 on a large one and 400 on a
+  huge one. That is room for a few places, not for a second home.
+- All of it is warm or tropical, and the overseas crops grow there.
+- Nobody lives there, not even independent peoples. Lucas agreed to these three points on 2026-12-21 (item 27).
 
 ## 5. What it changes elsewhere
 

@@ -1,4 +1,5 @@
-import { mainTerrain, MapError, testMap } from '@alive/mapgen';
+import * as rng from '@alive/data/rng';
+import { generateMap, isWater, LAND_REGIONS, mainTerrain, MapError, testMap } from '@alive/mapgen';
 import { describe, expect, it } from 'vitest';
 import { fx } from './fx.ts';
 import { hashWorld } from './hash-world.ts';
@@ -9,7 +10,8 @@ import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
 const data = { schemaVersion: 1 };
-const newWorld = (seed = 1, civilisations = 3): World => createWorld({ seed, civilisations }, data);
+const newWorld = (seed = 1, civilisations = 3): World =>
+  createWorld({ seed, civilisations }, data, testMap());
 
 /** A region that is known to exist. */
 function region(world: World, id: number) {
@@ -71,10 +73,35 @@ describe('a new world', () => {
   });
 });
 
+describe('a generated world', () => {
+  const settings = { seed: 7, civilisations: 2, size: 'small', shape: 'islands' } as const;
+
+  it('gets its map from the seed', () => {
+    const world = createWorld(settings, data);
+    const map = generateMap(settings, rng.createStream(7, 'map'));
+    expect(world.size).toEqual(map.size);
+    expect(world.overseas).toEqual(map.overseas);
+    world.regions.forEach((row, id) => expect(row).toMatchObject(map.regions[id] ?? {}));
+    expect(hashWorld(createWorld(settings, data))).toBe(hashWorld(world));
+    expect(hashWorld(createWorld({ ...settings, seed: 8 }, data))).not.toBe(hashWorld(world));
+  });
+
+  it('is a medium world with one continent when nothing else is asked for', () => {
+    const world = createWorld({ seed: 1, civilisations: 1 }, data);
+    expect(world.regions.filter((row) => !isWater(row))).toHaveLength(LAND_REGIONS.medium);
+  });
+
+  it('uses only the luck of the map', () => {
+    const { rng: luck } = createWorld(settings, data);
+    const fresh = rng.createStreams(7);
+    expect([luck.ai, luck.events]).toEqual([fresh.ai, fresh.events]);
+  });
+});
+
 describe('the same settings give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld())).toBe('1879beca73dca718');
+    expect(hashWorld(newWorld())).toBe('1ddd9f050c402480');
     expect(hashWorld(newWorld())).toBe(hashWorld(newWorld()));
   });
 

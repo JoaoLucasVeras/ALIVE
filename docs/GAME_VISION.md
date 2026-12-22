@@ -793,3 +793,4 @@ To settle in the design document:
 | 2026-12-21 | War and winning are built after the Medieval era | Version 0.7 brings the Iron and Medieval eras, 0.8 war and all four ways to win. This and the next two rows: [BUILD_PLAN.md](BUILD_PLAN.md#build-order), report 024 |
 | 2026-12-21 | Online play is built after all seven eras | Replaces its place beside the Iron and Medieval eras. The same-start, same-result rule still applies from the first task |
 | 2026-12-21 | The campaign has seven chapters, one for each era | Replaces "a short campaign of 3–4 chapters" |
+| 2026-12-21 | The land across the ocean is about 5% of the world's land, warm, and nobody lives there | The overseas crops grow there. Details in [ERAS_DESIGN.md](ERAS_DESIGN.md), section 4 |

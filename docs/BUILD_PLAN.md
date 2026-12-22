@@ -377,7 +377,8 @@ full region table and its hash is stable.
 7. [ ] On every world a small land across the ocean, with at least one warm
    region and no start on it, as in [ERAS_DESIGN.md](ERAS_DESIGN.md).
 
-**Decide with Lucas first:** how large the land across the ocean is and what else is there.
+**Decided with Lucas 2026-12-21:** the land across the ocean is about 5% of all land, warm, with the
+overseas crops, and nobody lives there.
 
 **Needs:** B03, A05, A08. **Done when:** 100 seeds of each type and size
 generate without errors in under 300 ms each, and the same seed always gives
@@ -393,7 +394,8 @@ the same map on both operating systems.
    start; distance to the nearest tin equal within 1 region.
 5. [ ] Retry with the next sub-seed if the check fails (at most 20 tries,
    then relax the rule and log it).
-6. [ ] Special sites and independent peoples (1 per 25 regions).
+6. [ ] Special sites and independent peoples (1 per 25 regions), and none of those peoples across
+   the ocean.
 
 **Needs:** B05. **Done when:** 300 test seeds of every size pass the fairness check, and each new
 resource is found only where its row says.

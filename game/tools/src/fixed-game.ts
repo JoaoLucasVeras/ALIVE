@@ -1,5 +1,6 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
+import { testMap } from '@alive/mapgen';
 import type { Command } from '@alive/sim';
 import { createWorld, fx, hashWorld, rng, step, TICKS_PER_DAY } from '@alive/sim';
 
@@ -11,9 +12,12 @@ export interface FixedGame {
   final: string;
 }
 
-/** Plays a whole game from a seed. The commands come from the seed too. */
+/**
+ * Plays a whole game from a seed, on the test map. Generated maps have their own test, maps.ts. The
+ * commands come from the seed too.
+ */
 export function playFixedGame(seed = 2027, ticks = 2000): FixedGame {
-  const world = createWorld({ seed, civilisations: 3 }, loadGameData(gameData));
+  const world = createWorld({ seed, civilisations: 3 }, loadGameData(gameData), testMap());
   const commandLuck = rng.createStream(seed, 'test commands');
   const days: string[] = [];
   for (let i = 0; i < ticks; i++) {
