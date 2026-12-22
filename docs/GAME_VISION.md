@@ -549,7 +549,7 @@ wins. All the rules are in [WINNING_DESIGN.md](WINNING_DESIGN.md). Scenarios set
 | Way | What it needs (defaults) | Short | Medium | Long |
 | --- | --- | --- | --- | --- |
 | Prosperity | This many people, with every settlement eating from all three food groups, held for one year | 600 | 1,500 | 4,000 |
-| Knowledge | Finish the great project of this era; it costs 3x that era's base research and takes at least a year | Iron | Medieval | The game's last era |
+| Knowledge | Finish the great project of this era; it costs 3x that era's base research and takes at least a year | Iron | Medieval | Modern |
 | Influence | Win this share of the votes in the council, which meets every 5 years from the Iron era | 50% | 60% | 66% |
 | Conquest | Every rival is gone or loyal to you | Same | Same | Same |
 
@@ -683,9 +683,6 @@ To settle in the design document:
   [TECH_TREE.md](TECH_TREE.md#default-numbers) through playtesting.
 - **Victory balance:** tuning the default thresholds so each victory is
   fair across short, medium and long games.
-- **Knowledge projects:** the tree only has the Modern one (World knowledge
-  project); games that end earlier need a project for each era, such as a
-  Great Library for the Medieval era.
 
 ## Decision log
 
@@ -781,10 +778,15 @@ To settle in the design document:
 | 2026-12-21 | Short, medium or long sets the goals, and each number can be changed | Never a time limit |
 | 2026-12-21 | A switch at setup decides if rivals can win | On at first |
 | 2026-12-21 | After a win the player can keep playing | With nothing left to win |
-| 2026-12-21 | The look of setting up a game | Two screens before the opening story, now [mockup 0.4](mockups/ALIVE-mockup-0.4.html). The look of progress and the victory screen needs a mockup, checklist item 113 |
+| 2026-12-21 | The look of setting up a game | Two screens before the opening story, first [mockup 0.4](archive/mockups/ALIVE-mockup-0.4.html). The look of progress and the victory screen needs a mockup, checklist item 113 |
 | 2026-12-21 | The complete game has all seven eras, Stone to Modern | This and the next two rows: details in [ERAS_DESIGN.md](ERAS_DESIGN.md), report 021 |
 | 2026-12-21 | The first Industrial and Modern buildings cost what the era before paid | As long as a people cannot make all of that era's building materials. Goes into the data with checklist item 105 |
 | 2026-12-21 | Every world has a small land across the ocean | So overseas crops can be learned on a world with one continent too |
 | 2026-12-21 | Nations take different paths: a crossroads in each era from Bronze on | The player follows one of two ways and the other closes. It can be changed after ten years for three times the price. This and the next two rows: details and starting numbers in [PATHS_DESIGN.md](PATHS_DESIGN.md), report 022. May change after playtesting |
 | 2026-12-21 | The land makes a way stronger, and is never needed | Each way has one resource. New: horses, amber, marble, herbs, spices, silk |
 | 2026-12-21 | Ways come in three kinds: Reach, Roots and Mind | Staying with a kind makes the next way cheaper. No technology or win needs a way. The list is built to grow |
+| 2026-12-21 | Every era from Bronze on has a great project, and any of the six can be the Knowledge goal | House of Tablets, Great Academy, Great Library, Great Observatory, Great Exhibition, World knowledge project. This and the next four rows: details and starting numbers in [PROJECTS_DESIGN.md](PROJECTS_DESIGN.md), report 023. May change after playtesting |
+| 2026-12-21 | A great project uses its goods a little every day of the year | If one runs out, the project waits for it. It costs three times its era's base research and goods, so the World knowledge project costs 3,600, not 1,800 |
+| 2026-12-21 | Great projects that are not the goal can be built for a lasting reward | The reward goes with the place, to whoever holds it |
+| 2026-12-21 | Every people can build its own | A rival's Great Library never stops yours |
+| 2026-12-21 | The look of the six great projects | The drawings of report 023. The setup screens with all six eras are now [mockup 0.5](mockups/ALIVE-mockup-0.5.html) |

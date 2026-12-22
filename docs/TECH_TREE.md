@@ -325,7 +325,7 @@ Each worker uses one tool at a time; it wears out after its lifetime.
 | Research boosts | Technologies such as Writing (+50%) and Universities (x2) multiply the total |
 | Teaching | A technology costs half as much research when a neighbour teaches it |
 
-Technology cost: the era base below, +10% for each column deeper in its era, and x1.5 for a ★ technology. Each good a technology needs must be in stores in the era amount below; it is used up.
+Technology cost: the era base below, +10% for each column deeper in its era, and x1.5 for a ★ technology. Each good a technology needs must be in stores in the era amount below; it is used up. The World knowledge project is a great project: it costs 3 times the base and the amount of its era.
 
 | Era | Base research | Amount of each needed good |
 | --- | --- | --- |
@@ -450,4 +450,4 @@ Technology cost: the era base below, +10% for each column deeper in its era, and
 | Mass media | Society | Electronics, Journals | 1560 | electronics 80, paper 80 | Consumer goods; influence x2 |
 | Global networks | Society | Electronics | 1560 | electronics 80, copper wire 80 | Teaching is instant between connected civilisations |
 | Data centres | Society | Global networks | 1680 | electronics 80, electricity 80 | Data; research x2 |
-| World knowledge project | Society | Data centres, Concrete | 1800 | data 80, electronics 80, concrete 80 | Completing it wins the Knowledge victory |
+| World knowledge project | Society | Data centres, Concrete | 3600 | data 240, electronics 240, concrete 240 | Completing it wins the Knowledge victory |

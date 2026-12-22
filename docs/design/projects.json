@@ -1,0 +1,29 @@
+{
+  "rules": { "times": 3, "days": 60, "place": "town" },
+  "projects": [
+    { "id": "house_of_tablets", "era": "bronze", "name": "House of Tablets", "what": "Every story, law and harvest, pressed into clay and kept for good",
+      "see": "Brick terraces with a long stair, and a shrine of tablets on top", "like": "The tablet houses of Mesopotamia",
+      "requires": ["brickmaking", "bronze_working", "writing"], "goods": ["clay_tablets", "bricks", "bronze"],
+      "reward": { "effectType": "learn", "effect": "Research is 10% faster", "amount": 10 } },
+    { "id": "great_academy", "era": "iron", "name": "Great Academy", "what": "A place where anyone may ask, argue and teach",
+      "see": "A long hall of columns around a half circle of stone seats", "like": "Plato’s Academy in Athens",
+      "requires": ["masonry", "sawmills", "scholarship"], "goods": ["scrolls", "cut_stone", "planks"],
+      "reward": { "effectType": "learn", "effect": "What others teach you costs 30% less research", "amount": 30 } },
+    { "id": "great_library", "era": "medieval", "name": "Great Library", "what": "A copy of every book your people have ever heard of",
+      "see": "A tall stone hall with high lit windows and a round one above the door", "like": "The libraries of Baghdad and the abbeys",
+      "requires": ["carpentry", "universities"], "goods": ["books", "glass", "furniture"],
+      "reward": { "effectType": "fewer", "effect": "Schools and other research buildings use 50% fewer tablets, scrolls and books", "amount": 50 } },
+    { "id": "great_observatory", "era": "renaissance", "name": "Great Observatory", "what": "A map of the whole sky, measured night after night",
+      "see": "A round tower under a copper dome, with a telescope looking out", "like": "Uraniborg and the Paris Observatory",
+      "requires": ["precision_tools", "printing"], "goods": ["printed_books", "lenses", "precision_tools"],
+      "reward": { "effectType": "move", "effect": "Your ships travel 40% faster", "amount": 40 } },
+    { "id": "great_exhibition", "era": "industrial", "name": "Great Exhibition", "what": "Every machine and idea of the age, under one roof of glass",
+      "see": "A long hall of iron and glass with a high arched middle", "like": "The Crystal Palace in London",
+      "requires": ["journals", "machine_tools", "modern_construction"], "goods": ["journals", "steel_beams", "machines"],
+      "reward": { "effectType": "influence", "effect": "Every place spreads 25% more influence", "amount": 25 } },
+    { "id": "world_knowledge_project", "era": "modern", "name": "World knowledge project", "what": "All that people know, open to everyone on Earth",
+      "see": "A lit globe between white halls, with masts that reach the world", "like": "The Human Genome Project and the open web",
+      "requires": ["concrete", "data_centres"], "goods": ["data", "electronics", "concrete"],
+      "reward": { "effectType": "growth", "effect": "Every place grows 20% faster", "amount": 20 } }
+  ]
+}

@@ -512,7 +512,7 @@ from world state.
 
 #### C06 · New game screen
 1. [ ] Two screens before the opening story (look:
-   [mockup 0.4](mockups/ALIVE-mockup-0.4.html)): size, land, number and
+   [mockup 0.5](mockups/ALIVE-mockup-0.5.html)): size, land, number and
    behaviour of rivals, optional rule "places can change sides" (off), world
    number (random by default); then length, the four ways to win with their
    numbers, and whether rivals can win.
@@ -1137,8 +1137,8 @@ Every feature in the concept mockup and the task that delivers it:
 
 ## Extras
 
-Not yet planned as tasks: knowledge projects for every era (checklist item
-23), a fifth and sixth rival personality, more scenarios, an isometric view
+Not yet planned as tasks: the great projects of each era, designed in
+[PROJECTS_DESIGN.md](PROJECTS_DESIGN.md) (checklist item 24 places them), a fifth and sixth rival personality, more scenarios, an isometric view
 prototype. The eras after Medieval are now part of the game (decided
 2026-12-21): all seven, up to Modern.
 
