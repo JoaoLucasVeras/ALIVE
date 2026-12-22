@@ -19,6 +19,8 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | **How a people grows from band to empire** | The stages note, approved 2026-12-21 | [STAGES_DESIGN.md](STAGES_DESIGN.md) |
 | **How war works** | The war note, approved 2026-12-21 | [WAR_DESIGN.md](WAR_DESIGN.md) |
 | **How a game is won** | The winning note, approved 2026-12-21 | [WINNING_DESIGN.md](WINNING_DESIGN.md) |
+| **The seven eras** | The eras note, approved 2026-12-21 | [ERAS_DESIGN.md](ERAS_DESIGN.md) |
+| **The different paths a nation can take** | The paths note, approved 2026-12-21 | [PATHS_DESIGN.md](PATHS_DESIGN.md) |
 | **How a civilisation thinks** | The AI design note, approved 2026-12-21 | [AI_DESIGN.md](AI_DESIGN.md) |
 
 ## Approval reports
@@ -43,6 +45,8 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [018](approvals/018-people-stages/index.html) | From band to empire | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/PB3Jmpq8NonnwxH9yYwiMe)) |
 | [019](approvals/019-war/index.html) | War that is decided, not fought | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/P85hVVQxfFcHX6N4krdWmz)). **This is mockup 0.3** |
 | [020](approvals/020-winning/index.html) | Winning with no time limit, and setting up a game | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/NuwofoGfd8mbAJaeVXQJWA)). **This is mockup 0.4** |
+| [021](approvals/021-seven-eras/index.html) | The seven eras | Approved with changes, December 21, 2026 (revision 2, [online page](https://claude.ai/artifact/Lt1cceHH1g76Bex8GixX7E)) |
+| [022](approvals/022-paths/index.html) | Different paths for nations | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/LGkpvPhN53fDu8Ukh7ptCn)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

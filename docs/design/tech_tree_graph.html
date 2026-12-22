@@ -1,5 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <title>ALIVE Tech Tree</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="The technology tree of the ALIVE browser game: all seven eras from Stone to Modern as a map you drag and zoom, with 76 technologies in three coloured branches. Tap one to see what it needs, what it costs and what it opens. Also called a tech tree or research tree.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -28,7 +31,8 @@
   --craft-bg: #3b2b18; --craft-fg: #efc38d; --craft-bd: #8a5a2a;
   --soc-bg: #222a44; --soc-fg: #b8c4ef; --soc-bd: #4c5b95;
   --path: #f06aae; --desc: #3fc6e6; --focus: #e3eae6; color-scheme: dark }
-html, body { height: 100%; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); }
 .app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-block: 12px;
@@ -37,10 +41,8 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; pa
 h1 { font: 600 18px/1.2 var(--display); margin: 0; letter-spacing: -0.01em; }
 .sub { color: var(--muted); font-size: 12.5px; }
 .eras { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.eras .grp { display: flex; gap: 4px; padding: 3px; border: 1px dashed var(--line); border-radius: 10px; align-items: center; }
-.eras .grp span { font-size: 11px; color: var(--muted); padding: 0 4px; letter-spacing: 0.04em; text-transform: uppercase; }
 button, input { font: inherit; color: inherit; }
-.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 3px 9px; font-size: 12.5px; cursor: pointer; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
 .chip:hover { border-color: var(--muted); }
 .chip:focus-visible, .tool:focus-visible, input:focus-visible, .ref:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .right { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -49,7 +51,13 @@ button, input { font: inherit; color: inherit; }
 #search { width: 190px; max-width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; background: var(--bg); }
 .tool { width: 30px; height: 30px; border: 1px solid var(--line); background: var(--surface); border-radius: 7px; cursor: pointer; font-size: 15px; line-height: 1; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; min-height: 0; }
+.map { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
 #stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; min-height: 0; }
+#mini { width: 100%; height: auto; max-height: 24vh; display: block; border-top: 1px solid var(--line); background: var(--surface); cursor: pointer; touch-action: none; }
+#mini rect { stroke: none; } #mini .Land { fill: var(--land-bd); } #mini .Craft { fill: var(--craft-bd); } #mini .Society { fill: var(--soc-bd); }
+#mini .off { opacity: .25; } #mini text { font: 600 64px var(--display); fill: var(--ink); }
+#mini #here { fill: none; stroke: var(--ink); stroke-width: 9; }
+.sea circle { fill: var(--path); }
 #stage.drag { cursor: grabbing; }
 #cv { width: 100%; height: 100%; display: block; }
 aside { border-left: 1px solid var(--line); background: var(--surface); overflow-y: auto; padding-block: 18px;
@@ -77,8 +85,6 @@ ul.goods span { color: var(--muted); }
 .era-sub { font: 12px var(--body); fill: var(--muted); }
 .lane-name { font: 500 11px var(--body); fill: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
 .lane-rule { stroke: var(--line); stroke-dasharray: 2 4; }
-.april { fill: none; stroke: var(--muted); stroke-dasharray: 6 5; }
-.april-t { font: 500 12px var(--body); fill: var(--muted); }
 .e { fill: none; stroke: var(--edge); stroke-width: 1.2; transition: opacity .15s; }
 .n rect { stroke-width: 1.2; transition: opacity .15s; }
 .n text { font: 500 12.5px var(--body); pointer-events: none; }
@@ -105,7 +111,7 @@ ul.goods span { color: var(--muted); }
   #search { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .e, .n rect { transition: none; } }
-</style>
+</style></head><body>
 
 <div class="app">
   <header>
@@ -119,6 +125,7 @@ ul.goods span { color: var(--muted); }
         <span><i style="background:var(--land-bg);border-color:var(--land-bd)"></i>Land</span>
         <span><i style="background:var(--craft-bg);border-color:var(--craft-bd)"></i>Craft</span>
         <span><i style="background:var(--soc-bg);border-color:var(--soc-bd)"></i>Society</span>
+        <span><i style="background:var(--path);border-color:var(--path);border-radius:50%;width:9px;height:9px;vertical-align:0"></i>Out of reach on one continent</span>
       </div>
       <input id="search" list="names" placeholder="Find a technology" aria-label="Find a technology">
       <datalist id="names"></datalist>
@@ -128,11 +135,12 @@ ul.goods span { color: var(--muted); }
     </div>
   </header>
   <main>
-    <div id="stage"><svg id="cv" role="img" aria-label="Technology graph"><defs>
+    <div class="map"><div id="stage"><svg id="cv" role="img" aria-label="Technology graph"><defs>
       <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
       <marker id="ah-p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
       <marker id="ah-d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
     </defs><g id="vp"><g id="bands"></g><g id="edges"></g><g id="nodes"></g></g></svg></div>
+    <svg id="mini" role="img" aria-label="The whole tree. Click to go there"></svg></div>
     <aside id="panel" aria-live="polite"></aside>
   </main>
 </div>
@@ -187,10 +195,6 @@ LANES.forEach((b, i) => {
   if (i) el('line', { x1: 0, x2: W, y1: laneY[i] - LG / 2, y2: laneY[i] - LG / 2, class: 'lane-rule' }, bands);
   ERAS.forEach((_, e) => { const t = el('text', { x: eraX[e] + EP, y, class: 'lane-name' }, bands); t.textContent = b; });
 });
-const aprilW = eraX[4] - 8;
-el('rect', { x: 6, y: 6, width: aprilW - 6, height: H - 12, rx: 14, class: 'april' }, bands);
-const at = el('text', { x: aprilW - 14, y: 26, 'text-anchor': 'end', class: 'april-t' }, bands); at.textContent = 'April 2027 target';
-
 // edges
 const edgeG = document.getElementById('edges'), edgeEls = [];
 IDS.forEach(id => T[id].p.forEach(p => {
@@ -200,15 +204,27 @@ IDS.forEach(id => T[id].p.forEach(p => {
   edgeEls.push({ p, t: id, path });
 }));
 
+// technologies that need land across the ocean, and those that build on them
+const OVERSEAS = new Set(IDS.filter(id => T[id].nd.some(n => n.includes('another continent'))));
+for (let before = -1; before < OVERSEAS.size;) { before = OVERSEAS.size; IDS.forEach(id => { if (T[id].p.some(p => OVERSEAS.has(p))) OVERSEAS.add(id); }); }
+
 // nodes
 const nodeG = document.getElementById('nodes'), nodeEls = {};
 IDS.forEach(id => {
   const t = T[id], g = el('g', { class: 'n ' + t.b + (t.s ? ' sig' : ''), transform: `translate(${pos[id].x},${pos[id].y})`, tabindex: 0, role: 'button', 'aria-label': t.n }, nodeG);
   el('rect', { width: NW, height: NH, rx: 8 }, g);
   const tx = el('text', { x: 11, y: NH / 2 + 4.5 }, g); tx.textContent = (t.s ? '★ ' : '') + t.n;
+  if (OVERSEAS.has(id)) { g.classList.add('sea'); el('circle', { cx: NW - 12, cy: NH / 2, r: 4.5 }, g); }
   g.dataset.id = id; nodeEls[id] = g;
   g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(id, true); } });
 });
+
+// the whole tree, small
+const mini = document.getElementById('mini'), miniEls = {};
+mini.setAttribute('viewBox', `0 0 ${W} ${H}`);
+ERAS.forEach((name, e) => { el('rect', { x: eraX[e], y: 0, width: (e + 1 < ERAS.length ? eraX[e + 1] : W) - eraX[e], height: H, class: e % 2 ? 'band-b' : 'band-a' }, mini); el('text', { x: eraX[e] + 26, y: 70 }, mini).textContent = name; });
+IDS.forEach(id => miniEls[id] = el('rect', { x: pos[id].x, y: pos[id].y, width: NW, height: NH, rx: 6, class: T[id].b }, mini));
+const here = el('rect', { id: 'here', rx: 14 }, mini);
 
 // selection
 const closure = (id, next) => { const out = new Set(), todo = [...next(id)]; while (todo.length) { const x = todo.pop(); if (!out.has(x)) { out.add(x); todo.push(...next(x)); } } return out; };
@@ -221,11 +237,20 @@ function needText(n) {
   if (D.goods[n]) return `<li><b>${q} ${n}</b> <span>made from ${D.goods[n].i}</span></li>`;
   return `<li><b>${n}</b> <span>a condition, not a good</span></li>`;
 }
+const HINT = `<h2>All seven eras</h2><p class="effect">Tap a technology to see what it needs, what it costs and what it opens.</p>
+  <p class="effect">Drag to move, and scroll or pinch to zoom. The small picture is the whole tree: tap it to go there.</p>
+  <p class="effect">A ★ technology opens its era, once six technologies of the era before are known.</p>`;
+function clear() {
+  sel = null; document.getElementById('stage').classList.remove('has-sel');
+  IDS.forEach(k => { nodeEls[k].classList.remove('sel', 'anc', 'desc', 'on'); miniEls[k].classList.remove('off'); });
+  edgeEls.forEach(({ path }) => { path.classList.remove('anc', 'desc', 'on'); path.setAttribute('marker-end', 'url(#ah)'); });
+  document.getElementById('panel').innerHTML = HINT;
+}
 function select(id, center) {
   sel = id;
   const anc = closure(id, x => T[x].p), desc = closure(id, x => kids[x]);
   document.getElementById('stage').classList.add('has-sel');
-  IDS.forEach(k => { const g = nodeEls[k]; g.classList.toggle('sel', k === id); g.classList.toggle('anc', anc.has(k)); g.classList.toggle('desc', desc.has(k)); g.classList.toggle('on', k === id || anc.has(k) || desc.has(k)); });
+  IDS.forEach(k => { const g = nodeEls[k]; g.classList.toggle('sel', k === id); g.classList.toggle('anc', anc.has(k)); g.classList.toggle('desc', desc.has(k)); g.classList.toggle('on', k === id || anc.has(k) || desc.has(k)); miniEls[k].classList.toggle('off', !g.classList.contains('on')); });
   edgeEls.forEach(({ p, t, path }) => {
     const a = (t === id || anc.has(t)) && anc.has(p), d = (p === id || desc.has(p)) && desc.has(t);
     path.classList.toggle('anc', a); path.classList.toggle('desc', d && !a); path.classList.toggle('on', a || d);
@@ -245,6 +270,7 @@ function select(id, center) {
     <div class="sec note">${anc.size} technologies on the path here · opens ${desc.size} more later</div>
     <div class="key"><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="var(--path)" stroke-width="2.5"/></svg><span>Path to this technology</span>
       <svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="var(--desc)" stroke-width="2.5"/></svg><span>What it opens up</span></div>`;
+  document.getElementById('panel').scrollTop = 0;
   if (center) centerOn(id);
 }
 document.getElementById('panel').addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) select(b.dataset.go, true); });
@@ -252,7 +278,11 @@ document.getElementById('panel').addEventListener('click', ev => { const b = ev.
 // pan and zoom
 const stage = document.getElementById('stage'), vp = document.getElementById('vp');
 let k = 1, tx = 0, ty = 0;
-const apply = () => vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`);
+const apply = () => {
+  vp.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`);
+  const r = stage.getBoundingClientRect(), x = Math.max(5, -tx / k), y = Math.max(5, -ty / k);
+  for (const [a, v] of Object.entries({ x, y, width: Math.max(0, Math.min(W - 5, (r.width - tx) / k) - x), height: Math.max(0, Math.min(H - 5, (r.height - ty) / k) - y) })) here.setAttribute(a, v);
+};
 const clampK = v => Math.min(2, Math.max(0.12, v));
 function zoomAt(f, px, py) { const nk = clampK(k * f); tx = px - (px - tx) * nk / k; ty = py - (py - ty) * nk / k; k = nk; apply(); }
 function fitAll() { const r = stage.getBoundingClientRect(); k = clampK(Math.min(r.width / W, r.height / H)); tx = (r.width - W * k) / 2; ty = (r.height - H * k) / 2; apply(); }
@@ -270,16 +300,17 @@ stage.addEventListener('pointermove', ev => { if (!ptrs.has(ev.pointerId)) retur
     zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pinch.d = d; moved += 10; return; }
   tx += cur.x - prev.x; ty += cur.y - prev.y; moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y); apply(); });
 const up = ev => { ptrs.delete(ev.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) stage.classList.remove('drag');
-  if (ev.type === 'pointerup' && moved < 5) { const n = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.n'); if (n) select(n.dataset.id, false); } };
+  if (ev.type === 'pointerup' && moved < 5) { const n = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.n'); if (n) select(n.dataset.id, false); else clear(); } };
 stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
 document.getElementById('zin').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(1.25, r.width / 2, r.height / 2); };
 document.getElementById('zout').onclick = () => { const r = stage.getBoundingClientRect(); zoomAt(0.8, r.width / 2, r.height / 2); };
 document.getElementById('fit').onclick = fitAll;
+const jump = ev => { if (ev.type === 'pointermove' && !ev.buttons) return; touched = true; const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(mini.getScreenCTM().inverse()), r = stage.getBoundingClientRect(); tx = r.width / 2 - p.x * k; if (H * k > r.height) ty = r.height / 2 - p.y * k; apply(); };
+mini.addEventListener('pointerdown', jump); mini.addEventListener('pointermove', jump);
 
 // header
 const nav = document.getElementById('eras');
-const grp = document.createElement('div'); grp.className = 'grp'; grp.innerHTML = '<span>April</span>'; nav.appendChild(grp);
-ERAS.forEach((name, e) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = name; b.onclick = () => showEra(e); (e < 4 ? grp : nav).appendChild(b); });
+ERAS.forEach((name, e) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = name; b.onclick = () => { touched = true; showEra(e); }; nav.appendChild(b); });
 document.getElementById('counts').textContent = `${IDS.length} technologies · ${Object.keys(D.goods).length} goods · ${Object.keys(D.raw || {}).length} raw resources · draft values`;
 const dl = document.getElementById('names'); IDS.forEach(id => { const o = document.createElement('option'); o.value = T[id].n; dl.appendChild(o); });
 const search = document.getElementById('search');
@@ -287,9 +318,10 @@ search.addEventListener('change', () => { const q = search.value.trim().toLowerC
 
 let touched = false;
 ['pointerdown', 'wheel'].forEach(t => stage.addEventListener(t, () => touched = true, { passive: true }));
-const initial = () => { if (!touched) centerOn('bronze'); };
-select('bronze', false);
+const initial = () => { if (!touched) showEra(4); else apply(); };
+clear();
 requestAnimationFrame(() => requestAnimationFrame(initial));
 window.addEventListener('load', initial);
 window.addEventListener('resize', initial);
 </script>
+</body></html>

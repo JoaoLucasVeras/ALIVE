@@ -87,9 +87,9 @@ Nothing is cut. The work is delivered as versions, in this order:
 - **No target dates** (changed 2026-12-21). The aim is to finish as early as
   quality allows. Progress is tracked in [CHECKLIST.md](CHECKLIST.md): Done,
   Now and Left to do.
-- **Past the Medieval era** (decided 2026-12-21): the game goes on after the
-  Medieval era. Which later eras, and their tasks and versions, are written
-  once that is decided (checklist items 22 and 85 to 87).
+- **All seven eras** (decided 2026-12-21, [ERAS_DESIGN.md](ERAS_DESIGN.md)): the game goes
+  on to the Modern era. The tasks and versions of the last three are written with checklist
+  items 24 and 85 to 87. Sea travel comes before the Renaissance.
 - **The decisions of 2026-12-20** (large worlds, stages of a people, war,
   no time limit) change some tasks below; their new tasks are still to be
   written (checklist items 17 to 24).
@@ -1140,7 +1140,7 @@ Every feature in the concept mockup and the task that delivers it:
 Not yet planned as tasks: knowledge projects for every era (checklist item
 23), a fifth and sixth rival personality, more scenarios, an isometric view
 prototype. The eras after Medieval are now part of the game (decided
-2026-12-21); which ones is checklist item 22.
+2026-12-21): all seven, up to Modern.
 
 ## Change log
 
