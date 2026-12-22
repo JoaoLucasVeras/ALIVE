@@ -1,0 +1,34 @@
+import type { Fx } from './fx.ts';
+import { fx } from './fx.ts';
+import type { Guidance } from './guidance.ts';
+import { startingGuidance } from './guidance.ts';
+
+/** One people. The systems that fill in the empty fields come in later steps. */
+export interface Civilisation {
+  id: number;
+  /** Empty until the opening story gives it one. */
+  name: string;
+  focus: Guidance['focus'];
+  wayOfLife: Guidance['wayOfLife'];
+  orders: Guidance['orders'];
+  /** Ids of the technologies it knows, sorted. */
+  technologies: string[];
+  research: { technology: string | null; done: Fx };
+  /** Its trust in each civilisation it has met, sorted by civilisation. */
+  trust: { civ: number; value: Fx }[];
+}
+
+/** A people that knows nothing yet: everything Normal, and the middle choice everywhere. */
+export function createCivilisation(id: number): Civilisation {
+  const { focus, wayOfLife, orders } = startingGuidance();
+  return {
+    id,
+    name: '',
+    focus,
+    wayOfLife,
+    orders,
+    technologies: [],
+    research: { technology: null, done: fx(0) },
+    trust: [],
+  };
+}

@@ -1,3 +1,4 @@
+import { isWater } from '@alive/mapgen';
 import type { FocusArea, FocusLevel, Fx } from '@alive/sim';
 import { add, div, FOCUS_AREAS, fx, min, mul, rng, sub } from '@alive/sim';
 import type { Catalogue } from '../catalogue.ts';
@@ -135,14 +136,14 @@ function bestLand(
 ): [region: number, points: number][] {
   const best: [number, number][] = [];
   for (const region of world.regions) {
-    if (region.terrain === 'water' || region.owner === civ.id || !civ.fog[region.id]) continue;
-    let points = region.owner >= 0 ? -2 : 0;
+    if (isWater(region) || region.owner === civ.id || !region.fog[civ.id]) continue;
+    let points = region.owner !== null ? -2 : 0;
     let ours = false;
     for (const id of ground.near[region.id] ?? []) {
       const next = world.regions[id];
       if (!next) continue;
       if (next.owner === civ.id) ours = true;
-      if (next.terrain === 'water') points += 1;
+      if (isWater(next)) points += 1;
       for (const deposit of next.deposits) if (deposit.left > fx(100)) points += 1;
     }
     if (ours) points += 5;

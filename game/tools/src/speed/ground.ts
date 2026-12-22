@@ -1,7 +1,7 @@
 import type { Cell, GridSize } from '@alive/hex';
 import { cellToId, idToCell, isInside, neighbours } from '@alive/hex';
+import type { Terrain } from '@alive/mapgen';
 import { rng } from '@alive/sim';
-import type { Terrain } from './catalogue.ts';
 
 /** A test map with an exact number of land regions. Not the game's map generator. */
 export interface Ground {
@@ -32,7 +32,7 @@ export function makeGround(land: number, seed: number): Ground {
   const level = ids.map((id) => (height[id] ?? 0) + (inland[id] ?? 0));
   const byHeight = [...ids].sort((a, b) => (level[b] ?? 0) - (level[a] ?? 0) || a - b);
 
-  const terrain: Terrain[] = ids.map(() => 'water');
+  const terrain: Terrain[] = ids.map(() => 'sea');
   byHeight.slice(0, land).forEach((id, rank) => {
     const row = cells[id]?.row ?? 0;
     const damp = wet[id] ?? 0;

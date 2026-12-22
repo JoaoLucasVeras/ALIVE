@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>A new world</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--red:light-dark(#b0392a,#ff9a86);--rt:light-dark(#fbe9e5,#40211c);
+--plains:light-dark(#cfdfa6,#5f7246);--forest:light-dark(#9cc27a,#4d6a3a);--hills:light-dark(#dccb98,#7a6c4c);--mountain:light-dark(#b4aea2,#6c6860);--desert:light-dark(#ecdcaa,#857650);--wetland:light-dark(#b9d3a8,#4f6847);--tundra:light-dark(#e3eae0,#87928b);--lake:light-dark(#b5d6ec,#44729a);--sea:light-dark(#93bfe0,#2f5878);--river:light-dark(#3f86bd,#7fbbe6);--fog:light-dark(#e8ebe8,#1e2421)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:16px 22px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:14px 26px;align-items:start}
+#top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}label{font-size:14px;color:var(--soft)}input,select{display:block;margin-top:3px;min-height:44px;font:600 16px Inter,sans-serif;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#seed{width:120px}
+button{font:600 14.5px Inter,sans-serif;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}#make{background:var(--green);border-color:var(--green);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,#map:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#print{margin-left:auto;font-size:14px;color:var(--soft)}#print b{display:block;color:var(--ink);font:600 20px/1.3 "Space Grotesk",sans-serif;letter-spacing:.02em}#same{color:var(--green);font-weight:600}
+#map{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea);touch-action:manipulation}#map .hex{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:8px}.key i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid var(--line);margin-right:5px;vertical-align:-2px}
+h1{font:600 22px/1.2 "Space Grotesk",sans-serif;margin:0 0 4px}h2{font:600 16px/1.2 "Space Grotesk",sans-serif;margin:18px 0 8px}dl{margin:0}dl div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--line)}dt{color:var(--soft);font-size:14.5px}dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:7px}#result{margin-top:9px;border-radius:9px;padding:10px 13px;font-size:14.5px;overflow-wrap:anywhere;background:var(--tint);color:var(--green)}#result.no{background:var(--rt);color:var(--red)}
+#cap{position:fixed;left:31%;bottom:20px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 23px/1.3 "Space Grotesk",sans-serif;padding:11px 22px;border-radius:12px;width:max-content;max-width:58%;text-align:center}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px}#print{margin-left:0}}
+</style></head><body><main>
+<div id="top"><label>World number<input id="seed" inputmode="numeric" value="2027"></label><label>Peoples<select id="civs"></select></label><button id="make">Make the world</button><label>Show what is known to<select id="eyes"></select></label>
+<div id="print">Fingerprint of this world<b id="hash"></b><span id="same" role="status"></span></div></div>
+<section><svg id="map" tabindex="0" role="application" aria-label="The test map. Arrow keys move from region to region."></svg><div class="key" id="key"></div></section>
+<section><div id="card" aria-live="polite"></div>
+<h2>Change it, as later steps will</h2><div class="row" id="acts"></div>
+<h2>Break a copy of the map, then load it</h2><div class="row" id="breaks"></div><div id="result" role="status"></div></section>
+</main><div id="cap" hidden></div><script>/*code*/</script></body></html>

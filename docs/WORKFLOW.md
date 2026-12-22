@@ -90,8 +90,12 @@ Rules for reports:
 
 ## 6. Git and sharing
 
-- Local commits of the step's own work are fine. **Never push, merge, delete a branch or change
-  repository settings unless Joao asks** in that conversation.
+- **An approved step goes to `main` without asking again.** Decided 2026-12-21, in Joao's words:
+  "when I approve you merge to main without asking". Commit the step's own work, push its branch,
+  open a pull request, and merge it once GitHub's checks pass.
+- Local commits of the step's own work are fine before approval. **Never push or merge work that is
+  not approved, delete a branch or change repository settings unless Joao asks** in that
+  conversation.
 - Never commit `output/` (Joao's personal files), `tmp/` or virtual environments.
 - No attribution lines in commit messages or pull requests.
 - Never share Joao's personal details with outside services.

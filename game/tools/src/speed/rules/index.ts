@@ -15,7 +15,7 @@ import { countVictory, fight, keepDeals } from './relations.ts';
 import { findNearby, lookAround, regrow, settleOwner } from './territory.ts';
 
 /** `step` knows only the plain world. Every world here is made by `makeTestGame`. */
-const test = (world: World): TestWorld => world as TestWorld;
+const test = (world: World): TestWorld => world as unknown as TestWorld;
 
 function sliced<T extends Row>(
   name: string,

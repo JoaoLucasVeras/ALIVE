@@ -36,7 +36,7 @@ test('steps are numbered 1, 2, 3', () => {
 test('finished work is untouched', () => {
   const words = (t: Task): string => t.body.replace(/\*\*Needs:\*\* (S01|nothing)\. /, '').replace(/\s+/g, ' '), old = new Map(tasks(OLD_PLAN).map((t) => [t.id, t]));
   for (const t of all.filter((x) => x.version === '0.2')) { assert.ok(t.built, t.id); assert.equal(words(t), words(old.get(t.id)!), t.id); }
-  assert.equal(all.filter((t) => t.built).length, 15);
+  assert.equal(all.filter((t) => t.built && t.version === '0.2').length, 15);
 });
 test('nothing of the old plan is lost', () => {
   const old = versions(OLD_PLAN).flatMap((v) => v.tasks);
@@ -48,7 +48,7 @@ test('the checklist has every task once, in the version the plan gives it', () =
   for (const t of all.filter((x) => !x.built)) {
     const at = open.filter((i) => i.tasks.includes(t.id));
     assert.equal(at.length, 1, `${t.id} is in items ${at.map((i) => i.id).join(', ')}`);
-    assert.ok(codeGroup(at[0]!.group).includes(t.version), `${t.id} (${t.version}) is under "${at[0]!.group}"`);
+    assert.ok(at[0]!.group === 'Now' || codeGroup(at[0]!.group).includes(t.version), `${t.id} (${t.version}) is under "${at[0]!.group}"`);
   }
   for (const i of open) for (const id of i.tasks) assert.ok(byId.has(id), `item ${i.id}: ${id}`);
 });

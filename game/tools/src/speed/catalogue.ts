@@ -1,4 +1,6 @@
 import type { GameData } from '@alive/data';
+import type { Terrain } from '@alive/mapgen';
+import { TERRAINS } from '@alive/mapgen';
 import type { Fx } from '@alive/sim';
 import { fx } from '@alive/sim';
 
@@ -26,20 +28,9 @@ export interface CompiledRecipe {
   ways: { anyOf: number[]; qty: Fx }[][];
 }
 
-export const TERRAINS = [
-  'water',
-  'plains',
-  'forest',
-  'hills',
-  'mountain',
-  'wetland',
-  'desert',
-  'tundra',
-] as const;
-export type Terrain = (typeof TERRAINS)[number];
-
 const FOUND: Record<Terrain, string[]> = {
-  water: ['fish'],
+  sea: ['fish'],
+  lake: ['fish'],
   plains: ['wild_grain', 'berries', 'game'],
   forest: ['wood', 'game', 'berries'],
   hills: ['stone', 'copper_ore', 'wood'],

@@ -59,7 +59,7 @@ How to use this plan:
 
 ## Build order
 
-133 tasks in 13 versions. Of these, 15 are done and 39 are new since the plan of 2026-12-19.
+133 tasks in 13 versions. Of these, 16 are done and 39 are new since the plan of 2026-12-19.
 
 | Version | What a player gets | Tasks | In order |
 | --- | --- | --- | --- |
@@ -350,13 +350,13 @@ switched to a real session by changing one line.
 
 The first version with a world of its own. The camp stands on the map but does not live yet.
 
-#### A08 · Map state
-1. [ ] Region table: coordinates, terrain mix (fixed-point fractions),
+#### A08 · Map state ✅
+1. [x] Region table: coordinates, terrain mix (fixed-point fractions),
    climate, river edges, coast flag, special site, owner, claim strength
    per civilisation, fog state per civilisation (unknown, seen, visible).
-2. [ ] Civilisation and settlement tables with ids and empty fields for
+2. [x] Civilisation and settlement tables with ids and empty fields for
    later systems.
-3. [ ] `createWorld` takes a finished region table. Until B05 it is a small
+3. [x] `createWorld` takes a finished region table. Until B05 it is a small
    test map.
 
 **Needs:** A06, B03. **Done when:** a world created from settings contains a

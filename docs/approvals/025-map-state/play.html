@@ -1,0 +1,718 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>A new world</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--red:light-dark(#b0392a,#ff9a86);--rt:light-dark(#fbe9e5,#40211c);
+--plains:light-dark(#cfdfa6,#5f7246);--forest:light-dark(#9cc27a,#4d6a3a);--hills:light-dark(#dccb98,#7a6c4c);--mountain:light-dark(#b4aea2,#6c6860);--desert:light-dark(#ecdcaa,#857650);--wetland:light-dark(#b9d3a8,#4f6847);--tundra:light-dark(#e3eae0,#87928b);--lake:light-dark(#b5d6ec,#44729a);--sea:light-dark(#93bfe0,#2f5878);--river:light-dark(#3f86bd,#7fbbe6);--fog:light-dark(#e8ebe8,#1e2421)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:16px 22px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:14px 26px;align-items:start}
+#top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}label{font-size:14px;color:var(--soft)}input,select{display:block;margin-top:3px;min-height:44px;font:600 16px Inter,sans-serif;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#seed{width:120px}
+button{font:600 14.5px Inter,sans-serif;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}#make{background:var(--green);border-color:var(--green);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,#map:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#print{margin-left:auto;font-size:14px;color:var(--soft)}#print b{display:block;color:var(--ink);font:600 20px/1.3 "Space Grotesk",sans-serif;letter-spacing:.02em}#same{color:var(--green);font-weight:600}
+#map{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea);touch-action:manipulation}#map .hex{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:8px}.key i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid var(--line);margin-right:5px;vertical-align:-2px}
+h1{font:600 22px/1.2 "Space Grotesk",sans-serif;margin:0 0 4px}h2{font:600 16px/1.2 "Space Grotesk",sans-serif;margin:18px 0 8px}dl{margin:0}dl div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--line)}dt{color:var(--soft);font-size:14.5px}dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:7px}#result{margin-top:9px;border-radius:9px;padding:10px 13px;font-size:14.5px;overflow-wrap:anywhere;background:var(--tint);color:var(--green)}#result.no{background:var(--rt);color:var(--red)}
+#cap{position:fixed;left:31%;bottom:20px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 23px/1.3 "Space Grotesk",sans-serif;padding:11px 22px;border-radius:12px;width:max-content;max-width:58%;text-align:center}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px}#print{margin-left:0}}
+</style></head><body><main>
+<div id="top"><label>World number<input id="seed" inputmode="numeric" value="2027"></label><label>Peoples<select id="civs"></select></label><button id="make">Make the world</button><label>Show what is known to<select id="eyes"></select></label>
+<div id="print">Fingerprint of this world<b id="hash"></b><span id="same" role="status"></span></div></div>
+<section><svg id="map" tabindex="0" role="application" aria-label="The test map. Arrow keys move from region to region."></svg><div class="key" id="key"></div></section>
+<section><div id="card" aria-live="polite"></div>
+<h2>Change it, as later steps will</h2><div class="row" id="acts"></div>
+<h2>Break a copy of the map, then load it</h2><div class="row" id="breaks"></div><div id="result" role="status"></div></section>
+</main><div id="cap" hidden></div><script>(() => {
+  // game/packages/hex/src/coordinates.ts
+  var odd = (row) => row & 1;
+  function cellToAxial({ col, row }) {
+    return { q: col - (row - odd(row)) / 2, r: row };
+  }
+  function axialToCell({ q, r }) {
+    return { col: q + (r - odd(r)) / 2, row: r };
+  }
+  function axialToCube({ q, r }) {
+    return { q, r, s: 0 - q - r };
+  }
+  function cellToCube(cell) {
+    return axialToCube(cellToAxial(cell));
+  }
+  function cubeToCell(cube) {
+    return axialToCell(cube);
+  }
+  function sameCell(a, b) {
+    return a.col === b.col && a.row === b.row;
+  }
+
+  // game/packages/hex/src/grid.ts
+  function isInside(size, { col, row }) {
+    return col >= 0 && row >= 0 && col < size.cols && row < size.rows;
+  }
+  function cellToId(size, cell) {
+    if (!isInside(size, cell)) throw new RangeError(`Outside the map: ${cell.col},${cell.row}`);
+    return cell.row * size.cols + cell.col;
+  }
+  function idToCell(size, id) {
+    if (!Number.isInteger(id) || id < 0 || id >= size.cols * size.rows) {
+      throw new RangeError(`No region has the id ${id}`);
+    }
+    const col = id % size.cols;
+    return { col, row: (id - col) / size.cols };
+  }
+
+  // game/packages/hex/src/neighbours.ts
+  var DIRECTIONS = [
+    { q: 1, r: 0, s: -1 },
+    { q: 0, r: 1, s: -1 },
+    { q: -1, r: 1, s: 0 },
+    { q: -1, r: 0, s: 1 },
+    { q: 0, r: -1, s: 1 },
+    { q: 1, r: -1, s: 0 }
+  ];
+  function direction(index) {
+    const found = DIRECTIONS[index];
+    if (!found) throw new RangeError(`Directions go from 0 to 5: ${index}`);
+    return found;
+  }
+  function oppositeEdge(edge) {
+    direction(edge);
+    return (edge + 3) % 6;
+  }
+  function move(cell, edge, steps = 1) {
+    const from = cellToCube(cell);
+    const step2 = direction(edge);
+    return cubeToCell({
+      q: from.q + step2.q * steps,
+      r: from.r + step2.r * steps,
+      s: from.s + step2.s * steps
+    });
+  }
+  function neighbours(cell) {
+    return DIRECTIONS.map((_, edge) => move(cell, edge));
+  }
+  function neighboursInside(size, cell) {
+    return neighbours(cell).filter((next2) => isInside(size, next2));
+  }
+
+  // game/packages/hex/src/layout.ts
+  var HEX_HALF_WIDTH = 97;
+  var HEX_RADIUS = 112;
+  var CORNERS = [
+    { x: HEX_HALF_WIDTH, y: -HEX_RADIUS / 2 },
+    { x: HEX_HALF_WIDTH, y: HEX_RADIUS / 2 },
+    { x: 0, y: HEX_RADIUS },
+    { x: -HEX_HALF_WIDTH, y: HEX_RADIUS / 2 },
+    { x: -HEX_HALF_WIDTH, y: -HEX_RADIUS / 2 },
+    { x: 0, y: -HEX_RADIUS }
+  ];
+
+  // game/packages/data/game_data.json
+  var schemaVersion = 1;
+
+  // game/packages/data/src/fx.ts
+  var SCALE = 1e3;
+  function checked(value) {
+    if (!Number.isSafeInteger(value)) {
+      throw new RangeError(`Fixed-point result out of range: ${value}`);
+    }
+    return value + 0;
+  }
+  function fx(value) {
+    const scaled = Math.round(value * SCALE);
+    if (scaled / SCALE !== value) {
+      throw new RangeError(`Fixed-point numbers have at most three decimals: ${value}`);
+    }
+    return checked(scaled);
+  }
+
+  // game/packages/mapgen/src/land.ts
+  var TERRAINS = [
+    "plains",
+    "forest",
+    "hills",
+    "mountain",
+    "desert",
+    "wetland",
+    "tundra",
+    "lake",
+    "sea"
+  ];
+  var TEMPERATURES = ["cold", "mild", "warm", "tropical"];
+  var RAINFALLS = ["dry", "medium", "wet"];
+  var SITES = ["fertileDelta", "mountainPass", "sacredGrove"];
+  function mainTerrain({ mix }) {
+    const [main] = mix;
+    if (!main) throw new RangeError("A region needs at least one terrain");
+    return main.terrain;
+  }
+  function isWater(land) {
+    const terrain = mainTerrain(land);
+    return terrain === "sea" || terrain === "lake";
+  }
+
+  // game/packages/mapgen/src/check-map.ts
+  var MapError = class extends Error {
+    problems;
+    constructor(problems) {
+      super(`The map has ${problems.length} problem(s):
+- ${problems.join("\n- ")}`);
+      this.name = "MapError";
+      this.problems = problems;
+    }
+  };
+  function checkMap(map) {
+    const { size, regions } = map;
+    if (![size.cols, size.rows].every((side) => Number.isSafeInteger(side) && side > 0)) {
+      throw new MapError([`the size ${size.cols} by ${size.rows} is not possible`]);
+    }
+    const expected = size.cols * size.rows;
+    if (regions.length !== expected) {
+      throw new MapError([`it has ${regions.length} regions, and its size needs ${expected}`]);
+    }
+    const problems = [];
+    regions.forEach((land, id) => {
+      for (const problem of alone(map, land, id)) problems.push(`region ${id} ${problem}`);
+    });
+    if (problems.length === 0) {
+      for (const land of regions) {
+        for (const problem of withNeighbours(map, land))
+          problems.push(`region ${land.id} ${problem}`);
+      }
+    }
+    if (problems.length > 0) throw new MapError(problems);
+  }
+  function alone({ size }, land, id) {
+    const problems = [];
+    if (land.id !== id) problems.push(`has the id ${land.id}`);
+    if (!sameCell(land, idToCell(size, id))) problems.push(`is at ${land.col},${land.row}`);
+    if (!TEMPERATURES.includes(land.temperature)) problems.push(`is "${land.temperature}"`);
+    if (!RAINFALLS.includes(land.rainfall)) problems.push(`has "${land.rainfall}" rain`);
+    if (land.site !== null && !SITES.includes(land.site)) problems.push(`has a "${land.site}"`);
+    if (land.mix.length === 0) return [...problems, "has no terrain"];
+    land.mix.forEach(({ terrain, share }, i) => {
+      if (!TERRAINS.includes(terrain)) problems.push(`has the unknown terrain "${terrain}"`);
+      if (land.mix.findIndex((other) => other.terrain === terrain) < i) {
+        problems.push(`lists ${terrain} twice`);
+      }
+      if (!Number.isSafeInteger(share) || share <= 0) problems.push(`has ${share} of ${terrain}`);
+      if (share > (land.mix[i - 1]?.share ?? share)) problems.push("does not list its largest first");
+    });
+    const total = land.mix.reduce((sum, { share }) => sum + share, 0);
+    if (total !== SCALE) problems.push(`has terrain that adds up to ${total}, not ${SCALE}`);
+    if (land.mix.length > 1 && land.mix.some(({ terrain }) => terrain === "sea")) {
+      problems.push("mixes sea with land");
+    }
+    if (isWater(land) && land.site !== null) problems.push("has a special site in the water");
+    land.rivers.forEach((edge, i) => {
+      if (!DIRECTIONS[edge]) problems.push(`has a river on edge ${edge}`);
+      if (edge <= (land.rivers[i - 1] ?? -1)) problems.push("does not list its rivers in order");
+    });
+    return problems;
+  }
+  function withNeighbours({ size, regions }, land) {
+    const problems = [];
+    const across = (edge) => {
+      const cell = move(land, edge);
+      return isInside(size, cell) ? regions[cellToId(size, cell)] : void 0;
+    };
+    for (const edge of land.rivers) {
+      const other = across(edge);
+      if (!other) problems.push(`has a river along the end of the map, on edge ${edge}`);
+      else if (isWater(land) || isWater(other))
+        problems.push(`has a river in water, on edge ${edge}`);
+      else if (!other.rivers.includes(oppositeEdge(edge))) {
+        problems.push(`has a river on edge ${edge} that region ${other.id} does not have`);
+      }
+    }
+    const touchesSea = DIRECTIONS.some((_, edge) => {
+      const other = across(edge);
+      return other !== void 0 && mainTerrain(other) === "sea";
+    });
+    const coast = !isWater(land) && touchesSea;
+    if (land.coast !== coast) problems.push(coast ? "touches the sea" : "is not on the sea");
+    return problems;
+  }
+
+  // game/packages/mapgen/src/test-map.ts
+  var PICTURE = [
+    "~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ ~ t t f m t ~ ~ ~ ~ ~ ~ ~",
+    "~ p f f h m h p ~ ~ ~ p ~ ~",
+    "~ p p f h h p p p ~ p p f ~",
+    "~ w p p p f o p p p p h f ~",
+    "~ ~ p p w f p p p h m h p ~",
+    "~ ~ p f f p p h h m h p ~ ~",
+    "~ ~ ~ p p d d p h p p p ~ ~",
+    "~ ~ ~ d d d p f f p f ~ ~ ~",
+    "~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~"
+  ];
+  var LETTERS = {
+    p: "plains",
+    f: "forest",
+    h: "hills",
+    m: "mountain",
+    d: "desert",
+    w: "wetland",
+    t: "tundra",
+    o: "lake",
+    "~": "sea"
+  };
+  var TEMPERATURE = [
+    ...["cold", "cold", "mild", "mild", "mild"],
+    ...["mild", "warm", "warm", "tropical", "tropical"]
+  ];
+  var RIVERS = [
+    // From the northern mountains to the delta in the west.
+    [
+      ...[
+        [33, 1],
+        [33, 2],
+        [32, 1],
+        [32, 2],
+        [31, 1],
+        [31, 2]
+      ],
+      ...[
+        [30, 1],
+        [43, 0],
+        [43, 1],
+        [43, 2]
+      ]
+    ],
+    // From the eastern mountains to the lake.
+    [
+      ...[
+        [80, 0],
+        [67, 2],
+        [66, 1],
+        [66, 2],
+        [65, 1],
+        [65, 2]
+      ],
+      ...[
+        [64, 1],
+        [64, 2],
+        [63, 1],
+        [63, 2]
+      ]
+    ]
+  ];
+  var SITES2 = {
+    57: "fertileDelta",
+    75: "sacredGrove",
+    80: "mountainPass"
+  };
+  function testMap() {
+    const ground = PICTURE.map((row) => row.split(" ").map((letter) => LETTERS[letter] ?? "sea"));
+    const size = { cols: ground[0]?.length ?? 0, rows: ground.length };
+    const terrains = ground.flat();
+    const rivers = riverEdges(size);
+    const regions = terrains.map((main, id) => {
+      const cell = idToCell(size, id);
+      const near = neighboursInside(size, cell).map((next2) => terrains[cellToId(size, next2)] ?? main);
+      const water = main === "sea" || main === "lake";
+      return {
+        id,
+        ...cell,
+        mix: mixOf(main, near),
+        temperature: TEMPERATURE[cell.row] ?? "mild",
+        rainfall: rainOn(main),
+        rivers: rivers[id] ?? [],
+        coast: !water && near.includes("sea"),
+        site: SITES2[id] ?? null
+      };
+    });
+    return { size, regions };
+  }
+  function mixOf(main, near) {
+    if (main === "sea" || main === "lake") return [{ terrain: main, share: fx(1) }];
+    const others = [...new Set(near)].filter((terrain) => terrain !== main && terrain !== "sea");
+    const [second, third] = others;
+    if (!second) return [{ terrain: main, share: fx(1) }];
+    if (!third) return [main, second].map((terrain, i) => ({ terrain, share: fx(i ? 0.2 : 0.8) }));
+    return [
+      { terrain: main, share: fx(0.7) },
+      { terrain: second, share: fx(0.2) },
+      { terrain: third, share: fx(0.1) }
+    ];
+  }
+  function rainOn(terrain) {
+    if (terrain === "desert") return "dry";
+    return terrain === "forest" || terrain === "wetland" ? "wet" : "medium";
+  }
+  function riverEdges(size) {
+    const edges = Array.from({ length: size.cols * size.rows }, () => []);
+    for (const [region, edge] of RIVERS.flat()) {
+      const across = cellToId(size, move(idToCell(size, region), edge));
+      edges[region]?.push(edge);
+      edges[across]?.push(oppositeEdge(edge));
+    }
+    for (const list of edges) list.sort((a, b) => a - b);
+    return edges;
+  }
+
+  // game/packages/sim/src/guidance.ts
+  function startingGuidance() {
+    return {
+      focus: {
+        expansion: "normal",
+        exploration: "normal",
+        trade: "normal",
+        diplomacy: "normal",
+        technology: "normal",
+        culture: "normal"
+      },
+      wayOfLife: { work: 1, food: 1, land: 1, learning: 1, newcomers: 1, neighbours: 1 },
+      orders: [],
+      onOffer: [],
+      openDeals: [],
+      knownRegions: [],
+      met: [],
+      setsSpeed: true
+    };
+  }
+
+  // game/packages/sim/src/civilisation.ts
+  function createCivilisation(id) {
+    const { focus, wayOfLife, orders } = startingGuidance();
+    return {
+      id,
+      name: "",
+      focus,
+      wayOfLife,
+      orders,
+      technologies: [],
+      research: { technology: null, done: fx(0) },
+      trust: []
+    };
+  }
+
+  // game/packages/sim/src/canonical.ts
+  function canonical(value, path = "world") {
+    switch (typeof value) {
+      case "number":
+        if (!Number.isSafeInteger(value))
+          throw new TypeError(`${path} is not a whole number: ${value}`);
+        return String(value);
+      case "boolean":
+        return String(value);
+      case "string":
+        return asciiString(value);
+      case "object":
+        if (value === null) return "null";
+        if (Array.isArray(value)) return canonicalArray(value, path);
+        if (Object.getPrototypeOf(value) === Object.prototype) {
+          return canonicalObject(value, path);
+        }
+    }
+    throw new TypeError(`${path} is not plain data`);
+  }
+  function canonicalObject(value, path) {
+    const fields = Object.keys(value).sort().map((key) => `${asciiString(key)}:${canonical(value[key], `${path}.${key}`)}`);
+    return `{${fields.join(",")}}`;
+  }
+  function canonicalArray(value, path) {
+    let previous;
+    const items = Array.from(value, (item, index) => {
+      const id = rowId(item);
+      if (id !== void 0 && previous !== void 0 && !(previous < id)) {
+        throw new TypeError(`${path} is not sorted by id at position ${index}`);
+      }
+      previous = id;
+      return canonical(item, `${path}[${index}]`);
+    });
+    return `[${items.join(",")}]`;
+  }
+  function rowId(item) {
+    if (typeof item !== "object" || item === null || !("id" in item)) return void 0;
+    return typeof item.id === "number" || typeof item.id === "string" ? item.id : void 0;
+  }
+  function asciiString(text) {
+    return JSON.stringify(text).replace(
+      /[\u007f-\uffff]/g,
+      (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`
+    );
+  }
+
+  // game/packages/sim/src/hash.ts
+  function fnv1a64(text) {
+    let high = 3421674724;
+    let low = 2216829733;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      if (code > 127) throw new RangeError(`fnv1a64 needs ASCII text, found code ${code}`);
+      low = (low ^ code) >>> 0;
+      const product = low * 435;
+      const carry = (product - (product >>> 0)) / 2 ** 32;
+      high = high * 435 + carry + low * 256 >>> 0;
+      low = product >>> 0;
+    }
+    return high.toString(16).padStart(8, "0") + low.toString(16).padStart(8, "0");
+  }
+
+  // game/packages/sim/src/hash-world.ts
+  function hashWorld(world2) {
+    return fnv1a64(canonical(world2));
+  }
+
+  // game/packages/sim/src/region.ts
+  var FOG = {
+    /** Never seen. */
+    unknown: 0,
+    /** Seen before: the land is known, but not who holds it today. */
+    seen: 1,
+    /** In sight now. */
+    visible: 2
+  };
+  function createRegion(land, civilisations) {
+    return {
+      ...land,
+      mix: land.mix.map((part) => ({ ...part })),
+      rivers: [...land.rivers],
+      owner: null,
+      claims: [],
+      fog: Array.from({ length: civilisations }, () => FOG.unknown)
+    };
+  }
+  function claimStrength(region, civ) {
+    return region.claims.find((claim) => claim.civ === civ)?.strength ?? fx(0);
+  }
+  function setClaim(region, civ, strength) {
+    const others = region.claims.filter((claim) => claim.civ !== civ);
+    if (strength > 0) others.push({ civ, strength });
+    region.claims = others.sort((a, b) => a.civ - b.civ);
+  }
+
+  // game/packages/sim/src/rng.ts
+  function createStream(seed, name2) {
+    if (!Number.isSafeInteger(seed) || seed < 0) {
+      throw new RangeError(`A seed is a whole number from 0: ${seed}`);
+    }
+    const start = fnv1a64(`${seed}:${name2}`);
+    const stream = [0, parseInt(start.slice(8), 16), parseInt(start.slice(0, 8), 16), 1];
+    for (let i = 0; i < 12; i++) next(stream);
+    return stream;
+  }
+  function createStreams(seed) {
+    return {
+      ai: createStream(seed, "ai"),
+      events: createStream(seed, "events"),
+      map: createStream(seed, "map")
+    };
+  }
+  function next(stream) {
+    const [a, b, c, counter] = stream;
+    const result = a + b + counter >>> 0;
+    stream[0] = (b ^ b >>> 9) >>> 0;
+    stream[1] = c + (c << 3) >>> 0;
+    stream[2] = (c << 21 | c >>> 11) + result >>> 0;
+    stream[3] = counter + 1 >>> 0;
+    return result;
+  }
+
+  // game/packages/sim/src/world.ts
+  function createWorld(settings2, data2, map = testMap()) {
+    const { seed, civilisations } = settings2;
+    if (!Number.isSafeInteger(civilisations) || civilisations < 1) {
+      throw new RangeError(`A world needs at least one civilisation: ${civilisations}`);
+    }
+    checkMap(map);
+    return {
+      dataVersion: data2.schemaVersion,
+      seed,
+      tick: 0,
+      rng: createStreams(seed),
+      size: { cols: map.size.cols, rows: map.size.rows },
+      regions: map.regions.map((land) => createRegion(land, civilisations)),
+      deposits: [],
+      civilisations: Array.from({ length: civilisations }, (_, id) => createCivilisation(id)),
+      settlements: [],
+      stores: [],
+      movers: [],
+      deals: [],
+      events: [],
+      dummy: [fx(100), fx(100), fx(100), fx(100)]
+    };
+  }
+
+  // docs/approvals/025-map-state/source/main.ts
+  var $ = (id) => document.getElementById(id);
+  var data = { schemaVersion };
+  var PEOPLES = ["#1d9e75", "#d85a30", "#7f77dd", "#3f74c4", "#b8477d", "#9a7416", "#5f6673"];
+  var TERRAIN = {
+    plains: "Plains",
+    forest: "Forest",
+    hills: "Hills",
+    mountain: "Mountains",
+    desert: "Desert",
+    wetland: "Wetland",
+    tundra: "Tundra",
+    lake: "Lake",
+    sea: "Sea"
+  };
+  var SITE = { fertileDelta: "Fertile delta", mountainPass: "Mountain pass", sacredGrove: "Sacred grove" };
+  var RAIN = { dry: "dry", medium: "some rain", wet: "much rain" };
+  var EDGE = ["east", "south-east", "south-west", "west", "north-west", "north-east"];
+  var R = 30;
+  var WIDE = Math.sqrt(3) * R;
+  var world;
+  var picked = 57;
+  var before = "";
+  var settings = () => ({ seed: Number($("seed").value), civilisations: Number($("civs").value) });
+  var eyes = () => Number($("eyes").value);
+  function make() {
+    const box = $("seed");
+    if (!/^\d{1,9}$/.test(box.value)) box.value = "2027";
+    world = createWorld(settings(), data);
+    const old = $("eyes").value;
+    $("eyes").innerHTML = '<option value="-1">Everyone (no fog)</option>' + world.civilisations.map(({ id }) => `<option value="${id}">People ${id + 1}</option>`).join("");
+    $("eyes").value = Number(old) < world.civilisations.length && old !== "" ? old : "-1";
+    show();
+  }
+  var centre = (id) => {
+    const { col, row } = idToCell(world.size, id);
+    return [(col + 0.5 + (row & 1) / 2) * WIDE, R * (1 + row * 1.5)];
+  };
+  var corner = (id, turn, r = R) => {
+    const [x, y] = centre(id);
+    const angle = Math.PI / 180 * (60 * turn - 30);
+    return `${(x + r * Math.cos(angle)).toFixed(1)},${(y + r * Math.sin(angle)).toFixed(1)}`;
+  };
+  var outline = (id, r = R) => [0, 1, 2, 3, 4, 5].map((i) => corner(id, i, r)).join(" ");
+  function draw() {
+    const who = eyes();
+    const map = $("map");
+    map.setAttribute("viewBox", `0 0 ${((world.size.cols + 0.5) * WIDE).toFixed(0)} ${R * (world.size.rows * 1.5 + 0.5)}`);
+    let land = "", lines = "", marks = "";
+    for (const region of world.regions) {
+      const { id } = region;
+      const fog = who < 0 ? FOG.visible : region.fog[who] ?? FOG.unknown;
+      const hidden = fog === FOG.unknown;
+      const [x, y] = centre(id);
+      land += `<polygon class="hex" data-id="${id}" points="${outline(id)}" fill="var(--${hidden ? "fog" : mainTerrain(region)})" stroke="var(--bg)" stroke-opacity=".35"/>`;
+      if (hidden) continue;
+      region.mix.slice(1).forEach(({ terrain, share }, i) => {
+        const r = Math.sqrt(share / 1e3 * 2.598 * R * R / Math.PI);
+        land += `<circle cx="${x + (i ? 13 : -11)}" cy="${y + (i ? -9 : 9)}" r="${r.toFixed(1)}" fill="var(--${terrain})" stroke="var(--ink)" stroke-opacity=".18" pointer-events="none"/>`;
+      });
+      for (const edge of region.rivers) lines += `<polyline points="${corner(id, edge)} ${corner(id, edge + 1)}" stroke="var(--river)" stroke-width="6" stroke-linecap="round"/>`;
+      if (region.owner !== null && fog === FOG.visible) marks += `<polygon points="${outline(id, R - 4)}" fill="${PEOPLES[region.owner]}" fill-opacity=".3" stroke="${PEOPLES[region.owner]}" stroke-width="4"/>`;
+      if (region.claims.length > 0 && fog === FOG.visible) region.claims.forEach(({ civ }, i) => marks += `<circle cx="${x - 12 + i * 9}" cy="${y + 17}" r="4" fill="${PEOPLES[civ]}" stroke="#fff"/>`);
+      if (region.site) marks += `<text x="${x}" y="${y + 8}" text-anchor="middle" font-size="25" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">★</text>`;
+      if (fog === FOG.seen) marks += `<polygon points="${outline(id)}" fill="var(--fog)" fill-opacity=".55"/>`;
+    }
+    marks += `<polygon points="${outline(picked, R - 1)}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+    map.style.background = who < 0 ? "var(--sea)" : "var(--fog)";
+    map.innerHTML = `${land}<g fill="none" pointer-events="none">${lines}</g><g pointer-events="none">${marks}</g>`;
+  }
+  var percent2 = (share) => `${share / 10}%`;
+  var name = (civ) => `People ${civ + 1}`;
+  function card() {
+    const region = world.regions[picked];
+    const who = eyes();
+    const known = who < 0 ? FOG.visible : region.fog[who];
+    const rows = [];
+    if (known !== FOG.unknown) {
+      rows.push(["Ground", region.mix.map(({ terrain, share }) => `${TERRAIN[terrain]} ${percent2(share)}`).join(", ")]);
+      rows.push(["Climate", `${region.temperature[0].toUpperCase()}${region.temperature.slice(1)}, ${RAIN[region.rainfall]}`]);
+      rows.push(["River", region.rivers.length > 0 ? `Along its ${region.rivers.map((edge) => EDGE[edge]).join(", ")} side` : "None"]);
+      rows.push(["Coast", region.coast ? "Yes" : "No"]);
+      rows.push(["Special site", region.site ? SITE[region.site] : "None"]);
+    }
+    if (known === FOG.visible) {
+      rows.push(["Held by", region.owner === null ? "Nobody" : name(region.owner)]);
+      rows.push(["Claims", region.claims.map(({ civ, strength }) => `${name(civ)}: ${strength / 1e3}`).join(", ") || "None"]);
+    }
+    const words = ["unknown", "seen before", "in sight"];
+    rows.push(["Known to", who < 0 ? region.fog.map((fog, civ) => `${name(civ)}: ${words[fog]}`).join(", ") : `${name(who)}: ${words[known]}`]);
+    $("card").innerHTML = `<h1>${known === FOG.unknown ? "Unknown land" : TERRAIN[mainTerrain(region)]}</h1><dl><div><dt>Region</dt><dd>${region.id}, column ${region.col}, row ${region.row}</dd></div>` + rows.map(([term, text]) => `<div><dt>${term}</dt><dd>${text}</dd></div>`).join("") + "</dl>";
+  }
+  function show() {
+    const print = hashWorld(world);
+    $("hash").textContent = print;
+    $("same").textContent = before === "" ? "" : before === print ? "The same as before" : "Different from before";
+    before = print;
+    draw();
+    card();
+  }
+  function pick(id) {
+    picked = id;
+    draw();
+    card();
+  }
+  var ACTS = [
+    ["People 1 holds it", () => {
+      const at = world.regions[picked];
+      at.owner = 0;
+      if (!at.claims.length) setClaim(at, 0, fx(1));
+    }],
+    ["People 2 claims it", () => {
+      if (world.civilisations.length > 1) {
+        const at = world.regions[picked];
+        setClaim(at, 1, fx((claimStrength(at, 1) + 500) / 1e3));
+      }
+    }],
+    ["People 1 sees it", () => {
+      for (const region of world.regions) if (region.fog[0] === FOG.visible) region.fog[0] = FOG.seen;
+      const here = world.regions[picked];
+      for (const cell of [here, ...neighboursInside(world.size, here)]) world.regions[cellToId(world.size, cell)].fog[0] = FOG.visible;
+    }]
+  ];
+  for (const [label, act] of ACTS) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = () => {
+      act();
+      show();
+    };
+    $("acts").append(button);
+  }
+  var BREAKS = [
+    ["Nothing wrong", () => void 0],
+    ["Lose a region", (map) => map.regions.pop()],
+    ["River on one bank", (map) => map.regions[89].rivers.push(0)],
+    ["Ground of 90%", (map) => map.regions[45].mix = [{ terrain: "plains", share: fx(0.9) }]],
+    ["Site in the sea", (map) => map.regions[0].site = "sacredGrove"]
+  ];
+  function load(what, change) {
+    const map = testMap();
+    change(map);
+    try {
+      createWorld(settings(), data, map);
+      $("result").className = "";
+      $("result").textContent = "Accepted. Every region agrees with the ones around it.";
+    } catch (error) {
+      if (!(error instanceof MapError)) throw error;
+      $("result").className = "no";
+      $("result").textContent = `Refused: ${error.problems.join("; ")}.`;
+    }
+    $("result").dataset["what"] = what;
+  }
+  for (const [label, change] of BREAKS) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = () => load(label, change);
+    $("breaks").append(button);
+  }
+  $("civs").innerHTML = [1, 2, 3, 4, 5, 6, 7].map((n) => `<option${n === 3 ? " selected" : ""}>${n}</option>`).join("");
+  $("key").innerHTML = Object.entries(TERRAIN).map(([id, text]) => `<span><i style="background:var(--${id})"></i>${text}</span>`).join("") + '<span><i style="background:var(--river)"></i>River</span><span>★ Special site</span><span>Discs: smaller patches</span>';
+  $("make").onclick = make;
+  $("eyes").onchange = () => {
+    draw();
+    card();
+  };
+  $("map").addEventListener("click", (event) => {
+    const id = event.target.getAttribute("data-id");
+    if (id !== null) pick(Number(id));
+  });
+  $("map").addEventListener("keydown", (event) => {
+    const odd2 = idToCell(world.size, picked).row % 2 === 1;
+    const edge = { ArrowRight: 0, ArrowLeft: 3, ArrowDown: odd2 ? 2 : 1, ArrowUp: odd2 ? 4 : 5 }[event.key];
+    if (edge === void 0) return;
+    event.preventDefault();
+    const cell = move(idToCell(world.size, picked), edge);
+    if (isInside(world.size, cell)) pick(cellToId(world.size, cell));
+  });
+  make();
+  load("Nothing wrong", () => void 0);
+})();
+</script></body></html>

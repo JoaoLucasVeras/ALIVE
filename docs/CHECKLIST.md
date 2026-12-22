@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 29 done, 0 now, 106 left to do (135 items).
+Count on 2026-12-21: 30 done, 0 now, 105 left to do (135 items).
 
 ## Done
 
@@ -107,6 +107,8 @@ Count on 2026-12-21: 29 done, 0 now, 106 left to do (135 items).
   2026-12-21.
 - [x] **24. The build order rewritten for items 17 to 23 and 117:** 13 versions, new tasks, the tasks that change, and
   where each fits. [BUILD_PLAN.md](BUILD_PLAN.md#build-order), report 024, approved 2026-12-21.
+- [x] **26. Map state:** what every region holds, who owns, claims and has seen it, the lists of peoples and
+  settlements, a check for broken maps and a small test map. Report 025, approved 2026-12-21. (A08)
 
 ## Now
 
@@ -118,7 +120,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **26. Map state:** regions, terrain and what each holds. (A08)
 - [ ] **27. The map generator,** a new map each game, with a small land across the ocean on every world
   (item 115). (B05)
 - [ ] **28. Resources and fair starts,** with the six new resources of item 117. (B06)

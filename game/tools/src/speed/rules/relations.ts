@@ -1,3 +1,4 @@
+import { mainTerrain } from '@alive/mapgen';
 import type { Fx } from '@alive/sim';
 import { add, div, fx, max, min, mul, sub } from '@alive/sim';
 import type { Ground } from '../ground.ts';
@@ -33,14 +34,15 @@ export function fight(world: TestWorld, ground: Ground, civ: Civilisation): void
     if (region.owner !== civ.id) continue;
     for (const id of ground.near[region.id] ?? []) {
       const across = world.regions[id];
-      if (!across || !civ.atWar.includes(across.owner)) continue;
-      const hold = region.terrain === 'hills' || region.terrain === 'mountain' ? fx(1.5) : fx(1);
+      if (!across || across.owner === null || !civ.atWar.includes(across.owner)) continue;
+      const terrain = mainTerrain(region);
+      const hold = terrain === 'hills' || terrain === 'mountain' ? fx(1.5) : fx(1);
       const push = mul(
         div(strength[across.owner] ?? fx(0), add(strength[civ.id] ?? fx(0), fx(1))),
         fx(0.5),
       );
       const claim = region.claims.find((c) => c.civ === civ.id);
-      if (claim) claim.influence = max(fx(0), sub(claim.influence, div(push, hold)));
+      if (claim) claim.strength = max(fx(0), sub(claim.strength, div(push, hold)));
     }
   }
 }

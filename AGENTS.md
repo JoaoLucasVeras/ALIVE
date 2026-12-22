@@ -135,8 +135,10 @@ replace those; their details are still being designed.
 - Commit only files that belong to the step. Never commit files under
   `output/` (Joao's personal files), `tmp/`, `results/` or virtual
   environments. No attribution lines in commits or pull requests.
-- **Do not push, merge, force-push, delete branches or change repository
-  settings unless Joao asks.**
+- **When Joao approves a step's report, commit it, push it and merge it to
+  `main` without asking again,** once GitHub's checks pass (decided 2026-12-21).
+- **Do not push or merge anything not approved, force-push, delete branches or
+  change repository settings unless Joao asks.**
 
 ## 6. Finishing a step
 
@@ -161,7 +163,7 @@ A step is done only when **every** item is true:
 - you would need a new dependency, a new game rule or a different number;
 - something new to look at has no approved mockup yet;
 - a test fails and you did not change that code;
-- anything would push, merge, delete, publish or share;
+- anything would push or merge work that is not approved, delete, publish or share;
 - after a chat was compressed and you are not sure what was decided. Read
   WORKFLOW.md, START_HERE.md and the newest report first, then ask.
 

@@ -1,18 +1,15 @@
 import type { GameData } from '@alive/data';
 import { distance } from '@alive/hex';
-import type { Fx, Guidance, Row, World } from '@alive/sim';
-import { createWorld, fx, rng, startingGuidance } from '@alive/sim';
-import type { Catalogue, Terrain } from './catalogue.ts';
+import type { Land, Terrain } from '@alive/mapgen';
+import type { Region as RealRegion, Fx, Guidance, Row, World } from '@alive/sim';
+import { createRegion, createWorld, FOG, fx, rng, startingGuidance } from '@alive/sim';
+import type { Catalogue } from './catalogue.ts';
 import type { Ground } from './ground.ts';
 import { makeGround } from './ground.ts';
 
-export interface Region extends Row {
-  terrain: Terrain;
-  /** The civilisation that owns it, or -1. */
-  owner: number;
+/** The game's own region, with what later steps will add to it. */
+export interface Region extends RealRegion {
   contested: boolean;
-  /** Influence of each civilisation that reaches it, sorted by civilisation. */
-  claims: { civ: number; influence: Fx }[];
   deposits: { good: number; left: Fx; size: Fx }[];
   fertility: Fx;
 }
@@ -23,8 +20,6 @@ export interface Civilisation extends Row {
   researching: number;
   trust: Fx[];
   atWar: number[];
-  /** What each region looks like to it: 0 unknown, 1 seen before, 2 seen now. */
-  fog: number[];
   /** What it decided today, each with its reason. */
   reasons: { goal: number; score: Fx; workers: number; cause: string; region: number }[];
   score: number;
@@ -67,7 +62,8 @@ export interface Deal extends Row {
   amount: Fx;
 }
 
-export interface TestWorld extends World {
+/** Peoples and places are stand-ins, so their tables differ from the game's. */
+export interface TestWorld extends Omit<World, 'civilisations' | 'settlements'> {
   regions: Region[];
   civilisations: Civilisation[];
   settlements: Settlement[];
@@ -99,17 +95,16 @@ export function makeTestGame(
   seed = 2027,
 ): TestGame {
   const ground = makeGround(land, seed);
-  const base = createWorld({ seed }, data);
+  const base = createWorld({ seed, civilisations: civs }, data);
   const luck = rng.createStream(seed, 'test world');
   const settlements = placeSettlements(ground, civs, luck, catalogue);
   const world: TestWorld = {
     ...base,
+    size: ground.size,
     regions: ground.terrain.map((terrain, id) => ({
-      id,
-      terrain,
-      owner: -1,
+      ...createRegion(landOf(ground, terrain, id), civs),
+      fog: Array.from({ length: civs }, () => FOG.seen),
       contested: false,
-      claims: [],
       deposits: catalogue.found[terrain].map((good) => {
         const size = fx(600 + rng.int(luck, 900));
         return { good, left: size, size };
@@ -117,7 +112,7 @@ export function makeTestGame(
       fertility: fx(1),
     })),
     civilisations: Array.from({ length: civs }, (_, id) =>
-      makeCivilisation(id, civs, ground, catalogue, luck),
+      makeCivilisation(id, civs, catalogue, luck),
     ),
     settlements,
     stores: settlements.map((settlement) => ({
@@ -162,10 +157,27 @@ export function makeTestGame(
   return { ground, world };
 }
 
+/** The speed test has no rivers or climate: nothing here reads them yet. */
+function landOf(ground: Ground, terrain: Terrain, id: number): Land {
+  const near = ground.near[id] ?? [];
+  return {
+    id,
+    ...(ground.cells[id] ?? { col: 0, row: 0 }),
+    mix: [{ terrain, share: fx(1) }],
+    temperature: 'mild',
+    rainfall: 'medium',
+    rivers: [],
+    coast: terrain !== 'sea' && near.some((other) => ground.terrain[other] === 'sea'),
+    site: null,
+  };
+}
+
+/** The tick loop and the fingerprint do not look inside the tables that differ. */
+export const asWorld = (world: TestWorld): World => world as unknown as World;
+
 function makeCivilisation(
   id: number,
   civs: number,
-  ground: Ground,
   catalogue: Catalogue,
   luck: rng.RngStream,
 ): Civilisation {
@@ -184,7 +196,6 @@ function makeCivilisation(
     atWar: Array.from({ length: civs }, (_, other) => other).filter(
       (other) => other !== id && (other + id) % 4 === 0,
     ),
-    fog: ground.terrain.map(() => 1),
     reasons: [],
     score: 0,
   };
@@ -200,7 +211,7 @@ function placeSettlements(
   const free = rng.shuffle(
     luck,
     ground.terrain.flatMap((terrain, id) =>
-      terrain === 'water' || terrain === 'mountain' ? [] : [id],
+      terrain === 'sea' || terrain === 'mountain' ? [] : [id],
     ),
   );
   // Capitals: each next one is as far as possible from the others.
