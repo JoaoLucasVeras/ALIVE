@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Fair starts</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1360px;margin:auto;padding:14px 20px;display:grid;grid-template-columns:minmax(0,3.3fr) minmax(250px,1fr);gap:12px 22px;align-items:start}
+#top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}label{font-size:14px;color:var(--soft)}input,select{display:block;margin-top:3px;min-height:44px;font:600 16px Inter,sans-serif;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#seed{width:112px}
+button{font:600 14.5px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}#next{background:var(--green);border-color:var(--green);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#box{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1.68}#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+#many{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#many button{padding:0 0 4px;min-height:0;overflow:hidden;font-weight:500;font-size:13.5px;color:var(--soft)}#many canvas{display:block;width:100%;margin-bottom:4px}
+#key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:8px}#key i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid var(--line);margin-right:5px;vertical-align:-2px}
+h1{font:600 20px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}section h1:not(:first-child){margin-top:20px}dl{margin:0}dl div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--line)}dt{color:var(--soft);font-size:14.5px}dd{margin:0}
+#cap{position:fixed;left:38%;bottom:22px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 23px/1.3 "Space Grotesk",sans-serif;padding:11px 22px;border-radius:12px;width:max-content;max-width:66%;text-align:center}[hidden]{display:none!important}
+#wrap{overflow-x:auto}#starts{border-collapse:collapse;width:100%;font-size:13.5px}#starts th,#starts td{text-align:right;padding:3px 2px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}#starts th{color:var(--soft);font-weight:500;border:0}#starts button{min-height:30px;min-width:30px;padding:0 4px;border-radius:15px;font-size:13.5px}#starts caption{caption-side:bottom;text-align:left;color:var(--soft);font-size:13.5px;padding-top:4px}
+#key svg{width:15px;height:15px;vertical-align:-3px;margin-right:5px}
+.all main{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px}#many{grid-template-columns:1fr 1fr}#box{aspect-ratio:1.15}}
+</style></head><body><main>
+<div id="top"><label>Size<select id="size"></select></label><label>Land<select id="shape"></select></label><label>World number<input id="seed" inputmode="numeric" value="1"></label><button id="next">Next map</button><button id="twelve">Show 12 at once</button><label>Peoples<select id="civs"></select></label><label>Independent peoples<select id="per"></select></label><label>Find<select id="find"></select></label><label>Colours show<select id="view"></select></label></div>
+<div><div id="box"><canvas id="map" tabindex="0" role="img" aria-label="The map"></canvas><div id="zoom"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div></div><div id="many" hidden></div><div id="key"></div></div>
+<section id="side"><h1>This world</h1><dl id="facts" aria-live="polite"></dl><h1>Every start</h1><div id="wrap"><table id="starts"></table></div><h1>The region you choose</h1><dl id="card" aria-live="polite"></dl></section>
+</main><div id="cap" hidden></div><script>/*code*/</script></body></html>

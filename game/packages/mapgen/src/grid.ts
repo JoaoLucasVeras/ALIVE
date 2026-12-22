@@ -28,8 +28,16 @@ export function across({ near }: Grid, id: number, edge: number): number {
   return id === NONE ? NONE : (near[id * 6 + edge] ?? NONE);
 }
 
-/** For each region, how many steps it is from the nearest one that `from` accepts, up to `limit`. */
-export function stepsFrom(grid: Grid, from: (id: number) => boolean, limit: number): Int32Array {
+/**
+ * For each region, how many steps it is from the nearest one that `from` accepts, up to `limit`.
+ * With `through`, steps only go through regions that it accepts.
+ */
+export function stepsFrom(
+  grid: Grid,
+  from: (id: number) => boolean,
+  limit: number,
+  through?: (id: number) => boolean,
+): Int32Array {
   const steps = new Int32Array(grid.count).fill(limit);
   let edge: number[] = [];
   for (let id = 0; id < grid.count; id++) {
@@ -43,6 +51,7 @@ export function stepsFrom(grid: Grid, from: (id: number) => boolean, limit: numb
       for (let side = 0; side < 6; side++) {
         const other = across(grid, id, side);
         if (other === NONE || steps[other] !== limit) continue;
+        if (through && !through(other)) continue;
         steps[other] = step;
         next.push(other);
       }

@@ -89,6 +89,10 @@ RAW = {
  'sugar': ('Food: extras', 'Tropical lands', 'plantations'),
  'cotton': ('Material', 'Warm plains', 'plantations'), 'coffee': ('Food: extras', 'Tropical hills', 'plantations'),
  'oil': ('Fuel', 'Deserts, seabeds (hidden until Oil drilling)', 'oil'),
+ # From docs/design/paths.json. How these are gathered and used is not designed yet, so they have no yield.
+ 'horses': ('Material', 'Plains', None), 'amber': ('Luxury', 'Cold coasts', None),
+ 'marble': ('Material', 'Hills, mountains', None), 'herbs': ('Material', 'Forest, hills', None),
+ 'spices': ('Luxury', 'Tropical lands', None), 'silk': ('Luxury', 'Warm forest', None),
 }
 
 # good: (inputs, building, unlocked by, purpose)
@@ -273,6 +277,46 @@ DEPOSIT = {
     'Ore vein': (['copper ore', 'tin ore', 'gold', 'iron ore'], 0, (600, 1500)),
     'Coal seam': (['coal'], 0, (3000, 3000)), 'Oil field': (['oil'], 0, (3000, 3000)),
 }
+
+
+def lies(percent, ground=None, climate=None, beside=None, patches=False, apart=0, overseas=False):
+    """One kind of place where a resource lies: `percent` of the regions that fit have it.
+
+    ground: the region's main ground is one of these; with `patches`, a small patch is enough.
+    climate, beside: its temperature is one of these, and it touches one of these.
+    apart: two regions with it are at least this many steps from each other, for rare ones.
+    overseas: only on the land across the ocean."""
+    words = lambda text: text.split(', ') if text else None
+    return {'percent': percent, 'ground': words(ground), 'temperatures': words(climate), 'beside': words(beside),
+            'patches': patches, 'apart': apart, 'overseas': overseas}
+
+
+# Where the map generator puts each resource. The first way that fits and has luck counts.
+PLACES = {
+    'wood': [lies(100, 'forest', patches=True)], 'stone': [lies(100, 'hills, mountain', patches=True)],
+    'clay': [lies(80, 'wetland'), lies(50, beside='river')], 'reeds': [lies(100, 'wetland'), lies(30, beside='river')],
+    'sand': [lies(100, 'desert'), lies(40, beside='coast')],
+    'dye plants': [lies(10, 'forest'), lies(10, 'plains', 'warm, tropical')],
+    'berries': [lies(40, 'forest, plains', patches=True)], 'game': [lies(50, 'forest, hills', patches=True)],
+    'wild grain': [lies(50, 'plains', patches=True)],
+    'olives': [lies(50, 'hills', 'warm')], 'grapes': [lies(50, 'hills', 'warm')],
+    'fish': [lies(80, beside='coast, lake'), lies(40, beside='river')],
+    'copper ore': [lies(20, 'hills')], 'iron ore': [lies(25, 'hills')], 'coal': [lies(15, 'hills')],
+    'tin ore': [lies(12, 'mountain', apart=3)], 'gold': [lies(6, 'mountain', apart=3), lies(1, beside='river', apart=3)],
+    'salt': [lies(10, beside='coast'), lies(20, 'desert')], 'oil': [lies(8, 'desert'), lies(0.5, 'sea')],
+    'horses': [lies(10, 'plains')], 'amber': [lies(20, climate='cold', beside='coast')],
+    'marble': [lies(10, 'hills, mountain')], 'herbs': [lies(8, 'forest, hills')],
+    'spices': [lies(12, 'plains, forest, wetland', 'tropical')], 'silk': [lies(30, 'forest', 'warm')],
+    'potatoes and maize': [lies(50, 'plains, forest, hills, wetland', overseas=True)],
+    'sugar': [lies(40, 'plains, forest, wetland', 'warm, tropical', overseas=True)],
+    'cotton': [lies(50, 'plains', 'warm, tropical', patches=True, overseas=True)],
+    'coffee': [lies(50, 'hills', 'warm, tropical', overseas=True)],
+}
+# These come from farms, pastures and hunting, so they lie nowhere.
+MADE_BY_PEOPLE = ['grain', 'meat', 'milk', 'wool', 'hides']
+LAND_WORDS = {'ground': ['plains', 'forest', 'hills', 'mountain', 'desert', 'wetland', 'tundra', 'sea'],
+              'temperatures': ['cold', 'mild', 'warm', 'tropical'], 'beside': ['coast', 'river', 'lake']}
+
 BATCH_OUTPUT = {'charcoal': 2}                      # every other recipe makes 1
 # Can also be made without their building, slowly, once their technology is known. Without this
 # the first buildings of an era could never be paid for: a brickworks costs bricks.
@@ -298,6 +342,7 @@ YIELD = {
  'berries': 1.2, 'game': 0.8, 'wild grain': 0.6, 'olives': 1.0, 'grapes': 1.0, 'fish': 1.0, 'grain': 2.0,
  'copper ore': 0.5, 'tin ore': 0.3, 'gold': 0.2, 'iron ore': 0.5, 'meat': 1.0, 'milk': 1.0, 'wool': 0.6,
  'salt': 0.6, 'coal': 0.8, 'potatoes and maize': 2.5, 'sugar': 0.8, 'cotton': 0.8, 'coffee': 0.6, 'oil': 1.0,
+ 'horses': None, 'amber': None, 'marble': None, 'herbs': None, 'spices': None, 'silk': None,   # not decided
 }
 DEPOSITS = [
     ('Forest', f"Regrows {DEPOSIT['Forest'][1]}% of its size per day; cut faster than that and it shrinks"),
@@ -425,6 +470,17 @@ def validate():
     for r, v in RAW.items():
         if r not in YIELD: errs.append(f'raw {r}: no default yield')
         if v[2] and v[2] not in TECH: errs.append(f'raw {r}: unknown tech {v[2]}')
+    for r in RAW:
+        if (r in PLACES) == (r in MADE_BY_PEOPLE): errs.append(f'raw {r}: must be in PLACES or in MADE_BY_PEOPLE')
+    for r, ways in PLACES.items():
+        if r not in RAW: errs.append(f'places: unknown resource {r}')
+        for way in ways:
+            for field, known in LAND_WORDS.items():
+                errs += [f'places of {r}: unknown word {w}' for w in way[field] or [] if w not in known]
+    paths = json.loads((Path(__file__).resolve().parent / 'paths.json').read_text(encoding='utf-8'))
+    for row in paths['resources']:
+        if RAW.get(row['name'].lower(), (None, None))[1] != row['found']:
+            errs.append(f"paths.json: {row['name']} is not here, or is found somewhere else")
     for g in BY_HAND:
         if g not in GOODS: errs.append(f'by hand: unknown good {g}')
     # every good is used by something (input, need) or has a purpose
@@ -439,7 +495,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -545,7 +601,7 @@ def game_data():
                   'neededGoodQty': NEED_QTY[e], 'batchDays': BATCH_DAYS[e]} for e, name in enumerate(ERAS)],
         'resources': by_id({'id': slug(r), 'name': r.capitalize(), 'group': kind(g), 'food': food(g), 'found': where,
                             'technology': slug(TECH[by][0]) if by else None, 'perWorkerPerDay': YIELD[r],
-                            'spoilsPercentPerDay': spoils.get(r)} for r, (g, where, by) in RAW.items()),
+                            'spoilsPercentPerDay': spoils.get(r), 'places': PLACES.get(r, [])} for r, (g, where, by) in RAW.items()),
         'goods': by_id({'id': slug(g), 'name': g.capitalize(), 'food': FOOD_GOODS.get(g), 'purpose': v[3],
                         'spoilsPercentPerDay': spoils.get(g)} for g, v in GOODS.items()),
         'recipes': by_id({'id': slug(g), 'makes': slug(g), 'qty': BATCH_OUTPUT.get(g, 1), 'building': building_id(b),
@@ -563,6 +619,18 @@ def game_data():
     }
 
 
+def place_text(way):
+    """One way of PLACES in words, such as "50% beside a river"."""
+    either = lambda words: ' or '.join(words)
+    parts = [f"{way['percent']}% of {' '.join([either(way['temperatures'])] if way['temperatures'] else [])}".rstrip()]
+    parts.append(either(way['ground']) if way['ground'] else 'land')
+    if way['patches']: parts.append('(also as a patch)')
+    if way['beside']: parts.append(f"beside a {either(way['beside'])}")
+    if way['overseas']: parts.append('across the ocean')
+    text = ' '.join(parts)
+    return text + (f", at least {way['apart']} regions apart" if way['apart'] else '')
+
+
 def numbers_md():
     o = ['## Default numbers\n',
          'Starting values for balancing. Time is in game days: one day lasts '
@@ -572,7 +640,11 @@ def numbers_md():
     o += [f'| {a} | {b} |' for a, b in PEOPLE]
     o += ['', '### Gathering\n', 'Units gathered per worker per day, before the tool multiplier.\n',
           '| Resource | Per worker per day |\n| --- | --- |']
-    o += [f'| {r.capitalize()} | {YIELD[r]} |' for r in RAW]
+    o += [f"| {r.capitalize()} | {'not decided' if YIELD[r] is None else YIELD[r]} |" for r in RAW]
+    o += ['', '### Where resources lie\n', 'How many of the regions that fit have the resource. Patches count where it says so; '
+          'otherwise the main ground of the region decides.\n', '| Resource | Regions |\n| --- | --- |']
+    o += [f"| {r.capitalize()} | {'; '.join(map(place_text, ways))} |" for r, ways in PLACES.items()]
+    o += [f"| {', '.join(MADE_BY_PEOPLE).capitalize()} | Made by people, so nowhere on a new map |"]
     o += ['', '### Deposits and land\n', '| Source | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in DEPOSITS]
     o += ['', '### Making goods\n', 'Recipe amounts are listed with each good below (for example "clay x2, charcoal").\n',

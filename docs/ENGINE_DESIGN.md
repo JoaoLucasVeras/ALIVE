@@ -254,8 +254,10 @@ took 11.7 ms an average tick, over the budget below, but under the 50 ms a tick 
 3. Rivers flow downhill along region edges to the sea or lakes.
 4. Resources by terrain, with rare ones (tin, gold) placed sparingly.
 5. Fair starts: each start has wood, stone, food and clay within 2 regions,
-   and the same distance to the nearest tin.
-6. Special sites and independent peoples.
+   and the same distance to the nearest tin, within 1 region. All are counted in steps on foot.
+6. Special sites, and one small independent people for every 50 land regions. None lives across the ocean.
+
+A map without fair starts is thrown away and the next one is made, at most 20 times.
 
 Hand-made maps are data files in the same format.
 

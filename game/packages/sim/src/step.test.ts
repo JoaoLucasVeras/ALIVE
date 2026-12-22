@@ -1,3 +1,5 @@
+import { loadGameData } from '@alive/data';
+import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { describe, expect, it } from 'vitest';
 import { createCivilisation } from './civilisation.ts';
 import type { Command } from './commands.ts';
@@ -10,7 +12,7 @@ import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
 const newWorld = (seed: number): World =>
-  createWorld({ seed, civilisations: 2 }, { schemaVersion: 1 });
+  createWorld({ seed, civilisations: 2 }, loadGameData(gameData));
 
 function run(world: World, ticks: number): World {
   for (let i = 0; i < ticks; i++) step(world);

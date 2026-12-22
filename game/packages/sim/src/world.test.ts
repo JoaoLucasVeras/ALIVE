@@ -1,3 +1,5 @@
+import { loadGameData } from '@alive/data';
+import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import * as rng from '@alive/data/rng';
 import { generateMap, isWater, LAND_REGIONS, mainTerrain, MapError, testMap } from '@alive/mapgen';
 import { describe, expect, it } from 'vitest';
@@ -9,9 +11,10 @@ import { step } from './step.ts';
 import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
-const data = { schemaVersion: 1 };
+const data = loadGameData(gameData);
+const STARTS = [44, 67, 91, 103, 74];
 const newWorld = (seed = 1, civilisations = 3): World =>
-  createWorld({ seed, civilisations }, data, testMap());
+  createWorld({ seed, civilisations }, data, { ...testMap(), starts: STARTS });
 
 /** A region that is known to exist. */
 function region(world: World, id: number) {
@@ -49,6 +52,18 @@ describe('a new world', () => {
     expect(second?.focus.trade).toBe('normal');
   });
 
+  it('says where each people begins, and where the independent peoples live', () => {
+    const world = createWorld({ seed: 1, civilisations: 2 }, data, testMap());
+    expect(world.starts).toEqual(testMap().starts.slice(0, 2));
+    expect(world.independents).toEqual(testMap().independents);
+  });
+
+  it('refuses a map with too few starts, but takes one that names none', () => {
+    const settings = { seed: 1, civilisations: 4 };
+    expect(() => createWorld(settings, data, testMap())).toThrow('starts for 3 peoples, not 4');
+    expect(createWorld(settings, data, { ...testMap(), starts: [] }).starts).toEqual([]);
+  });
+
   it('needs at least one people', () => {
     for (const count of [0, -1, 1.5]) expect(() => newWorld(1, count)).toThrow(RangeError);
   });
@@ -66,6 +81,8 @@ describe('a new world', () => {
     ) as [World, World];
     region(first, 45).mix.pop();
     region(first, 45).rivers.push(9);
+    region(first, 45).resources.push('jade');
+    first.starts.pop();
     first.size.cols = 1;
     expect(region(second, 45)).toMatchObject(testMap().regions[45] ?? {});
     expect(map).toEqual(testMap());
@@ -78,9 +95,11 @@ describe('a generated world', () => {
 
   it('gets its map from the seed', () => {
     const world = createWorld(settings, data);
-    const map = generateMap(settings, rng.createStream(7, 'map'));
+    const map = generateMap(settings, rng.createStream(7, 'map'), data.resources);
     expect(world.size).toEqual(map.size);
     expect(world.overseas).toEqual(map.overseas);
+    expect(world.starts).toEqual(map.starts);
+    expect(world.independents).toEqual(map.independents);
     world.regions.forEach((row, id) => expect(row).toMatchObject(map.regions[id] ?? {}));
     expect(hashWorld(createWorld(settings, data))).toBe(hashWorld(world));
     expect(hashWorld(createWorld({ ...settings, seed: 8 }, data))).not.toBe(hashWorld(world));
@@ -101,7 +120,7 @@ describe('a generated world', () => {
 describe('the same settings give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld())).toBe('1ddd9f050c402480');
+    expect(hashWorld(newWorld())).toBe('b4a8130a67e07e2f');
     expect(hashWorld(newWorld())).toBe(hashWorld(newWorld()));
   });
 
@@ -126,6 +145,9 @@ describe('the same settings give the same world', () => {
       (world) => (region(world, 45).rivers = [0]),
       (world) => (region(world, 45).coast = !region(world, 45).coast),
       (world) => (region(world, 45).site = 'sacredGrove'),
+      (world) => region(world, 45).resources.pop(),
+      (world) => world.starts.reverse(),
+      (world) => world.independents.pop(),
       (world) => world.settlements.push(createSettlement(0, 0, 45)),
     ];
     const prints = changes.map((change) => {

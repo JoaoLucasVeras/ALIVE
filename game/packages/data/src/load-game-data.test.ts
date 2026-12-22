@@ -135,6 +135,16 @@ const BROKEN: [string, (data: Data) => void, string][] = [
     'resources[berries].perWorkerPerDay has more than three decimals or is too large: 0.0005',
   ],
   [
+    'a resource on ground that does not exist',
+    (d) => (at(at(d.resources, 0).places, 0).ground = ['swamp']),
+    'resources[berries].places[0].ground[0] is "swamp", not one of: plains, forest, hills, mountain, desert, wetland, tundra, lake, sea',
+  ],
+  [
+    'a resource in more regions than there are',
+    (d) => (at(at(d.resources, 0).places, 0).percent = 101),
+    'resources[berries] lies in more than 100% of a place',
+  ],
+  [
     'half a day in a year',
     (d) => (d.defaults.time.daysPerYear = 60.5),
     'defaults.time.daysPerYear is not a whole number of 0 or more: 60.5',
@@ -197,8 +207,8 @@ describe('refusing broken data', () => {
   });
 
   it('refuses a file from another version without a flood of messages', () => {
-    const problems = problemsAfter((d) => (d.schemaVersion = 2));
-    expect(problems).toEqual(['schemaVersion is 2, but this game reads 1']);
+    const problems = problemsAfter((d) => (d.schemaVersion = 1));
+    expect(problems).toEqual(['schemaVersion is 1, but this game reads 2']);
   });
 
   it.each([null, undefined, 7, 'text', [], {}])('refuses %j instead of a file', (value) => {

@@ -1,3 +1,4 @@
+import { fx } from './fx.ts';
 import type { GameData, Technology } from './types.ts';
 
 /**
@@ -9,6 +10,11 @@ export function checkRules(data: GameData, problems: string[]): void {
   checkEras(data, problems);
   checkRecipes(data, problems);
   checkTechnologies(data, problems);
+  for (const { id, places } of data.resources) {
+    if (places.some(({ percent }) => percent > fx(100))) {
+      problems.push(`resources[${id}] lies in more than 100% of a place`);
+    }
+  }
   for (const { id, size } of data.deposits) {
     if (size && size.min > size.max) problems.push(`deposits[${id}].size has min above max`);
   }

@@ -11,7 +11,7 @@ describe('the real design data', () => {
   it('holds everything in TECH_TREE.md', () => {
     const { eras, resources, goods, recipes, technologies } = data;
     const counts = [eras, resources, goods, recipes, technologies].map((table) => table.length);
-    expect(counts).toEqual([7, 28, 56, 56, 76]);
+    expect(counts).toEqual([7, 34, 56, 56, 76]);
   });
 
   it('reads "copper ore x2, tin ore, charcoal"', () => {
@@ -60,6 +60,13 @@ describe('the real design data', () => {
     expect(buildings.filter(({ id }) => !built.has(id)).map(({ id }) => id)).toEqual([]);
   });
 
+  it('puts every resource somewhere, except what people make', () => {
+    const nowhere = data.resources.filter(({ places }) => places.length === 0);
+    expect(nowhere.map(({ id }) => id)).toEqual(['grain', 'hides', 'meat', 'milk', 'wool']);
+    const tin = data.resources.find(({ id }) => id === 'tin_ore');
+    expect(tin?.places).toMatchObject([{ percent: fx(12), ground: ['mountain'], apart: 3 }]);
+  });
+
   // Not a goal: when the design decides one of these, take it off the list.
   it('still leaves these numbers undecided', () => {
     const ids = (rows: { id: string }[]) => rows.map(({ id }) => id);
@@ -71,6 +78,15 @@ describe('the real design data', () => {
       'fishing_grounds',
       'forest',
       'game',
+    ]);
+    // The six resources of the nation paths: how they are gathered is not designed yet.
+    expect(ids(data.resources.filter((row) => row.perWorkerPerDay === null))).toEqual([
+      'amber',
+      'herbs',
+      'horses',
+      'marble',
+      'silk',
+      'spices',
     ]);
     const foods = [...data.resources, ...data.goods].filter((row) => row.food !== null);
     expect(ids(foods.filter((food) => food.spoilsPercentPerDay === null))).toEqual([

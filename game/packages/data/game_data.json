@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "eras": [
     {
       "id": "stone",
@@ -67,6 +67,31 @@
   ],
   "resources": [
     {
+      "id": "amber",
+      "name": "Amber",
+      "group": "luxury",
+      "food": null,
+      "found": "Cold coasts",
+      "technology": null,
+      "perWorkerPerDay": null,
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 20,
+          "ground": null,
+          "temperatures": [
+            "cold"
+          ],
+          "beside": [
+            "coast"
+          ],
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
+    },
+    {
       "id": "berries",
       "name": "Berries",
       "group": "food",
@@ -74,7 +99,21 @@
       "found": "Forest, plains",
       "technology": null,
       "perWorkerPerDay": 1.2,
-      "spoilsPercentPerDay": 2
+      "spoilsPercentPerDay": 2,
+      "places": [
+        {
+          "percent": 40,
+          "ground": [
+            "forest",
+            "plains"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": true,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "clay",
@@ -84,7 +123,31 @@
       "found": "Rivers, wetlands",
       "technology": null,
       "perWorkerPerDay": 0.8,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 80,
+          "ground": [
+            "wetland"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        },
+        {
+          "percent": 50,
+          "ground": null,
+          "temperatures": null,
+          "beside": [
+            "river"
+          ],
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "coal",
@@ -94,7 +157,20 @@
       "found": "Hills (hidden until Geology)",
       "technology": "coal_mining",
       "perWorkerPerDay": 0.8,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 15,
+          "ground": [
+            "hills"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "coffee",
@@ -104,7 +180,23 @@
       "found": "Tropical hills",
       "technology": "plantations",
       "perWorkerPerDay": 0.6,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 50,
+          "ground": [
+            "hills"
+          ],
+          "temperatures": [
+            "warm",
+            "tropical"
+          ],
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": true
+        }
+      ]
     },
     {
       "id": "copper_ore",
@@ -114,7 +206,20 @@
       "found": "Hills",
       "technology": "prospecting",
       "perWorkerPerDay": 0.5,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 20,
+          "ground": [
+            "hills"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "cotton",
@@ -124,7 +229,23 @@
       "found": "Warm plains",
       "technology": "plantations",
       "perWorkerPerDay": 0.8,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 50,
+          "ground": [
+            "plains"
+          ],
+          "temperatures": [
+            "warm",
+            "tropical"
+          ],
+          "beside": null,
+          "patches": true,
+          "apart": 0,
+          "overseas": true
+        }
+      ]
     },
     {
       "id": "dye_plants",
@@ -134,7 +255,34 @@
       "found": "Forest, warm lands",
       "technology": null,
       "perWorkerPerDay": 0.5,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 10,
+          "ground": [
+            "forest"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        },
+        {
+          "percent": 10,
+          "ground": [
+            "plains"
+          ],
+          "temperatures": [
+            "warm",
+            "tropical"
+          ],
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "fish",
@@ -144,7 +292,32 @@
       "found": "Coasts, rivers, lakes",
       "technology": "fishing_nets",
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": 3
+      "spoilsPercentPerDay": 3,
+      "places": [
+        {
+          "percent": 80,
+          "ground": null,
+          "temperatures": null,
+          "beside": [
+            "coast",
+            "lake"
+          ],
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        },
+        {
+          "percent": 40,
+          "ground": null,
+          "temperatures": null,
+          "beside": [
+            "river"
+          ],
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "game",
@@ -154,7 +327,21 @@
       "found": "Forest, hills",
       "technology": null,
       "perWorkerPerDay": 0.8,
-      "spoilsPercentPerDay": 3
+      "spoilsPercentPerDay": 3,
+      "places": [
+        {
+          "percent": 50,
+          "ground": [
+            "forest",
+            "hills"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": true,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "gold",
@@ -164,7 +351,31 @@
       "found": "Mountains, rivers",
       "technology": "prospecting",
       "perWorkerPerDay": 0.2,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 6,
+          "ground": [
+            "mountain"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 3,
+          "overseas": false
+        },
+        {
+          "percent": 1,
+          "ground": null,
+          "temperatures": null,
+          "beside": [
+            "river"
+          ],
+          "patches": false,
+          "apart": 3,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "grain",
@@ -174,7 +385,8 @@
       "found": "Farms on plains",
       "technology": "agriculture",
       "perWorkerPerDay": 2.0,
-      "spoilsPercentPerDay": 0.5
+      "spoilsPercentPerDay": 0.5,
+      "places": []
     },
     {
       "id": "grapes",
@@ -184,7 +396,46 @@
       "found": "Warm hills",
       "technology": null,
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": 2
+      "spoilsPercentPerDay": 2,
+      "places": [
+        {
+          "percent": 50,
+          "ground": [
+            "hills"
+          ],
+          "temperatures": [
+            "warm"
+          ],
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
+    },
+    {
+      "id": "herbs",
+      "name": "Herbs",
+      "group": "material",
+      "food": null,
+      "found": "Forest, hills",
+      "technology": null,
+      "perWorkerPerDay": null,
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 8,
+          "ground": [
+            "forest",
+            "hills"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "hides",
@@ -194,7 +445,31 @@
       "found": "By-product of game and livestock",
       "technology": null,
       "perWorkerPerDay": 0.2,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": []
+    },
+    {
+      "id": "horses",
+      "name": "Horses",
+      "group": "material",
+      "food": null,
+      "found": "Plains",
+      "technology": null,
+      "perWorkerPerDay": null,
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 10,
+          "ground": [
+            "plains"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "iron_ore",
@@ -204,7 +479,44 @@
       "found": "Hills",
       "technology": "prospecting",
       "perWorkerPerDay": 0.5,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 25,
+          "ground": [
+            "hills"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
+    },
+    {
+      "id": "marble",
+      "name": "Marble",
+      "group": "material",
+      "food": null,
+      "found": "Hills, mountains",
+      "technology": null,
+      "perWorkerPerDay": null,
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 10,
+          "ground": [
+            "hills",
+            "mountain"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "meat",
@@ -214,7 +526,8 @@
       "found": "Pastures",
       "technology": "animal_domestication",
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": 3
+      "spoilsPercentPerDay": 3,
+      "places": []
     },
     {
       "id": "milk",
@@ -224,7 +537,8 @@
       "found": "Pastures",
       "technology": "animal_domestication",
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": 4
+      "spoilsPercentPerDay": 4,
+      "places": []
     },
     {
       "id": "oil",
@@ -234,7 +548,31 @@
       "found": "Deserts, seabeds (hidden until Oil drilling)",
       "technology": "oil_drilling",
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 8,
+          "ground": [
+            "desert"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        },
+        {
+          "percent": 0.5,
+          "ground": [
+            "sea"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "olives",
@@ -244,7 +582,22 @@
       "found": "Warm hills",
       "technology": null,
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": 2
+      "spoilsPercentPerDay": 2,
+      "places": [
+        {
+          "percent": 50,
+          "ground": [
+            "hills"
+          ],
+          "temperatures": [
+            "warm"
+          ],
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "potatoes_and_maize",
@@ -254,7 +607,23 @@
       "found": "Poor land, once brought from abroad",
       "technology": "new_crops",
       "perWorkerPerDay": 2.5,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 50,
+          "ground": [
+            "plains",
+            "forest",
+            "hills",
+            "wetland"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": true
+        }
+      ]
     },
     {
       "id": "reeds",
@@ -264,7 +633,31 @@
       "found": "Wetlands, rivers",
       "technology": null,
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 100,
+          "ground": [
+            "wetland"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        },
+        {
+          "percent": 30,
+          "ground": null,
+          "temperatures": null,
+          "beside": [
+            "river"
+          ],
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "salt",
@@ -274,7 +667,31 @@
       "found": "Coasts, deserts",
       "technology": "salt_panning",
       "perWorkerPerDay": 0.6,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 10,
+          "ground": null,
+          "temperatures": null,
+          "beside": [
+            "coast"
+          ],
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        },
+        {
+          "percent": 20,
+          "ground": [
+            "desert"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "sand",
@@ -284,7 +701,83 @@
       "found": "Coasts, deserts",
       "technology": null,
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 100,
+          "ground": [
+            "desert"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        },
+        {
+          "percent": 40,
+          "ground": null,
+          "temperatures": null,
+          "beside": [
+            "coast"
+          ],
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
+    },
+    {
+      "id": "silk",
+      "name": "Silk",
+      "group": "luxury",
+      "food": null,
+      "found": "Warm forest",
+      "technology": null,
+      "perWorkerPerDay": null,
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 30,
+          "ground": [
+            "forest"
+          ],
+          "temperatures": [
+            "warm"
+          ],
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
+    },
+    {
+      "id": "spices",
+      "name": "Spices",
+      "group": "luxury",
+      "food": null,
+      "found": "Tropical lands",
+      "technology": null,
+      "perWorkerPerDay": null,
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 12,
+          "ground": [
+            "plains",
+            "forest",
+            "wetland"
+          ],
+          "temperatures": [
+            "tropical"
+          ],
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "stone",
@@ -294,7 +787,21 @@
       "found": "Hills, mountains",
       "technology": null,
       "perWorkerPerDay": 0.6,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 100,
+          "ground": [
+            "hills",
+            "mountain"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": true,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "sugar",
@@ -304,7 +811,25 @@
       "found": "Tropical lands",
       "technology": "plantations",
       "perWorkerPerDay": 0.8,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 40,
+          "ground": [
+            "plains",
+            "forest",
+            "wetland"
+          ],
+          "temperatures": [
+            "warm",
+            "tropical"
+          ],
+          "beside": null,
+          "patches": false,
+          "apart": 0,
+          "overseas": true
+        }
+      ]
     },
     {
       "id": "tin_ore",
@@ -314,7 +839,20 @@
       "found": "Mountains (rare)",
       "technology": "prospecting",
       "perWorkerPerDay": 0.3,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 12,
+          "ground": [
+            "mountain"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": false,
+          "apart": 3,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "wild_grain",
@@ -324,7 +862,20 @@
       "found": "Plains",
       "technology": null,
       "perWorkerPerDay": 0.6,
-      "spoilsPercentPerDay": 0.5
+      "spoilsPercentPerDay": 0.5,
+      "places": [
+        {
+          "percent": 50,
+          "ground": [
+            "plains"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": true,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "wood",
@@ -334,7 +885,20 @@
       "found": "Forest",
       "technology": null,
       "perWorkerPerDay": 1.0,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": [
+        {
+          "percent": 100,
+          "ground": [
+            "forest"
+          ],
+          "temperatures": null,
+          "beside": null,
+          "patches": true,
+          "apart": 0,
+          "overseas": false
+        }
+      ]
     },
     {
       "id": "wool",
@@ -344,7 +908,8 @@
       "found": "Pastures",
       "technology": "animal_domestication",
       "perWorkerPerDay": 0.6,
-      "spoilsPercentPerDay": null
+      "spoilsPercentPerDay": null,
+      "places": []
     }
   ],
   "goods": [

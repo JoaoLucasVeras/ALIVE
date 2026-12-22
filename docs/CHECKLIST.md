@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-21. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-22. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 31 done, 0 now, 104 left to do (135 items).
+Count on 2026-12-22: 31 done, 1 now, 103 left to do (135 items).
 
 ## Done
 
@@ -115,7 +115,8 @@ Count on 2026-12-21: 31 done, 0 now, 104 left to do (135 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **28. Resources and fair starts,** with the six new resources of item 117. (B06) Built, and waiting for
+  Lucas's decision on report 027.
 
 ## Left to do
 
@@ -123,7 +124,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **28. Resources and fair starts,** with the six new resources of item 117. (B06)
 - [ ] **29. Deposits** that run down as they are worked. (A09)
 - [ ] **30. Fog of war.** (A10)
 - [ ] **31. Opening choices** (way of life and priorities) become part of the new world's

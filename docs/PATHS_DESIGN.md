@@ -78,7 +78,7 @@ The other six ways use resources the game already has. How the new ones are gath
 | To add | Do this in paths.json |
 | --- | --- |
 | A third way at a crossroads | One row in `ways`, of a kind that crossroads does not have yet |
-| A resource | One row in `resources`, and name it in the `land` of a way |
+| A resource | One row in `resources`, and name it in the `land` of a way. The same row in `RAW`, `PLACES` and `YIELD` of [tech_tree.py](design/tech_tree.py) puts it on the map |
 | A crossroads, for example in the Stone era | One row in `crossroads` and at least two in `ways` |
 | Different numbers | `amount` in a way, or `rules` at the top |
 
@@ -94,5 +94,5 @@ Two checks compare the size of today's set, 12 ways and 64 nations, so they are 
 
 ## 7. Where it goes in the plan
 
-The rows join the game's own design data with item 123, in version 0.6. Later crossroads open with their eras. Resources have to be known before item 28,
-which places them on the map. The art goes with each era's mockup (items 64, 81 and 86).
+The rows join the game's own design data with item 123, in version 0.6. Later crossroads open with their eras. The six new resources are in the
+design data since item 28, which places them on the map. Where they lie is in [TECH_TREE.md](TECH_TREE.md#where-resources-lie). The art goes with each era's mockup (items 64, 81 and 86).

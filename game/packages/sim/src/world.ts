@@ -19,7 +19,7 @@ export interface Row {
 
 export interface WorldSettings {
   seed: number;
-  /** How many peoples play, rivals included. */
+  /** How many peoples play, rivals included. A generated map takes no more than its size allows. */
   civilisations: number;
   /** How large the generated map is. Medium when left out. */
   size?: MapSize;
@@ -42,6 +42,10 @@ export interface World {
   regions: Region[];
   /** The regions of the land across the ocean, in order. Nobody starts there. */
   overseas: number[];
+  /** Where each people begins, by civilisation. Empty on a hand-made map that does not say. */
+  starts: number[];
+  /** Where the small independent peoples live, in order. */
+  independents: number[];
   deposits: Row[];
   /** Their ids count up from 0, without gaps. */
   civilisations: Civilisation[];
@@ -61,7 +65,7 @@ export interface World {
  */
 export function createWorld(
   settings: WorldSettings,
-  data: Pick<GameData, 'schemaVersion'>,
+  data: Pick<GameData, 'schemaVersion' | 'resources'>,
   handMade?: GameMap,
 ): World {
   const { seed, civilisations, size = USUAL_MAP.size, shape = USUAL_MAP.shape } = settings;
@@ -69,8 +73,13 @@ export function createWorld(
     throw new RangeError(`A world needs at least one civilisation: ${civilisations}`);
   }
   const rng = createStreams(seed);
-  const map = handMade ?? generateMap({ size, shape }, rng.map);
+  const map = handMade ?? generateMap({ size, shape, civilisations }, rng.map, data.resources);
   checkMap(map);
+  if (map.starts.length > 0 && map.starts.length < civilisations) {
+    throw new RangeError(
+      `The map has starts for ${map.starts.length} peoples, not ${civilisations}`,
+    );
+  }
   return {
     dataVersion: data.schemaVersion,
     seed,
@@ -79,6 +88,8 @@ export function createWorld(
     size: { cols: map.size.cols, rows: map.size.rows },
     regions: map.regions.map((land) => createRegion(land, civilisations)),
     overseas: [...map.overseas],
+    starts: map.starts.slice(0, civilisations),
+    independents: [...map.independents],
     deposits: [],
     civilisations: Array.from({ length: civilisations }, (_, id) => createCivilisation(id)),
     settlements: [],

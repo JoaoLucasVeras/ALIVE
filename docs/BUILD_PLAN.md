@@ -394,8 +394,10 @@ the same map on both operating systems.
    start; distance to the nearest tin equal within 1 region.
 5. [ ] Retry with the next sub-seed if the check fails (at most 20 tries,
    then relax the rule and log it).
-6. [ ] Special sites and independent peoples (1 per 25 regions), and none of those peoples across
+6. [ ] Special sites and independent peoples (1 per 50 regions), and none of those peoples across
    the ocean.
+
+**Decided with Lucas 2026-12-22:** one independent people for every 50 regions, as a first try. It was 25.
 
 **Needs:** B05. **Done when:** 300 test seeds of every size pass the fairness check, and each new
 resource is found only where its row says.
@@ -1558,3 +1560,4 @@ Not in the order. Nothing waits for these.
 | 2026-12-19 | One builder instead of three; build order by version; orders replace directives; way of life replaces policies | A |
 | 2026-12-21 | No target dates; the game goes past the Medieval era; progress tracked in CHECKLIST.md | Lucas |
 | 2026-12-21 | Rewritten around reports 016 to 023: 13 versions, new tasks, tasks in build order, no team, hand-offs or milestones | Lucas |
+| 2026-12-22 | One independent people for every 50 regions, not 25, as a first try | Lucas |

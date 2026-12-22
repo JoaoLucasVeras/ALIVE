@@ -4,9 +4,13 @@
  */
 export function smallGameData() {
   const technology = { needsRegion: null, effectTypes: ['recipe'], effect: 'Something new' };
+  const place = {
+    ...{ percent: 50, ground: ['forest'] as string[] | null, patches: true, apart: 0 },
+    ...{ temperatures: null, beside: null, overseas: false },
+  };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -21,14 +25,17 @@ export function smallGameData() {
       {
         ...{ id: 'berries', name: 'Berries', group: 'food', food: 'extras', found: 'Forest' },
         ...{ technology: null, perWorkerPerDay: 1.2, spoilsPercentPerDay: 2 },
+        places: [{ ...place }],
       },
       {
         ...{ id: 'stone', name: 'Stone', group: 'material', food: null, found: 'Hills' },
         ...{ technology: null, perWorkerPerDay: 0.6, spoilsPercentPerDay: null },
+        places: [{ ...place, ground: ['hills'] }],
       },
       {
         ...{ id: 'wood', name: 'Wood', group: 'material', food: null, found: 'Forest' },
         ...{ technology: null, perWorkerPerDay: 1, spoilsPercentPerDay: null },
+        places: [{ ...place, percent: 100 }],
       },
     ],
     goods: [

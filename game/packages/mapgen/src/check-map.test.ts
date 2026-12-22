@@ -77,6 +77,12 @@ describe('checkMap', () => {
     ['rivers out of order', 45, (land) => (land.rivers = [2, 1]), 'does not list its rivers in'],
     ['a river in the lake', 62, (land) => (land.rivers = [0]), 'has a river in water, on edge 0'],
     ['a river off the map', 0, (land) => (land.rivers = [4]), 'along the end of the map'],
+    [
+      'a resource twice',
+      45,
+      (land) => (land.resources = ['wood', 'wood']),
+      'does not list its resources in order, once each',
+    ],
     ['a coast inland', 46, (land) => (land.coast = true), 'region 46 is not on the sea'],
     ['a missing coast', 29, (land) => (land.coast = false), 'region 29 touches the sea'],
   ])('refuses %s', (_name, id, change, message) => {
@@ -84,13 +90,11 @@ describe('checkMap', () => {
   });
 
   it('refuses a map with a region missing, or without a size', () => {
-    const { size, regions, overseas } = testMap();
-    expect(problemsOf({ size, regions: regions.slice(1), overseas })[0]).toContain(
-      'has 139 regions',
-    );
-    expect(problemsOf({ size: { cols: 0, rows: 5 }, regions: [], overseas })[0]).toContain(
-      'not possible',
-    );
+    const map = testMap();
+    const short = { ...map, regions: map.regions.slice(1) };
+    expect(problemsOf(short)[0]).toContain('has 139 regions');
+    const flat = { ...map, size: { cols: 0, rows: 5 }, regions: [] };
+    expect(problemsOf(flat)[0]).toContain('not possible');
   });
 
   it.each<[string, (map: GameMap) => void, string]>([
@@ -99,6 +103,19 @@ describe('checkMap', () => {
     ['overseas out of order', (map) => map.overseas.push(46, 45), 'are not in order'],
     ['overseas beside home', (map) => map.overseas.push(45), 'touches region 46, which is not'],
     ['a cold land overseas', (map) => map.overseas.push(...coldIsland(map)), 'no warm region'],
+    ['a start at sea', (map) => map.starts.push(0), 'region 0 is a start, and is not land'],
+    ['a start twice', (map) => map.starts.push(44), 'region 44 is a start, and is taken already'],
+    [
+      'a start overseas',
+      (map) => (map.overseas = map.starts = coldIsland(map)),
+      'region 12 is a start, and is overseas',
+    ],
+    [
+      'an independent people at a start',
+      (map) => (map.independents = [44]),
+      'region 44 is a home of an independent people, and is taken already',
+    ],
+    ['independents out of order', (map) => map.independents.reverse(), 'peoples are not in order'],
   ])('refuses %s', (_name, change, message) => {
     const map = testMap();
     change(map);

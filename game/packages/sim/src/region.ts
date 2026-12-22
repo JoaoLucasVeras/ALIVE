@@ -35,6 +35,7 @@ export function createRegion(land: Land, civilisations: number): Region {
     ...land,
     mix: land.mix.map((part) => ({ ...part })),
     rivers: [...land.rivers],
+    resources: [...land.resources],
     owner: null,
     claims: [],
     fog: Array.from({ length: civilisations }, () => FOG.unknown),

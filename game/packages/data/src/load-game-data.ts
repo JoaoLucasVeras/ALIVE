@@ -1,10 +1,11 @@
 import { checkRules } from './check-rules.ts';
 import { GameDataError, Reader } from './reader.ts';
+import { TEMPERATURES, TERRAINS, WATERSIDES } from './ground.ts';
 import type * as T from './types.ts';
 import { BRANCHES, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -66,7 +67,8 @@ function readTables(file: Reader): T.GameData {
       group: row.field('group').oneOf(RESOURCE_GROUPS),
       found: row.field('found').text(),
       technology: row.field('technology').orNull(technology),
-      perWorkerPerDay: row.field('perWorkerPerDay').positive(),
+      perWorkerPerDay: row.field('perWorkerPerDay').orNull((at) => at.positive()),
+      places: row.field('places').list().map(readPlace),
     })),
     goods: rows('goods').map((row) => ({
       ...storableFields(row),
@@ -153,6 +155,20 @@ function readTables(file: Reader): T.GameData {
       researchPerDay: row.field('researchPerDay').positive(),
     })),
     defaults: readDefaults(file.field('defaults')),
+  };
+}
+
+function readPlace(place: Reader): T.ResourcePlace {
+  const words = <W extends string>(name: string, known: readonly W[]): W[] | null =>
+    place.field(name).orNull((at) => at.list().map((word) => word.oneOf(known)));
+  return {
+    percent: place.field('percent').positive(),
+    ground: words('ground', TERRAINS),
+    patches: place.field('patches').flag(),
+    temperatures: words('temperatures', TEMPERATURES),
+    beside: words('beside', WATERSIDES),
+    apart: place.field('apart').whole(),
+    overseas: place.field('overseas').flag(),
   };
 }
 
