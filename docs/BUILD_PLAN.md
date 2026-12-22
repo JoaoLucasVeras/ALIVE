@@ -761,6 +761,9 @@ town with the right requirements.
    setting is on).
 4. [ ] An order on a contested region waits until the land is won, then steers
    the place there.
+5. [ ] The stages of a people: needs, the step and its decision card, ways to
+   rule, places held well and falling back, as in
+   [STAGES_DESIGN.md](STAGES_DESIGN.md). Item 24 may make this its own task.
 
 **Needs:** A08, A22. **Done when:** two test civilisations contest a region
 and it tips to the one with more influence.
@@ -796,6 +799,8 @@ glance.
 #### B16 · Territory visuals
 1. [ ] Claims grow smoothly; contested hatching; influence meter moves.
 2. [ ] Settlers walk to their new region; a camp appears.
+3. [ ] Each stage of a people has its own border, badge and seat (look: mockup
+   0.2, and item 111 of the checklist for earlier eras).
 
 **Needs:** B09, A23, A24. **Done when:** founding and border changes read
 clearly without opening any panel.
