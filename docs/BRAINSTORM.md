@@ -29,8 +29,8 @@ now [mockup 0.2](mockups/ALIVE-mockup-0.2.html). This approves the look only. Th
 - ~~How large the large map is.~~ Decided 2026-12-21 (report 016): 800, 1,800, 3,250 and an optional 8,000 land regions. Moved to the decision log.
 - ~~How settlements spread over several regions.~~ Decided 2026-12-21 (report 017). In [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md) and the decision log.
 - ~~The stages of the people layer in detail.~~ Decided 2026-12-21 (report 018). In [STAGES_DESIGN.md](STAGES_DESIGN.md) and the decision log.
-- Conflict in detail.
+- ~~Conflict in detail.~~ Decided 2026-12-21 (report 019). In [WAR_DESIGN.md](WAR_DESIGN.md) and the decision log.
 - Which win conditions exist, now that conquest is possible, and how the player customises them.
 - How this changes the version plan in BUILD_PLAN.
 
-The points still open are items 20 to 24 on the [completion checklist](CHECKLIST.md).
+The points still open are items 21 to 24 on the [completion checklist](CHECKLIST.md).

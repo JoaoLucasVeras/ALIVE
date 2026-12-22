@@ -379,6 +379,16 @@ AI civilisations judge a deal by its value to them, their trust in you and
 their personality: a trader values goods, a scholar values knowledge, an
 expansionist values land.
 
+### War
+
+The player can declare war at any time, and never moves a unit. They choose one of five goals (raid, land,
+a place, loyalty, everything) and how hard to push, after a forecast. Without a good reason it costs much
+more trust. Fighters gather for 15 days, and then the simulation settles one region at a time from people,
+tools, morale, supplies, ground and walls, with small luck. Cards ask what to do at sieges and other turning
+points. Winning earns points, and peace terms can never cost more than those. A people that loses its last
+home is gone, but it can always swear loyalty first and play on. Rivals can attack too, with warnings, and a
+calm setting turns that off. All the rules are in [WAR_DESIGN.md](WAR_DESIGN.md).
+
 ### Non-violent pressure
 
 | Tool | Effect | Trust cost |
@@ -768,3 +778,10 @@ To settle in the design document:
 | 2026-12-21 | From chiefdom on, the player picks one of two ways to rule at each stage | Each has a strength and a price |
 | 2026-12-21 | A people can fall back a stage, slowly and with warnings | One stage, after a whole year far too small. Places keep their tier |
 | 2026-12-21 | Stages and eras are separate | Stages come from people and places, eras from technology. A Bronze era kingdom is possible and needs its own look, checklist item 111 |
+| 2026-12-21 | A people can lose everything in war | When its last home falls it is gone. A warning comes first, and swearing loyalty is always a way out. This and the next five rows: details and starting numbers in [WAR_DESIGN.md](WAR_DESIGN.md), report 019. May change after playtesting |
+| 2026-12-21 | War can be declared at any time, but a good reason costs less | Trust with that people falls by 40 with a reason. Without one it falls by 60, and by 20 with everyone else |
+| 2026-12-21 | In a war the player sets the push and answers turning points | Careful, steady or all-out. Nobody moves units |
+| 2026-12-21 | Strength decides a war, with small luck | A forecast is shown before the war and during it |
+| 2026-12-21 | Peace terms are limited by what was won | Keep what you hold, tribute, goods or loyalty, paid with points. Then a truce of two years |
+| 2026-12-21 | Rivals can start wars against the player | Always with 15 days of warning. A calm setting turns it off |
+| 2026-12-21 | The look of war on the map | Fighters, banners, stakes, sieges and the peace fire of report 019, now [mockup 0.3](mockups/ALIVE-mockup-0.3.html). The war cards still need a mockup, checklist item 112 |

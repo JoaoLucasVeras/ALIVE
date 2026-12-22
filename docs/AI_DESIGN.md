@@ -113,7 +113,7 @@ a lasting trade agreement, a treaty, changing a settlement's role. They start al
 area is High. Otherwise an advisor suggests them, and the three best suggestions fill the order box.
 
 **War is never started by the player's own people.** It is always the player's decision. How rivals
-decide on war belongs to item 20.
+decide on war is in [WAR_DESIGN.md](WAR_DESIGN.md).
 
 ### When you change something
 

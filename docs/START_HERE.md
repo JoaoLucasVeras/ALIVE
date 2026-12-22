@@ -5,6 +5,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | What | Newest | Where |
 | --- | --- | --- |
 | **The mockup of the world** (places, peoples, borders, the large map) | **0.2**, approved 2026-12-20 | [mockups/ALIVE-mockup-0.2.html](mockups/ALIVE-mockup-0.2.html) |
+| **The mockup of war on the map** | **0.3**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.3.html](mockups/ALIVE-mockup-0.3.html) |
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.2** is finished, **0.3** is next | [`game/`](../game/README.md), started with `npm run dev` |
@@ -15,6 +16,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | **The design** | Decision log | [GAME_VISION.md](GAME_VISION.md), [TECH_TREE.md](TECH_TREE.md), [ENGINE_DESIGN.md](ENGINE_DESIGN.md) |
 | **How a settlement spreads** | The settlement note, approved 2026-12-21 | [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md) |
 | **How a people grows from band to empire** | The stages note, approved 2026-12-21 | [STAGES_DESIGN.md](STAGES_DESIGN.md) |
+| **How war works** | The war note, approved 2026-12-21 | [WAR_DESIGN.md](WAR_DESIGN.md) |
 | **How a civilisation thinks** | The AI design note, approved 2026-12-21 | [AI_DESIGN.md](AI_DESIGN.md) |
 
 ## Approval reports
@@ -37,6 +39,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [016](approvals/016-world-size/index.html) | How large the world is | Approved with changes, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/LWYSP5eS3rX8gnqMcQXwxp)) |
 | [017](approvals/017-settlement-spread/index.html) | How a place spreads | Approved with changes, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/5Zh3Dn37znn6ZUCktSUpLr)) |
 | [018](approvals/018-people-stages/index.html) | From band to empire | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/PB3Jmpq8NonnwxH9yYwiMe)) |
+| [019](approvals/019-war/index.html) | War that is decided, not fought | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/P85hVVQxfFcHX6N4krdWmz)). **This is mockup 0.3** |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

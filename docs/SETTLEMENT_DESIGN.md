@@ -92,7 +92,7 @@ A place cannot build on contested land, shown striped, but the player can select
    - **Culture and trade:** the influence there grows over time, at no cost in trust;
    - **Border claim:** influence there grows twice as fast for a season, for 5 trust;
    - **Border treaty,** once the two are Partners;
-   - **War,** once item 20 has designed it.
+   - **War** for that land, as in [WAR_DESIGN.md](WAR_DESIGN.md).
 2. A way that is not open yet is shown with the reason, such as "You must be Partners first".
 3. The order takes one of the three slots and waits while the land is contested. **Nothing that costs
    trust starts unless the player picks it.**
@@ -107,7 +107,8 @@ the player always wins, after 15 or 30 days.
 ## 6. What a covered region means
 
 - **It is protected (new).** The rule that a region with a settlement never changes hands by influence
-  now counts for every region a place covers. War is designed in item 20.
+  now counts for every region a place covers. War can still
+  take it, as in [WAR_DESIGN.md](WAR_DESIGN.md).
 - **Claims are measured from every region the place covers (new),** not only from the first. The
   rings stay as they are: a village one, a town and a city two. Growing pushes your border out.
 - **Fields and forest there give half as much:** half the harvest, and half the forest's size. Mines
