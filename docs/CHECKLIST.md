@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 24 done, 0 now, 89 left to do (113 items).
+Count on 2026-12-21: 27 done, 0 now, 90 left to do (117 items).
 
 ## Done
 
@@ -92,6 +92,15 @@ Count on 2026-12-21: 24 done, 0 now, 89 left to do (113 items).
   that set up a game. Replaces the timed Score victory and the timed short game.
   [WINNING_DESIGN.md](WINNING_DESIGN.md) and [mockup 0.4](mockups/ALIVE-mockup-0.4.html), report 020,
   approved 2026-12-21.
+- [x] **22. Which eras after Medieval are in the complete game:** all seven, up to Modern, and a rule for paying for
+  the first Industrial and Modern buildings. [ERAS_DESIGN.md](ERAS_DESIGN.md), report 021, approved with changes
+  2026-12-21.
+- [x] **115. Overseas crops on a world with one continent:** every world gets a small land across the ocean. Decided
+  2026-12-21 with report 021. It is made with the map generator, item 27.
+- [x] **117. Different paths for nations:** a crossroads in each era from Bronze on with two ways, and six new
+  resources that make some ways stronger. Built as rows, so more can be added. [PATHS_DESIGN.md](PATHS_DESIGN.md),
+  report 022, approved 2026-12-21. Added the same day, in Lucas's words: "it would be more interesting if there
+  were different paths a nation could take".
 
 ## Now
 
@@ -103,9 +112,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 
 Each is designed with Lucas step by step, and anything visible gets a mockup first.
 
-- [ ] **22. Which eras after Medieval are in the complete game.** Open question: Renaissance,
-  Industrial and Modern are all designed as data; which of them the complete game includes is
-  not decided.
 - [ ] **23. A knowledge project for every era,** so games that end before the Modern era have a
   Knowledge victory (for example a Great Library for the Medieval era).
 - [ ] **24. Rewrite the build order for items 17 to 23:** new tasks, the tasks they change
@@ -117,8 +123,9 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 ### Version 0.3, The opening on a real map
 
 - [ ] **26. Map state:** regions, terrain and what each holds. (A08)
-- [ ] **27. The map generator,** a new map each game. Must follow item 17. (B05)
-- [ ] **28. Resources and fair starts.** (B06)
+- [ ] **27. The map generator,** a new map each game, with a small land across the ocean on every world
+  (item 115). Must follow item 17. (B05)
+- [ ] **28. Resources and fair starts,** with the six new resources of item 117. (B06)
 - [ ] **29. Deposits** that run down as they are worked. (A09)
 - [ ] **30. Fog of war.** (A10)
 - [ ] **31. Opening choices** (way of life and priorities) become part of the new world's
@@ -163,7 +170,7 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 
 ### Version 0.6, Stone to Bronze, with a rival
 
-- [ ] **60. Research and what technologies do.** (A20, A21)
+- [ ] **60. Research and what technologies do,** with the crossroads and ways of item 117. (A20, A21)
 - [ ] **61. Settlement tiers and roles.** (A22)
 - [ ] **62. Territory and influence,** changed by items 18 and 19. (A23)
 - [ ] **63. Founding new settlements.** (A24)
@@ -204,13 +211,13 @@ Each is designed with Lucas step by step, and anything visible gets a mockup fir
 
 ### The eras after Medieval
 
-New, 2026-12-21: the game goes past the Medieval era. These items fill in once item 22 decides
-which eras.
+Renaissance, Industrial and Modern, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Item 24 decides
+where each fits among the versions. Each era can be finished on its own.
 
-- [ ] **85. The later eras in the simulation:** what each technology does, and new rules such as
-  printing, banking and ocean trade for the Renaissance.
-- [ ] **86. The later eras' art.** Needs a mockup for each era.
-- [ ] **87. The AI plays the later eras** and a test game reaches the end of the last one.
+- [ ] **85. The later eras in the simulation:** what each of the 31 technologies does, and the new rules
+  of item 114. Renaissance, then Industrial, then Modern.
+- [ ] **86. The later eras' art:** 20 kinds of building. Needs a mockup for each era.
+- [ ] **87. The AI plays the later eras** and a test game reaches the end of the Modern era.
 
 ### Version 0.8, More ways to play
 
@@ -243,7 +250,7 @@ which eras.
   Modern eras; how large forests, game herds and fishing grounds are (before item 29); how fast
   coffee, sugar, and potatoes and maize spoil; the food group of canned food; and what farms,
   pastures, plantations and coal mines cost (before item 47); and how the first buildings of the
-  Industrial and Modern eras are paid for (after item 22).
+  Industrial and Modern eras are paid for: decided in item 22, still to go into the data.
 
 ### Open items from report 016
 
@@ -278,3 +285,11 @@ which eras.
 
 - [ ] **113. The look of winning during a game:** how far you and the others are, the messages of a last
   year, and the victory screen. Needs a mockup. With item 78.
+
+### Open items from report 021
+
+- [ ] **114. The new rules of the later eras:** ocean crossings and overseas crops for the Renaissance;
+  pollution, factories and railways for the Industrial era; power, oil, runoff and dense cities for the Modern
+  era. Designed with Lucas, one era at a time. Before item 85.
+- [ ] **116. How fighters look in the later eras,** and perhaps in the Iron and Medieval eras. Needs a mockup. With
+  items 81 and 86.

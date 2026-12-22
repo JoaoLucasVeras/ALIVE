@@ -1,0 +1,39 @@
+{
+  "about": "Crossroads, ways and the land that helps them. Approved in report 022. To add one, add a row: the checks and the tech tree pick it up. Rules in docs/PATHS_DESIGN.md.",
+  "rules": { "kinOffPercent": 25, "kinOffAtMostPercent": 50, "changeAfterYears": 10, "changeCostTimes": 3, "landStrengthPercent": 150 },
+  "kinds": [
+    { "id": "reach", "name": "Reach", "says": "Going far: riders, ships, colonies and railways" },
+    { "id": "roots", "name": "Roots", "says": "Building up: fields, workshops and factories" },
+    { "id": "mind", "name": "Mind", "says": "Ideas: faith, learning, art and networks" }
+  ],
+  "crossroads": [
+    { "era": "bronze", "asks": "How do your people live from the land?" },
+    { "era": "iron", "asks": "What brings your towns together?" },
+    { "era": "medieval", "asks": "Who fills your cities?" },
+    { "era": "renaissance", "asks": "Where does the new wealth go?" },
+    { "era": "industrial", "asks": "What do you do with steam?" },
+    { "era": "modern", "asks": "What do you leave behind?" }
+  ],
+  "ways": [
+    { "id": "horse_riders", "name": "Horse riders", "era": "bronze", "kind": "reach", "requires": "animal_domestication", "needs": "meat", "land": "horses", "effectType": "move", "effect": "Settlers, scouts and caravans travel {n}% faster", "amount": 40, "see": "Riders on the roads, and horses beside the camps" },
+    { "id": "river_builders", "name": "River builders", "era": "bronze", "kind": "roots", "requires": "irrigation", "needs": "clay", "land": "reeds", "effectType": "yield", "effect": "Farms beside a river give {n}% more", "amount": 40, "see": "Canals from the river into the fields" },
+    { "id": "sea_traders", "name": "Sea traders", "era": "iron", "kind": "reach", "requires": "shipbuilding", "needs": "planks", "land": "amber", "effectType": "influence", "effect": "Goods sold over the sea earn {n}% more influence", "amount": 40, "see": "Trading ships with painted sails, and busy harbours" },
+    { "id": "temple_builders", "name": "Temple builders", "era": "iron", "kind": "mind", "requires": "masonry", "needs": "cut_stone", "land": "marble", "effectType": "influence", "effect": "Every town spreads {n}% more influence", "amount": 40, "see": "A temple in the middle of each town" },
+    { "id": "craft_towns", "name": "Craft towns", "era": "medieval", "kind": "roots", "requires": "guilds", "needs": "coins", "land": "wool", "effectType": "fewer", "effect": "Workshops make {n}% more from the same goods", "amount": 20, "see": "Streets of workshops with hanging signs" },
+    { "id": "healers_and_scholars", "name": "Healers and scholars", "era": "medieval", "kind": "mind", "requires": "bookmaking", "needs": "books", "land": "herbs", "effectType": "learn", "effect": "Research is {n}% faster", "amount": 20, "see": "Walled gardens and halls of learning" },
+    { "id": "merchant_companies", "name": "Merchant companies", "era": "renaissance", "kind": "reach", "requires": "banking", "needs": "coins", "land": "spices", "effectType": "land", "effect": "Your people hold {n} more places well", "amount": 4, "see": "Company houses with their own flags in far places" },
+    { "id": "court_of_arts", "name": "Court of arts", "era": "renaissance", "kind": "mind", "requires": "patronage", "needs": "art", "land": "silk", "effectType": "influence", "effect": "Landmarks give {n}% more influence", "amount": 60, "see": "Statues, gardens and painted fronts at the seat" },
+    { "id": "railway_nation", "name": "Railway nation", "era": "industrial", "kind": "reach", "requires": "railways", "needs": "steel_beams", "land": "iron_ore", "effectType": "move", "effect": "Orders are done {n}% sooner", "amount": 20, "see": "Great stations, and trains between all your cities" },
+    { "id": "workshop_of_the_world", "name": "Workshop of the world", "era": "industrial", "kind": "roots", "requires": "factories", "needs": "machines", "land": "coal", "effectType": "fewer", "effect": "Factories burn {n}% less coal", "amount": 30, "see": "Long rows of brick factories with tall chimneys" },
+    { "id": "green_nation", "name": "Green nation", "era": "modern", "kind": "roots", "requires": "renewable_power", "needs": "electricity", "land": "sand", "effectType": "environment", "effect": "Land heals from pollution {n}% faster", "amount": 100, "see": "Wind wheels, and forests growing back around the cities" },
+    { "id": "open_networks", "name": "Open networks", "era": "modern", "kind": "mind", "requires": "global_networks", "needs": "electronics", "land": "copper_ore", "effectType": "influence", "effect": "Books, journals and mass media spread {n}% more influence", "amount": 40, "see": "Masts and glowing lines between the cities" }
+  ],
+  "resources": [
+    { "id": "horses", "name": "Horses", "found": "Plains" },
+    { "id": "amber", "name": "Amber", "found": "Cold coasts" },
+    { "id": "marble", "name": "Marble", "found": "Hills, mountains" },
+    { "id": "herbs", "name": "Herbs", "found": "Forest, hills" },
+    { "id": "spices", "name": "Spices", "found": "Tropical lands" },
+    { "id": "silk", "name": "Silk", "found": "Warm forest" }
+  ]
+}

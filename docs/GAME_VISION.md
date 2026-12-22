@@ -216,6 +216,7 @@ details are still to be designed.
 ### Map types
 
 - One continent: shared land, so border pressure and overland trade dominate.
+  A small empty land lies across the ocean (see [ERAS_DESIGN.md](ERAS_DESIGN.md)).
 - Several continents: separated by sea, so sea travel is a technology to unlock.
 - Islands: sea trade and exploration matter from the start.
 - Hand-made maps: designed for the campaign and scenarios.
@@ -426,9 +427,7 @@ civilisation forward.
 ### Eras
 
 All seven eras are designed now, and they are built in order. The complete
-game goes past the Medieval era; which of the Renaissance, Industrial and
-Modern eras it includes is still open (changed 2026-12-21, see the
-[open questions](#open-questions)). Each era after Stone opens with a
+game has all seven (decided 2026-12-21, see [ERAS_DESIGN.md](ERAS_DESIGN.md)). Each era after Stone opens with a
 signature technology, which becomes available once six technologies of the
 previous era are known.
 
@@ -643,7 +642,7 @@ Everything needed is listed in [CHECKLIST.md](CHECKLIST.md).
 
 - **Eras:** all seven eras are designed, then built in order. The game goes
   past the Medieval era: Stone, Bronze, Iron and Medieval, then later eras.
-  Which later eras are in is still to be decided.
+  All seven are in, up to the Modern era.
 - **Multiplayer:** designed in from the start, because it decides how the
   engine is built (one shared simulation on a server that players connect to),
   but shipped as a small version for 2–4 players late in the schedule.
@@ -657,7 +656,6 @@ Everything needed is listed in [CHECKLIST.md](CHECKLIST.md).
 
 ### Not in the first release
 
-- Later eras that are not chosen for it (see the open questions).
 - Large multiplayer games or matchmaking.
 - Playing as an individual villager.
 - Battles with units the player moves.
@@ -673,9 +671,6 @@ left to do is in [CHECKLIST.md](CHECKLIST.md). The month-by-month roadmap of
 
 To settle in the design document:
 
-- **Eras after Medieval:** the game goes past the Medieval era. Which of the
-  Renaissance, Industrial and Modern eras the complete game includes is not
-  decided yet (raised 2026-12-21).
 - **Beyond top-down 2D:** whether to move to an isometric or 3D view after
   the first release.
 - **Guidance and diplomacy balance:** tuning the default limits, trust
@@ -752,7 +747,7 @@ To settle in the design document:
 | 2026-12-19 | Way of life replaces policy slots | Six areas, three choices each, all from the start; later eras add choices. A change takes one season to settle in. Open borders and embargoes become part of diplomacy |
 | 2026-12-19 | Typed orders will be read by an open-source model on our server | After the base game works. Until then, suggestions and key words. The game must always work without the model |
 | 2026-12-19 | Multiplayer comes after the base game | The same-start, same-result rule applies from the first task, so it can be added |
-| 2026-12-21 | The game goes past the Medieval era | Which later eras (Renaissance, Industrial, Modern) is still open. Replaces "aiming for four eras by April" |
+| 2026-12-21 | The game goes past the Medieval era | Which later eras was decided the same day, see below. Replaces "aiming for four eras by April" |
 | 2026-12-21 | No fixed release date: finish as early as quality allows | Replaces "Target the end of April 2027" and the target dates in BUILD_PLAN |
 | 2026-12-21 | A completion checklist tracks the work: Done, Now, Left to do | In CHECKLIST.md. Every breakdown and approval report says where its step sits on it, and the list is updated whenever a step is approved, started or added. See WORKFLOW.md |
 | 2026-12-21 | Bricks, planks, cut stone and iron can be made by hand once their technology is known, four times slower | Lets a people pay for the first buildings of an era, which cost what only they make. How the Industrial and Modern eras do this is open |
@@ -787,3 +782,9 @@ To settle in the design document:
 | 2026-12-21 | A switch at setup decides if rivals can win | On at first |
 | 2026-12-21 | After a win the player can keep playing | With nothing left to win |
 | 2026-12-21 | The look of setting up a game | Two screens before the opening story, now [mockup 0.4](mockups/ALIVE-mockup-0.4.html). The look of progress and the victory screen needs a mockup, checklist item 113 |
+| 2026-12-21 | The complete game has all seven eras, Stone to Modern | This and the next two rows: details in [ERAS_DESIGN.md](ERAS_DESIGN.md), report 021 |
+| 2026-12-21 | The first Industrial and Modern buildings cost what the era before paid | As long as a people cannot make all of that era's building materials. Goes into the data with checklist item 105 |
+| 2026-12-21 | Every world has a small land across the ocean | So overseas crops can be learned on a world with one continent too |
+| 2026-12-21 | Nations take different paths: a crossroads in each era from Bronze on | The player follows one of two ways and the other closes. It can be changed after ten years for three times the price. This and the next two rows: details and starting numbers in [PATHS_DESIGN.md](PATHS_DESIGN.md), report 022. May change after playtesting |
+| 2026-12-21 | The land makes a way stronger, and is never needed | Each way has one resource. New: horses, amber, marble, herbs, spices, silk |
+| 2026-12-21 | Ways come in three kinds: Reach, Roots and Mind | Staying with a kind makes the next way cheaper. No technology or win needs a way. The list is built to grow |

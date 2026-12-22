@@ -15,8 +15,8 @@ ones did, from bands to empires. Conflict is **decided, not fought**: the
 player chooses war and its goal, the simulation settles it, and no units are
 moved. A game has no time limit and ends when a win condition the player chose
 is met. There is **no fixed release date**: the aim is to finish as early as
-quality allows. The game goes **past the Medieval era**; which later eras it
-includes is still to be decided.
+quality allows. The game has **seven eras, Stone to Modern**
+(see [docs/ERAS_DESIGN.md](docs/ERAS_DESIGN.md)).
 
 The repository contains two things:
 

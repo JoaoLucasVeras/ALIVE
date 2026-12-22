@@ -42,7 +42,8 @@ Lucas chose these on 2026-12-21, on decision cards.
 
 - The Prosperity and Influence numbers are the ones already in [GAME_VISION.md](GAME_VISION.md). The Knowledge
   eras for short and medium are **(new)**, because a short game no longer has fewer eras.
-- **"Last era"** is the last era the game has. Item 22 decides which one that is.
+- **"Last era"** is the last era the game has. It is the Modern era, as decided on
+  2026-12-21 (report 021).
 - The length only sets goals. It never sets a time limit, the world's size or the game's speed.
 - At least one way always stays on.
 

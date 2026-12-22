@@ -34,3 +34,12 @@ now [mockup 0.2](mockups/ALIVE-mockup-0.2.html). This approves the look only. Th
 - How this changes the version plan in BUILD_PLAN.
 
 The points still open are items 22 to 24 on the [completion checklist](CHECKLIST.md).
+
+## 2026-12-21: different paths for nations
+
+Lucas, about the tech tree of report 021: "do you think we can add more tech/resources? I am thinking it would be more
+interesting if there were different paths a nation could take", then "ok make something that we can expand on later on".
+
+Claude had offered four ways to do it and recommended crossroads together with the land. Lucas did not pick a card, so
+that reading was Claude's. Approved the same day with report 022: "this looks good i approve". **Moved** to the decision log
+and [PATHS_DESIGN.md](PATHS_DESIGN.md).
