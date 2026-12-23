@@ -120,7 +120,7 @@ describe('a generated world', () => {
 describe('the same settings give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld())).toBe('c1248d3f0a21a52b');
+    expect(hashWorld(newWorld())).toBe('05240fdc485273f3');
     expect(hashWorld(newWorld())).toBe(hashWorld(newWorld()));
   });
 
@@ -151,6 +151,8 @@ describe('the same settings give the same world', () => {
       (world) => world.starts.reverse(),
       (world) => world.independents.pop(),
       (world) => world.settlements.push(createSettlement(0, 0, 45)),
+      (world) => world.movers.push({ id: 0, civ: 0, kind: 'scout', region: 45 }),
+      (world) => world.civilisations[0]?.mapsFrom.push(1),
     ];
     const prints = changes.map((change) => {
       const world = newWorld();

@@ -83,6 +83,10 @@ describe('the real design data', () => {
     ]);
   });
 
+  it('says how far a people sees', () => {
+    expect(data.defaults.sight).toEqual({ ownedRegion: 1, settlement: 2, scout: 2 });
+  });
+
   // Not a goal: when the design decides one of these, take it off the list.
   it('still leaves these numbers undecided', () => {
     const ids = (rows: { id: string }[]) => rows.map(({ id }) => id);

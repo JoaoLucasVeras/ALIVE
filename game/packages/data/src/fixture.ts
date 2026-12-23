@@ -10,7 +10,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -124,6 +124,7 @@ export function smallGameData() {
         ...{ taughtCostMultiplier: 0.5, signatureAfterTechnologies: 6 },
       },
       roads: { stonePerRegion: 2, pavedCutStonePerRegion: 5 },
+      sight: { ownedRegion: 1, settlement: 2, scout: 2 },
       landmarksPerCity: 1,
     },
   };

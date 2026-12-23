@@ -299,6 +299,16 @@ How much one region holds.
 | Farmland | Loses 0.1% fertility per day farmed; recovers 0.1% per day when rested, or stays steady with crop rotation |
 | Coal seam, oil field | 3,000 units, does not regrow. Coal is hidden until Geology, oil until Oil drilling |
 
+### Sight
+
+How far a people sees. What it no longer sees stays on its map, without who holds it now.
+
+| From | Default |
+| --- | --- |
+| Land a people holds | 1 region past its border |
+| A settlement | 2 regions around every region it covers |
+| A scout | 2 regions around it |
+
 ### Making goods
 
 Recipe amounts are listed with each good below (for example "clay x2, charcoal").

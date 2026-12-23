@@ -424,6 +424,8 @@ Resting soil recovers 0.1% a day, as fast as it wears, approved with report 028.
 3. [ ] Technologies that reveal (prospecting, cartography, geology) use a
    `reveal` helper.
 
+The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
+
 **Needs:** A08. **Done when:** tests cover each source of visibility.
 
 #### A34 · Opening choices

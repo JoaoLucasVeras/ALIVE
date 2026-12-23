@@ -16,6 +16,8 @@ export interface Civilisation {
   research: { technology: string | null; done: Fx };
   /** Its trust in each civilisation it has met, sorted by civilisation. */
   trust: { civ: number; value: Fx }[];
+  /** Peoples who share their maps with it, sorted. An alliance fills this in for both sides. */
+  mapsFrom: number[];
 }
 
 /** A people that knows nothing yet: everything Normal, and the middle choice everywhere. */
@@ -30,5 +32,6 @@ export function createCivilisation(id: number): Civilisation {
     technologies: [],
     research: { technology: null, done: fx(0) },
     trust: [],
+    mapsFrom: [],
   };
 }

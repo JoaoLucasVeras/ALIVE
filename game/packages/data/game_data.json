@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "eras": [
     {
       "id": "stone",
@@ -6730,6 +6730,11 @@
     "roads": {
       "stonePerRegion": 2,
       "pavedCutStonePerRegion": 5
+    },
+    "sight": {
+      "ownedRegion": 1,
+      "settlement": 2,
+      "scout": 2
     },
     "landmarksPerCity": 1
   }

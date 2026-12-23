@@ -268,6 +268,7 @@ DEFAULTS = {
     'research': {'perPersonPerDay': 0.05, 'learningRoleMultiplier': 1.5, 'knowledgeGoodsPerDay': 1,
                  'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
     'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
+    'sight': {'ownedRegion': 1, 'settlement': 2, 'scout': 2},   # regions around it
     'landmarksPerCity': 1,
 }
 # deposit: (resources, % regrown per day, (smallest, largest) size in one region, the technology in TECH
@@ -354,6 +355,11 @@ DEPOSITS = [
     ('Ore vein', '{:,}–{:,} ore, does not regrow. Tin veins are the smallest: always {:,}. Hidden until Prospecting'.format(*DEPOSIT['Ore vein'][2], DEPOSIT['Tin vein'][2][0])),
     ('Farmland', f"Loses {DEFAULTS['farmland']['fertilityLossPercentPerDay']}% fertility per day farmed; recovers {DEFAULTS['farmland']['fertilityRestPercentPerDay']}% per day when rested, or stays steady with crop rotation"),
     ('Coal seam, oil field', f"{DEPOSIT['Coal seam'][2][0]:,} units, does not regrow. Coal is hidden until Geology, oil until Oil drilling"),
+]
+SIGHT = [
+    ('Land a people holds', f"{DEFAULTS['sight']['ownedRegion']} region past its border"),
+    ('A settlement', f"{DEFAULTS['sight']['settlement']} regions around every region it covers"),
+    ('A scout', f"{DEFAULTS['sight']['scout']} regions around it"),
 ]
 CRAFT = [
     ('Batch', f"One worker in a building makes one batch, giving 1 unit (charcoal gives {BATCH_OUTPUT['charcoal']})"),
@@ -497,7 +503,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -649,6 +655,8 @@ def numbers_md():
     o += [f"| {', '.join(MADE_BY_PEOPLE).capitalize()} | Made by people, so nowhere on a new map |"]
     o += ['', '### Deposits and land\n', 'How much one region holds.\n', '| Source | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in DEPOSITS]
+    o += ['', '### Sight\n', 'How far a people sees. What it no longer sees stays on its map, without who holds it now.\n', '| From | Default |\n| --- | --- |']
+    o += [f'| {a} | {b} |' for a, b in SIGHT]
     o += ['', '### Making goods\n', 'Recipe amounts are listed with each good below (for example "clay x2, charcoal").\n',
           '| Rule | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in CRAFT]

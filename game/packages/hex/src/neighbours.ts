@@ -47,6 +47,28 @@ export function neighboursInside(size: GridSize, cell: Cell): Cell[] {
   return neighbours(cell).filter((next) => isInside(size, next));
 }
 
+/**
+ * The same by region id, in edge order. For daily work over every region: it makes no cells on the
+ * way, so it is several times as fast.
+ */
+export function neighbourIds({ cols, rows }: GridSize, id: number): number[] {
+  const col = id % cols;
+  const row = (id - col) / cols;
+  // Odd rows sit half a hex to the right.
+  const right = col + (row & 1);
+  const ids: number[] = [];
+  const add = (c: number, r: number): void => {
+    if (c >= 0 && r >= 0 && c < cols && r < rows) ids.push(r * cols + c);
+  };
+  add(col + 1, row);
+  add(right, row + 1);
+  add(right - 1, row + 1);
+  add(col - 1, row);
+  add(right - 1, row - 1);
+  add(right, row - 1);
+  return ids;
+}
+
 /** Which edge of `from` touches `to`, or undefined when they are not neighbours. */
 export function edgeBetween(from: Cell, to: Cell): number | undefined {
   const a = cellToCube(from);

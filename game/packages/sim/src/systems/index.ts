@@ -1,5 +1,6 @@
 import type { System } from '../system.ts';
 import { applyCommands } from './apply-commands.ts';
+import { updateSight } from '../sight.ts';
 import { runDummy } from './dummy.ts';
 import { runEnvironment } from './environment.ts';
 
@@ -24,6 +25,7 @@ export const SYSTEMS: readonly System[] = [
   { name: 'research', every: 'day', run: notBuiltYet },
   { name: 'territory', every: 'day', run: notBuiltYet },
   { name: 'diplomacy', every: 'day', run: notBuiltYet },
+  { name: 'sight', every: 'day', run: updateSight },
   { name: 'environment', every: 'day', run: runEnvironment },
   { name: 'decisions', every: 'day', run: notBuiltYet },
   { name: 'victory', every: 'day', run: notBuiltYet },

@@ -108,6 +108,25 @@ describe('distance, rings and spirals', () => {
   });
 });
 
+describe('neighbours by id', () => {
+  it('are the same as by cell, in the same order, on maps of any shape', () => {
+    for (const [cols, rows] of [
+      [1, 1],
+      [1, 5],
+      [6, 1],
+      [2, 2],
+      [7, 6],
+      [8, 9],
+    ] as const) {
+      const size = { cols, rows };
+      for (let id = 0; id < cols * rows; id++) {
+        const cells = hex.neighboursInside(size, hex.idToCell(size, id));
+        expect(hex.neighbourIds(size, id)).toEqual(cells.map((cell) => hex.cellToId(size, cell)));
+      }
+    }
+  });
+});
+
 describe('lines', () => {
   it('connect every pair of cells in the fewest steps, with no gaps', () => {
     for (const a of cells) {

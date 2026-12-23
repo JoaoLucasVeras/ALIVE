@@ -104,7 +104,7 @@ Plain data, easy to save and compare:
 | --- | --- |
 | Map | Hex regions (axial coordinates): terrain mix, climate, rivers, special sites, owner, claim strengths, fog per civilisation |
 | Deposits | Per region: forests, game, fish, quarries, ore and tin veins, coal and oil, with what is left and the full size. Farmland fertility is kept in the region itself |
-| Civilisations | Guidance (focus, orders, way of life), known technologies, research progress, trust with others, advisor messages |
+| Civilisations | Guidance (focus, orders, way of life), known technologies, research progress, trust with others, who shares maps with it, advisor messages |
 | Settlements | Region(s), tier, population, role(s), buildings, workers by job, stores link |
 | Stores | One store per road-connected group of settlements: amounts of every good |
 | Movers | Caravans, settlers, scouts: route, cargo, arrival tick |
@@ -131,9 +131,10 @@ without simulating individuals.
 | 10 | Research and teaching | Daily |
 | 11 | Territory: claims, contested regions, influence | Daily |
 | 12 | Diplomacy: deals run, trust changes and drift | Daily |
-| 13 | Environment: regrowth, depletion, events such as droughts | Daily |
-| 14 | Decisions: create, time out | Daily |
-| 15 | Winning check | Daily |
+| 13 | Sight: what each people sees, and what it remembers | Daily |
+| 14 | Environment: regrowth, depletion, events such as droughts | Daily |
+| 15 | Decisions: create, time out | Daily |
+| 16 | Winning check | Daily |
 
 Since then the design notes added more daily work. In order: tiers, spreading, claims, stages, war, winning.
 

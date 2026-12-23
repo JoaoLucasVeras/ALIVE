@@ -229,5 +229,7 @@ export interface Defaults {
     signatureAfterTechnologies: number;
   };
   roads: { stonePerRegion: Fx; pavedCutStonePerRegion: Fx };
+  /** How many regions around it a people sees from each of these. */
+  sight: { ownedRegion: number; settlement: number; scout: number };
   landmarksPerCity: number;
 }
