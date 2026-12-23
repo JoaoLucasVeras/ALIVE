@@ -444,7 +444,7 @@ The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 
 #### A36 · A faster fingerprint of the world
 1. [ ] Measure the daily state hash on every world size with `npm run speed`.
-2. [ ] Make it cheap: hash only what changed, or spread the work over the day.
+2. [ ] Make it cheap: read the numbers directly, and spread the work over the day.
 3. [ ] Keep it exact: one changed number anywhere still changes the hash.
 
 **Needs:** A06, A08. **Done when:** on a large world no tick takes more than 10 ms for the hash, and

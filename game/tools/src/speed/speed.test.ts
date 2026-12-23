@@ -7,7 +7,6 @@ import { hashWorld, step, TICKS_PER_DAY } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
 import { compile } from './catalogue.ts';
 import { measure } from './measure.ts';
-import { quickHash } from './quick-hash.ts';
 import { standIns } from './rules/index.ts';
 import { findWay } from './rules/movers.ts';
 import { asWorld, LAND_PER_SETTLEMENT, makeTestGame } from './test-world.ts';
@@ -58,7 +57,7 @@ describe('the test world', () => {
   it('gives the same result every time, on every computer', () => {
     const { world } = played(200, 4, 10);
     // hashWorld also refuses fractions and unsorted tables.
-    expect(hashWorld(asWorld(world))).toBe('2dbfbfa6ba45cfec');
+    expect(hashWorld(asWorld(world))).toBe('023dee48136ce2c8');
   });
 });
 
@@ -73,15 +72,6 @@ it('finds a way of touching regions between two places', () => {
   });
 });
 
-it('the quick fingerprint notices any change', () => {
-  const { world } = makeTestGame(80, 2, data, catalogue);
-  const before = quickHash(world);
-  expect(quickHash(structuredClone(world))).toBe(before);
-  const region = world.regions.at(-1);
-  if (region) region.owner = 1;
-  expect(quickHash(world)).not.toBe(before);
-});
-
 it('measures with the clock it is given', () => {
   let time = 0;
   const game = makeTestGame(80, 2, data, catalogue);
@@ -89,5 +79,6 @@ it('measures with the clock it is given', () => {
   // The clock moves on by one each time it is read.
   expect(result.averageTick).toBe(1);
   expect(result.worstTick).toBe(1);
+  expect(result.worstFingerprint).toBe(1);
   expect(Object.keys(result.systems)).toHaveLength(15);
 });

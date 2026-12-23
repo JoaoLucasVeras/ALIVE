@@ -93,8 +93,9 @@ repeat that.
   iteration over unordered collections.
 - **No outside input.** The simulation never reads the clock, the screen or
   `Math.random`.
-- **A state hash** is computed every game day. Tests and multiplayer compare
-  hashes to catch any difference immediately.
+- **A state hash** is computed every game day, a twentieth of the world in each
+  tick (`DailyFingerprint`). Tests and multiplayer compare hashes. A difference
+  shows in the hash of the same day or of the next one.
 
 ### World state
 

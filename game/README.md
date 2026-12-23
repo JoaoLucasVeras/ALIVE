@@ -205,8 +205,20 @@ outside input. The full rules are in
 [ENGINE_DESIGN.md](../docs/ENGINE_DESIGN.md#determinism-rules).
 
 Amounts use fixed-point numbers (`fx(1.5)` is stored as 1500), and luck comes from the
-seeded streams in `world.rng`. `hashWorld` gives a fingerprint of the whole state, and refuses
-fractions and unsorted tables.
+seeded streams in `world.rng`.
+
+### The fingerprint
+
+A fingerprint is a short code of the whole state. Two computers with the same code have the same game. One changed
+number anywhere always changes it, and it refuses fractions and unsorted tables.
+
+| Use                | For                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
+| `DailyFingerprint` | While a game is played. Reads a twentieth of the world after each tick, and gives a code a day |
+| `hashWorld`        | Tests and tools. Reads the whole world at once, which is too slow for a tick of a large world  |
+
+Make a `DailyFingerprint` when a world is started or loaded, and call `afterStep(world)` after every `step`. A day that
+it did not follow from the first tick has no code. The two kinds of code are different and are never compared.
 
 ### The same-result test
 
