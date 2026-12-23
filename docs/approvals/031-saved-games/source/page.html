@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Saved games</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1360px;margin:auto;padding:14px 20px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);gap:14px 28px;align-items:start}
+.bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:end}h1,h2{font-family:"Space Grotesk",sans-serif;line-height:1.2;margin:0}h1{font-size:28px;font-variant-numeric:tabular-nums}h2{font-size:16px;margin:16px 0 6px}
+button,select,input{font:600 14.5px Inter,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}button{padding:0 14px;cursor:pointer}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.main button{background:var(--green);border-color:var(--green);color:var(--bg);font-size:16px;padding:0 22px}label{font-size:14px;color:var(--soft)}select,input{display:block;margin-top:3px;padding:0 10px}input{width:110px}
+#map{display:block;width:100%;aspect-ratio:1.62}#key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin:8px 0 14px}#key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.now{grid-column:1/-1}#verdict{color:var(--soft);margin:2px 0 0;min-height:23px}.same{color:var(--green)!important;font-weight:600}
+#refused{background:var(--atint);color:var(--amber);border-radius:9px;padding:10px 14px;margin:8px 0 0;font-weight:500}[hidden]{display:none!important}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:7px 0}dt{color:var(--soft)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid var(--line);font-size:14.5px;height:32px}th{color:var(--soft);font-weight:500}code{font:inherit;font-variant-numeric:tabular-nums}
+#cap{pointer-events:none;position:fixed;left:33%;bottom:18px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 22px/1.3 "Space Grotesk",sans-serif;padding:11px 22px;border-radius:12px;width:max-content;max-width:60%;text-align:center}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding:12px}.main button{flex:1;padding:0 8px}}
+</style></head><body><main>
+<div class="bar main" role="group" aria-label="Save, play and load"><button data-do="save">Save</button><button data-do="play">Play 10 days</button><button data-do="load">Load</button></div>
+<div class="now"><h1 id="day"></h1><p id="verdict" role="status"></p><p id="refused" role="alert" hidden></p></div>
+<div><canvas id="map" role="img" aria-label="The world as your people know it"></canvas><div id="key"><span><i style="background:light-dark(#b3261e,#ff9b8f)"></i>Your camp</span><span><i style="background:light-dark(#8a5710,#f0b95c)"></i>Your scouts</span><span>Pale: seen before. Dots: unknown</span></div>
+<h2>Try a file that should not load</h2><div class="bar"><button data-do="damaged">One byte changed</button><button data-do="half">Half the file</button><button data-do="older">From version 0.1.0</button><button data-do="newer">From version 0.3.0</button><button data-do="other">Not a save</button></div>
+<h2>Another world</h2><div class="bar"><label>Size<select id="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label><label>World number<input id="seed" inputmode="numeric" value="6"></label><button id="new">Start it</button></div></div>
+<section><dl><div><dt>Save file</dt><dd id="file"></dd></div><div><dt>Regions you know</dt><dd id="known"></dd></div><div><dt>Wood near your camp</dt><dd id="wood"></dd></div><div><dt>Fingerprint of the world</dt><dd id="print"></dd></div></dl>
+<h2>Day by day</h2><table><thead><tr><th>Day</th><th>First time</th><th>After loading</th></tr></thead><tbody id="list"></tbody></table></section>
+</main><div id="cap" hidden></div><script>/*code*/</script></body></html>

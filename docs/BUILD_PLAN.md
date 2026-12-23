@@ -59,13 +59,13 @@ How to use this plan:
 
 ## Build order
 
-133 tasks in 13 versions. Of these, 16 are done and 39 are new since the plan of 2026-12-19.
+134 tasks in 13 versions, 40 of them new since the plan of 2026-12-19. A finished task has ✅ in its heading.
 
 | Version | What a player gets | Tasks | In order |
 | --- | --- | --- | --- |
 | **0.2** Foundations | An empty game that looks like the mockup, and a simulation that always gives the same result | 15 | A01, A05, A06, A02, A07, A03, A04, B01, B03, B02, B04, C03, C01, C02, C04 |
 | **0.3** The opening on a real map | The story, your choices, and a camp on a newly made map each time | 18 | A08, B05, B06, A09, A10, A34, A11, A36, A19, C12, B07, B08, B09, C05, C08, C06, C25, C28 |
-| **0.4** A living camp | People eat, work, build and grow. Compare the three food settings here | 16 | A12, A13, A14, A15, A16, A17, A18, B14, B11, B13, B12, B10, C07, C09, C10, C11 |
+| **0.4** A living camp | People eat, work, build and grow. Compare the three food settings here | 17 | A12, A13, A14, A15, A16, A17, A18, B14, B11, B13, B12, B10, C07, C09, C10, C11, C37 |
 | **0.5** The Stone era | The whole Stone era: learn, grow into a village, spread, found new camps, become a tribe, and give orders | 18 | A20, A21, A37, A22, A38, A23, A24, A40, C14, A39, B17, A35, A25, C13, C26, B25, B16, C16 |
 | **0.6** Stone to Bronze, with a rival | Metal, towns and neighbours: trade, treaties, contested borders and the first crossroads | 14 | A41, A42, B15, A26, A43, A27, C29, C17, C19, C15, B19, C18, C30, B18 |
 | **0.7** Iron and Medieval eras | Four eras, ships, cities, and a people that grows into a kingdom and an empire | 11 | A44, B20, A45, A32, B22, B28, A50, B29, C24, B23, B24 |
@@ -436,8 +436,7 @@ The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 #### A11 · Save format
 1. [ ] `serialize(world)` and `deserialize(text)` using the canonical form
    from A06; include data and engine versions.
-2. [ ] Compress saves (built-in `CompressionStream` in browsers, `zlib` in
-   Node).
+2. [ ] Compress saves (`CompressionStream`, built into browsers and Node).
 3. [ ] Round-trip test: save, load, keep simulating, same hash as never
    saving.
 
@@ -728,6 +727,19 @@ the world responds within 5 game days.
 
 **Needs:** C09. **Done when:** a 10-year game produces readable messages
 that explain what happened and why.
+
+#### C37 · Save and load screen
+1. [ ] Buttons to save and to load, and a list of saves.
+2. [ ] Automatic saving.
+3. [ ] A save that cannot be loaded says why, in the words of `SaveError`.
+
+**Look:** needs a mockup.
+
+**Decide with Lucas first:** how often the game saves by itself, how many saves it keeps, and
+where they are kept.
+
+**Needs:** A11, A19, C06. **Done when:** a game that was closed goes on from the list exactly where
+it was.
 
 ---
 
@@ -1567,3 +1579,4 @@ Not in the order. Nothing waits for these.
 | 2026-12-21 | Rewritten around reports 016 to 023: 13 versions, new tasks, tasks in build order, no team, hand-offs or milestones | Lucas |
 | 2026-12-22 | One independent people for every 50 regions, not 25, as a first try | Lucas |
 | 2026-12-22 | The size of forests, game herds and fishing grounds | Lucas |
+| 2026-12-23 | A save and load screen in version 0.4 (C37). Saves from another version do not load until R06 | Lucas |

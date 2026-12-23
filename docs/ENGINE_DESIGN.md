@@ -224,7 +224,8 @@ the first release. The host controls speed and pause; decisions do not pause the
 ## Saves and replays
 
 - **Save:** a compressed snapshot of the state plus the data and engine
-  version.
+  version. Until release only the version that made a save can load it. The layout of the file is in
+  `packages/sim/src/save/save-file.ts`.
 - **Replay:** the seed, the map settings, the opening choices and the list of commands. Because
   the simulation is deterministic, that is enough to replay a whole game, and
   it is only a few kilobytes. The current sandbox's recorded runs and the
