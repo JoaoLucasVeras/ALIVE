@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-22: 34 done, 1 now, 100 left to do (135 items).
+Count on 2026-12-22: 35 done, 0 now, 100 left to do (135 items).
 
 ## Done
 
@@ -119,11 +119,12 @@ Count on 2026-12-22: 34 done, 1 now, 100 left to do (135 items).
   ore, coal and oil hidden until a people can find them. Report 028, approved 2026-12-22. (A09)
 - [x] **30. Fog of war:** what each people sees from its land, settlements and scouts, what it remembers, shared maps,
   and land put on a map by a discovery. Report 029, approved 2026-12-22. (A10)
+- [x] **31. Opening choices:** the priorities and way of life chosen before a game are part of the new world, rivals start
+  balanced, and choices that break the rules are refused. Report 030, approved 2026-12-22. (A34)
 
 ## Now
 
-- [ ] **31. Opening choices** (way of life and priorities) become part of the new world's
-  settings. (A34) Built, and waiting for Lucas's decision on report 030.
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 

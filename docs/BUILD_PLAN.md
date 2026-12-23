@@ -428,8 +428,8 @@ The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 
 **Needs:** A08. **Done when:** tests cover each source of visibility.
 
-#### A34 · Opening choices
-1. [ ] The chosen way of life and priorities are part of the new world's settings.
+#### A34 · Opening choices ✅
+1. [x] The chosen way of life and priorities are part of the new world's settings.
 
 **Needs:** A08. **Done when:** the same choices and seed always start the same world.
 
