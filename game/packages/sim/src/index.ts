@@ -5,7 +5,7 @@ export * from './deposit.ts';
 export * from './farmland.ts';
 export * from './fx.ts';
 export * from './guidance.ts';
-export { hashWorld } from './hash-world.ts';
+export { DailyFingerprint, hashWorld } from './hash-world.ts';
 export * from './mover.ts';
 export * from './opening.ts';
 export * from './region.ts';

@@ -32,17 +32,20 @@ function canonicalObject(value: Record<string, unknown>, path: string): string {
 }
 
 function canonicalArray(value: unknown[], path: string): string {
-  let previous: unknown;
   // Array.from also visits gaps, so a list with holes is refused.
   const items = Array.from(value, (item, index) => {
-    const id = rowId(item);
-    if (id !== undefined && previous !== undefined && !((previous as typeof id) < id)) {
+    if (index > 0 && !inOrder(value[index - 1], item)) {
       throw new TypeError(`${path} is not sorted by id at position ${index}`);
     }
-    previous = id;
     return canonical(item, `${path}[${index}]`);
   });
   return `[${items.join(',')}]`;
+}
+
+/** Whether two neighbours in a list may stand in this order. Only rows with an id have one. */
+export function inOrder(before: unknown, after: unknown): boolean {
+  const [first, second] = [rowId(before), rowId(after)];
+  return first === undefined || second === undefined || first < second;
 }
 
 function rowId(item: unknown): number | string | undefined {

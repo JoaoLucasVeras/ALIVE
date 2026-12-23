@@ -1,8 +1,7 @@
 import type { GameData } from '@alive/data';
 import type { Command, Row, System, World } from '@alive/sim';
-import { hashWorld, step, TICKS_PER_DAY } from '@alive/sim';
+import { DailyFingerprint, hashWorld, step, TICKS_PER_DAY } from '@alive/sim';
 import type { Catalogue } from './catalogue.ts';
-import { quickHash } from './quick-hash.ts';
 import { standIns } from './rules/index.ts';
 import type { TestGame, TestWorld } from './test-world.ts';
 import { asWorld } from './test-world.ts';
@@ -13,10 +12,12 @@ export interface Measured {
   /** Only one tick in a hundred is slower. */
   slowTick: number;
   worstTick: number;
-  /** Today's `hashWorld` of the whole world, on top of the ticks. The design wants it once a day. */
+  /** One twentieth of the fingerprint of the day, on top of every tick. */
   fingerprint: number;
-  /** The same, reading the numbers directly instead of writing the world as text first. */
-  quickFingerprint: number;
+  /** The slowest of those over a few days. */
+  worstFingerprint: number;
+  /** `hashWorld`, which reads the whole world at once. The game does not need it while it runs. */
+  wholeFingerprint: number;
   /** Copying one tick's changes for the screen, on top of the ticks. */
   sendChanges: number;
   /** Average milliseconds per tick of each system. */
@@ -59,15 +60,23 @@ export function measure(
   for (const name of Object.keys(spent))
     spent[name] = (spent[name] ?? 0) / (profileDays * TICKS_PER_DAY);
 
-  const hashes = repeat(5, clock, () => hashWorld(asWorld(world)));
-  const quick = repeat(5, clock, () => quickHash(world));
+  const daily = new DailyFingerprint(asWorld(world));
+  const prints: number[] = [];
+  for (let i = 0; i < profileDays * TICKS_PER_DAY; i++) {
+    step(asWorld(world), data, [], systems);
+    const start = clock();
+    daily.afterStep(asWorld(world));
+    prints.push(clock() - start);
+  }
+  const whole = repeat(5, clock, () => hashWorld(asWorld(world)));
   const copies = repeat(TICKS_PER_DAY, clock, (tick) => structuredClone(changes(world, tick)));
   return {
     averageTick: total / ticks.length,
     slowTick: sorted[Math.floor(sorted.length * 0.99)] ?? 0,
     worstTick: sorted[sorted.length - 1] ?? 0,
-    fingerprint: hashes,
-    quickFingerprint: quick,
+    fingerprint: prints.reduce((sum, time) => sum + time, 0) / prints.length,
+    worstFingerprint: Math.max(...prints),
+    wholeFingerprint: whole,
     sendChanges: copies,
     systems: spent,
     saveBytes: JSON.stringify(world).length,

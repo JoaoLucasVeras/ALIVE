@@ -49,5 +49,20 @@ The design's limits are 4 for an average tick and 10 for the worst; at fast spee
 | 5,000        | 16            | 5.7          | 10.9             | 20.2        | 330                     |
 | 8,000        | 16            | 11.7         | 22.6             | 39.6        | 539                     |
 
-800 x 3 and 1,800 x 5 ran three times and 3,250 x 7 four times; the others once. `hashWorld` is too
-slow for a large world every day; the trial in `quick-hash.ts` took 16 to 17 ms at 3,250 x 7.
+800 x 3 and 1,800 x 5 ran three times and 3,250 x 7 four times; the others once. The last column is the
+fingerprint of that time.
+
+## The fingerprint, 2026-12-23
+
+It now reads the numbers directly, and a twentieth of the world in each tick (report 032). One cloud computer (Xeon at
+2.6 GHz) with Node.js 22, two runs of 20 days in a new world and two in a late game. Milliseconds. The target laptop was
+switched off, so it was not measured.
+
+| Land regions | Civilisations | Before, in one tick once a day | Now, longest tick | Now, a whole day |
+| ------------ | ------------- | ------------------------------ | ----------------- | ---------------- |
+| 800          | 3             | 32 to 75                       | 3.1               | 2 to 5           |
+| 1,800        | 5             | 71 to 83                       | 4.6               | 5 to 6           |
+| 3,250        | 7             | 118 to 155                     | 1.6               | 10 to 12         |
+| 8,000        | 16            | 345 to 557                     | 7.5               | 35 to 59         |
+
+`npm run speed` gives `fingerprint` and `worstFingerprint` for each tick, and `wholeFingerprint` for `hashWorld`.

@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-22. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-23. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-22: 36 done, 0 now, 100 left to do (136 items).
+Count on 2026-12-23: 37 done, 0 now, 99 left to do (136 items).
 
 ## Done
 
@@ -123,6 +123,8 @@ Count on 2026-12-22: 36 done, 0 now, 100 left to do (136 items).
   balanced, and choices that break the rules are refused. Report 030, approved 2026-12-22. (A34)
 - [x] **32. Saved games:** a whole world as a small file, and back exactly as it was. Damaged files and saves from
   another version are refused with the reason. Report 031, approved 2026-12-22. (A11)
+- [x] **107. A faster fingerprint of the world:** the short code that proves two computers agree is made a twentieth at
+  a time, so it no longer stops the game. Report 032, approved 2026-12-23. (A36)
 
 ## Now
 
@@ -134,9 +136,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **107. A faster fingerprint of the world.** Once a game day the game makes a short code of the
-  whole world, to prove that two computers agree. On a large world it takes about 200 ms, a visible
-  hitch (report 016). (A36)
 - [ ] **33. The simulation in its own thread in the browser.** (A19)
 - [ ] **34. Live game data for the panels,** replacing the sample game of report 010. (C12)
 - [ ] **35. Terrain drawn from the generated map.** Look: mockups 0.1 and 0.2. (B07)

@@ -3,13 +3,23 @@ import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { neighbourIds } from '@alive/hex';
 import { testMap } from '@alive/mapgen';
 import type { Command, World } from '@alive/sim';
-import { createSettlement, createWorld, fx, hashWorld, rng, step, TICKS_PER_DAY } from '@alive/sim';
+import {
+  createSettlement,
+  createWorld,
+  DailyFingerprint,
+  fx,
+  hashWorld,
+  rng,
+  step,
+  TICKS_PER_DAY,
+} from '@alive/sim';
 
 export interface FixedGame {
   seed: number;
   ticks: number;
-  /** The fingerprint at the end of each day. */
+  /** The fingerprint of each day, as `DailyFingerprint` makes it. */
   days: string[];
+  /** What `hashWorld` gives at the end. */
   final: string;
 }
 
@@ -26,13 +36,15 @@ export function playFixedGame(
   let world = createWorld({ seed, civilisations: 3 }, data, testMap());
   settle(world);
   const commandLuck = rng.createStream(seed, 'test commands');
+  const fingerprint = new DailyFingerprint(world);
   const days: string[] = [];
   const walkLuck = rng.createStream(seed, 'test scouts');
   for (let i = 0; i < ticks; i++) {
     if (world.tick % TICKS_PER_DAY === 0) wander(world, walkLuck);
     step(world, data, randomCommands(commandLuck));
-    if (world.tick % TICKS_PER_DAY !== 0) continue;
-    days.push(hashWorld(world));
+    const day = fingerprint.afterStep(world);
+    if (day === undefined) continue;
+    days.push(day);
     world = overnight(world);
   }
   return { seed, ticks, days, final: hashWorld(world) };
