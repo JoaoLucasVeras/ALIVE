@@ -11,6 +11,7 @@ export * from './opening.ts';
 export * from './region.ts';
 export * from './region-view.ts';
 export * as rng from '@alive/data/rng';
+export * from './save/index.ts';
 export * from './settlement.ts';
 export * from './sight.ts';
 export { step, TICKS_PER_DAY } from './step.ts';

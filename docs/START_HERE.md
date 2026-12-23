@@ -56,6 +56,7 @@ Updated 2026-12-22. If another file disagrees with this page, this page is right
 | [028](approvals/028-deposits/index.html) | Deposits that run down | Approved, December 22, 2026 (revision 1, [online page](https://claude.ai/artifact/HvpWBw8qtErhtEqRUtAy24)) |
 | [029](approvals/029-fog-of-war/index.html) | Fog of war | Approved, December 22, 2026 (revision 1, [online page](https://claude.ai/artifact/Dd9DiXcWJ8USmxCH4btoKd)) |
 | [030](approvals/030-opening-choices/index.html) | Opening choices | Approved, December 22, 2026 (revision 1, [online page](https://claude.ai/artifact/APXvxG42RTun6GPvpsy3Uq)) |
+| [031](approvals/031-saved-games/index.html) | Saved games | Approved, December 22, 2026 (revision 1, [online page](https://claude.ai/artifact/RvMmTwkaY6o8Wkmrof1zC7)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

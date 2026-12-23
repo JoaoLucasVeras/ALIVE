@@ -15,11 +15,15 @@ export interface FixedGame {
 
 /**
  * Plays a whole game from a seed, on the test map. Generated maps have their own test, maps.ts. The
- * commands come from the seed too.
+ * commands come from the seed too. `overnight` may put another world in its place after each day.
  */
-export function playFixedGame(seed = 2027, ticks = 2000): FixedGame {
+export function playFixedGame(
+  seed = 2027,
+  ticks = 2000,
+  overnight = (world: World): World => world,
+): FixedGame {
   const data = loadGameData(gameData);
-  const world = createWorld({ seed, civilisations: 3 }, data, testMap());
+  let world = createWorld({ seed, civilisations: 3 }, data, testMap());
   settle(world);
   const commandLuck = rng.createStream(seed, 'test commands');
   const days: string[] = [];
@@ -27,7 +31,9 @@ export function playFixedGame(seed = 2027, ticks = 2000): FixedGame {
   for (let i = 0; i < ticks; i++) {
     if (world.tick % TICKS_PER_DAY === 0) wander(world, walkLuck);
     step(world, data, randomCommands(commandLuck));
-    if (world.tick % TICKS_PER_DAY === 0) days.push(hashWorld(world));
+    if (world.tick % TICKS_PER_DAY !== 0) continue;
+    days.push(hashWorld(world));
+    world = overnight(world);
   }
   return { seed, ticks, days, final: hashWorld(world) };
 }

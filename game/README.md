@@ -132,6 +132,25 @@ What is no longer in sight stays seen for good.
 Panels, the map and the AI use `viewRegion` and never read a region directly, so hidden ore and distant borders stay
 hidden.
 
+### Saved games
+
+`saveWorld(world, data)` turns a whole world into a small compressed file, as bytes. `loadWorld(file, data)` brings it back
+exactly as it was, so a game goes on as if it had never stopped. Both work in browsers and in Node.js, in
+`sim/src/save`. A world that breaks the rules, such as one with a fraction in it, is not saved.
+
+`loadWorld` throws a `SaveError` when a file cannot be used. Its `message` is written for the player:
+
+| `problem`       | When                                                                |
+| --------------- | ------------------------------------------------------------------- |
+| `not a save`    | The file does not begin like a save                                 |
+| `damaged`       | Anything in it changed since it was made                            |
+| `older version` | An older version of the game made it                                |
+| `newer version` | A newer version made it                                             |
+| `other build`   | The same version made it, but with other numbers in `packages/data` |
+
+The version is `GAME_VERSION` in `game-version.ts`. A test keeps it equal to `package.json`, so change both together. Raise
+it for every version that teammates get: a changed rule is not noticed any other way.
+
 ### The map generator
 
 `generateMap({ size, shape, civilisations }, luck, data.resources)` in `@alive/mapgen` makes a `GameMap`, in this order:
