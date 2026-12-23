@@ -262,7 +262,7 @@ DEFAULTS = {
                'growthByFoodGroups': [1.0, 1.15, 1.3], 'hungryDaysBeforeLoss': 5, 'hungerLossPercentPerDay': 1},
     'storage': {'storehouseHoldsOfEachGood': 200, 'potteryFoodMultiplier': 2, 'basketsFoodMultiplier': 1.5,
                 'potterySpoilageMultiplier': 0.5},
-    'farmland': {'fertilityLossPercentPerDay': 0.1},
+    'farmland': {'fertilityLossPercentPerDay': 0.1, 'fertilityRestPercentPerDay': 0.1},
     'crafting': {'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
                  'factory': {'batchDays': 0.5, 'batchesPerMachine': 100, 'coalPerBatch': 1}},
     'research': {'perPersonPerDay': 0.05, 'learningRoleMultiplier': 1.5, 'knowledgeGoodsPerDay': 1,
@@ -270,12 +270,14 @@ DEFAULTS = {
     'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
     'landmarksPerCity': 1,
 }
-# deposit: (resources, % regrown per day, (smallest, largest) size). None: no number decided
+# deposit: (resources, % regrown per day, (smallest, largest) size in one region, the technology in TECH
+# that shows it on the map). None: everybody sees it from the start.
 DEPOSIT = {
-    'Forest': (['wood'], 0.5, None), 'Game': (['game'], 1, None), 'Fishing grounds': (['fish'], 1.5, None),
-    'Quarry': (['stone'], 0, (2000, 2000)),
-    'Ore vein': (['copper ore', 'tin ore', 'gold', 'iron ore'], 0, (600, 1500)),
-    'Coal seam': (['coal'], 0, (3000, 3000)), 'Oil field': (['oil'], 0, (3000, 3000)),
+    'Forest': (['wood'], 0.5, (1000, 1000), None), 'Game': (['game'], 1, (400, 400), None),
+    'Fishing grounds': (['fish'], 1.5, (400, 400), None), 'Quarry': (['stone'], 0, (2000, 2000), None),
+    'Ore vein': (['copper ore', 'gold', 'iron ore'], 0, (600, 1500), 'prospect'),
+    'Tin vein': (['tin ore'], 0, (600, 600), 'prospect'),
+    'Coal seam': (['coal'], 0, (3000, 3000), 'geology'), 'Oil field': (['oil'], 0, (3000, 3000), 'oil'),
 }
 
 
@@ -345,13 +347,13 @@ YIELD = {
  'horses': None, 'amber': None, 'marble': None, 'herbs': None, 'spices': None, 'silk': None,   # not decided
 }
 DEPOSITS = [
-    ('Forest', f"Regrows {DEPOSIT['Forest'][1]}% of its size per day; cut faster than that and it shrinks"),
-    ('Game', f"Regrows {DEPOSIT['Game'][1]}% per day"),
-    ('Fishing grounds', f"Regrow {DEPOSIT['Fishing grounds'][1]}% per day"),
+    ('Forest', f"{DEPOSIT['Forest'][2][0]:,} wood. Regrows {DEPOSIT['Forest'][1]}% of its size per day; cut faster than that and it shrinks"),
+    ('Game', f"{DEPOSIT['Game'][2][0]:,} game. Regrows {DEPOSIT['Game'][1]}% per day"),
+    ('Fishing grounds', f"{DEPOSIT['Fishing grounds'][2][0]:,} fish. Regrow {DEPOSIT['Fishing grounds'][1]}% per day"),
     ('Quarry', f"{DEPOSIT['Quarry'][2][0]:,} stone, does not regrow"),
-    ('Ore vein', '{:,}–{:,} ore, does not regrow (tin veins are the smallest)'.format(*DEPOSIT['Ore vein'][2])),
-    ('Farmland', f"Loses {DEFAULTS['farmland']['fertilityLossPercentPerDay']}% fertility per day farmed; recovers when rested, or stays steady with crop rotation"),
-    ('Coal seam, oil field', f"{DEPOSIT['Coal seam'][2][0]:,} units, does not regrow"),
+    ('Ore vein', '{:,}–{:,} ore, does not regrow. Tin veins are the smallest: always {:,}. Hidden until Prospecting'.format(*DEPOSIT['Ore vein'][2], DEPOSIT['Tin vein'][2][0])),
+    ('Farmland', f"Loses {DEFAULTS['farmland']['fertilityLossPercentPerDay']}% fertility per day farmed; recovers {DEFAULTS['farmland']['fertilityRestPercentPerDay']}% per day when rested, or stays steady with crop rotation"),
+    ('Coal seam, oil field', f"{DEPOSIT['Coal seam'][2][0]:,} units, does not regrow. Coal is hidden until Geology, oil until Oil drilling"),
 ]
 CRAFT = [
     ('Batch', f"One worker in a building makes one batch, giving 1 unit (charcoal gives {BATCH_OUTPUT['charcoal']})"),
@@ -495,7 +497,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -610,8 +612,8 @@ def game_data():
         'technologies': export_technologies(era_ids),
         'effectTypes': by_id({'id': e, 'name': name} for e, name in EFFECTS.items()),
         'deposits': by_id({'id': slug(d), 'name': d, 'resources': sorted(material(r) for r in res), 'regrowsPercentPerDay': grow,
-                           'size': {'min': size[0], 'max': size[1]} if size else None}
-                          for d, (res, grow, size) in DEPOSIT.items()),
+                           'size': {'min': size[0], 'max': size[1]}, 'revealedBy': slug(TECH[by][0]) if by else None}
+                          for d, (res, grow, size, by) in DEPOSIT.items()),
         'tools': [{'id': slug(tier), 'good': slug(good) if good else None, 'workMultiplier': mult, 'lifetimeDays': days}
                   for (tier, mult, days), good in zip(TOOLS, TOOL_GOODS, strict=True)],
         'knowledgeGoods': by_id({'id': material(g), 'researchPerDay': r} for g, r in KNOWLEDGE.items()),
@@ -645,7 +647,7 @@ def numbers_md():
           'otherwise the main ground of the region decides.\n', '| Resource | Regions |\n| --- | --- |']
     o += [f"| {r.capitalize()} | {'; '.join(map(place_text, ways))} |" for r, ways in PLACES.items()]
     o += [f"| {', '.join(MADE_BY_PEOPLE).capitalize()} | Made by people, so nowhere on a new map |"]
-    o += ['', '### Deposits and land\n', '| Source | Default |\n| --- | --- |']
+    o += ['', '### Deposits and land\n', 'How much one region holds.\n', '| Source | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in DEPOSITS]
     o += ['', '### Making goods\n', 'Recipe amounts are listed with each good below (for example "clay x2, charcoal").\n',
           '| Rule | Default |\n| --- | --- |']

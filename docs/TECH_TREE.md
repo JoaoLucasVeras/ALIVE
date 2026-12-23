@@ -287,15 +287,17 @@ How many of the regions that fit have the resource. Patches count where it says 
 
 ### Deposits and land
 
+How much one region holds.
+
 | Source | Default |
 | --- | --- |
-| Forest | Regrows 0.5% of its size per day; cut faster than that and it shrinks |
-| Game | Regrows 1% per day |
-| Fishing grounds | Regrow 1.5% per day |
+| Forest | 1,000 wood. Regrows 0.5% of its size per day; cut faster than that and it shrinks |
+| Game | 400 game. Regrows 1% per day |
+| Fishing grounds | 400 fish. Regrow 1.5% per day |
 | Quarry | 2,000 stone, does not regrow |
-| Ore vein | 600–1,500 ore, does not regrow (tin veins are the smallest) |
-| Farmland | Loses 0.1% fertility per day farmed; recovers when rested, or stays steady with crop rotation |
-| Coal seam, oil field | 3,000 units, does not regrow |
+| Ore vein | 600–1,500 ore, does not regrow. Tin veins are the smallest: always 600. Hidden until Prospecting |
+| Farmland | Loses 0.1% fertility per day farmed; recovers 0.1% per day when rested, or stays steady with crop rotation |
+| Coal seam, oil field | 3,000 units, does not regrow. Coal is hidden until Geology, oil until Oil drilling |
 
 ### Making goods
 

@@ -103,7 +103,7 @@ Plain data, easy to save and compare:
 | Table | Holds |
 | --- | --- |
 | Map | Hex regions (axial coordinates): terrain mix, climate, rivers, special sites, owner, claim strengths, fog per civilisation |
-| Deposits | Per region: forests, game, fish, quarries, ore veins, farmland fertility, with remaining amounts |
+| Deposits | Per region: forests, game, fish, quarries, ore and tin veins, coal and oil, with what is left and the full size. Farmland fertility is kept in the region itself |
 | Civilisations | Guidance (focus, orders, way of life), known technologies, research progress, trust with others, advisor messages |
 | Settlements | Region(s), tier, population, role(s), buildings, workers by job, stores link |
 | Stores | One store per road-connected group of settlements: amounts of every good |
@@ -137,7 +137,7 @@ without simulating individuals.
 
 Since then the design notes added more daily work. In order: tiers, spreading, claims, stages, war, winning.
 
-Each system is a pure function of the state, so it can be tested alone.
+Each system is a pure function of the state and the design data, so it can be tested alone.
 
 ### Technology effects
 

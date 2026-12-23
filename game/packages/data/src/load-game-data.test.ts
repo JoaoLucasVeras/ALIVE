@@ -191,6 +191,16 @@ const BROKEN: [string, (data: Data) => void, string][] = [
     (d) => (at(d.deposits, 0).size = { min: 9, max: 3 }),
     'deposits[forest].size has min above max',
   ],
+  [
+    'a deposit shown by a technology nobody can learn',
+    (d) => (at(d.deposits, 0).revealedBy = 'dowsing'),
+    'deposits[forest].revealedBy names a technology that does not exist: "dowsing"',
+  ],
+  [
+    'a resource in two kinds of deposit',
+    (d) => d.deposits.push({ ...at(d.deposits, 0), id: 'grove' }),
+    '"wood" is in two kinds of deposit',
+  ],
 ];
 
 describe('refusing broken data', () => {
@@ -207,8 +217,8 @@ describe('refusing broken data', () => {
   });
 
   it('refuses a file from another version without a flood of messages', () => {
-    const problems = problemsAfter((d) => (d.schemaVersion = 1));
-    expect(problems).toEqual(['schemaVersion is 1, but this game reads 2']);
+    const problems = problemsAfter((d) => (d.schemaVersion = 2));
+    expect(problems).toEqual(['schemaVersion is 2, but this game reads 3']);
   });
 
   it.each([null, undefined, 7, 'text', [], {}])('refuses %j instead of a file', (value) => {

@@ -10,7 +10,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -91,7 +91,8 @@ export function smallGameData() {
     deposits: [
       {
         ...{ id: 'forest', name: 'Forest', resources: ['wood'], regrowsPercentPerDay: 0.5 },
-        size: null as { min: number; max: number } | null,
+        size: { min: 1000, max: 1000 },
+        revealedBy: null as string | null,
       },
     ],
     tools: [
@@ -113,7 +114,7 @@ export function smallGameData() {
         ...{ storehouseHoldsOfEachGood: 200, potteryFoodMultiplier: 2 },
         ...{ basketsFoodMultiplier: 1.5, potterySpoilageMultiplier: 0.5 },
       },
-      farmland: { fertilityLossPercentPerDay: 0.1 },
+      farmland: { fertilityLossPercentPerDay: 0.1, fertilityRestPercentPerDay: 0.1 },
       crafting: {
         ...{ byHandTimeMultiplier: 4, halvedWorkersMultiplier: 0.5, guildInputsMultiplier: 0.75 },
         factory: { batchDays: 0.5, batchesPerMachine: 100, coalPerBatch: 1 },

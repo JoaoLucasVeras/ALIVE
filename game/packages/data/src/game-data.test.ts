@@ -67,17 +67,28 @@ describe('the real design data', () => {
     expect(tin?.places).toMatchObject([{ percent: fx(12), ground: ['mountain'], apart: 3 }]);
   });
 
+  it('says how much a region holds, and which technology shows what is hidden', () => {
+    const rows = data.deposits.map(({ id, size, regrowsPercentPerDay, revealedBy }) => [
+      ...[id, size.min / 1000, size.max / 1000, regrowsPercentPerDay / 1000, revealedBy],
+    ]);
+    expect(rows).toEqual([
+      ['coal_seam', 3000, 3000, 0, 'geology'],
+      ['fishing_grounds', 400, 400, 1.5, null],
+      ['forest', 1000, 1000, 0.5, null],
+      ['game', 400, 400, 1, null],
+      ['oil_field', 3000, 3000, 0, 'oil_drilling'],
+      ['ore_vein', 600, 1500, 0, 'prospecting'],
+      ['quarry', 2000, 2000, 0, null],
+      ['tin_vein', 600, 600, 0, 'prospecting'],
+    ]);
+  });
+
   // Not a goal: when the design decides one of these, take it off the list.
   it('still leaves these numbers undecided', () => {
     const ids = (rows: { id: string }[]) => rows.map(({ id }) => id);
     expect(ids(data.eras.filter((era) => era.batchDays === null))).toEqual([
       'industrial',
       'modern',
-    ]);
-    expect(ids(data.deposits.filter((deposit) => deposit.size === null))).toEqual([
-      'fishing_grounds',
-      'forest',
-      'game',
     ]);
     // The six resources of the nation paths: how they are gathered is not designed yet.
     expect(ids(data.resources.filter((row) => row.perWorkerPerDay === null))).toEqual([

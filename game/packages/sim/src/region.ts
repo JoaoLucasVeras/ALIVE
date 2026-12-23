@@ -1,4 +1,6 @@
 import type { Land } from '@alive/mapgen';
+import { isWater } from '@alive/mapgen';
+import { FULL_FERTILITY } from './farmland.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 
@@ -27,6 +29,10 @@ export interface Region extends Land {
   claims: Claim[];
   /** One entry for each civilisation, in id order. */
   fog: Fog[];
+  /** How good its soil is for farming, from 0 to 1. Always 0 for water. */
+  fertility: Fx;
+  /** Whether it was farmed today. Set by `farm`, and cleared when the day ends. */
+  farmed: boolean;
 }
 
 /** Untouched land: nobody's, and not seen by anyone. Copies, so two worlds never share a list. */
@@ -39,6 +45,8 @@ export function createRegion(land: Land, civilisations: number): Region {
     owner: null,
     claims: [],
     fog: Array.from({ length: civilisations }, () => FOG.unknown),
+    fertility: isWater(land) ? fx(0) : FULL_FERTILITY,
+    farmed: false,
   };
 }
 

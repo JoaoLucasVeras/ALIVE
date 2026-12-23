@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-22: 32 done, 0 now, 103 left to do (135 items).
+Count on 2026-12-22: 33 done, 0 now, 102 left to do (135 items).
 
 ## Done
 
@@ -115,6 +115,8 @@ Count on 2026-12-22: 32 done, 0 now, 103 left to do (135 items).
 - [x] **28. Resources and fair starts:** where every resource lies, with the six new ones of item 117, a fair start
   for each people, special sites, and one independent people for every 50 regions. Report 027, approved 2026-12-22.
   (B06)
+- [x] **29. Deposits** that run down as they are worked: how much each region holds, what grows back, tired soil, and
+  ore, coal and oil hidden until a people can find them. Report 028, approved 2026-12-22. (A09)
 
 ## Now
 
@@ -126,7 +128,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **29. Deposits** that run down as they are worked. (A09)
 - [ ] **30. Fog of war.** (A10)
 - [ ] **31. Opening choices** (way of life and priorities) become part of the new world's
   settings. (A34)
@@ -291,8 +292,8 @@ One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each
 
 ### Across several versions
 
-- [ ] **105. Numbers the design does not give yet:** how large forests, game herds and fishing grounds are (before
-  item 29); what farms, pastures, plantations and coal mines cost (before item 47); how fast coffee, sugar, and
-  potatoes and maize spoil (with the Renaissance); the food group of canned food, how long a batch takes in the
-  Industrial and Modern eras, and how their first buildings are paid for, decided in item 22 and still to go
-  into the data (with those eras).
+- [ ] **105. Numbers the design does not give yet:** what farms, pastures, plantations and coal mines cost
+  (before item 47); how fast coffee, sugar, and potatoes and maize spoil (with the Renaissance); the food
+  group of canned food, how long a batch takes in the Industrial and Modern eras, and how their first
+  buildings are paid for, decided in item 22 and still to go into the data (with those eras). The size of
+  forests, game herds and fishing grounds was decided on 2026-12-22, for item 29.

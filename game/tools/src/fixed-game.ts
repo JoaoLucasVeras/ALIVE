@@ -17,11 +17,12 @@ export interface FixedGame {
  * commands come from the seed too.
  */
 export function playFixedGame(seed = 2027, ticks = 2000): FixedGame {
-  const world = createWorld({ seed, civilisations: 3 }, loadGameData(gameData), testMap());
+  const data = loadGameData(gameData);
+  const world = createWorld({ seed, civilisations: 3 }, data, testMap());
   const commandLuck = rng.createStream(seed, 'test commands');
   const days: string[] = [];
   for (let i = 0; i < ticks; i++) {
-    step(world, randomCommands(commandLuck));
+    step(world, data, randomCommands(commandLuck));
     if (world.tick % TICKS_PER_DAY === 0) days.push(hashWorld(world));
   }
   return { seed, ticks, days, final: hashWorld(world) };

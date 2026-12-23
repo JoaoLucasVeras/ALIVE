@@ -4,6 +4,8 @@ import type { GameMap, LandShape, MapSize } from '@alive/mapgen';
 import { checkMap, generateMap, USUAL_MAP } from '@alive/mapgen';
 import type { Civilisation } from './civilisation.ts';
 import { createCivilisation } from './civilisation.ts';
+import type { Deposit } from './deposit.ts';
+import { createDeposits } from './deposit.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Region } from './region.ts';
@@ -46,7 +48,8 @@ export interface World {
   starts: number[];
   /** Where the small independent peoples live, in order. */
   independents: number[];
-  deposits: Row[];
+  /** What runs down as it is used. Sorted by region, then by resource. */
+  deposits: Deposit[];
   /** Their ids count up from 0, without gaps. */
   civilisations: Civilisation[];
   settlements: Settlement[];
@@ -65,7 +68,7 @@ export interface World {
  */
 export function createWorld(
   settings: WorldSettings,
-  data: Pick<GameData, 'schemaVersion' | 'resources'>,
+  data: Pick<GameData, 'schemaVersion' | 'resources' | 'deposits'>,
   handMade?: GameMap,
 ): World {
   const { seed, civilisations, size = USUAL_MAP.size, shape = USUAL_MAP.shape } = settings;
@@ -80,17 +83,18 @@ export function createWorld(
       `The map has starts for ${map.starts.length} peoples, not ${civilisations}`,
     );
   }
+  const regions = map.regions.map((land) => createRegion(land, civilisations));
   return {
     dataVersion: data.schemaVersion,
     seed,
     tick: 0,
     rng,
     size: { cols: map.size.cols, rows: map.size.rows },
-    regions: map.regions.map((land) => createRegion(land, civilisations)),
+    regions,
     overseas: [...map.overseas],
     starts: map.starts.slice(0, civilisations),
     independents: [...map.independents],
-    deposits: [],
+    deposits: createDeposits(regions, data, seed),
     civilisations: Array.from({ length: civilisations }, (_, id) => createCivilisation(id)),
     settlements: [],
     stores: [],

@@ -1,6 +1,8 @@
 export * from './check-command.ts';
 export * from './civilisation.ts';
 export * from './commands.ts';
+export * from './deposit.ts';
+export * from './farmland.ts';
 export * from './fx.ts';
 export * from './guidance.ts';
 export { hashWorld } from './hash-world.ts';
