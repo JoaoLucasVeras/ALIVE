@@ -402,16 +402,18 @@ the same map on both operating systems.
 **Needs:** B05. **Done when:** 300 test seeds of every size pass the fairness check, and each new
 resource is found only where its row says.
 
-#### A09 · Deposits
-1. [ ] Deposit table per region: forest, game, fish, quarry, ore veins,
+#### A09 · Deposits ✅
+1. [x] Deposit table per region: forest, game, fish, quarry, ore veins,
    farmland fertility, coal and oil (hidden until revealed), with amount,
    capacity and regrowth from the default numbers.
-2. [ ] Daily regrowth system; depletion helper used later by gathering.
-3. [ ] Tests: a forest cut faster than it regrows shrinks; a quarry never
+2. [x] Daily regrowth system; depletion helper used later by gathering.
+3. [x] Tests: a forest cut faster than it regrows shrinks; a quarry never
    regrows.
 
 **Decided with Lucas 2026-12-22:** one region holds 1,000 wood, 400 game or 400 fish, to be tuned once the game can be
 played. Every number is in [TECH_TREE.md](TECH_TREE.md#deposits-and-land).
+
+Resting soil recovers 0.1% a day, as fast as it wears, approved with report 028.
 
 **Needs:** A08, B06. **Done when:** tests pass for every kind of deposit.
 
