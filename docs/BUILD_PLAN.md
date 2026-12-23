@@ -433,11 +433,11 @@ The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 
 **Needs:** A08. **Done when:** the same choices and seed always start the same world.
 
-#### A11 · Save format
-1. [ ] `serialize(world)` and `deserialize(text)` using the canonical form
+#### A11 · Save format ✅
+1. [x] `serialize(world)` and `deserialize(text)` using the canonical form
    from A06; include data and engine versions.
-2. [ ] Compress saves (`CompressionStream`, built into browsers and Node).
-3. [ ] Round-trip test: save, load, keep simulating, same hash as never
+2. [x] Compress saves (`CompressionStream`, built into browsers and Node).
+3. [x] Round-trip test: save, load, keep simulating, same hash as never
    saving.
 
 **Needs:** A06. **Done when:** the round-trip test passes after 5,000 ticks.
@@ -1579,4 +1579,4 @@ Not in the order. Nothing waits for these.
 | 2026-12-21 | Rewritten around reports 016 to 023: 13 versions, new tasks, tasks in build order, no team, hand-offs or milestones | Lucas |
 | 2026-12-22 | One independent people for every 50 regions, not 25, as a first try | Lucas |
 | 2026-12-22 | The size of forests, game herds and fishing grounds | Lucas |
-| 2026-12-23 | A save and load screen in version 0.4 (C37). Saves from another version do not load until R06 | Lucas |
+| 2026-12-22 | A save and load screen in version 0.4 (C37). Saves from another version do not load until R06 | Lucas |

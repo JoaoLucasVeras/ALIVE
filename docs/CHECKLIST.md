@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-23. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-22. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-23: 35 done, 1 now, 100 left to do (136 items).
+Count on 2026-12-22: 36 done, 0 now, 100 left to do (136 items).
 
 ## Done
 
@@ -121,11 +121,12 @@ Count on 2026-12-23: 35 done, 1 now, 100 left to do (136 items).
   and land put on a map by a discovery. Report 029, approved 2026-12-22. (A10)
 - [x] **31. Opening choices:** the priorities and way of life chosen before a game are part of the new world, rivals start
   balanced, and choices that break the rules are refused. Report 030, approved 2026-12-22. (A34)
+- [x] **32. Saved games:** a whole world as a small file, and back exactly as it was. Damaged files and saves from
+  another version are refused with the reason. Report 031, approved 2026-12-22. (A11)
 
 ## Now
 
-- [ ] **32. Saved games:** a whole world as a small file, and back exactly as it was. (A11) Built, and waiting for
-  Lucas's decision on report 031.
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
@@ -168,7 +169,7 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **56. The guidance panel.** (C10)
 - [ ] **57. Advisors, first version.** (C11)
 - [ ] **136. The save and load screen:** buttons to save and load, a list of saves and automatic saving. Needs a
-  mockup. Added 2026-12-23 with the go-ahead for item 32. (C37)
+  mockup. Added 2026-12-22 with the go-ahead for item 32. (C37)
 
 ### Version 0.5, The Stone era
 

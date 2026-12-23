@@ -796,4 +796,4 @@ To settle in the design document:
 | 2026-12-21 | The land across the ocean is about 5% of the world's land, warm, and nobody lives there | The overseas crops grow there. Details in [ERAS_DESIGN.md](ERAS_DESIGN.md), section 4 |
 | 2026-12-22 | One small independent people for every 50 regions of land, as a first try | About 16, 36, 65 and 160 by size. Replaces the 25 of the build plan. One number, `LAND_PER_INDEPENDENT`, easy to change after playtesting |
 | 2026-12-22 | One region holds 1,000 wood, 400 game or 400 fish | Enough for 5, 5 and 6 workers without shrinking. Starting numbers, to be tuned once the game can be played |
-| 2026-12-23 | A save from an older version of the game does not load, until release | The game says plainly which version made it. The rules change with every version. Saves that last come before 1.0, checklist item 98 |
+| 2026-12-22 | A save from an older version of the game does not load, until release | The game says plainly which version made it. The rules change with every version. Saves that last come before 1.0, checklist item 98 |
