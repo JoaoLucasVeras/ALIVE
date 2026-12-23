@@ -321,28 +321,29 @@ describe('what a people may be told about a region', () => {
   });
 });
 
-it('a people that just begins sees wood, stone, clay and food, on 60 generated worlds', () => {
+describe('a people that just begins sees wood, stone, clay and food', () => {
   const foods = data.resources.filter(({ food }) => food !== null).map(({ id }) => id);
-  for (const shape of ['continent', 'continents', 'islands'] as const) {
-    for (let seed = 1; seed <= 20; seed++) {
+  const shapes = ['continent', 'continents', 'islands'] as const;
+  // In groups of 5, because making a world takes a while on a slow computer.
+  const groups = shapes.flatMap((shape) => [1, 6, 11, 16].map((first) => ({ shape, first })));
+
+  it.each(groups)('$shape, 5 worlds from seed $first', ({ shape, first }) => {
+    for (let seed = first; seed < first + 5; seed++) {
       const world = createWorld({ seed, civilisations: 3, size: 'small', shape }, data);
       world.starts.forEach((start, civ) => camp(world, civ, start));
       updateSight(world, data);
-      for (const { id: civ } of world.civilisations) {
-        expect(inSight(world, civ)).toEqual(within(world, 2, [at(world.starts, civ)]));
+      for (const people of world.civilisations) {
+        const seen = inSight(world, people.id);
+        expect(seen).toEqual(within(world, 2, [at(world.starts, people.id)]));
         const found = new Set(
-          inSight(world, civ).flatMap(
-            (id) => viewRegion(world, civ, id, data)?.land.resources ?? [],
-          ),
+          seen.flatMap((id) => viewRegion(world, people.id, id, data)?.land.resources ?? []),
         );
         for (const need of ['wood', 'stone', 'clay']) expect(found).toContain(need);
         expect(foods.some((id) => found.has(id))).toBe(true);
-        expect([...found].every((id) => canFind(at(world.civilisations, civ), id, data))).toBe(
-          true,
-        );
+        expect([...found].every((id) => canFind(people, id, data))).toBe(true);
       }
     }
-  }
+  });
 });
 
 it('a busy world matches a slow and simple count, day after day', () => {
