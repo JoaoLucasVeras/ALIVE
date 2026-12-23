@@ -52,7 +52,7 @@ Updated 2026-12-22. If another file disagrees with this page, this page is right
 | [024](approvals/024-build-order/index.html) | The new build order | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/YSHNMGZ4x347Y5FGXnbAD4)) |
 | [025](approvals/025-map-state/index.html) | The map's regions and terrain | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/DJM9hbaxQ54RjtL98fUDg1)) |
 | [026](approvals/026-map-generator/index.html) | The map generator | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/SRFZjf9FCWqrSvkfQSRbxG)) |
-| [027](approvals/027-fair-starts/index.html) | Resources and fair starts | **Waiting for Lucas's decision** (revision 1, [online page](https://claude.ai/artifact/DNKG2zSjXkuYxfWvxJ5kKq)) |
+| [027](approvals/027-fair-starts/index.html) | Resources and fair starts | Approved, December 22, 2026 (revision 1, [online page](https://claude.ai/artifact/DNKG2zSjXkuYxfWvxJ5kKq)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
