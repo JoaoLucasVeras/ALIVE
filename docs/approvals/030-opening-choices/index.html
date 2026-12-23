@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 030 · Revision 1</div>
 <h1>Opening choices</h1>
 <p>What you choose before a game is now part of the new world: your six priorities and your people’s way of life. If you skip the opening, everything starts at Normal with the middle way of life. Rivals start that way too, as you agreed.</p>
-<dl class="facts"><div><dt>Status</dt><dd class=wait>Waiting for your decision</dd></div><div><dt>Tests</dt><dd>379 of 379</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 22, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 31, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>379 of 379</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 22, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 31, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>35 seconds, without sound</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -60,12 +60,13 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Changed in the documents:</b> the engine design now lists the opening choices among what a replay stores.</li>
 <li><b>New game rules:</b> none beyond these.</li>
 <li><b>Earlier or later than planned:</b> nothing.</li>
-<li><b>Checklist:</b> item 31 moved from Left to do to Now. No items were added. That makes 34 done, 1 now and 100 left, 135 in all. With your approval it moves to Done: 35 done, 0 now and 100 left.</li></ul>
+<li><b>Checklist:</b> item 31 moved from Left to do to Now. No items were added. That makes 34 done, 1 now and 100 left, 135 in all. With your approval it moved to Done: 35 done, 0 now and 100 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody><tr><td>Nothing acts on the choices yet</td><td>Two worlds with different choices play the same</td><td>The first AI, item 55, in version 0.4</td></tr><tr><td>The game on screen does not ask for them yet</td><td>It still shows the sample game</td><td>The opening story, item 41, later in this version</td></tr><tr><td>The name you give your people is not included</td><td>A new people has no name</td><td>It comes with the opening story, item 41</td></tr><tr><td>Changing a priority during a game does not reach the world yet</td><td>The left panel changes only the sample game</td><td>The guidance panel, item 56, in version 0.4</td></tr></tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 030</kbd> I record your decision, move item 31 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 030 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 030</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>69bf2d5</code></td></tr><tr><th>Next if approved</th><td>Saved games, item 32</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 22, 2026</td></tr><tr><th>Your exact words</th><td>“Approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>69bf2d5</code> and saved in the commit <code>2b1da08</code>. Afterwards only this decision and its records were added</td></tr><tr><th>Next</th><td>Saved games, item 32</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
