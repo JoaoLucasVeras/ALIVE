@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-23: 36 done, 1 now, 99 left to do (136 items).
+Count on 2026-12-23: 37 done, 0 now, 99 left to do (136 items).
 
 ## Done
 
@@ -123,12 +123,12 @@ Count on 2026-12-23: 36 done, 1 now, 99 left to do (136 items).
   balanced, and choices that break the rules are refused. Report 030, approved 2026-12-22. (A34)
 - [x] **32. Saved games:** a whole world as a small file, and back exactly as it was. Damaged files and saves from
   another version are refused with the reason. Report 031, approved 2026-12-22. (A11)
+- [x] **107. A faster fingerprint of the world:** the short code that proves two computers agree is made a twentieth at
+  a time, so it no longer stops the game. Report 032, approved 2026-12-23. (A36)
 
 ## Now
 
-- [ ] **107. A faster fingerprint of the world.** Once a game day the game makes a short code of the
-  whole world, to prove that two computers agree. It took about 200 ms on a large world, a visible hitch
-  (report 016). (A36) Built, and waiting for Lucas's decision on report 032.
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 

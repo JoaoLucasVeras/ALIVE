@@ -442,10 +442,10 @@ The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 
 **Needs:** A06. **Done when:** the round-trip test passes after 5,000 ticks.
 
-#### A36 · A faster fingerprint of the world
-1. [ ] Measure the daily state hash on every world size with `npm run speed`.
-2. [ ] Make it cheap: read the numbers directly, and spread the work over the day.
-3. [ ] Keep it exact: one changed number anywhere still changes the hash.
+#### A36 · A faster fingerprint of the world ✅
+1. [x] Measure the daily state hash on every world size with `npm run speed`.
+2. [x] Make it cheap: read the numbers directly, and spread the work over the day.
+3. [x] Keep it exact: one changed number anywhere still changes the hash.
 
 **Needs:** A06, A08. **Done when:** on a large world no tick takes more than 10 ms for the hash, and
 the same-result check still passes on Windows and Linux.
