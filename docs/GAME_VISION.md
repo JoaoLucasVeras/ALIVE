@@ -459,7 +459,7 @@ trading for what you lack.
 | Protein | Game, fish, livestock, cheese, salted meat and fish |
 | Extras | Fruit and berries, olive oil, wine, beer |
 
-**Raw resources:** 28 across all eras, from wood, stone and clay at the start
+**Raw resources:** 34 across all eras, from wood, stone and clay at the start
 to coal and oil later. Some only appear on the map once a technology such as
 prospecting or geology reveals them. The full list is in
 [TECH_TREE.md](TECH_TREE.md#raw-resources).
@@ -794,3 +794,4 @@ To settle in the design document:
 | 2026-12-21 | Online play is built after all seven eras | Replaces its place beside the Iron and Medieval eras. The same-start, same-result rule still applies from the first task |
 | 2026-12-21 | The campaign has seven chapters, one for each era | Replaces "a short campaign of 3–4 chapters" |
 | 2026-12-21 | The land across the ocean is about 5% of the world's land, warm, and nobody lives there | The overseas crops grow there. Details in [ERAS_DESIGN.md](ERAS_DESIGN.md), section 4 |
+| 2026-12-22 | One small independent people for every 50 regions of land, as a first try | About 16, 36, 65 and 160 by size. Replaces the 25 of the build plan. One number, `LAND_PER_INDEPENDENT`, easy to change after playtesting |

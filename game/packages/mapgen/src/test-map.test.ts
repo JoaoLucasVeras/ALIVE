@@ -15,6 +15,13 @@ describe('the test map', () => {
     expect(new Set(regions.map((land) => land.mix.length))).toEqual(new Set([1, 2, 3]));
   });
 
+  it('has three starts, two independent peoples and something in every kind of green land', () => {
+    const { starts, independents } = testMap();
+    expect([starts.length, independents.length]).toEqual([3, 2]);
+    const green = regions.filter((land) => !isWater(land) && mainTerrain(land) !== 'tundra');
+    expect(green.every((land) => land.resources.length > 0)).toBe(true);
+  });
+
   it('has the sea all around it', () => {
     const edge = regions.filter(({ col, row }) => !isInsideAll(col, row));
     expect(edge.every((land) => mainTerrain(land) === 'sea')).toBe(true);

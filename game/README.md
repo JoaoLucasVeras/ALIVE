@@ -84,6 +84,7 @@ A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people 
 | `rivers`                  | Edges a river runs along. The region across lists the same river    |
 | `coast`                   | Land that touches the sea. A lake shore does not count              |
 | `site`                    | A special site, or `null`                                           |
+| `resources`               | Ids of the resources that lie here, sorted                          |
 | `owner`                   | The civilisation that holds it, or `null`                           |
 | `claims`                  | How strong each claim is. Change it with `setClaim`                 |
 | `fog`                     | For each civilisation: unknown, seen before or in sight (`FOG`)     |
@@ -92,19 +93,29 @@ A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people 
 
 ### The map generator
 
-`generateMap({ size, shape }, luck)` in `@alive/mapgen` makes a `GameMap`, in this order:
+`generateMap({ size, shape, civilisations }, luck, data.resources)` in `@alive/mapgen` makes a `GameMap`, in this order:
 
-| Step        | File            | What it does                                                        |
-| ----------- | --------------- | ------------------------------------------------------------------- |
-| Land        | `shape-land.ts` | Grows each land from one region, then digs lakes                    |
-| Height      | `heights.ts`    | Mountains in ranges, hills around them, lower toward the sea        |
-| Rivers      | `rivers.ts`     | From high corners down to the sea, a lake or another river          |
-| Climate     | `climate.ts`    | Temperature from north to south and height, rain from noise and sea |
-| Ground      | `ground.ts`     | The main ground of each region and up to two patches                |
-| Smooth luck | `noise.ts`      | Random numbers that change little from one region to the next       |
+| Step        | File              | What it does                                                        |
+| ----------- | ----------------- | ------------------------------------------------------------------- |
+| Land        | `shape-land.ts`   | Grows each land from one region, then digs lakes                    |
+| Height      | `heights.ts`      | Mountains in ranges, hills around them, lower toward the sea        |
+| Rivers      | `rivers.ts`       | From high corners down to the sea, a lake or another river          |
+| Climate     | `climate.ts`      | Temperature from north to south and height, rain from noise and sea |
+| Ground      | `ground.ts`       | The main ground of each region and up to two patches                |
+| Resources   | `resources.ts`    | What lies in each region, from the `places` of the design data      |
+| Starts      | `starts.ts`       | Fair places for every people, spread evenly by `spread.ts`          |
+| Sites       | `sites.ts`        | Fertile deltas, mountain passes and sacred groves                   |
+| Others      | `independents.ts` | Homes of the small independent peoples                              |
+| Smooth luck | `noise.ts`        | Random numbers that change little from one region to the next       |
 
 How much land, sea and rivers a map has is in `settings.ts`. The land regions of a size are exact.
-`map.overseas` lists the land across the ocean, where nobody starts or lives.
+`map.overseas` lists the land across the ocean, where nobody starts or lives. `map.starts` has the region
+where each people begins, and `map.independents` those of the small independent peoples. What makes a
+start fair, and how many independent peoples there are (`LAND_PER_INDEPENDENT`), is in `settings.ts` too.
+
+If a map has no fair starts, the next one is made. After 20 the last is used, and `map.unfair` says so.
+Where each resource lies is `PLACES` in `docs/design/tech_tree.py`. Each has luck of its own, so a new
+resource moves none of the others.
 
 `npm run maps` makes 100 maps of each of the twelve kinds, checks them, times them, and compares them
 with `tools/maps.golden.json`. If you change the generator on purpose, run

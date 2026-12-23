@@ -46,7 +46,8 @@ export function problems(paths: Paths, data: GameData): string[] {
   const out: string[] = [], eras = data.eras.map((e) => e.id), technology = new Map(data.technologies.map((t) => [t.id, t]));
   const lands = new Set([...paths.resources, ...data.resources].map((r) => r.id)), goods = new Set([...data.resources, ...data.goods].map((g) => g.id));
   const twice = (what: string, ids: string[]) => ids.forEach((id, i) => { if (ids.indexOf(id) !== i) out.push(`${what} ${id} is there twice`); });
-  twice('way', paths.ways.map((w) => w.id)); twice('resource', [...paths.resources, ...data.resources].map((r) => r.id)); twice('crossroad', paths.crossroads.map((c) => c.era));
+  twice('way', paths.ways.map((w) => w.id)); // They are in the design data too since report 027, and tech_tree.py checks that both agree.
+  twice('resource', paths.resources.map((r) => r.id)); twice('crossroad', paths.crossroads.map((c) => c.era));
   if (paths.crossroads.some((c, i) => i > 0 && eras.indexOf(c.era) <= eras.indexOf(paths.crossroads[i - 1]!.era))) out.push('crossroads are not in the order of the eras');
   for (const { era } of paths.crossroads) {
     const ways = paths.ways.filter((w) => w.era === era);

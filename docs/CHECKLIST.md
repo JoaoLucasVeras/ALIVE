@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-21. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-22. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-21: 31 done, 0 now, 104 left to do (135 items).
+Count on 2026-12-22: 32 done, 0 now, 103 left to do (135 items).
 
 ## Done
 
@@ -112,6 +112,9 @@ Count on 2026-12-21: 31 done, 0 now, 104 left to do (135 items).
 - [x] **27. The map generator:** a new map for each game, with one continent, several continents or islands, in
   the four sizes, and a small warm land across the ocean on every world (item 115). Report 026, approved 2026-12-21.
   (B05)
+- [x] **28. Resources and fair starts:** where every resource lies, with the six new ones of item 117, a fair start
+  for each people, special sites, and one independent people for every 50 regions. Report 027, approved 2026-12-22.
+  (B06)
 
 ## Now
 
@@ -123,7 +126,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **28. Resources and fair starts,** with the six new resources of item 117. (B06)
 - [ ] **29. Deposits** that run down as they are worked. (A09)
 - [ ] **30. Fog of war.** (A10)
 - [ ] **31. Opening choices** (way of life and priorities) become part of the new world's

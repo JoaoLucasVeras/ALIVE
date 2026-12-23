@@ -1,6 +1,6 @@
 # Start here: the newest version of everything
 
-Updated 2026-12-21. If another file disagrees with this page, this page is right.
+Updated 2026-12-22. If another file disagrees with this page, this page is right.
 
 | What | Newest | Where |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.2** is finished, **0.3** is next | [`game/`](../game/README.md), started with `npm run dev` |
-| **The completion checklist** | Done, Now and Left to do, of 2026-12-21. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
+| **The completion checklist** | Done, Now and Left to do, of 2026-12-22. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
@@ -52,6 +52,7 @@ Updated 2026-12-21. If another file disagrees with this page, this page is right
 | [024](approvals/024-build-order/index.html) | The new build order | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/YSHNMGZ4x347Y5FGXnbAD4)) |
 | [025](approvals/025-map-state/index.html) | The map's regions and terrain | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/DJM9hbaxQ54RjtL98fUDg1)) |
 | [026](approvals/026-map-generator/index.html) | The map generator | Approved, December 21, 2026 (revision 1, [online page](https://claude.ai/artifact/SRFZjf9FCWqrSvkfQSRbxG)) |
+| [027](approvals/027-fair-starts/index.html) | Resources and fair starts | Approved, December 22, 2026 (revision 1, [online page](https://claude.ai/artifact/DNKG2zSjXkuYxfWvxJ5kKq)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

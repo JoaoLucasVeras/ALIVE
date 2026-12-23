@@ -1,4 +1,5 @@
 import type { Fx } from './fx.ts';
+import type { Temperature, Terrain, Waterside } from './ground.ts';
 
 /**
  * The design data as the game uses it, one type per table of `game_data.json`.
@@ -63,8 +64,27 @@ export interface Resource extends Storable {
   found: string;
   /** The technology that makes it available. Null: from the start. */
   technology: string | null;
-  /** Gathered by one worker in a day, before tools. */
-  perWorkerPerDay: Fx;
+  /** Gathered by one worker in a day, before tools. Null: not decided. */
+  perWorkerPerDay: Fx | null;
+  /** Where a new map has it. The first kind of place that fits counts. Empty: made by people. */
+  places: ResourcePlace[];
+}
+
+/** One kind of place where a resource lies. A region must fit everything that is not null. */
+export interface ResourcePlace {
+  /** Of the regions that fit, the part that has the resource. */
+  percent: Fx;
+  /** The main ground of the region is one of these. */
+  ground: Terrain[] | null;
+  /** A small patch of that ground is enough. */
+  patches: boolean;
+  temperatures: Temperature[] | null;
+  /** It touches one of these. */
+  beside: Waterside[] | null;
+  /** Two regions with it are at least this many steps from each other. 0: may be neighbours. */
+  apart: number;
+  /** Only on the land across the ocean. */
+  overseas: boolean;
 }
 
 /** Something made in a building. */

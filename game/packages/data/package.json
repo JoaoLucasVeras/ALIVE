@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./fx": "./src/fx.ts",
+    "./ground": "./src/ground.ts",
     "./hash": "./src/hash.ts",
     "./rng": "./src/rng.ts",
     "./game_data.json": "./game_data.json"

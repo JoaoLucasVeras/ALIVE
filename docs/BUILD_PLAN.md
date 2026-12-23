@@ -384,18 +384,20 @@ overseas crops, and nobody lives there.
 generate without errors in under 300 ms each, and the same seed always gives
 the same map on both operating systems.
 
-#### B06 · Resources and fair starts
-1. [ ] Add the six new resources of [PATHS_DESIGN.md](PATHS_DESIGN.md) to the
+#### B06 · Resources and fair starts ✅
+1. [x] Add the six new resources of [PATHS_DESIGN.md](PATHS_DESIGN.md) to the
    design data: horses, amber, marble, herbs, spices, silk.
-2. [ ] Place deposits by terrain with densities from the data; tin and gold
+2. [x] Place deposits by terrain with densities from the data; tin and gold
    rare.
-3. [ ] Choose start regions spaced evenly for the number of civilisations.
-4. [ ] Fairness check: wood, stone, food and clay within 2 regions of each
+3. [x] Choose start regions spaced evenly for the number of civilisations.
+4. [x] Fairness check: wood, stone, food and clay within 2 regions of each
    start; distance to the nearest tin equal within 1 region.
-5. [ ] Retry with the next sub-seed if the check fails (at most 20 tries,
+5. [x] Retry with the next sub-seed if the check fails (at most 20 tries,
    then relax the rule and log it).
-6. [ ] Special sites and independent peoples (1 per 25 regions), and none of those peoples across
+6. [x] Special sites and independent peoples (1 per 50 regions), and none of those peoples across
    the ocean.
+
+**Decided with Lucas 2026-12-22:** one independent people for every 50 regions, as a first try. It was 25.
 
 **Needs:** B05. **Done when:** 300 test seeds of every size pass the fairness check, and each new
 resource is found only where its row says.
@@ -1558,3 +1560,4 @@ Not in the order. Nothing waits for these.
 | 2026-12-19 | One builder instead of three; build order by version; orders replace directives; way of life replaces policies | A |
 | 2026-12-21 | No target dates; the game goes past the Medieval era; progress tracked in CHECKLIST.md | Lucas |
 | 2026-12-21 | Rewritten around reports 016 to 023: 13 versions, new tasks, tasks in build order, no team, hand-offs or milestones | Lucas |
+| 2026-12-22 | One independent people for every 50 regions, not 25, as a first try | Lucas |

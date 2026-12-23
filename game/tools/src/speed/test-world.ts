@@ -75,7 +75,10 @@ export interface TestWorld extends Omit<World, 'civilisations' | 'settlements'> 
 
 /** One settlement for this many land regions: mockup 0.2 with every people an empire. */
 export const LAND_PER_SETTLEMENT = 14;
-/** One independent people for this many land regions, from task B06. */
+/**
+ * One independent people for this many land regions. The game has half as many since report 027. This
+ * stays, so that new times can be compared with report 016.
+ */
 export const LAND_PER_INDEPENDENT = 25;
 
 /** The middle of the ranges in mockup 0.2. */
@@ -96,7 +99,7 @@ export function makeTestGame(
   seed = 2027,
 ): TestGame {
   const ground = makeGround(land, seed);
-  const base = createWorld({ seed, civilisations: civs }, data, testMap());
+  const base = createWorld({ seed, civilisations: civs }, data, { ...testMap(), starts: [] });
   const luck = rng.createStream(seed, 'test world');
   const settlements = placeSettlements(ground, civs, luck, catalogue);
   const world: TestWorld = {
@@ -170,6 +173,7 @@ function landOf(ground: Ground, terrain: Terrain, id: number): Land {
     rivers: [],
     coast: terrain !== 'sea' && near.some((other) => ground.terrain[other] === 'sea'),
     site: null,
+    resources: [],
   };
 }
 

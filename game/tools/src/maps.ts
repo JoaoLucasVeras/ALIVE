@@ -15,6 +15,7 @@ import {
   SEA_BETWEEN,
   TERRAINS,
 } from '@alive/mapgen';
+import { homeProblems, RESOURCES, resourceProblems } from './homes.ts';
 
 /** Every size with every kind of land: twelve kinds of map. */
 export const MAP_KINDS: readonly MapSettings[] = MAP_SIZES.flatMap((size) =>
@@ -23,7 +24,7 @@ export const MAP_KINDS: readonly MapSettings[] = MAP_SIZES.flatMap((size) =>
 
 /** The map a new game gets from this seed. */
 export function mapOf(settings: MapSettings, seed: number): GameMap {
-  return generateMap(settings, createStream(seed, 'map'));
+  return generateMap(settings, createStream(seed, 'map'), RESOURCES);
 }
 
 /** A short code of a whole map. Equal maps have equal codes. */
@@ -65,7 +66,8 @@ export function mapFacts(map: GameMap): MapFacts {
 }
 
 /** Everything about a map that is not as the plan asks. A good map gives an empty list. */
-export function mapProblems(map: GameMap, { size, shape }: MapSettings): string[] {
+export function mapProblems(map: GameMap, settings: MapSettings): string[] {
+  const { size, shape } = settings;
   checkMap(map);
   const { rivers, lost, ocean, lands } = mapFacts(map);
   const land = lands.reduce((sum, regions) => sum + regions, 0);
@@ -93,7 +95,7 @@ export function mapProblems(map: GameMap, { size, shape }: MapSettings): string[
   const { cols, rows } = map.size;
   const edge = ({ col, row }: Land): number => Math.min(col, row, cols - 1 - col, rows - 1 - row);
   expect(!map.regions.some((r) => !isWater(r) && edge(r) < 2), 'land at the end of the map');
-  return problems;
+  return [...problems, ...resourceProblems(map), ...homeProblems(map, settings)];
 }
 
 /** All groups of touching regions that `belongs` accepts. */

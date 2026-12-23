@@ -49,6 +49,7 @@ export function checkMap(map: GameMap): void {
     if (!land || isWater(land)) problems.push(`region ${id} is overseas, and is not land`);
     if (id <= (overseas[i - 1] ?? -1)) problems.push('the regions overseas are not in order');
   });
+  problems.push(...homes(map));
   if (problems.length === 0) problems.push(...acrossTheOcean(map));
   if (problems.length > 0) throw new MapError(problems);
 }
@@ -60,6 +61,10 @@ function alone({ size }: GameMap, land: Land, id: number): string[] {
   if (!TEMPERATURES.includes(land.temperature)) problems.push(`is "${land.temperature}"`);
   if (!RAINFALLS.includes(land.rainfall)) problems.push(`has "${land.rainfall}" rain`);
   if (land.site !== null && !SITES.includes(land.site)) problems.push(`has a "${land.site}"`);
+
+  if (land.resources.some((id, i) => i > 0 && id <= (land.resources[i - 1] ?? ''))) {
+    problems.push('does not list its resources in order, once each');
+  }
 
   if (land.mix.length === 0) return [...problems, 'has no terrain'];
   land.mix.forEach(({ terrain, share }, i) => {
@@ -105,6 +110,31 @@ function withNeighbours({ size, regions }: GameMap, land: Land): string[] {
   });
   const coast = !isWater(land) && touchesSea;
   if (land.coast !== coast) problems.push(coast ? 'touches the sea' : 'is not on the sea');
+  return problems;
+}
+
+/** Peoples begin and live on land, each on a region of its own, and never across the ocean. */
+function homes({ regions, overseas, starts, independents }: GameMap): string[] {
+  const problems: string[] = [];
+  const far = new Set(overseas);
+  const taken = new Set<number>();
+  for (const [ids, what] of [
+    [starts, 'a start'],
+    [independents, 'a home of an independent people'],
+  ] as const) {
+    for (const id of ids) {
+      const land = regions[id];
+      if (!land || land.mix.length === 0 || isWater(land)) {
+        problems.push(`region ${id} is ${what}, and is not land`);
+      }
+      if (far.has(id)) problems.push(`region ${id} is ${what}, and is overseas`);
+      if (taken.has(id)) problems.push(`region ${id} is ${what}, and is taken already`);
+      taken.add(id);
+    }
+  }
+  if (independents.some((id, i) => id <= (independents[i - 1] ?? -1))) {
+    problems.push('the independent peoples are not in order');
+  }
   return problems;
 }
 

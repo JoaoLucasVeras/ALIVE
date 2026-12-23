@@ -1,23 +1,9 @@
+import type { Temperature, Terrain } from '@alive/data/ground';
 import type { Fx } from '@alive/data/fx';
 import type { Cell, GridSize } from '@alive/hex';
 
-/** Every kind of ground. The last two are water: a region of either cannot be lived on. */
-export const TERRAINS = [
-  'plains',
-  'forest',
-  'hills',
-  'mountain',
-  'desert',
-  'wetland',
-  'tundra',
-  'lake',
-  'sea',
-] as const;
-export type Terrain = (typeof TERRAINS)[number];
-
-/** From the poles to the middle of the world. */
-export const TEMPERATURES = ['cold', 'mild', 'warm', 'tropical'] as const;
-export type Temperature = (typeof TEMPERATURES)[number];
+export { TEMPERATURES, TERRAINS } from '@alive/data/ground';
+export type { Temperature, Terrain } from '@alive/data/ground';
 
 export const RAINFALLS = ['dry', 'medium', 'wet'] as const;
 export type Rainfall = (typeof RAINFALLS)[number];
@@ -44,6 +30,8 @@ export interface Land extends Cell {
   /** Land that touches the sea. A lake shore is not a coast. */
   coast: boolean;
   site: Site | null;
+  /** Ids of the resources that lie here, sorted. Which are hidden until a technology is not said. */
+  resources: string[];
 }
 
 /** A whole map, generated or made by hand. Regions are in id order, with none missing. */
@@ -55,6 +43,15 @@ export interface GameMap {
    * overseas grow only there. Empty on a hand-made map without one.
    */
   overseas: number[];
+  /**
+   * Where each people begins, by civilisation. A hand-made map may leave this and `independents`
+   * empty.
+   */
+  starts: number[];
+  /** Where the small independent peoples live, in order. */
+  independents: number[];
+  /** True only when no fair map was found and the starts are the best of the last one. */
+  unfair: boolean;
 }
 
 export function mainTerrain({ mix }: Pick<Land, 'mix'>): Terrain {

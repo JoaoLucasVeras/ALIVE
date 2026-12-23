@@ -1,7 +1,7 @@
 /**
  * The map test: makes 100 maps of every size and kind of land, checks each one, times it, and
  * compares the results with the saved ones. Run it with `npm run maps`. Add `-- --update` to save
- * new results on purpose. Each kind of land runs in its own process, so it takes under a minute.
+ * new results on purpose. Each kind of land runs in its own process, so it takes one to two minutes.
  */
 import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';

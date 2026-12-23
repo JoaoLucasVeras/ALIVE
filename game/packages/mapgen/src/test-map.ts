@@ -81,6 +81,19 @@ const SITES: Readonly<Record<number, Site>> = {
   80: 'mountainPass',
 };
 
+/** What lies in each kind of ground. A generated map has luck in it, and this one does not. */
+const RESOURCES: Readonly<Record<Terrain, readonly string[]>> = {
+  plains: ['berries', 'wild_grain'],
+  forest: ['berries', 'game', 'wood'],
+  hills: ['game', 'stone'],
+  mountain: ['stone', 'tin_ore'],
+  desert: ['sand'],
+  wetland: ['clay', 'reeds'],
+  tundra: [],
+  lake: [],
+  sea: [],
+};
+
 export function testMap(): GameMap {
   const ground = PICTURE.map((row) => row.split(' ').map((letter) => LETTERS[letter] ?? 'sea'));
   const size: GridSize = { cols: ground[0]?.length ?? 0, rows: ground.length };
@@ -100,9 +113,14 @@ export function testMap(): GameMap {
       rivers: rivers[id] ?? [],
       coast: !water && near.includes('sea'),
       site: SITES[id] ?? null,
+      resources: [...RESOURCES[main]],
     };
   });
-  return { size, regions, overseas: [] };
+  return {
+    ...{ size, regions, overseas: [] },
+    // The first three peoples begin in the west, the east and the south.
+    ...{ starts: [44, 67, 91], independents: [39, 102], unfair: false },
+  };
 }
 
 /** Land takes a patch of up to two other kinds of ground that lie beside it. */

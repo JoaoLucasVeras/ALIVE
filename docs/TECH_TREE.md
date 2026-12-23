@@ -91,6 +91,12 @@ Running the script checks that:
 | Cotton | Material | Warm plains | Plantations |
 | Coffee | Food: extras | Tropical hills | Plantations |
 | Oil | Fuel | Deserts, seabeds (hidden until Oil drilling) | Oil drilling |
+| Horses | Material | Plains | Start |
+| Amber | Luxury | Cold coasts | Start |
+| Marble | Material | Hills, mountains | Start |
+| Herbs | Material | Forest, hills | Start |
+| Spices | Luxury | Tropical lands | Start |
+| Silk | Luxury | Warm forest | Start |
 
 ## Goods by era
 
@@ -235,6 +241,49 @@ Units gathered per worker per day, before the tool multiplier.
 | Cotton | 0.8 |
 | Coffee | 0.6 |
 | Oil | 1.0 |
+| Horses | not decided |
+| Amber | not decided |
+| Marble | not decided |
+| Herbs | not decided |
+| Spices | not decided |
+| Silk | not decided |
+
+### Where resources lie
+
+How many of the regions that fit have the resource. Patches count where it says so; otherwise the main ground of the region decides.
+
+| Resource | Regions |
+| --- | --- |
+| Wood | 100% of forest (also as a patch) |
+| Stone | 100% of hills or mountain (also as a patch) |
+| Clay | 80% of wetland; 50% of land beside a river |
+| Reeds | 100% of wetland; 30% of land beside a river |
+| Sand | 100% of desert; 40% of land beside a coast |
+| Dye plants | 10% of forest; 10% of warm or tropical plains |
+| Berries | 40% of forest or plains (also as a patch) |
+| Game | 50% of forest or hills (also as a patch) |
+| Wild grain | 50% of plains (also as a patch) |
+| Olives | 50% of warm hills |
+| Grapes | 50% of warm hills |
+| Fish | 80% of land beside a coast or lake; 40% of land beside a river |
+| Copper ore | 20% of hills |
+| Iron ore | 25% of hills |
+| Coal | 15% of hills |
+| Tin ore | 12% of mountain, at least 3 regions apart |
+| Gold | 6% of mountain, at least 3 regions apart; 1% of land beside a river, at least 3 regions apart |
+| Salt | 10% of land beside a coast; 20% of desert |
+| Oil | 8% of desert; 0.5% of sea |
+| Horses | 10% of plains |
+| Amber | 20% of cold land beside a coast |
+| Marble | 10% of hills or mountain |
+| Herbs | 8% of forest or hills |
+| Spices | 12% of tropical plains or forest or wetland |
+| Silk | 30% of warm forest |
+| Potatoes and maize | 50% of plains or forest or hills or wetland across the ocean |
+| Sugar | 40% of warm or tropical plains or forest or wetland across the ocean |
+| Cotton | 50% of warm or tropical plains (also as a patch) across the ocean |
+| Coffee | 50% of warm or tropical hills across the ocean |
+| Grain, meat, milk, wool, hides | Made by people, so nowhere on a new map |
 
 ### Deposits and land
 
