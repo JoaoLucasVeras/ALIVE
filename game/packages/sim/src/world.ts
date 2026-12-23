@@ -8,6 +8,7 @@ import type { Deposit } from './deposit.ts';
 import { createDeposits } from './deposit.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
+import type { Mover } from './mover.ts';
 import type { Region } from './region.ts';
 import { createRegion } from './region.ts';
 import type { RngStreams } from '@alive/data/rng';
@@ -54,7 +55,7 @@ export interface World {
   civilisations: Civilisation[];
   settlements: Settlement[];
   stores: Row[];
-  movers: Row[];
+  movers: Mover[];
   deals: Row[];
   events: Row[];
   /** Used only by the dummy system. Goes away with it. */

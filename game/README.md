@@ -109,6 +109,22 @@ region, its resource, what is `left` and its full `size`. How much each holds an
 The environment system runs once a day, after gathering: living deposits regrow, and soil that was not farmed recovers.
 `step(world, data)` gives every system the design data.
 
+### What each people sees
+
+`updateSight` runs once a day, after diplomacy, and fills in `region.fog` for every people. How far each sees is `sight` in
+`DEFAULTS` of `docs/design/tech_tree.py`: 1 region past the land it holds, 2 around its settlements and its scouts. A
+people with others in `mapsFrom` also sees what their own eyes see, and learns every region they knew the day before.
+What is no longer in sight stays seen for good.
+
+| Function                                  | What it does                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------------- |
+| `viewRegion(world, people, region, data)` | What a people may be told: nothing, the land, or the land and who holds it today |
+| `lookAround(world, people, region, 2)`    | Lets it see at once, until the next day. For scouts who move during the day      |
+| `reveal(world, people, regions)`          | Puts land on its map without going there, as cartography will                    |
+
+Panels, the map and the AI use `viewRegion` and never read a region directly, so hidden ore and distant borders stay
+hidden.
+
 ### The map generator
 
 `generateMap({ size, shape, civilisations }, luck, data.resources)` in `@alive/mapgen` makes a `GameMap`, in this order:

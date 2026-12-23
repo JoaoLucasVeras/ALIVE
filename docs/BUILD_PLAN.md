@@ -417,12 +417,14 @@ Resting soil recovers 0.1% a day, as fast as it wears, approved with report 028.
 
 **Needs:** A08, B06. **Done when:** tests pass for every kind of deposit.
 
-#### A10 · Fog of war
-1. [ ] Visibility: owned regions see 1 region out, settlements 2, scouts 2;
+#### A10 · Fog of war ✅
+1. [x] Visibility: owned regions see 1 region out, settlements 2, scouts 2;
    shared maps from allies.
-2. [ ] Regions once seen stay "seen" (terrain known, current owner not).
-3. [ ] Technologies that reveal (prospecting, cartography, geology) use a
+2. [x] Regions once seen stay "seen" (terrain known, current owner not).
+3. [x] Technologies that reveal (prospecting, cartography, geology) use a
    `reveal` helper.
+
+The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 
 **Needs:** A08. **Done when:** tests cover each source of visibility.
 

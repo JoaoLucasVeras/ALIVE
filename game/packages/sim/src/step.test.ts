@@ -78,6 +78,7 @@ describe('when systems run', () => {
       'research',
       'territory',
       'diplomacy',
+      'sight',
       'environment',
       'decisions',
       'victory',

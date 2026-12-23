@@ -1,8 +1,9 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
+import { neighbourIds } from '@alive/hex';
 import { testMap } from '@alive/mapgen';
-import type { Command } from '@alive/sim';
-import { createWorld, fx, hashWorld, rng, step, TICKS_PER_DAY } from '@alive/sim';
+import type { Command, World } from '@alive/sim';
+import { createSettlement, createWorld, fx, hashWorld, rng, step, TICKS_PER_DAY } from '@alive/sim';
 
 export interface FixedGame {
   seed: number;
@@ -19,13 +20,37 @@ export interface FixedGame {
 export function playFixedGame(seed = 2027, ticks = 2000): FixedGame {
   const data = loadGameData(gameData);
   const world = createWorld({ seed, civilisations: 3 }, data, testMap());
+  settle(world);
   const commandLuck = rng.createStream(seed, 'test commands');
   const days: string[] = [];
+  const walkLuck = rng.createStream(seed, 'test scouts');
   for (let i = 0; i < ticks; i++) {
+    if (world.tick % TICKS_PER_DAY === 0) wander(world, walkLuck);
     step(world, data, randomCommands(commandLuck));
     if (world.tick % TICKS_PER_DAY === 0) days.push(hashWorld(world));
   }
   return { seed, ticks, days, final: hashWorld(world) };
+}
+
+/** A camp and a scout for each people, until the game makes its own. The first two share maps. */
+function settle(world: World): void {
+  world.starts.forEach((region, civ) => {
+    world.settlements.push(createSettlement(civ, civ, region));
+    world.movers.push({ id: civ, civ, kind: 'scout', region });
+    const start = world.regions[region];
+    if (start) start.owner = civ;
+  });
+  world.civilisations.forEach(({ id, mapsFrom }) => {
+    if (id < 2) mapsFrom.push(1 - id);
+  });
+}
+
+/** Each scout takes one step a day in any direction. */
+function wander(world: World, luck: rng.RngStream): void {
+  for (const mover of world.movers) {
+    const near = neighbourIds(world.size, mover.region);
+    mover.region = near[rng.int(luck, near.length)] ?? mover.region;
+  }
 }
 
 /** Up to two commands on about one tick in ten. Slot 4 does not exist, so some are illegal. */
