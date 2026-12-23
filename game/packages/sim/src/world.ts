@@ -9,6 +9,8 @@ import { createDeposits } from './deposit.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Mover } from './mover.ts';
+import type { OpeningChoices } from './opening.ts';
+import { checkOpening } from './opening.ts';
 import type { Region } from './region.ts';
 import { createRegion } from './region.ts';
 import type { RngStreams } from '@alive/data/rng';
@@ -28,6 +30,11 @@ export interface WorldSettings {
   size?: MapSize;
   /** How its land lies. One continent when left out. */
   shape?: LandShape;
+  /**
+   * What each people chose before the game, by civilisation. A people without choices starts with
+   * everything Normal and the middle way of life, as rivals do.
+   */
+  openings?: readonly OpeningChoices[];
 }
 
 /**
@@ -72,10 +79,18 @@ export function createWorld(
   data: Pick<GameData, 'schemaVersion' | 'resources' | 'deposits'>,
   handMade?: GameMap,
 ): World {
-  const { seed, civilisations, size = USUAL_MAP.size, shape = USUAL_MAP.shape } = settings;
+  const { seed, civilisations, openings = [] } = settings;
+  const { size = USUAL_MAP.size, shape = USUAL_MAP.shape } = settings;
   if (!Number.isSafeInteger(civilisations) || civilisations < 1) {
     throw new RangeError(`A world needs at least one civilisation: ${civilisations}`);
   }
+  if (openings.length > civilisations) {
+    throw new RangeError(`Choices for ${openings.length} peoples, but only ${civilisations} play`);
+  }
+  openings.forEach((choices, id) => {
+    const refusal = checkOpening(choices);
+    if (refusal) throw new RangeError(`The choices of people ${id} are not allowed: ${refusal}`);
+  });
   const rng = createStreams(seed);
   const map = handMade ?? generateMap({ size, shape, civilisations }, rng.map, data.resources);
   checkMap(map);
@@ -96,7 +111,9 @@ export function createWorld(
     starts: map.starts.slice(0, civilisations),
     independents: [...map.independents],
     deposits: createDeposits(regions, data, seed),
-    civilisations: Array.from({ length: civilisations }, (_, id) => createCivilisation(id)),
+    civilisations: Array.from({ length: civilisations }, (_, id) =>
+      createCivilisation(id, openings[id]),
+    ),
     settlements: [],
     stores: [],
     movers: [],

@@ -93,6 +93,13 @@ A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people 
 
 `checkMap` refuses a map whose regions do not agree with each other, and lists every problem.
 
+### The choices made before a game
+
+`openings` in the settings holds what each people chose before the game began: its priorities (`focus`) and its
+`wayOfLife`. The list is in the order of the peoples, and the choices become part of the new world. What is left out
+starts at Normal, or at the middle choice, and rivals start that way too. `checkOpening(choices)` says why choices are not
+allowed, such as a third High priority, and `createWorld` refuses them.
+
 ### What runs down
 
 `world.deposits` has one row for each forest, game herd, fishing ground, quarry, vein, coal seam and oil field: its

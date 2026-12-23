@@ -1,7 +1,8 @@
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Guidance } from './guidance.ts';
-import { startingGuidance } from './guidance.ts';
+import type { OpeningChoices } from './opening.ts';
+import { applyOpening } from './opening.ts';
 
 /** One people. The systems that fill in the empty fields come in later steps. */
 export interface Civilisation {
@@ -20,15 +21,18 @@ export interface Civilisation {
   mapsFrom: number[];
 }
 
-/** A people that knows nothing yet: everything Normal, and the middle choice everywhere. */
-export function createCivilisation(id: number): Civilisation {
-  const { focus, wayOfLife, orders } = startingGuidance();
+/**
+ * A people that knows nothing yet, and starts with its own priorities and way of life. Without
+ * choices that is everything Normal, and the middle choice everywhere.
+ */
+export function createCivilisation(id: number, choices: OpeningChoices = {}): Civilisation {
+  const { focus, wayOfLife } = applyOpening(choices);
   return {
     id,
     name: '',
     focus,
     wayOfLife,
-    orders,
+    orders: [],
     technologies: [],
     research: { technology: null, done: fx(0) },
     trust: [],

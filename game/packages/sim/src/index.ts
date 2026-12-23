@@ -7,6 +7,7 @@ export * from './fx.ts';
 export * from './guidance.ts';
 export { hashWorld } from './hash-world.ts';
 export * from './mover.ts';
+export * from './opening.ts';
 export * from './region.ts';
 export * from './region-view.ts';
 export * as rng from '@alive/data/rng';
