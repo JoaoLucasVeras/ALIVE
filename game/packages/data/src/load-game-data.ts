@@ -5,7 +5,7 @@ import type * as T from './types.ts';
 import { BRANCHES, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -139,10 +139,11 @@ function readTables(file: Reader): T.GameData {
         .list()
         .map((at) => at.ref(resources, 'a resource')),
       regrowsPercentPerDay: row.field('regrowsPercentPerDay').amount(),
-      size: row.field('size').orNull((at) => ({
-        min: at.field('min').positive(),
-        max: at.field('max').positive(),
-      })),
+      size: {
+        min: row.field('size').field('min').positive(),
+        max: row.field('size').field('max').positive(),
+      },
+      revealedBy: row.field('revealedBy').orNull(technology),
     })),
     tools: rows('tools').map((row) => ({
       id: row.field('id').text(),
@@ -228,6 +229,7 @@ function readDefaults(defaults: Reader): T.Defaults {
     },
     farmland: {
       fertilityLossPercentPerDay: section('farmland').amount('fertilityLossPercentPerDay'),
+      fertilityRestPercentPerDay: section('farmland').amount('fertilityRestPercentPerDay'),
     },
     crafting: {
       byHandTimeMultiplier: crafting.amount('byHandTimeMultiplier'),

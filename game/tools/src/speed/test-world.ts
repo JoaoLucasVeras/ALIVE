@@ -11,8 +11,8 @@ import { makeGround } from './ground.ts';
 /** The game's own region, with what later steps will add to it. */
 export interface Region extends RealRegion {
   contested: boolean;
+  /** Kept here since report 016. The game now has a table of its own for them. */
   deposits: { good: number; left: Fx; size: Fx }[];
-  fertility: Fx;
 }
 export interface Civilisation extends Row {
   guidance: Guidance;
@@ -89,6 +89,7 @@ const REACH = [1, 1, 2, 2];
 export interface TestGame {
   ground: Ground;
   world: TestWorld;
+  data: GameData;
 }
 
 export function makeTestGame(
@@ -99,12 +100,16 @@ export function makeTestGame(
   seed = 2027,
 ): TestGame {
   const ground = makeGround(land, seed);
-  const base = createWorld({ seed, civilisations: civs }, data, { ...testMap(), starts: [] });
+  const base = createWorld({ seed, civilisations: civs }, data, {
+    ...testMap(),
+    starts: [],
+  });
   const luck = rng.createStream(seed, 'test world');
   const settlements = placeSettlements(ground, civs, luck, catalogue);
   const world: TestWorld = {
     ...base,
     size: ground.size,
+    deposits: [],
     regions: ground.terrain.map((terrain, id) => ({
       ...createRegion(landOf(ground, terrain, id), civs),
       fog: Array.from({ length: civs }, () => FOG.seen),
@@ -113,6 +118,7 @@ export function makeTestGame(
         const size = fx(600 + rng.int(luck, 900));
         return { good, left: size, size };
       }),
+      // Water too, as in report 016, so that the work measured stays the same.
       fertility: fx(1),
     })),
     civilisations: Array.from({ length: civs }, (_, id) =>
@@ -158,7 +164,7 @@ export function makeTestGame(
       });
     }
   }
-  return { ground, world };
+  return { ground, world, data };
 }
 
 /** The speed test has no rivers or climate: nothing here reads them yet. */

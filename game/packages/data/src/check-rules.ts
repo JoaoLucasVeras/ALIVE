@@ -15,8 +15,13 @@ export function checkRules(data: GameData, problems: string[]): void {
       problems.push(`resources[${id}] lies in more than 100% of a place`);
     }
   }
-  for (const { id, size } of data.deposits) {
-    if (size && size.min > size.max) problems.push(`deposits[${id}].size has min above max`);
+  const lying = new Set<string>();
+  for (const { id, size, resources } of data.deposits) {
+    if (size.min > size.max) problems.push(`deposits[${id}].size has min above max`);
+    for (const resource of resources) {
+      if (lying.has(resource)) problems.push(`"${resource}" is in two kinds of deposit`);
+      lying.add(resource);
+    }
   }
 }
 

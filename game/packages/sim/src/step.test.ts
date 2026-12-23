@@ -11,11 +11,11 @@ import { SYSTEMS } from './systems/index.ts';
 import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
-const newWorld = (seed: number): World =>
-  createWorld({ seed, civilisations: 2 }, loadGameData(gameData));
+const data = loadGameData(gameData);
+const newWorld = (seed: number): World => createWorld({ seed, civilisations: 2 }, data);
 
 function run(world: World, ticks: number): World {
-  for (let i = 0; i < ticks; i++) step(world);
+  for (let i = 0; i < ticks; i++) step(world, data);
   return world;
 }
 
@@ -38,8 +38,8 @@ describe('the same start gives the same game', () => {
   it('one changed command changes the fingerprint', () => {
     const left = newWorld(1);
     const right = newWorld(1);
-    step(left, [{ type: 'Dummy', slot: 0, amount: fx(5) }]);
-    step(right, [{ type: 'Dummy', slot: 0, amount: fx(6) }]);
+    step(left, data, [{ type: 'Dummy', slot: 0, amount: fx(5) }]);
+    step(right, data, [{ type: 'Dummy', slot: 0, amount: fx(6) }]);
     expect(hashWorld(left)).not.toBe(hashWorld(right));
   });
 
@@ -53,12 +53,12 @@ describe('the same start gives the same game', () => {
   it('ignores illegal commands', () => {
     const left = newWorld(1);
     const right = newWorld(1);
-    step(left, [
+    step(left, data, [
       { type: 'Dummy', slot: 99, amount: fx(5) },
       { type: 'Dummy', slot: 0, amount: 0.5 } as unknown as Command,
       { type: 'Dummy', slot: 0, amount: Number.MAX_SAFE_INTEGER } as unknown as Command,
     ]);
-    step(right);
+    step(right, data);
     expect(hashWorld(left)).toBe(hashWorld(right));
   });
 });
@@ -99,7 +99,7 @@ describe('when systems run', () => {
         run: (w, row) => void log.push(`civ${row.id}@${w.tick}`),
       },
     ];
-    for (let i = 0; i < TICKS_PER_DAY * 2; i++) step(world, [], systems);
+    for (let i = 0; i < TICKS_PER_DAY * 2; i++) step(world, data, [], systems);
     expect(log.filter((entry) => entry === 'tick')).toHaveLength(40);
     expect(log.filter((entry) => entry !== 'tick')).toEqual([
       'day@0',

@@ -166,8 +166,10 @@ export interface Deposit {
   resources: string[];
   /** Regrown per day, as a share of its size. 0: never. */
   regrowsPercentPerDay: Fx;
-  /** Null: not decided. */
-  size: { min: Fx; max: Fx } | null;
+  /** How much one region holds when nobody has used it. */
+  size: { min: Fx; max: Fx };
+  /** The technology that shows it on the map. Null: everybody sees it from the start. */
+  revealedBy: string | null;
 }
 
 export interface ToolTier {
@@ -208,7 +210,8 @@ export interface Defaults {
     basketsFoodMultiplier: Fx;
     potterySpoilageMultiplier: Fx;
   };
-  farmland: { fertilityLossPercentPerDay: Fx };
+  /** Lost on a day of farming, and won back on a day of rest. */
+  farmland: { fertilityLossPercentPerDay: Fx; fertilityRestPercentPerDay: Fx };
   crafting: {
     byHandTimeMultiplier: Fx;
     /** Workers in mills on water, and in mines and mills with steam. */

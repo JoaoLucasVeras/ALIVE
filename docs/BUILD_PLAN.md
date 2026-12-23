@@ -410,7 +410,8 @@ resource is found only where its row says.
 3. [ ] Tests: a forest cut faster than it regrows shrinks; a quarry never
    regrows.
 
-**Decide with Lucas first:** how large forests, game herds and fishing grounds are (checklist item 105).
+**Decided with Lucas 2026-12-22:** one region holds 1,000 wood, 400 game or 400 fish, to be tuned once the game can be
+played. Every number is in [TECH_TREE.md](TECH_TREE.md#deposits-and-land).
 
 **Needs:** A08, B06. **Done when:** tests pass for every kind of deposit.
 
@@ -1561,3 +1562,4 @@ Not in the order. Nothing waits for these.
 | 2026-12-21 | No target dates; the game goes past the Medieval era; progress tracked in CHECKLIST.md | Lucas |
 | 2026-12-21 | Rewritten around reports 016 to 023: 13 versions, new tasks, tasks in build order, no team, hand-offs or milestones | Lucas |
 | 2026-12-22 | One independent people for every 50 regions, not 25, as a first try | Lucas |
+| 2026-12-22 | The size of forests, game herds and fishing grounds | Lucas |

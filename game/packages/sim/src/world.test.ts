@@ -120,7 +120,7 @@ describe('a generated world', () => {
 describe('the same settings give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld())).toBe('b4a8130a67e07e2f');
+    expect(hashWorld(newWorld())).toBe('c1248d3f0a21a52b');
     expect(hashWorld(newWorld())).toBe(hashWorld(newWorld()));
   });
 
@@ -146,6 +146,8 @@ describe('the same settings give the same world', () => {
       (world) => (region(world, 45).coast = !region(world, 45).coast),
       (world) => (region(world, 45).site = 'sacredGrove'),
       (world) => region(world, 45).resources.pop(),
+      (world) => (region(world, 45).fertility = fx(0.999)),
+      (world) => (region(world, 45).farmed = true),
       (world) => world.starts.reverse(),
       (world) => world.independents.pop(),
       (world) => world.settlements.push(createSettlement(0, 0, 45)),
@@ -160,7 +162,7 @@ describe('the same settings give the same world', () => {
 
   it('land stays as it is while time passes', () => {
     const world = newWorld();
-    for (let i = 0; i < 100; i++) step(world);
+    for (let i = 0; i < 100; i++) step(world, data);
     expect(world.regions).toEqual(newWorld().regions);
   });
 });

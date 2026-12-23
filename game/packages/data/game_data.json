@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "eras": [
     {
       "id": "stone",
@@ -6509,7 +6509,8 @@
       "size": {
         "min": 3000,
         "max": 3000
-      }
+      },
+      "revealedBy": "geology"
     },
     {
       "id": "fishing_grounds",
@@ -6518,7 +6519,11 @@
         "fish"
       ],
       "regrowsPercentPerDay": 1.5,
-      "size": null
+      "size": {
+        "min": 400,
+        "max": 400
+      },
+      "revealedBy": null
     },
     {
       "id": "forest",
@@ -6527,7 +6532,11 @@
         "wood"
       ],
       "regrowsPercentPerDay": 0.5,
-      "size": null
+      "size": {
+        "min": 1000,
+        "max": 1000
+      },
+      "revealedBy": null
     },
     {
       "id": "game",
@@ -6536,7 +6545,11 @@
         "game"
       ],
       "regrowsPercentPerDay": 1,
-      "size": null
+      "size": {
+        "min": 400,
+        "max": 400
+      },
+      "revealedBy": null
     },
     {
       "id": "oil_field",
@@ -6548,7 +6561,8 @@
       "size": {
         "min": 3000,
         "max": 3000
-      }
+      },
+      "revealedBy": "oil_drilling"
     },
     {
       "id": "ore_vein",
@@ -6556,14 +6570,14 @@
       "resources": [
         "copper_ore",
         "gold",
-        "iron_ore",
-        "tin_ore"
+        "iron_ore"
       ],
       "regrowsPercentPerDay": 0,
       "size": {
         "min": 600,
         "max": 1500
-      }
+      },
+      "revealedBy": "prospecting"
     },
     {
       "id": "quarry",
@@ -6575,7 +6589,21 @@
       "size": {
         "min": 2000,
         "max": 2000
-      }
+      },
+      "revealedBy": null
+    },
+    {
+      "id": "tin_vein",
+      "name": "Tin vein",
+      "resources": [
+        "tin_ore"
+      ],
+      "regrowsPercentPerDay": 0,
+      "size": {
+        "min": 600,
+        "max": 600
+      },
+      "revealedBy": "prospecting"
     }
   ],
   "tools": [
@@ -6679,7 +6707,8 @@
       "potterySpoilageMultiplier": 0.5
     },
     "farmland": {
-      "fertilityLossPercentPerDay": 0.1
+      "fertilityLossPercentPerDay": 0.1,
+      "fertilityRestPercentPerDay": 0.1
     },
     "crafting": {
       "byHandTimeMultiplier": 4,

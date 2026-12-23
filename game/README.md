@@ -88,8 +88,26 @@ A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people 
 | `owner`                   | The civilisation that holds it, or `null`                           |
 | `claims`                  | How strong each claim is. Change it with `setClaim`                 |
 | `fog`                     | For each civilisation: unknown, seen before or in sight (`FOG`)     |
+| `fertility`               | How good the soil is, from 0 to 1. Water has 0                      |
+| `farmed`                  | Whether it was farmed today                                         |
 
 `checkMap` refuses a map whose regions do not agree with each other, and lists every problem.
+
+### What runs down
+
+`world.deposits` has one row for each forest, game herd, fishing ground, quarry, vein, coal seam and oil field: its
+region, its resource, what is `left` and its full `size`. How much each holds and regrows is `DEPOSIT` in
+`docs/design/tech_tree.py`. Clay, reeds, sand, berries and the other resources without a deposit never run out.
+
+| Function                    | What it does                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `depositsIn(world, region)` | What one region holds                                                             |
+| `takeFrom(deposit, wanted)` | Takes from it, and returns how much there was to take                             |
+| `farm(region, data)`        | Farms a region today and tires its soil. Add `true` to keep it steady             |
+| `canFind(people, id, data)` | Whether a people can see a resource. `region.resources` lists the hidden ones too |
+
+The environment system runs once a day, after gathering: living deposits regrow, and soil that was not farmed recovers.
+`step(world, data)` gives every system the design data.
 
 ### The map generator
 

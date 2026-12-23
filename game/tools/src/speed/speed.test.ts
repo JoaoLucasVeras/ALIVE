@@ -19,7 +19,7 @@ const isLand = (region: Region): boolean => !isWater(region);
 function played(land: number, civs: number, days: number) {
   const game = makeTestGame(land, civs, data, catalogue);
   const systems = standIns(game, catalogue);
-  for (let i = 0; i < days * TICKS_PER_DAY; i++) step(asWorld(game.world), [], systems);
+  for (let i = 0; i < days * TICKS_PER_DAY; i++) step(asWorld(game.world), data, [], systems);
   return game;
 }
 
@@ -58,7 +58,7 @@ describe('the test world', () => {
   it('gives the same result every time, on every computer', () => {
     const { world } = played(200, 4, 10);
     // hashWorld also refuses fractions and unsorted tables.
-    expect(hashWorld(asWorld(world))).toBe('9bce4a5f09c4e0cc');
+    expect(hashWorld(asWorld(world))).toBe('152a220c17d6a0fd');
   });
 });
 

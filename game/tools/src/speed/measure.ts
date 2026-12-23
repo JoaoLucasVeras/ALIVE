@@ -1,3 +1,4 @@
+import type { GameData } from '@alive/data';
 import type { Command, Row, System, World } from '@alive/sim';
 import { hashWorld, step, TICKS_PER_DAY } from '@alive/sim';
 import type { Catalogue } from './catalogue.ts';
@@ -37,14 +38,14 @@ export function measure(
   clock: () => number,
   { warmUpDays, days }: MeasureOptions = { warmUpDays: 60, days: 60 },
 ): Measured {
-  const { world } = game;
+  const { world, data } = game;
   const systems = standIns(game, catalogue);
-  for (let i = 0; i < warmUpDays * TICKS_PER_DAY; i++) step(asWorld(world), [], systems);
+  for (let i = 0; i < warmUpDays * TICKS_PER_DAY; i++) step(asWorld(world), data, [], systems);
 
   const ticks: number[] = [];
   for (let i = 0; i < days * TICKS_PER_DAY; i++) {
     const start = clock();
-    step(asWorld(world), [], systems);
+    step(asWorld(world), data, [], systems);
     ticks.push(clock() - start);
   }
   const total = ticks.reduce((sum, time) => sum + time, 0);
@@ -54,7 +55,7 @@ export function measure(
   const spent: Record<string, number> = {};
   const timed = systems.map((system) => timedSystem(system, clock, spent));
   const profileDays = Math.max(1, Math.round(days / 4));
-  for (let i = 0; i < profileDays * TICKS_PER_DAY; i++) step(asWorld(world), [], timed);
+  for (let i = 0; i < profileDays * TICKS_PER_DAY; i++) step(asWorld(world), data, [], timed);
   for (const name of Object.keys(spent))
     spent[name] = (spent[name] ?? 0) / (profileDays * TICKS_PER_DAY);
 
@@ -107,12 +108,18 @@ function timedSystem(system: System, clock: () => number, spent: Record<string, 
     case 'tick':
       return {
         ...system,
-        run: (world: World, commands: readonly Command[]) =>
-          time(() => system.run(world, commands)),
+        run: (world: World, commands: readonly Command[], data: GameData) =>
+          time(() => system.run(world, commands, data)),
       };
     case 'day':
-      return { ...system, run: (world: World) => time(() => system.run(world)) };
+      return {
+        ...system,
+        run: (world: World, data: GameData) => time(() => system.run(world, data)),
+      };
     case 'day, in slices':
-      return { ...system, run: (world: World, row: Row) => time(() => system.run(world, row)) };
+      return {
+        ...system,
+        run: (world: World, row: Row, data: GameData) => time(() => system.run(world, row, data)),
+      };
   }
 }

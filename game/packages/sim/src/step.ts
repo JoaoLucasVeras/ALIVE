@@ -1,3 +1,4 @@
+import type { GameData } from '@alive/data';
 import type { Command } from './commands.ts';
 import type { System } from './system.ts';
 import { SYSTEMS } from './systems/index.ts';
@@ -5,9 +6,10 @@ import type { World } from './world.ts';
 
 export const TICKS_PER_DAY = 20;
 
-/** Moves the world forward by one tick. Changes `world` itself. */
+/** Moves the world forward by one tick. Changes `world` itself. `data` is the one it was made with. */
 export function step(
   world: World,
+  data: GameData,
   commands: readonly Command[] = [],
   systems: readonly System[] = SYSTEMS,
 ): void {
@@ -15,14 +17,14 @@ export function step(
   for (const system of systems) {
     switch (system.every) {
       case 'tick':
-        system.run(world, commands);
+        system.run(world, commands, data);
         break;
       case 'day':
-        if (tickOfDay === 0) system.run(world);
+        if (tickOfDay === 0) system.run(world, data);
         break;
       case 'day, in slices':
         for (const row of system.rows(world)) {
-          if (row.id % TICKS_PER_DAY === tickOfDay) system.run(world, row);
+          if (row.id % TICKS_PER_DAY === tickOfDay) system.run(world, row, data);
         }
         break;
     }
