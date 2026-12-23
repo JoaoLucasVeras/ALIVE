@@ -88,7 +88,7 @@ describe('when systems run', () => {
 
   it('every tick, once a day, and one slice at a time', () => {
     const world = newWorld(1);
-    world.civilisations = [0, 3, 23].map(createCivilisation);
+    world.civilisations = [0, 3, 23].map((id) => createCivilisation(id));
     const log: string[] = [];
     const systems: System[] = [
       { name: 'tick', every: 'tick', run: () => void log.push('tick') },
