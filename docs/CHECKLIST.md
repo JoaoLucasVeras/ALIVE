@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-22: 33 done, 1 now, 101 left to do (135 items).
+Count on 2026-12-22: 34 done, 0 now, 101 left to do (135 items).
 
 ## Done
 
@@ -117,10 +117,12 @@ Count on 2026-12-22: 33 done, 1 now, 101 left to do (135 items).
   (B06)
 - [x] **29. Deposits** that run down as they are worked: how much each region holds, what grows back, tired soil, and
   ore, coal and oil hidden until a people can find them. Report 028, approved 2026-12-22. (A09)
+- [x] **30. Fog of war:** what each people sees from its land, settlements and scouts, what it remembers, shared maps,
+  and land put on a map by a discovery. Report 029, approved 2026-12-22. (A10)
 
 ## Now
 
-- [ ] **30. Fog of war.** (A10) Built, and waiting for Lucas's decision on report 029.
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
