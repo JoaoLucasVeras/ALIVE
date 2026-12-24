@@ -164,6 +164,7 @@ world, which keeps single player, multiplayer and replays identical.
 | Propose, accept or reject a deal | 10 tin a season for 20 grain |
 | Set speed or pause | Fast (host only in multiplayer) |
 
+Whoever receives a command adds which people it is for, so a player can only command their own.
 The simulation checks every command and ignores illegal ones, as today's
 sandbox already does with its list of legal actions.
 

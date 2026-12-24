@@ -10,7 +10,8 @@ interface Props {
 }
 
 export function OrderList({ session, onGiveOrder }: Props) {
-  const { orders } = useGame(session);
+  const orders = useGame(session, (game) => game.orders);
+  const canOrder = useGame(session, (game) => game.offers.length > 0);
   const free = ORDER_SLOTS - orders.length;
   const giveButton = useRef<HTMLButtonElement>(null);
   const cancel = (id: number): void => {
@@ -29,7 +30,9 @@ export function OrderList({ session, onGiveOrder }: Props) {
         {orders.map((order) => (
           <Order key={order.id} order={order} onCancel={() => cancel(order.id)} />
         ))}
-        {free > 0 ? (
+        {!canOrder && orders.length === 0 ? (
+          <div class="note">Your people cannot take orders yet. That comes in a later version.</div>
+        ) : free > 0 ? (
           <button id="giveOrder" ref={giveButton} class="slot" onClick={onGiveOrder}>
             + Give an order
           </button>
@@ -38,7 +41,7 @@ export function OrderList({ session, onGiveOrder }: Props) {
             All {ORDER_SLOTS} slots are in use. Wait for one to finish, or cancel one.
           </div>
         )}
-        {Array.from({ length: Math.max(0, free - 1) }, (_, i) => (
+        {Array.from({ length: canOrder ? Math.max(0, free - 1) : 0 }, (_, i) => (
           <div key={`free-${i}`} class="slot">
             Free slot
           </div>

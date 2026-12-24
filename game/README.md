@@ -51,8 +51,15 @@ Import a package by name, for example `import { ... } from '@alive/hex'`.
 ## The map
 
 `npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
-shows frames per second, time per frame and draw calls. `/?towns` opens the map with
-villages and towns, and `/?grid=25x18` a larger one for speed tests.
+shows frames per second, time per frame, draw calls and the world number.
+
+| Address        | What it opens                                                       |
+| -------------- | ------------------------------------------------------------------- |
+| `/`            | A new medium world with a random number, and only your people in it |
+| `/?world=7`    | The world with that number                                          |
+| `/?sample`     | The mockup's camp, with the made-up game of `MockSession`           |
+| `/?towns`      | The mockup's villages and towns, only as a picture                  |
+| `/?grid=25x18` | A larger map like it, for speed tests                               |
 
 Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
 all in both themes. Colours are in `apps/client/src/theme.ts`.
@@ -63,8 +70,9 @@ in `decoration.ts`, borders and fog in `overlay.ts`, names in `labels.ts`. Homes
 towns, in `sprites/towns.ts`, are new. The fonts come from Google Fonts, as in the mockup. The map
 does not wait for them, and uses a system font when offline.
 
-`sample-map.ts` holds the mockup's two maps, used until the map generator and the simulation
-supply a real one.
+`known-map.ts` turns what the player's people knows into a map to draw: the main ground of each region, without
+rivers or patches yet. `fog.ts` draws the fog in pieces and shows only those on the screen. `sample-map.ts` holds the
+mockup's two maps.
 
 ## The world's regions
 
@@ -99,6 +107,11 @@ A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people 
 `wayOfLife`. The list is in the order of the peoples, and the choices become part of the new world. What is left out
 starts at Normal, or at the middle choice, and rivals start that way too. `checkOpening(choices)` says why choices are not
 allowed, such as a third High priority, and `createWorld` refuses them.
+
+### The first camps
+
+`placeFirstCamps(world, data)` gives every people a camp of ten where it begins, on land of its own, and a first look
+around. `GameHost` calls it for every new world. `createWorld` alone gives an empty one.
 
 ### What runs down
 
@@ -154,7 +167,7 @@ it for every version that teammates get: a changed rule is not noticed any other
 ### The world beside the screen
 
 In the browser the world runs in a thread of its own, so a heavy moment never holds up the screen. The code is in
-`apps/client/src/session`. The panels still show the sample game, `MockSession`.
+`apps/client/src/session`. `LiveSession` turns it into what the panels show.
 
 ```ts
 const session = await WorkerSession.start({ seed: 7, civilisations: 3, size: 'small' });
@@ -166,6 +179,8 @@ const file = await session.save();
 | File                | What it does                                                                                 |
 | ------------------- | -------------------------------------------------------------------------------------------- |
 | `worker-session.ts` | The screen's side. `start` and `load` make a session, and `close` ends it with its thread    |
+| `live-session.ts`   | The real game for the panels. It calls them only when something they show is different       |
+| `describe-game.ts`  | What the panels show of the world. What the world does not have yet is left out              |
 | `messages.ts`       | Everything the two sides can say to each other                                               |
 | `worker.ts`         | The thread itself: only a clock, the design data and a `GameHost`                            |
 | `game-host.ts`      | Runs one world: ticks, commands, saves, and what to do after a fault                         |
@@ -270,8 +285,8 @@ next major versions need a newer Node.js than 22.11.
 
 The panels of mockup 0.1 are small Preact components in `apps/client/src/panels`. They read the
 game only through `SessionView`, in `session/session-view.ts`, and change it only by sending
-commands. `MockSession` plays a sample game behind it. One line in `main.ts` picks the session, so
-the real simulation can take its place.
+commands. `LiveSession` stands behind it, or `MockSession` for the sample game. `useGame(session, pick)` gives a panel its
+part of the game and draws it again only when that part is different.
 
 The commands are in `packages/sim/src/commands.ts`, each with its rules, and `check-command.ts`
 checks them. The panels and the simulation use the same check.

@@ -465,7 +465,10 @@ run directly, and the interface stays responsive at fast speed.
 #### C12 · Live state store
 1. [ ] A small store fed by `WorkerSession`; selectors per panel so only
    changed panels redraw.
-2. [ ] Replace `MockSession` everywhere: `main.ts` starts a `WorkerSession` instead.
+2. [ ] Replace `MockSession`: `main.ts` starts a `WorkerSession` instead. The sample game stays
+   behind `?sample`, for comparing with the mockup.
+3. [ ] A new world gets its first camps, and `SetFocus` and `SetWayOfLife` are kept in the world.
+   Until B07 the map shows the main ground of each known region.
 
 **Needs:** A19. **Done when:** panels update every tick without dropping
 frames.

@@ -1,6 +1,6 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
-import type { Command, System, World } from '@alive/sim';
+import type { DummyCommand, PlayerCommand, System, World } from '@alive/sim';
 import {
   createSettlement,
   createWorld,
@@ -43,7 +43,7 @@ function direct(): World {
   prepare(world);
   return world;
 }
-const command = (slot: number, amount: number): Command => ({
+const command = (slot: number, amount: number): DummyCommand => ({
   type: 'Dummy',
   slot,
   amount: fx(amount),
@@ -139,7 +139,7 @@ describe('a world that runs beside the screen', () => {
   it('ignores a speed that does not exist', async () => {
     const { clock, thread: beside } = thread();
     const session = await WorkerSession.start(settings, { thread: beside });
-    session.send({ type: 'SetSpeed', speed: 50 } as unknown as Command);
+    session.send({ type: 'SetSpeed', speed: 50 } as unknown as PlayerCommand);
     clock.pass(1000);
     expect(session.getState()).toMatchObject({ tick: 10, speed: 1 });
   });

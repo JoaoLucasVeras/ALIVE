@@ -1,10 +1,11 @@
 import type { GameData } from '@alive/data';
-import type { Command, Speed, System, World } from '@alive/sim';
+import type { Speed, System, World } from '@alive/sim';
 import {
   applyCommands,
   createWorld,
   DailyFingerprint,
   loadWorld,
+  placeFirstCamps,
   SaveError,
   saveWorld,
   SPEEDS,
@@ -12,7 +13,7 @@ import {
   SYSTEMS,
   TICKS_PER_DAY,
 } from '@alive/sim';
-import type { DayCode, FromWorker, Reason, ToWorker } from './messages.ts';
+import type { DayCode, FromWorker, Reason, ScreenCommand, ToWorker } from './messages.ts';
 import type { Clock } from './pace.ts';
 import { Pace } from './pace.ts';
 import { ViewFeed } from './view-feed.ts';
@@ -25,7 +26,7 @@ export interface HostOptions {
   clock: Clock;
   /** Sends a message to the screen. */
   post: (message: FromWorker) => void;
-  /** Only for tests: other rules, and a world with something in it. */
+  /** Only for tests: other rules, and something else in a new world than the first camps. */
   systems?: readonly System[];
   prepare?: (world: World) => void;
 }
@@ -73,7 +74,8 @@ export class GameHost {
     const { data, prepare } = this.#options;
     if (message.type === 'load') return loadWorld(message.file, data);
     const world = createWorld(message.settings, data);
-    prepare?.(world);
+    if (prepare) prepare(world);
+    else placeFirstCamps(world, data);
     return world;
   }
 
@@ -102,7 +104,7 @@ export class GameHost {
    * Carries a command out at once, also while the game is paused, so the player sees it and a save
    * holds it. The world is the same as if the next tick had been given the command.
    */
-  #command(command: Command): void {
+  #command(command: ScreenCommand): void {
     if (command.type === 'SetSpeed') {
       if (!this.#game || !SPEEDS.includes(command.speed)) return;
       this.#speed = command.speed;
@@ -110,7 +112,7 @@ export class GameHost {
       this.#tell();
     } else {
       this.#guard((world) => {
-        applyCommands(world, [command]);
+        applyCommands(world, [command.type === 'Dummy' ? command : { ...command, civ: PLAYER }]);
         this.#tell();
       });
     }

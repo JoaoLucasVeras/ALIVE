@@ -2,14 +2,16 @@ import type { Cell, GridSize, Point } from '@alive/hex';
 import { distance, idToCell } from '@alive/hex';
 
 /**
- * The mockup's map, as a stand-in until the map generator (B05) and the real world state exist.
- * Nothing here is a game rule, and this file goes away with them.
+ * What the map draws, and the mockup's two maps, for comparing with it. The real world comes from
+ * `known-map.ts`. Nothing here is a game rule.
  */
-export type Terrain = 'plains' | 'forest' | 'hills' | 'mountain' | 'water' | 'wetland';
+export type Terrain =
+  'plains' | 'forest' | 'hills' | 'mountain' | 'water' | 'wetland' | 'desert' | 'tundra';
 
 export interface SampleRegion {
   cell: Cell;
-  terrain: Terrain;
+  /** Left out when it is not known. Then it is hidden, and only fog is drawn. */
+  terrain?: Terrain;
   /** Which civilisation holds it, if any. */
   owner: number | 'contested' | undefined;
   fog: 'clear' | 'dimmed' | 'hidden';
@@ -29,6 +31,7 @@ export interface SampleSettlement {
 
 type View = Point & { zoom: number };
 
+/** Every map the game can draw. The name is from when there were only the mockup's two. */
 export interface SampleMap {
   size: GridSize;
   /** Where the view starts, and how close. */

@@ -2,7 +2,7 @@ import type { SessionView } from '../session/session-view.ts';
 import { useGame } from './use-session.ts';
 
 export function DecisionCard({ session }: { session: SessionView }) {
-  const { decision } = useGame(session);
+  const decision = useGame(session, (game) => game.decision);
   if (!decision) return null;
   const { id, kind, title, text, options } = decision;
   return (

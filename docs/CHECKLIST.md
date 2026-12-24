@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-24: 38 done, 0 now, 98 left to do (136 items).
+Count on 2026-12-24: 38 done, 1 now, 97 left to do (136 items).
 
 ## Done
 
@@ -130,7 +130,8 @@ Count on 2026-12-24: 38 done, 0 now, 98 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **34. Live game data for the panels,** replacing the sample game of report 010. The game starts a real world
+  with a first camp of ten. Report 034, waiting for Lucas's decision. (C12)
 
 ## Left to do
 
@@ -138,7 +139,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **34. Live game data for the panels,** replacing the sample game of report 010. (C12)
 - [ ] **35. Terrain drawn from the generated map.** Look: mockups 0.1 and 0.2. (B07)
 - [ ] **36. Forests, hills, mountains and rivers.** (B08)
 - [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)

@@ -7,21 +7,53 @@ import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
 import { MapView } from './render/map-view.ts';
+import { knownMap } from './render/known-map.ts';
 import type { SampleMap } from './render/sample-map.ts';
 import { campMap, townsMap } from './render/sample-map.ts';
 import { pointOnSmallMap, SmallMap } from './render/small-map.ts';
 import { createAtlas } from './render/sprites/atlas.ts';
 import { MockSession } from './session/mock-session.ts';
+import { LiveSession } from './session/live-session.ts';
 import type { SessionView } from './session/session-view.ts';
+import { WorkerSession } from './session/worker-session.ts';
 import { currentThemeName, onThemeChange, shareWithStyles, THEMES } from './theme.ts';
 
-/** The camp, unless the address asks for `?towns`, or for a larger test map with `?grid=25x18`. */
-function chosenMap(): SampleMap {
+interface Game {
+  map: SampleMap;
+  /** The towns are only a picture for now, so they have no game and no panels. */
+  session?: SessionView;
+  /** For the box behind F3. */
+  about: string;
+}
+
+/**
+ * A new world, unless the address asks for something else: `?world=7` for the world with that
+ * number, `?sample` for the mockup's camp with its made-up game, `?towns` for the mockup's towns, or
+ * `?grid=25x18` for a larger test map.
+ */
+async function chosenGame(): Promise<Game> {
   const asked = new URLSearchParams(location.search);
   const [, cols, rows] = /^(\d{1,2})x(\d{1,2})$/.exec(asked.get('grid') ?? '') ?? [];
-  if (Number(cols) && Number(rows)) return townsMap({ cols: Number(cols), rows: Number(rows) });
-  return asked.has('towns') ? townsMap() : campMap();
+  if (Number(cols) && Number(rows)) {
+    return { map: townsMap({ cols: Number(cols), rows: Number(rows) }), about: 'test map' };
+  }
+  if (asked.has('towns')) return { map: townsMap(), about: 'sample towns' };
+  if (asked.has('sample')) {
+    return { map: campMap(), session: MockSession.start(), about: 'sample camp' };
+  }
+  const number = asked.get('world') ?? '';
+  const seed = /^\d{1,9}$/.test(number) ? Number(number) : Math.floor(Math.random() * WORLDS);
+  // Rivals come with a later version, so nobody else plays yet.
+  const world = await WorkerSession.start({ seed, civilisations: 1 });
+  const session = new LiveSession(world);
+  return {
+    map: knownMap(world.getState(), session.getState().civ),
+    session,
+    about: `world ${seed}`,
+  };
 }
+/** How many worlds to pick from when the address names none. */
+const WORLDS = 1_000_000;
 
 /** Above 2, sharper pixels cost a lot and are hard to see. */
 const sharpness = (): number => Math.min(2, devicePixelRatio || 1);
@@ -46,7 +78,8 @@ async function loadFonts(): Promise<void> {
 /** What the three zoom buttons do. */
 const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
 
-async function start(place: HTMLElement, panels: HTMLElement): Promise<void> {
+async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promise<void> {
+  const { map, session, about } = game;
   let theme = THEMES[currentThemeName()];
   shareWithStyles(theme);
   const app = new Application<WebGLRenderer<HTMLCanvasElement>>();
@@ -61,7 +94,6 @@ async function start(place: HTMLElement, panels: HTMLElement): Promise<void> {
   place.append(app.canvas);
 
   const atlas = createAtlas(theme);
-  const map = chosenMap();
   const view = new MapView(map, atlas, theme, sharpness());
   app.stage.addChild(view.root);
 
@@ -82,11 +114,8 @@ async function start(place: HTMLElement, panels: HTMLElement): Promise<void> {
     view.paint(theme, sharpness());
   });
 
-  // To play the real simulation, change this line.
-  const session: SessionView = MockSession.start();
   let smallMap: SmallMap | undefined;
-  // The towns are only a picture for now, so they have no panels.
-  if (map.camp) {
+  if (session) {
     showPanels(panels, session, {
       showOn: (canvas) => void (smallMap = new SmallMap(canvas, map, theme)),
       goTo(across, down) {
@@ -100,7 +129,7 @@ async function start(place: HTMLElement, panels: HTMLElement): Promise<void> {
       },
       onLevelChange: (listener) => camera.onLevelChange(listener),
     });
-    const showHuts = (): void => view.showHuts(session.getState().settlement.huts);
+    const showHuts = (): void => view.showHuts(session.getState().settlement?.huts ?? [0, 0]);
     session.subscribe(showHuts);
     showHuts();
   }
@@ -124,21 +153,28 @@ async function start(place: HTMLElement, panels: HTMLElement): Promise<void> {
   const moveCamera = connectCameraInput(place, camera);
   app.ticker.add((ticker) => {
     moveCamera(ticker.elapsedMS / 1000);
-    const { speed, decision } = session.getState();
+    const { speed, decision } = session?.getState() ?? { speed: 1 };
     const pace = decision ? 0 : speed;
     if (camera.smooth && pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);
     view.follow(camera);
     smallMap?.follow(camera);
   });
-  addFrameStats(app, () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}`);
+  addFrameStats(app, () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}\n${about}`);
 }
 
 const place = document.getElementById('game');
 const panels = document.getElementById('panels');
 if (place && panels) {
-  start(place, panels).catch((error: unknown) => {
+  const fail = (what: string) => (error: unknown) => {
     console.error(error);
     place.className = 'problem';
-    place.textContent = 'The map could not start. ALIVE needs a browser with WebGL 2 turned on.';
-  });
+    place.textContent = what;
+  };
+  chosenGame().then(
+    (game) =>
+      start(place, panels, game).catch(
+        fail('The map could not start. ALIVE needs a browser with WebGL 2 turned on.'),
+      ),
+    fail('The world could not be made. Load the page again to try another one.'),
+  );
 }

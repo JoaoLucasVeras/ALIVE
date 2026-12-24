@@ -59,6 +59,7 @@ Updated 2026-12-24. If another file disagrees with this page, this page is right
 | [031](approvals/031-saved-games/index.html) | Saved games | Approved, December 22, 2026 (revision 1, [online page](https://claude.ai/artifact/RvMmTwkaY6o8Wkmrof1zC7)) |
 | [032](approvals/032-fast-fingerprint/index.html) | A faster fingerprint of the world | Approved, December 23, 2026 (revision 1, [online page](https://claude.ai/artifact/GaxwZJEgUsS421vWFP6sgt)) |
 | [033](approvals/033-world-thread/index.html) | The world beside the screen | Approved with changes, December 24, 2026 (revision 1, [online page](https://claude.ai/artifact/8QcPudMPQLyKXr7ZJRQnqH)) |
+| [034](approvals/034-live-panels/index.html) | The panels on a real world | **Waiting for Lucas's decision** (revision 1, [online page](https://claude.ai/artifact/BY2sTPFU41GByBvnf8QThe)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

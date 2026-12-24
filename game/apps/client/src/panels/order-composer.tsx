@@ -20,7 +20,7 @@ interface Props {
 
 /** The player types an order or picks a suggestion, then confirms what was understood. */
 export function OrderComposer({ session, onClose }: Props) {
-  const { offers } = useGame(session);
+  const offers = useGame(session, (game) => game.offers);
   const [typed, setTyped] = useState('');
   const [problem, setProblem] = useState('');
   const [chosen, setChosen] = useState<OrderKind>();
@@ -62,7 +62,7 @@ interface AskProps extends Props {
 }
 
 function Ask({ session, typed, problem, onRead, onPick, onClose }: AskProps) {
-  const { civ, offers } = useGame(session);
+  const { civ, offers } = useGame(session, (game) => ({ civ: game.civ, offers: game.offers }));
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => input.current?.select(), [problem]);
   const suggested = offers.filter(({ blocked }) => !blocked).slice(0, SUGGESTIONS);
@@ -121,7 +121,7 @@ interface ConfirmProps extends Props {
 }
 
 function Confirm({ offer, typed, session, onChange, onClose }: ConfirmProps) {
-  const { orders } = useGame(session);
+  const running = useGame(session, (game) => game.orders.length);
   const giveButton = useRef<HTMLButtonElement>(null);
   useEffect(() => giveButton.current?.focus(), []);
   const give = (): void => {
@@ -143,7 +143,7 @@ function Confirm({ offer, typed, session, onChange, onClose }: ConfirmProps) {
         <dt>Handled by</dt>
         <dd>{offer.advisor}</dd>
         <dt>Uses</dt>
-        <dd>1 slot ({ORDER_SLOTS - orders.length} free)</dd>
+        <dd>1 slot ({ORDER_SLOTS - running} free)</dd>
       </dl>
       <div class="acts">
         <button ref={giveButton} class="btn main" onClick={give}>

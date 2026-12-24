@@ -1,0 +1,186 @@
+import { loadGameData } from '@alive/data';
+import gameData from '@alive/data/game_data.json' with { type: 'json' };
+import { idToCell } from '@alive/hex';
+import type { DummyCommand, System, World } from '@alive/sim';
+import { fx, loadWorld, placeFirstCamps, SYSTEMS } from '@alive/sim';
+import { describe, expect, it } from 'vitest';
+import { knownMap } from '../render/known-map.ts';
+import { dateAfter } from './calendar.ts';
+import type { HostOptions } from './game-host.ts';
+import { LiveSession } from './live-session.ts';
+import { TestClock, testThread } from './test-thread.ts';
+import { WorkerSession } from './worker-session.ts';
+
+const data = loadGameData(gameData);
+const settings = { seed: 33, civilisations: 1, size: 'small' } as const;
+
+async function begin(options: Partial<HostOptions> = {}, civilisations = 1) {
+  const clock = new TestClock();
+  const thread = testThread({ data, clock, ...options });
+  const world = await WorkerSession.start({ ...settings, civilisations }, { thread });
+  const session = new LiveSession(world);
+  let calls = 0;
+  session.subscribe(() => (calls += 1));
+  return { clock, thread, world, session, calls: () => calls };
+}
+const DAY = 2000;
+
+describe('the panels on a real world', () => {
+  it('shows a new world as it is: a camp of ten on the first day', async () => {
+    const { session, world } = await begin();
+    expect(session.getState()).toMatchObject({
+      civ: 'Ashvale',
+      era: 'Stone era',
+      date: { year: 1, season: 'Spring', day: 1 },
+      speed: 1,
+      settlement: { name: 'Ashvale', tier: 'Camp', people: 10, regions: 1 },
+    });
+    expect(world.getState().settlements[0]?.regions).toEqual([world.getState().start]);
+  });
+
+  it('makes nothing up that the world does not have', async () => {
+    const { session } = await begin();
+    const { settlement, orders, offers, messages, decision } = session.getState();
+    expect(settlement).not.toHaveProperty('stores');
+    expect(settlement).not.toHaveProperty('homes');
+    expect(settlement).not.toHaveProperty('others');
+    expect(settlement?.workers).toEqual([]);
+    expect([orders, offers, messages, decision]).toEqual([[], [], [], undefined]);
+  });
+
+  it('shows what changes in the world, and the names it gets', async () => {
+    const change: System = {
+      name: 'change',
+      every: 'tick',
+      run(world: World) {
+        const [people, camp] = [world.civilisations[0], world.settlements[0]];
+        if (world.tick !== 4 || !people || !camp) return;
+        people.name = 'Fenwatch';
+        camp.name = 'Old Reed';
+        camp.people = fx(12.7);
+        camp.jobs = [{ job: 'Gathering', workers: 5 }];
+      },
+    };
+    const { clock, session } = await begin({ systems: [...SYSTEMS, change] });
+    clock.pass(500);
+    expect(session.getState()).toMatchObject({
+      civ: 'Fenwatch',
+      settlement: {
+        name: 'Old Reed',
+        people: 12,
+        workers: [{ job: 'Gathering', people: 5 }],
+      },
+    });
+  });
+
+  it('tells the panels once a day, not on every tick, and keeps the other parts', async () => {
+    const { clock, session, world, calls } = await begin();
+    const before = session.getState();
+    clock.pass(DAY - 100);
+    expect(world.getState().tick).toBe(19);
+    expect(calls()).toBe(0);
+    expect(session.getState()).toBe(before);
+    clock.pass(100);
+    expect(calls()).toBe(1);
+    const after = session.getState();
+    expect(after.date.day).toBe(2);
+    expect(after.settlement).toBe(before.settlement);
+    expect(after.guidance).toBe(before.guidance);
+    clock.pass(9 * DAY);
+    expect(calls()).toBe(10);
+  });
+
+  it('sets priorities, way of life and speed in the world, also while paused', async () => {
+    const { session, world } = await begin();
+    session.send({ type: 'SetSpeed', speed: 0 });
+    session.send({ type: 'SetFocus', area: 'trade', level: 'high' });
+    session.send({ type: 'SetWayOfLife', area: 'land', choice: 2 });
+    const { speed, guidance } = session.getState();
+    expect(speed).toBe(0);
+    expect(guidance.focus.trade).toBe('high');
+    expect(guidance.wayOfLife.land).toBe(2);
+    const saved = await loadWorld(await world.save(), data);
+    expect(saved.civilisations[0]?.focus.trade).toBe('high');
+    expect(saved.civilisations[0]?.wayOfLife.land).toBe(2);
+  });
+
+  it('does not send a command that breaks a rule', async () => {
+    const { session, calls } = await begin();
+    session.send({ type: 'SetFocus', area: 'trade', level: 'high' });
+    session.send({ type: 'SetFocus', area: 'culture', level: 'high' });
+    session.send({ type: 'SetFocus', area: 'expansion', level: 'high' });
+    session.send({ type: 'GiveOrder', order: 'gatherFood' });
+    expect(calls()).toBe(2);
+    expect(session.getState().guidance.focus.expansion).toBe('normal');
+  });
+
+  it('gives commands only for its own people, whatever the screen says', async () => {
+    const { session, world } = await begin({}, 3);
+    const forged = { type: 'SetFocus', area: 'trade', level: 'high', civ: 1 } as const;
+    session.send(forged);
+    const saved = await loadWorld(await world.save(), data);
+    expect(saved.civilisations.map(({ focus }) => focus.trade)).toEqual([
+      'high',
+      'normal',
+      'normal',
+    ]);
+  });
+
+  it('says so when the world breaks, and what a people without a home looks like', async () => {
+    const faulty: System = {
+      name: 'faulty',
+      every: 'tick',
+      run({ tick }) {
+        if (tick === 2) throw new Error('a broken rule');
+      },
+    };
+    const { clock, session } = await begin({
+      systems: [faulty],
+      prepare(world) {
+        placeFirstCamps(world, data);
+        world.settlements = [];
+      },
+    });
+    expect(session.getState().settlement).toBeUndefined();
+    clock.pass(1000);
+    expect(session.getState()).toMatchObject({ stopped: 'a broken rule', speed: 0 });
+  });
+
+  it('is not disturbed by changes that no panel shows', async () => {
+    const { session, world, calls } = await begin();
+    const stir: DummyCommand = { type: 'Dummy', slot: 1, amount: fx(3) };
+    const before = session.getState();
+    world.send(stir);
+    expect(calls()).toBe(0);
+    expect(session.getState()).toBe(before);
+  });
+});
+
+describe('the date', () => {
+  it('follows the design data', () => {
+    const { daysPerSeason, daysPerYear } = data.defaults.time;
+    expect(dateAfter(0)).toEqual({ year: 1, season: 'Spring', day: 1 });
+    expect(dateAfter(daysPerSeason - 1)).toEqual({ year: 1, season: 'Spring', day: 15 });
+    expect(dateAfter(daysPerSeason)).toEqual({ year: 1, season: 'Summer', day: 1 });
+    expect(dateAfter(daysPerYear - 1)).toEqual({ year: 1, season: 'Winter', day: 15 });
+    expect(dateAfter(daysPerYear)).toEqual({ year: 2, season: 'Spring', day: 1 });
+  });
+});
+
+describe('the map of the land a people knows', () => {
+  it('shows the land around the camp, and says nothing about the rest', async () => {
+    const { world } = await begin();
+    const view = world.getState();
+    const map = knownMap(view, 'Ashvale');
+    expect(map.camp).toEqual({ cell: idToCell(view.size, view.start ?? -1), name: 'Ashvale' });
+    const known = map.regions.filter(({ fog }) => fog !== 'hidden');
+    expect(known).toHaveLength(19);
+    expect(known.filter(({ owner }) => owner === 0)).toHaveLength(1);
+    for (const region of map.regions) {
+      const secret = view.regions[region.cell.row * view.size.cols + region.cell.col] === null;
+      expect(region.fog === 'hidden').toBe(secret);
+      if (secret) expect(region.terrain).toBeUndefined();
+      else expect(region.terrain).toBeDefined();
+    }
+  });
+});

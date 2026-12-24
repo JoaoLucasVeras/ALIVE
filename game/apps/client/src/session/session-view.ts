@@ -1,8 +1,8 @@
 import type { Guidance, OrderKind, PlayerCommand, Speed } from '@alive/sim';
 
 /**
- * The only way the interface reads the game and changes it. The sample game stands behind it
- * now, and the real simulation (`WorkerSession`) later, without the panels noticing.
+ * The only way the interface reads the game and changes it. The real world stands behind it
+ * (`LiveSession`), or the sample game (`MockSession`), without the panels noticing.
  */
 export interface SessionView<State = GameState> {
   /** Calls back after every change. Returns a function that stops listening. */
@@ -23,7 +23,8 @@ export interface GameState {
   date: { year: number; season: Season; day: number };
   /** The speed that is set. A decision holds the game still whatever the speed. */
   speed: Speed;
-  settlement: SettlementState;
+  /** Left out for a people without a home. */
+  settlement?: SettlementState;
   guidance: Guidance;
   orders: RunningOrder[];
   /** Every order the player could give, best suggestion first. */
@@ -32,8 +33,11 @@ export interface GameState {
   /** What the advisors said, newest first. */
   messages: Message[];
   decision?: Decision;
+  /** Why the game cannot go on, after a fault in it. */
+  stopped?: string;
 }
 
+/** One home. A part that is left out is not in the world yet, so its place stays empty. */
 export interface SettlementState {
   name: string;
   tier: string;
@@ -41,14 +45,14 @@ export interface SettlementState {
   title: string;
   people: number;
   regions: number;
-  next: { tier: string; people: number; needs: string };
-  homes: string;
+  next?: { tier: string; people: number; needs: string };
+  homes?: string;
   /** How far each of the two huts is, from 0 to 1. */
   huts: [first: number, second: number];
   workers: { job: string; people: number }[];
   /** Who does not work, in words. */
-  others: string;
-  stores: Record<Good, number>;
+  others?: string;
+  stores?: Record<Good, number>;
   /** What an order has just added to a store. Shown for a few seconds. */
   gained: Partial<Record<Good, number>>;
   neighbours: string[];

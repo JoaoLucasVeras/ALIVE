@@ -12,7 +12,7 @@ export const civColours = (theme: Theme): [string, string, string] => [
   theme.rival2,
 ];
 
-/** Who holds what, the contested land between them, and the fog. Drawn over the land. */
+/** Who holds what, and the contested land between them. Drawn over the land, and under the fog. */
 export function drawOverlay(draw: Graphics, map: SampleMap, theme: Theme, far: boolean): void {
   const colours = civColours(theme);
   const owners = new Map(map.regions.map(({ cell, owner }) => [cellKey(cell), owner]));
@@ -42,19 +42,6 @@ export function drawOverlay(draw: Graphics, map: SampleMap, theme: Theme, far: b
     draw.rect(meter.x - 26, meter.y + 26, 52, 8).fill(theme.labelHalo);
     draw.rect(meter.x - 25, meter.y + 27, 29, 6).fill(theme.accent);
     draw.rect(meter.x + 4, meter.y + 27, 21, 6).fill(theme.rival);
-  }
-
-  for (const { cell, fog } of map.regions) {
-    if (fog === 'clear') continue;
-    const alpha = fog === 'hidden' ? 1 : 0.62;
-    draw.poly(corners(cell, RADIUS + 0.8)).fill({ color: theme.fog, alpha });
-    if (fog !== 'hidden') continue;
-    const { x, y } = centre(cell);
-    draw
-      .beginPath()
-      .arc(x - 14, y + 6, 14, 3.4, 5.6)
-      .arc(x + 10, y, 16, 3.6, 6);
-    draw.stroke({ color: theme.fog2, width: 2, cap: 'round', join: 'round' });
   }
 }
 

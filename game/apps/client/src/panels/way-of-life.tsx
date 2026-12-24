@@ -5,13 +5,13 @@ import { useGame } from './use-session.ts';
 import { LIFE } from './words.ts';
 
 export function WayOfLife({ session }: { session: SessionView }) {
-  const { guidance } = useGame(session);
+  const wayOfLife = useGame(session, (game) => game.guidance.wayOfLife);
   return (
     <div>
       <h3>Way of life</h3>
       {LIFE_AREAS.map((area) => {
         const { name, choices } = LIFE[area];
-        const chosen = guidance.wayOfLife[area];
+        const chosen = wayOfLife[area];
         const [, gives, costs] = choices[chosen];
         return (
           <div key={area} class="lifeRow">
