@@ -7,6 +7,8 @@ export type ToWorker =
   | { type: 'load'; file: Uint8Array; speed: Speed }
   /** Speed and pause are the command `SetSpeed`. */
   | { type: 'command'; command: Command }
+  /** Whether the page is out of sight. Meanwhile the world stands still, and keeps its speed. */
+  | { type: 'hidden'; hidden: boolean }
   /** `request` comes back with the answer. */
   | { type: 'save'; request: number };
 

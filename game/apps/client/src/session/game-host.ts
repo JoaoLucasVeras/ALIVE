@@ -37,6 +37,10 @@ export interface HostOptions {
 export class GameHost {
   readonly #options: HostOptions;
   readonly #pace: Pace;
+  /** The speed the player chose. */
+  #speed: Speed = 0;
+  /** Nobody can see the page now, so time stands still whatever the speed. */
+  #hidden = false;
   #game: { world: World; print: DailyFingerprint; feed: ViewFeed } | undefined;
 
   constructor(options: HostOptions) {
@@ -57,6 +61,9 @@ export class GameHost {
         return;
       case 'command':
         return this.#command(message.command);
+      case 'hidden':
+        this.#hidden = message.hidden;
+        return this.#keepPace();
       case 'save':
         return this.#save(message.request);
     }
@@ -74,7 +81,12 @@ export class GameHost {
     const feed = new ViewFeed(world, PLAYER, this.#options.data);
     this.#game = { world, print: new DailyFingerprint(world), feed };
     this.#options.post({ type: 'ready', view: feed.told, speed });
-    this.#pace.speed = speed;
+    this.#speed = speed;
+    this.#keepPace();
+  }
+
+  #keepPace(): void {
+    this.#pace.speed = this.#game && !this.#hidden ? this.#speed : 0;
   }
 
   #tick(): void {
@@ -93,7 +105,8 @@ export class GameHost {
   #command(command: Command): void {
     if (command.type === 'SetSpeed') {
       if (!this.#game || !SPEEDS.includes(command.speed)) return;
-      this.#pace.speed = command.speed;
+      this.#speed = command.speed;
+      this.#keepPace();
       this.#tell();
     } else {
       this.#guard((world) => {
@@ -122,7 +135,7 @@ export class GameHost {
       change(this.#game.world, this.#game.print);
     } catch (error) {
       this.#game = undefined;
-      this.#pace.speed = 0;
+      this.#keepPace();
       this.#options.post({ type: 'stopped', reason: reasonOf(error) });
     }
   }
@@ -132,8 +145,12 @@ export class GameHost {
     if (!this.#game) return;
     const { feed, world } = this.#game;
     const changes = feed.next(world) ?? { tick: world.tick };
-    const { speed } = this.#pace;
-    this.#options.post({ type: 'changed', changes, speed, ...(dayCode && { dayCode }) });
+    this.#options.post({
+      type: 'changed',
+      changes,
+      speed: this.#speed,
+      ...(dayCode && { dayCode }),
+    });
   }
 }
 

@@ -20,6 +20,7 @@ import type { DayCode } from './messages.ts';
 import type { ViewChanges } from './player-view.ts';
 import { viewWorld } from './player-view.ts';
 import { TestClock, testThread } from './test-thread.ts';
+import type { Page } from './worker-session.ts';
 import { WorkerSession } from './worker-session.ts';
 
 const data = loadGameData(gameData);
@@ -141,6 +142,69 @@ describe('a world that runs beside the screen', () => {
     session.send({ type: 'SetSpeed', speed: 50 } as unknown as Command);
     clock.pass(1000);
     expect(session.getState()).toMatchObject({ tick: 10, speed: 1 });
+  });
+});
+
+describe('while the page is out of sight', () => {
+  /** A page that can be hidden, as when another browser tab is shown. */
+  function testPage(hidden = false) {
+    const events = new EventTarget();
+    const page = {
+      hidden,
+      addEventListener: events.addEventListener.bind(events),
+      removeEventListener: events.removeEventListener.bind(events),
+    } as Page & { hidden: boolean };
+    const hide = (now: boolean): void => {
+      page.hidden = now;
+      events.dispatchEvent(new Event('visibilitychange'));
+    };
+    return { page, hide };
+  }
+
+  it('stands still, keeps its speed, and goes on by itself', async () => {
+    const { clock, thread: beside } = thread();
+    const { page, hide } = testPage();
+    const session = await WorkerSession.start(settings, { thread: beside, page, speed: 2 });
+    clock.pass(500);
+    hide(true);
+    clock.pass(60_000);
+    expect(session.getState()).toMatchObject({ tick: 10, speed: 2 });
+    hide(false);
+    clock.pass(500);
+    expect(session.getState()).toMatchObject({ tick: 20, speed: 2 });
+  });
+
+  it('stays paused afterwards when the player had paused it', async () => {
+    const { clock, thread: beside } = thread();
+    const { page, hide } = testPage();
+    const session = await WorkerSession.start(settings, { thread: beside, page });
+    session.send({ type: 'SetSpeed', speed: 0 });
+    hide(true);
+    hide(false);
+    clock.pass(1000);
+    expect(session.getState()).toMatchObject({ tick: 0, speed: 0 });
+  });
+
+  it('does not begin until it is seen, and a speed set meanwhile counts then', async () => {
+    const { clock, thread: beside } = thread();
+    const { page, hide } = testPage(true);
+    const session = await WorkerSession.start(settings, { thread: beside, page });
+    session.send({ type: 'SetSpeed', speed: 2 });
+    clock.pass(1000);
+    expect(session.getState()).toMatchObject({ tick: 0, speed: 2 });
+    hide(false);
+    clock.pass(1000);
+    expect(session.getState().tick).toBe(20);
+  });
+
+  it('is no longer watched after the session is closed', async () => {
+    const { thread: beside } = thread();
+    const { page, hide } = testPage();
+    const session = await WorkerSession.start(settings, { thread: beside, page });
+    const post = vi.spyOn(beside, 'postMessage');
+    session.close();
+    hide(true);
+    expect(post).not.toHaveBeenCalled();
   });
 });
 

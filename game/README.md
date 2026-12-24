@@ -173,6 +173,9 @@ const file = await session.save();
 | `player-view.ts`    | What the screen gets: what one people knows. Add a table here when a later step needs it     |
 | `view-feed.ts`      | Finds what changed since the last tick, by comparing the world with what the screen was told |
 
+While the page is out of sight, as when another browser tab is shown, the world stands still. The speed that is set stays
+the same, so the game goes on by itself afterwards.
+
 Rules never report their changes. If you add something to `PlayerView`, compare it in `ViewFeed` too, and stir it in
 `view-feed.test.ts`, which checks after every tick that nothing was missed. A session never changes its world:
 to load another game, make a new session and close the old one.

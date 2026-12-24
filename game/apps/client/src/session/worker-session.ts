@@ -18,10 +18,15 @@ export interface WorldState extends PlayerView {
 /** The part of a browser's `Worker` that is used here. Tests bring their own. */
 export type Thread = Pick<Worker, 'postMessage' | 'terminate' | 'onmessage' | 'onerror'>;
 
+/** The part of the page that says whether anyone can see it. */
+export type Page = Pick<Document, 'hidden' | 'addEventListener' | 'removeEventListener'>;
+
 export interface SessionOptions {
   /** How fast the game begins to run. Normal when left out. */
   speed?: Speed;
   thread?: Thread;
+  /** The page the game is shown on. The game pauses while it is out of sight. */
+  page?: Page | undefined;
 }
 
 const newThread = (): Thread =>
@@ -31,11 +36,16 @@ const newThread = (): Thread =>
  * A game whose world runs in a thread of its own. This is the screen's side: it keeps what the
  * player knows, up to date with the changes that arrive, and passes commands on.
  *
+ * While another browser tab is shown, or the window is minimised, the world stands still. It goes on
+ * by itself at the speed that was set.
+ *
  * Each session has its own thread and world. To start or load another game, make a new session,
  * and `close` this one when the new one is there. So a file that is refused costs nobody a game.
  */
 export class WorkerSession implements SessionView<WorldState> {
   readonly #thread: Thread;
+  readonly #page: Page | undefined;
+  readonly #look = (): void => this.#post({ type: 'hidden', hidden: this.#page?.hidden ?? false });
   #state: WorldState;
   readonly #listeners = new Set<(changes: ViewChanges) => void>();
   readonly #saves = new Map<number, WaitingSave>();
@@ -52,7 +62,10 @@ export class WorkerSession implements SessionView<WorldState> {
     return WorkerSession.#open({ type: 'load', file, speed: options.speed ?? 1 }, options);
   }
 
-  static #open(first: ToWorker, { thread = newThread() }: SessionOptions): Promise<WorkerSession> {
+  static #open(
+    first: ToWorker,
+    { thread = newThread(), page = globalThis.document }: SessionOptions,
+  ): Promise<WorkerSession> {
     return new Promise((resolve, reject) => {
       const fail = (reason: Reason): void => {
         thread.terminate();
@@ -61,18 +74,25 @@ export class WorkerSession implements SessionView<WorldState> {
       thread.onerror = ({ message }) =>
         fail({ message: message || 'The world could not be started.' });
       thread.onmessage = ({ data }: MessageEvent<FromWorker>) => {
-        if (data.type === 'ready') resolve(new WorkerSession(thread, data));
+        if (data.type === 'ready') resolve(new WorkerSession(thread, data, page));
         else if (data.type === 'refused') fail(data.reason);
       };
       thread.postMessage(first);
     });
   }
 
-  private constructor(thread: Thread, { view, speed }: FromWorker & { type: 'ready' }) {
+  private constructor(
+    thread: Thread,
+    { view, speed }: FromWorker & { type: 'ready' },
+    page?: Page,
+  ) {
     this.#thread = thread;
+    this.#page = page;
     this.#state = { ...view, speed };
     thread.onmessage = ({ data }: MessageEvent<FromWorker>) => this.#hear(data);
     thread.onerror = ({ message }) => this.#stop(message || 'The world stopped.');
+    page?.addEventListener('visibilitychange', this.#look);
+    if (page?.hidden) this.#look();
   }
 
   /** The listener also gets what changed, for whoever does not want to compare. */
@@ -144,6 +164,7 @@ export class WorkerSession implements SessionView<WorldState> {
 
   #end(why: string): void {
     this.#ended ??= why;
+    this.#page?.removeEventListener('visibilitychange', this.#look);
     this.#thread.terminate();
     for (const { reject } of this.#saves.values()) reject(new Error(why));
     this.#saves.clear();

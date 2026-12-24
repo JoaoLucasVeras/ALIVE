@@ -23,12 +23,14 @@ async function tryAt(name, url) {
     const wait = (ms) => new Promise((next) => setTimeout(next, ms)), settings = { seed: 1, civilisations: 3, size: 'small' };
     const one = await WorkerSession.start(settings, { speed: 2 }); await wait(2600); one.send({ type: 'SetSpeed', speed: 0 }); await wait(200);
     const { tick, dayCode } = one.getState(); await wait(400); const paused = one.getState().tick === tick, file = await one.save();
+    const see = (hidden) => { Object.defineProperty(document, 'hidden', { value: hidden, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); };
+    one.send({ type: 'SetSpeed', speed: 2 }); await wait(300); see(true); await wait(150); const left = one.getState().tick; await wait(800); const away = one.getState().tick - left; see(false); await wait(1000); const back = one.getState().tick - left; one.close();
     const two = await WorkerSession.load(file, { speed: 0 }), loaded = two.getState().tick, again = await two.save();
     const refused = await WorkerSession.load(new Uint8Array(9)).catch((error) => [error instanceof SaveError, error.problem]);
     const many = await WorkerSession.start({ ...settings, civilisations: 99 }).catch((error) => error.message);
-    return { tick, dayCode, paused, loaded, sameFile: file.join() === again.join(), refused, many };
+    return { away, back, tick, dayCode, paused, loaded, sameFile: file.join() === again.join(), refused, many };
   });
   console.log(name, JSON.stringify(result)); await p.close();
-  assert.ok(result.tick >= 48 && result.tick <= 58 && result.paused && result.sameFile); assert.equal(result.loaded, result.tick); assert.equal(result.dayCode.day, 2);
+  assert.equal(result.away, 0); assert.ok(result.back >= 15 && result.back <= 22); assert.ok(result.tick >= 48 && result.tick <= 58 && result.paused && result.sameFile); assert.equal(result.loaded, result.tick); assert.equal(result.dayCode.day, 2);
   assert.deepEqual(result.refused, [true, 'not a save']); assert.match(result.many, /peoples/);
 }

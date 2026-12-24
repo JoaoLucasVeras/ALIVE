@@ -450,13 +450,13 @@ The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 **Needs:** A06, A08. **Done when:** on a large world no tick takes more than 10 ms for the hash, and
 the same-result check still passes on Windows and Linux.
 
-#### A19 · Simulation in a Web Worker
-1. [ ] `apps/client/src/session/worker.ts` runs the simulation loop at the
+#### A19 · Simulation in a Web Worker ✅
+1. [x] `apps/client/src/session/worker.ts` runs the simulation loop at the
    chosen speed.
-2. [ ] Messages: `start`, `load`, `command` (speed and pause are the command
+2. [x] Messages: `start`, `load`, `command` (speed and pause are the command
    `SetSpeed`) and `save`; the worker replies with changes each tick. The
    format is in `messages.ts` and `player-view.ts`.
-3. [ ] `WorkerSession` implements C's `SessionView`, with what the player knows
+3. [x] `WorkerSession` implements C's `SessionView`, with what the player knows
    of the world as its state.
 
 **Needs:** A06, C02. **Done when:** a world run this way ends exactly like one

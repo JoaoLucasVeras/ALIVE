@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-24: 37 done, 1 now, 98 left to do (136 items).
+Count on 2026-12-24: 38 done, 0 now, 98 left to do (136 items).
 
 ## Done
 
@@ -125,11 +125,12 @@ Count on 2026-12-24: 37 done, 1 now, 98 left to do (136 items).
   another version are refused with the reason. Report 031, approved 2026-12-22. (A11)
 - [x] **107. A faster fingerprint of the world:** the short code that proves two computers agree is made a twentieth at
   a time, so it no longer stops the game. Report 032, approved 2026-12-23. (A36)
+- [x] **33. The simulation in its own thread in the browser,** so that a heavy moment in the world never freezes the
+  screen. It pauses while another browser tab is showing. Report 033, approved with changes 2026-12-24. (A19)
 
 ## Now
 
-- [ ] **33. The simulation in its own thread in the browser,** so that a heavy moment in the world never freezes the
-  screen. (A19) Built, and waiting for Lucas's decision on report 033.
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
