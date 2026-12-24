@@ -151,6 +151,32 @@ exactly as it was, so a game goes on as if it had never stopped. Both work in br
 The version is `GAME_VERSION` in `game-version.ts`. A test keeps it equal to `package.json`, so change both together. Raise
 it for every version that teammates get: a changed rule is not noticed any other way.
 
+### The world beside the screen
+
+In the browser the world runs in a thread of its own, so a heavy moment never holds up the screen. The code is in
+`apps/client/src/session`. The panels still show the sample game, `MockSession`.
+
+```ts
+const session = await WorkerSession.start({ seed: 7, civilisations: 3, size: 'small' });
+session.subscribe((changes) => draw(session.getState(), changes));
+session.send({ type: 'SetSpeed', speed: 2 });
+const file = await session.save();
+```
+
+| File                | What it does                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `worker-session.ts` | The screen's side. `start` and `load` make a session, and `close` ends it with its thread    |
+| `messages.ts`       | Everything the two sides can say to each other                                               |
+| `worker.ts`         | The thread itself: only a clock, the design data and a `GameHost`                            |
+| `game-host.ts`      | Runs one world: ticks, commands, saves, and what to do after a fault                         |
+| `pace.ts`           | When the next tick comes, at 10 or 20 ticks a second                                         |
+| `player-view.ts`    | What the screen gets: what one people knows. Add a table here when a later step needs it     |
+| `view-feed.ts`      | Finds what changed since the last tick, by comparing the world with what the screen was told |
+
+Rules never report their changes. If you add something to `PlayerView`, compare it in `ViewFeed` too, and stir it in
+`view-feed.test.ts`, which checks after every tick that nothing was missed. A session never changes its world:
+to load another game, make a new session and close the old one.
+
 ### The map generator
 
 `generateMap({ size, shape, civilisations }, luck, data.resources)` in `@alive/mapgen` makes a `GameMap`, in this order:

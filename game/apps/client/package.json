@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@alive/data": "0.2.0",
     "@alive/hex": "0.2.0",
+    "@alive/mapgen": "0.2.0",
     "@alive/sim": "0.2.0",
     "pixi.js": "8.24.0",
     "preact": "11.3.0"

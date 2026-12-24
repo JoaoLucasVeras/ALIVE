@@ -6,11 +6,14 @@ export type SaveProblem =
 /** Why a file was not loaded. The message is written for the player. */
 export class SaveError extends Error {
   readonly problem: SaveProblem;
+  /** The version that made the file, when the message names it. */
+  readonly madeBy: string;
 
   constructor(problem: SaveProblem, madeBy = '') {
     super(MESSAGES[problem](madeBy));
     this.name = 'SaveError';
     this.problem = problem;
+    this.madeBy = madeBy;
   }
 }
 

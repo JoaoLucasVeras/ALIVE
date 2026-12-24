@@ -191,7 +191,9 @@ a personality layer that sets their guidance the way a player would.
 ## Single player
 
 The simulation runs in a Web Worker so the interface never stutters. Each
-tick the worker sends the renderer only what changed. The renderer
+tick the worker sends the renderer only what changed, and only what the
+player's people knows. Commands are carried out between two ticks, also while
+the game is paused. The code is in `apps/client/src/session`. The renderer
 interpolates between ticks so movement is smooth at any frame rate, as the
 current web interface already does.
 
