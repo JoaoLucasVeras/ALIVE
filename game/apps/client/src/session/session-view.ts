@@ -2,13 +2,13 @@ import type { Guidance, OrderKind, PlayerCommand, Speed } from '@alive/sim';
 
 /**
  * The only way the interface reads the game and changes it. The sample game stands behind it
- * now, and the real simulation later, without the panels noticing.
+ * now, and the real simulation (`WorkerSession`) later, without the panels noticing.
  */
-export interface SessionView {
+export interface SessionView<State = GameState> {
   /** Calls back after every change. Returns a function that stops listening. */
   subscribe(listener: () => void): () => void;
   /** The same object until something changes. */
-  getState(): GameState;
+  getState(): State;
   /** A command that breaks a rule is ignored. `checkCommand` says beforehand if it would. */
   send(command: PlayerCommand): void;
 }

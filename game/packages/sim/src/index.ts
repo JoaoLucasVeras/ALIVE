@@ -1,3 +1,4 @@
+export { applyCommands } from './systems/apply-commands.ts';
 export * from './check-command.ts';
 export * from './civilisation.ts';
 export * from './commands.ts';

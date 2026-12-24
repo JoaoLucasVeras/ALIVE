@@ -450,21 +450,22 @@ The distances are in [TECH_TREE.md](TECH_TREE.md#sight).
 **Needs:** A06, A08. **Done when:** on a large world no tick takes more than 10 ms for the hash, and
 the same-result check still passes on Windows and Linux.
 
-#### A19 · Simulation in a Web Worker
-1. [ ] `apps/client/src/session/worker.ts` runs the simulation loop at the
+#### A19 · Simulation in a Web Worker ✅
+1. [x] `apps/client/src/session/worker.ts` runs the simulation loop at the
    chosen speed.
-2. [ ] Messages: `init`, `command`, `speed`, `pause`, `save`, `load`; the
-   worker replies with changes each tick (agree the change format with B).
-3. [ ] `WorkerSession` implements C's `SessionView`.
+2. [x] Messages: `start`, `load`, `command` (speed and pause are the command
+   `SetSpeed`) and `save`; the worker replies with changes each tick. The
+   format is in `messages.ts` and `player-view.ts`.
+3. [x] `WorkerSession` implements C's `SessionView`, with what the player knows
+   of the world as its state.
 
-**Needs:** A06, C02. **Done when:** C switches from `MockSession` to
-`WorkerSession` with one line and the interface stays responsive at fast
-speed.
+**Needs:** A06, C02. **Done when:** a world run this way ends exactly like one
+run directly, and the interface stays responsive at fast speed.
 
 #### C12 · Live state store
 1. [ ] A small store fed by `WorkerSession`; selectors per panel so only
    changed panels redraw.
-2. [ ] Replace `MockSession` everywhere.
+2. [ ] Replace `MockSession` everywhere: `main.ts` starts a `WorkerSession` instead.
 
 **Needs:** A19. **Done when:** panels update every tick without dropping
 frames.

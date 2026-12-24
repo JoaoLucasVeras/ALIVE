@@ -1,0 +1,184 @@
+import type { Command, Speed, WorldSettings } from '@alive/sim';
+import { SaveError } from '@alive/sim';
+import type { DayCode, FromWorker, Reason, ToWorker } from './messages.ts';
+import type { PlayerView, ViewChanges } from './player-view.ts';
+import { applyChanges } from './player-view.ts';
+import type { SessionView } from './session-view.ts';
+
+/** What the player knows of the world now, and how the game is running. */
+export interface WorldState extends PlayerView {
+  /** The speed that is set. 0 is paused. */
+  speed: Speed;
+  /** The fingerprint of the last day that was followed from its beginning. */
+  dayCode?: DayCode;
+  /** Why the game cannot go on, after a fault in the simulation. */
+  stopped?: string;
+}
+
+/** The part of a browser's `Worker` that is used here. Tests bring their own. */
+export type Thread = Pick<Worker, 'postMessage' | 'terminate' | 'onmessage' | 'onerror'>;
+
+/** The part of the page that says whether anyone can see it. */
+export type Page = Pick<Document, 'hidden' | 'addEventListener' | 'removeEventListener'>;
+
+export interface SessionOptions {
+  /** How fast the game begins to run. Normal when left out. */
+  speed?: Speed;
+  thread?: Thread;
+  /** The page the game is shown on. The game pauses while it is out of sight. */
+  page?: Page | undefined;
+}
+
+const newThread = (): Thread =>
+  new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'ALIVE world' });
+
+/**
+ * A game whose world runs in a thread of its own. This is the screen's side: it keeps what the
+ * player knows, up to date with the changes that arrive, and passes commands on.
+ *
+ * While another browser tab is shown, or the window is minimised, the world stands still. It goes on
+ * by itself at the speed that was set.
+ *
+ * Each session has its own thread and world. To start or load another game, make a new session,
+ * and `close` this one when the new one is there. So a file that is refused costs nobody a game.
+ */
+export class WorkerSession implements SessionView<WorldState> {
+  readonly #thread: Thread;
+  readonly #page: Page | undefined;
+  readonly #look = (): void => this.#post({ type: 'hidden', hidden: this.#page?.hidden ?? false });
+  #state: WorldState;
+  readonly #listeners = new Set<(changes: ViewChanges) => void>();
+  readonly #saves = new Map<number, WaitingSave>();
+  #nextRequest = 1;
+  #ended: string | undefined;
+
+  /** Makes a new world. Fails with the reason when the settings are not allowed. */
+  static start(settings: WorldSettings, options: SessionOptions = {}): Promise<WorkerSession> {
+    return WorkerSession.#open({ type: 'start', settings, speed: options.speed ?? 1 }, options);
+  }
+
+  /** Goes on with a saved world. Fails with a `SaveError` when the file cannot be used. */
+  static load(file: Uint8Array, options: SessionOptions = {}): Promise<WorkerSession> {
+    return WorkerSession.#open({ type: 'load', file, speed: options.speed ?? 1 }, options);
+  }
+
+  static #open(
+    first: ToWorker,
+    { thread = newThread(), page = globalThis.document }: SessionOptions,
+  ): Promise<WorkerSession> {
+    return new Promise((resolve, reject) => {
+      const fail = (reason: Reason): void => {
+        thread.terminate();
+        reject(errorFrom(reason));
+      };
+      thread.onerror = ({ message }) =>
+        fail({ message: message || 'The world could not be started.' });
+      thread.onmessage = ({ data }: MessageEvent<FromWorker>) => {
+        if (data.type === 'ready') resolve(new WorkerSession(thread, data, page));
+        else if (data.type === 'refused') fail(data.reason);
+      };
+      thread.postMessage(first);
+    });
+  }
+
+  private constructor(
+    thread: Thread,
+    { view, speed }: FromWorker & { type: 'ready' },
+    page?: Page,
+  ) {
+    this.#thread = thread;
+    this.#page = page;
+    this.#state = { ...view, speed };
+    thread.onmessage = ({ data }: MessageEvent<FromWorker>) => this.#hear(data);
+    thread.onerror = ({ message }) => this.#stop(message || 'The world stopped.');
+    page?.addEventListener('visibilitychange', this.#look);
+    if (page?.hidden) this.#look();
+  }
+
+  /** The listener also gets what changed, for whoever does not want to compare. */
+  subscribe(listener: (changes: ViewChanges) => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  getState(): WorldState {
+    return this.#state;
+  }
+
+  send(command: Command): void {
+    if (this.#ended === undefined) this.#post({ type: 'command', command });
+  }
+
+  /** The world as a file, as it is when the request arrives. The game goes on meanwhile. */
+  save(): Promise<Uint8Array> {
+    return new Promise((resolve, reject) => {
+      if (this.#ended !== undefined) return reject(new Error(this.#ended));
+      const request = this.#nextRequest++;
+      this.#saves.set(request, { resolve, reject });
+      this.#post({ type: 'save', request });
+    });
+  }
+
+  /** Ends the game and its thread. What was not saved is gone. */
+  close(): void {
+    this.#end('This game is closed.');
+    this.#listeners.clear();
+  }
+
+  #post(message: ToWorker): void {
+    this.#thread.postMessage(message);
+  }
+
+  #hear(message: FromWorker): void {
+    if (this.#ended !== undefined) return;
+    switch (message.type) {
+      case 'changed': {
+        const { changes, speed, dayCode } = message;
+        this.#state = {
+          ...this.#state,
+          ...applyChanges(this.#state, changes),
+          speed,
+          ...(dayCode && { dayCode }),
+        };
+        return this.#announce(changes);
+      }
+      case 'saved':
+        this.#saves.get(message.request)?.resolve(message.file);
+        this.#saves.delete(message.request);
+        return;
+      case 'not saved':
+        this.#saves.get(message.request)?.reject(errorFrom(message.reason));
+        this.#saves.delete(message.request);
+        return;
+      case 'stopped':
+        return this.#stop(message.reason.message);
+    }
+  }
+
+  #stop(stopped: string): void {
+    if (this.#ended !== undefined) return;
+    this.#end(stopped);
+    this.#state = { ...this.#state, speed: 0, stopped };
+    this.#announce({ tick: this.#state.tick });
+  }
+
+  #end(why: string): void {
+    this.#ended ??= why;
+    this.#page?.removeEventListener('visibilitychange', this.#look);
+    this.#thread.terminate();
+    for (const { reject } of this.#saves.values()) reject(new Error(why));
+    this.#saves.clear();
+  }
+
+  #announce(changes: ViewChanges): void {
+    for (const listener of this.#listeners) listener(changes);
+  }
+}
+
+interface WaitingSave {
+  resolve: (file: Uint8Array) => void;
+  reject: (error: Error) => void;
+}
+
+const errorFrom = ({ message, save }: Reason): Error =>
+  save ? new SaveError(save.problem, save.madeBy) : new Error(message);

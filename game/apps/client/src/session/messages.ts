@@ -1,0 +1,40 @@
+import type { Command, SaveProblem, Speed, WorldSettings } from '@alive/sim';
+import type { PlayerView, ViewChanges } from './player-view.ts';
+
+/** What the screen asks of the thread that runs the world. The first message starts or loads one. */
+export type ToWorker =
+  | { type: 'start'; settings: WorldSettings; speed: Speed }
+  | { type: 'load'; file: Uint8Array; speed: Speed }
+  /** Speed and pause are the command `SetSpeed`. */
+  | { type: 'command'; command: Command }
+  /** Whether the page is out of sight. Meanwhile the world stands still, and keeps its speed. */
+  | { type: 'hidden'; hidden: boolean }
+  /** `request` comes back with the answer. */
+  | { type: 'save'; request: number };
+
+/** What the thread that runs the world tells the screen. */
+export type FromWorker =
+  /** The world is there, and time begins to pass. Everything the player knows. */
+  | { type: 'ready'; view: PlayerView; speed: Speed }
+  /** The world could not be started or loaded. */
+  | { type: 'refused'; reason: Reason }
+  /** After every tick, and after a command that changed something. */
+  | { type: 'changed'; changes: ViewChanges; speed: Speed; dayCode?: DayCode }
+  | { type: 'saved'; request: number; file: Uint8Array }
+  | { type: 'not saved'; request: number; reason: Reason }
+  /** A fault in the simulation. The world is broken off in the middle of a tick, for good. */
+  | { type: 'stopped'; reason: Reason };
+
+/** An error as plain data, because an error loses its own fields on the way between threads. */
+export interface Reason {
+  message: string;
+  /** Only for a save file that cannot be used. */
+  save?: { problem: SaveProblem; madeBy: string };
+}
+
+/** The fingerprint of one whole day. Two computers that play the same game get the same ones. */
+export interface DayCode {
+  /** 1 is the first day of the game. */
+  day: number;
+  code: string;
+}
