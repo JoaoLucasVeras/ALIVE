@@ -37,8 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 036 · Revision 1</div>
 <h1>Forests, hills and mountains</h1>
 <p>Trees, hills and mountains now belong to the land they stand on. They follow the mixed ground, keep clear of rivers, and a forest has as many trees as it has wood left. You asked for better artwork, so they are also drawn anew, at every zoom.</p>
-<p class="note">One choice is still open: how the zoomed-out map looks. This report shows look 3, the groves. Approving it as it is also approves the groves. If you pick another look, I build that and come back with revision 2.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for Lucas</dd></div><div><dt>Tests</dt><dd>535 of 535</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 36, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>535 of 535</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 36, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>37 seconds, without sound, filmed as it really runs on a computer without a graphics card</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -79,7 +78,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Different from the mockups:</b> trees, hills, mountains and berry bushes no longer look as in mockups 0.1 and 0.2. You chose “Yes, at every zoom”. Everything else in them stays current.</li>
 <li><b>Also added:</b> <code>&amp;wood=40</code> in the address of the test view, to see cut forests before anyone can cut them.</li>
 <li><b>New game rules:</b> none. This is only drawing.</li>
-<li><b>Checklist:</b> item 36 moved from Left to do to Now. No items were added. That makes 40 done, 1 now and 95 left, 136 in all.</li></ul>
+<li><b>Checklist:</b> item 36 moved from Left to do to Now. No items were added. That makes 40 done, 1 now and 95 left, 136 in all. With your approval item 36 moved to Done: 41 done, 0 now and 95 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Nobody cuts trees yet</td><td>In the game every forest is full. Only the test view shows cut ones</td><td>Item 44, gathering</td></tr>
@@ -87,10 +86,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Zoomed out shows only the main ground</td><td>A small patch of forest or hills is not seen from there. The mockup is the same</td><td>None, it keeps the far map calm</td></tr>
 <tr><td>The drawings change at once between zooms</td><td>Groves turn into single trees at one moment, without a fade. The mockup is the same</td><td>A fade can be added if it bothers you</td></tr>
 <tr><td>The mockup’s own valley has trees in its river</td><td>Only in the sample, which is kept as the mockup placed it</td><td>None</td></tr></tbody></table></div>
-<section class="sign"><h2>Decision</h2>
-<p>Answer with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 036</kbd> I record your decision, move item 36 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 036 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 036</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>b82dee8</code></td></tr><tr><th>Next, if approved</th><td>Borders, fog and the small map, item 37</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 25, 2026, with look 3, the groves, for the zoomed-out map</td></tr><tr><th>Your exact words</th><td>“I approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>b82dee8</code> and saved in the commit <code>fe7fb11</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Borders, fog and the small map, item 37</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

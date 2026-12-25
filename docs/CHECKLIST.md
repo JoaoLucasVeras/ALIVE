@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 40 done, 1 now, 95 left to do (136 items).
+Count on 2026-12-25: 41 done, 0 now, 95 left to do (136 items).
 
 ## Done
 
@@ -131,11 +131,12 @@ Count on 2026-12-25: 40 done, 1 now, 95 left to do (136 items).
   show what that people knows. What the world does not have yet is left out. Report 034, approved 2026-12-24. (C12)
 - [x] **35. Terrain drawn from the generated map:** main ground and coastlines from far away, mixed ground, rivers and
   lakes from nearer. A large map runs at 60 pictures a second on Lucas's laptop. Report 035, approved 2026-12-25. (B07)
+- [x] **36. Forests, hills, mountains and rivers:** new artwork at every zoom, everything on its own ground and clear of
+  rivers, and forests that thin out with their wood. Report 036, approved 2026-12-25. (B08)
 
 ## Now
 
-- [ ] **36. Forests, hills, mountains and rivers.** Built, with new artwork at every zoom. Report 036 waits for Lucas's
-  decision. (B08)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
