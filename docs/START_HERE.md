@@ -62,6 +62,7 @@ Updated 2026-12-25. If another file disagrees with this page, this page is right
 | [034](approvals/034-live-panels/index.html) | The panels on a real world | Approved, December 24, 2026 (revision 1, [online page](https://claude.ai/artifact/BY2sTPFU41GByBvnf8QThe)) |
 | [035](approvals/035-terrain/index.html) | Terrain from the generated map | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/UY82s7aMoJ9dGfNSQ5pYrt)) |
 | [036](approvals/036-nature/index.html) | Forests, hills and mountains | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/Vzd34Z7y4AqdDNcS4Q6dVL)) |
+| [037](approvals/037-borders-fog/index.html) | Borders, fog and the small map | **Waiting for Lucas's decision** (revision 1, [online page](https://claude.ai/artifact/FWMtB33WVxdTr8onPhpHo2)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

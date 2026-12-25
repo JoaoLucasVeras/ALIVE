@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Borders, fog and the small map</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac)}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,sans-serif}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}label{color:var(--soft)}
+input,button,select{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px}input{width:112px}button{cursor:pointer}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#count{color:var(--soft);font-size:13.5px;font-variant-numeric:tabular-nums;margin-left:auto}iframe{flex:1;border:0;width:100%;min-height:0}
+#cap{pointer-events:none;position:fixed;left:50%;top:138px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 20px/1.3 "Space Grotesk","Segoe UI",sans-serif;padding:10px 20px;border-radius:12px;width:max-content;max-width:620px;text-align:center;z-index:3}[hidden]{display:none!important}
+@media(max-width:760px){form{gap:6px;padding:6px 8px}input{width:92px}#count{margin:0;width:100%;font-size:12.5px}}
+</style></head><body>
+<form><label for="number">World number</label><input id="number" inputmode="numeric" maxlength="9" autocomplete="off"><button id="open">Open</button><button type="button" id="other">Another world</button><select id="what" aria-label="What to show"><option value="world">The game</option><option value="peoples">Made-up countries</option><option value="fog">Countries and fog</option><option value="large">A large world</option><option value="islands">A world of islands</option><option value="sample">The mockup's valley</option></select><select id="eyes" aria-label="Whose eyes"><option value="">Usual sight</option><option value="deutan">Green-blind</option><option value="protan">Red-blind</option><option value="tritan">Blue-blind</option></select><button type="button" id="measure">Measure speed</button><span id="count" role="status"></span></form>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="protan" color-interpolation-filters="linearRGB"><feColorMatrix values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0"/></filter><filter id="deutan" color-interpolation-filters="linearRGB"><feColorMatrix values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.01182 0.04294 0.968881 0 0 0 0 0 1 0"/></filter><filter id="tritan" color-interpolation-filters="linearRGB"><feColorMatrix values="1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.3039 0 0 0 0 0 1 0"/></filter></svg><iframe id="frame" title="ALIVE"></iframe><div id="cap" hidden></div>
+<script>
+const INSIDE=/*inside*/;
+const $=(id)=>document.getElementById(id),frame=$('frame');
+const ASK={world:(n)=>`?world=${n}`,peoples:(n)=>`?land=${n}&peoples`,fog:(n)=>`?land=${n}&peoples&fog`,large:(n)=>`?land=${n}&peoples&size=large`,islands:(n)=>`?land=${n}&peoples&shape=islands`,sample:()=>'?sample'};
+let round=0;
+function show(asked){round++;$('count').textContent='';frame.srcdoc=INSIDE.replace('/*asked*/""',()=>JSON.stringify(asked));}
+function open(number){$('number').value=number;show(ASK[$('what').value](number));}
+document.querySelector('form').onsubmit=(e)=>{e.preventDefault();open($('number').value.replace(/\D/g,'')||'7');};
+$('eyes').onchange=()=>{const e=$('eyes').value;frame.style.filter=e?`url(#${e})`:'';};
+$('other').onclick=()=>open(String(Math.floor(Math.random()*1e6)));
+$('what').onchange=()=>open($('number').value||'7');
+// Measures the pictures a second on a large world while the view moves, at five zooms.
+const wait=(ms)=>new Promise((next)=>setTimeout(next,ms));
+$('measure').onclick=async()=>{$('what').value='large';open('7');const mine=round,say=(t)=>{$('count').textContent=t;};say('Opening a large world…');
+const inside=()=>frame.contentWindow,key=(type,name)=>inside().dispatchEvent(new (inside().KeyboardEvent)(type,{key:name,bubbles:true}));
+while(!inside()?.document.querySelector('canvas')){await wait(200);if(mine!==round)return;}await wait(1500);
+const tap=async(name,times)=>{for(let i=0;i<times;i++){key('keydown',name);key('keyup',name);await wait(60);}await wait(300);};
+await tap('-',9);const list=[];
+for(let i=0;i<5;i++){if(mine!==round)return;say(`Measuring ${i+1} of 5…`);const side=i%2?'ArrowLeft':'ArrowRight';key('keydown',side);const raf=()=>new Promise((n)=>inside().requestAnimationFrame(n));let last=await raf(),frames=0,slow=0;const from=last;while(last-from<1500){const now=await raf();if(mine!==round)return;slow=Math.max(slow,now-last);last=now;frames++;}key('keyup',side);list.push(Math.round(frames*1000/(last-from)));await tap('+',2);}
+say(`Large world, pictures a second from far to near: ${list.join(' · ')}`);};
+open('7');
+</script></body></html>

@@ -53,27 +53,29 @@ Import a package by name, for example `import { ... } from '@alive/hex'`.
 `npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
 shows frames per second, time per frame, draw calls and the world number.
 
-| Address        | What it opens                                                                                                                                    |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/`            | A new medium world with a random number, and only your people in it                                                                              |
-| `/?world=7`    | The world with that number                                                                                                                       |
-| `/?land=7`     | All the land of world 7, without fog or a game. Also with `&size=large`, `&shape=islands`, or `&wood=40` for forests with 40% of their wood left |
-| `/?sample`     | The mockup's camp, with the made-up game of `MockSession`                                                                                        |
-| `/?towns`      | The mockup's villages and towns, only as a picture                                                                                               |
-| `/?grid=25x18` | A larger map like it, for speed tests                                                                                                            |
+| Address        | What it opens                                                                                                                                                                                                                                            |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`            | A new medium world with a random number, and only your people in it                                                                                                                                                                                      |
+| `/?world=7`    | The world with that number                                                                                                                                                                                                                               |
+| `/?land=7`     | All the land of world 7, without fog or a game. Also with `&size=large`, `&shape=islands`, or `&wood=40` for forests with 40% of their wood left. `&peoples` gives every people some made-up land, and `&fog` covers what the first of them does not see |
+| `/?sample`     | The mockup's camp, with the made-up game of `MockSession`                                                                                                                                                                                                |
+| `/?towns`      | The mockup's villages and towns, only as a picture                                                                                                                                                                                                       |
+| `/?grid=25x18` | A larger map like it, for speed tests                                                                                                                                                                                                                    |
 
 Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
 all in both themes. Colours are in `apps/client/src/theme.ts`.
 
 The look comes from the Stone era camp of [mockup 0.1](../docs/mockups/README.md): shapes in
 `sprites/mockup.ts` and `sprites/people.ts`, the living camp in `camp-view.ts`, places on the land
-in `decoration.ts`, borders and fog in `overlay.ts`, names in `labels.ts`. Homes for villages and
+in `decoration.ts`, contested land in `overlay.ts`, names in `labels.ts`. Homes for villages and
 towns, in `sprites/towns.ts`, are new. The fonts come from Google Fonts, as in the mockup. The map
 does not wait for them, and uses a system font when offline.
 
 `known-map.ts` turns what the player's people knows into a map to draw. `terrain.ts` draws its land: ground, coasts,
 patches, rivers and roads, in pieces, and draws a piece again only when its land changes. `patches.ts` shapes the smaller
-patches of ground in a region, and `rivers.ts` turns the river edges of regions into smooth lines. `fog.ts` draws the fog in pieces and shows only those on the screen. `sample-map.ts` holds the
+patches of ground in a region, and `rivers.ts` turns the river edges of regions into smooth lines. `fog.ts` draws the fog in pieces and shows only those on the screen. `borders.ts` finds where a
+people's land ends, `territory.ts` draws it, and `peoples.ts` gives each people its colour and shape. `small-map.ts` draws
+the small map. `sample-map.ts` holds the
 mockup's two maps.
 
 ## The world's regions

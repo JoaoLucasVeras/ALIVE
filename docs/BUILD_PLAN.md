@@ -509,6 +509,9 @@ the concept at each level.
    move the camera.
 4. [ ] Colour-blind-safe owner colours plus a pattern per civilisation.
 
+**Decided with Lucas 2026-12-25:** four of the mockup's seven colours are replaced, as they had pairs that
+look alike to colour-blind players, and each people has a small shape along the inside of its border.
+
 **Look:** mockup 0.2.
 
 **Needs:** B07, A10. **Done when:** borders, fog and minimap look like the

@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 41 done, 0 now, 95 left to do (136 items).
+Count on 2026-12-25: 41 done, 1 now, 94 left to do (136 items).
 
 ## Done
 
@@ -136,7 +136,8 @@ Count on 2026-12-25: 41 done, 0 now, 95 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **37. Borders, fog and the small map.** Look: mockup 0.2, with the colours and shapes Lucas chose on 2026-12-25.
+  [Report 037](approvals/037-borders-fog/index.html) waits for Lucas's decision. (B09)
 
 ## Left to do
 
@@ -144,7 +145,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)
 - [ ] **38. Clicking and pointing on the map.** (C05)
 - [ ] **39. The top bar with real numbers.** (C08)
 - [ ] **40. The new game screen.** Look: [mockup 0.5](mockups/ALIVE-mockup-0.5.html). (C06)

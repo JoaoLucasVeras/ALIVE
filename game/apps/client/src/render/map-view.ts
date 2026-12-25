@@ -11,7 +11,7 @@ import { FarSmoke } from './far-smoke.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
 import { Fog } from './fog.ts';
-import { drawOverlay } from './overlay.ts';
+import { drawContested } from './overlay.ts';
 import type { SampleMap } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
@@ -19,6 +19,7 @@ import type { SpriteName } from './sprites/catalogue.ts';
 import { personAt } from './sprites/people.ts';
 import { Standing } from './standing.ts';
 import { Terrain } from './terrain.ts';
+import { Territory } from './territory.ts';
 
 /** Carts going back and forth: which road, how fast, and where they start. */
 const CARTS = [
@@ -28,15 +29,16 @@ const CARTS = [
 const PUFFS = 3;
 
 /**
- * The map on screen, drawn as in the mockup. From back to front: land, what stands on it,
- * homes with people and carts, smoke, borders and fog, names.
+ * The map on screen, drawn as in the mockup. From back to front: land, what stands on it, the
+ * colours of the peoples, homes with people and carts, smoke, borders, fog, names.
  */
 export class MapView {
   readonly root = new Container();
   #map: SampleMap;
   #world = new Container({ isRenderGroup: true });
   #land: Terrain;
-  #overlay = { near: new Graphics(), far: new Graphics() };
+  #territory: Territory;
+  #contested = { near: new Graphics(), far: new Graphics() };
   #fog: Fog;
   #theme: Theme;
   #standing: Standing;
@@ -63,18 +65,21 @@ export class MapView {
     this.#fog = new Fog(map);
     this.#theme = theme;
     this.#land = new Terrain(map, theme);
+    this.#territory = new Territory(map, theme);
     const { houses, walkers } = decorate(map);
     this.#standing = new Standing(map, atlas);
     const campLayer = new Container();
     this.#world.addChild(
       this.#land.root,
       this.#standing.root,
+      ...(map.bands ? [] : [this.#territory.tints]),
       this.#tinLayer,
       this.#streets,
       this.#life,
       campLayer,
-      this.#overlay.near,
-      this.#overlay.far,
+      this.#contested.near,
+      this.#contested.far,
+      this.#territory.lines,
       this.#fog.root,
     );
     this.root.addChild(this.#world, this.#labels.root);
@@ -144,8 +149,9 @@ export class MapView {
   paint(theme: Theme, sharpness: number): void {
     if (theme !== this.#theme) this.#land.paint(theme);
     this.#theme = theme;
-    drawOverlay(this.#overlay.near.clear(), this.#map, theme, false);
-    drawOverlay(this.#overlay.far.clear(), this.#map, theme, true);
+    this.#territory.paint(theme);
+    drawContested(this.#contested.near.clear(), this.#map, theme, false);
+    drawContested(this.#contested.far.clear(), this.#map, theme, true);
     this.#fog.paint(theme);
     this.#labels.paint(theme, sharpness);
     const old = this.#tin.texture;
@@ -153,11 +159,12 @@ export class MapView {
     if (old.source.resource) old.destroy(true);
   }
 
-  /** Shows land that was discovered or changed, with what stands on it. Who holds it stays as it is. */
+  /** Shows land that was discovered, changed or has another owner, with what stands on it. */
   update(map: SampleMap): void {
     this.#map = map;
     this.#land.update(map);
     this.#standing.update(map);
+    this.#territory.update(map);
     this.#fog.update(map, this.#theme);
   }
 
@@ -168,8 +175,8 @@ export class MapView {
   showLevel(level: ZoomLevel): void {
     const far = level === 'Strategic';
     const close = level === 'Close';
-    this.#overlay.near.visible = !far;
-    this.#overlay.far.visible = far;
+    this.#contested.near.visible = !far;
+    this.#contested.far.visible = far;
     this.#standing.showLevel(level);
     this.#tinLayer.visible = !far;
     for (const sprite of this.#homes) sprite.visible = !far;
@@ -182,6 +189,7 @@ export class MapView {
     const { x, y } = camera.toScreen(0, 0);
     this.#world.position.set(x, y);
     this.#land.follow(camera);
+    this.#territory.follow(camera);
     this.#fog.follow(camera);
     this.#standing.follow(camera);
     this.#labels.follow(camera);

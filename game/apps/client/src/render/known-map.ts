@@ -32,6 +32,8 @@ export function knownMap(view: PlayerView, name: string): SampleMap {
     phoneStart: { x, y: y + BELOW_CAMP, zoom: 1.2 },
     regions: knownRegions(view),
     coastlines: true,
+    // The later stages of a people are not in the world yet.
+    bands: true,
     settlements: [],
     river: [],
     roads: [],

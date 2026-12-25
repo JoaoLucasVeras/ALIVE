@@ -1,6 +1,7 @@
 export const MIN_ZOOM = 0.3;
 export const MAX_ZOOM = 2.6;
 const ZOOM_SECONDS = 0.15;
+const GLIDE_SECONDS = 0.7;
 
 export type ZoomLevel = 'Strategic' | 'Regional' | 'Close';
 
@@ -24,6 +25,12 @@ interface ZoomMove {
   screenY: number;
 }
 
+interface Glide {
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+  seconds: number;
+}
+
 /** What part of the map is on screen. `x` and `y` are the map point in the middle of the screen. */
 export class Camera {
   x = 0;
@@ -36,6 +43,7 @@ export class Camera {
 
   #bounds: Bounds;
   #zoomMove: ZoomMove | undefined;
+  #glide: Glide | undefined;
   #levelListeners: ((level: ZoomLevel) => void)[] = [];
 
   constructor(bounds: Bounds) {
@@ -57,6 +65,7 @@ export class Camera {
 
   /** Moves the map by a distance on the screen, as a finger would drag it. */
   dragBy(screenX: number, screenY: number): void {
+    this.#glide = undefined;
     this.lookAt(this.x - screenX / this.zoom, this.y - screenY / this.zoom);
   }
 
@@ -65,6 +74,17 @@ export class Camera {
     const { left, top, right, bottom } = this.#bounds;
     this.x = Math.min(right, Math.max(left, x));
     this.y = Math.min(bottom, Math.max(top, y));
+  }
+
+  /** Glides to a map point, as in mockup 0.2. Any other move ends it. */
+  glideTo(x: number, y: number): void {
+    this.stopZoom();
+    if (!this.smooth) return this.lookAt(x, y);
+    this.#glide = { from: { x: this.x, y: this.y }, to: { x, y }, seconds: 0 };
+  }
+
+  stopGlide(): void {
+    this.#glide = undefined;
   }
 
   /** Zooms at once, keeping the map point under this screen point where it is. */
@@ -82,6 +102,7 @@ export class Camera {
 
   /** Zooms smoothly. Several quick steps add up. */
   zoomBy(factor: number, screenX = this.width / 2, screenY = this.height / 2): void {
+    this.#glide = undefined;
     const goal = (this.#zoomMove?.to ?? this.zoom) * factor;
     const to = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, goal));
     if (!this.smooth) return this.zoomTo(to, screenX, screenY);
@@ -94,6 +115,7 @@ export class Camera {
 
   /** Call once a frame. */
   update(seconds: number): void {
+    this.#glideOn(seconds);
     const move = this.#zoomMove;
     if (!move) return;
     move.seconds += seconds;
@@ -102,6 +124,17 @@ export class Camera {
     // Multiplying, rather than adding, makes zooming feel even at every size.
     this.zoomTo(move.from * (move.to / move.from) ** eased, move.screenX, move.screenY);
     if (done === 1) this.#zoomMove = undefined;
+  }
+
+  #glideOn(seconds: number): void {
+    const glide = this.#glide;
+    if (!glide) return;
+    glide.seconds += seconds;
+    const done = Math.min(1, glide.seconds / GLIDE_SECONDS);
+    const eased = done < 0.5 ? 4 * done ** 3 : 1 - (2 - 2 * done) ** 3 / 2;
+    const { from, to } = glide;
+    this.lookAt(from.x + (to.x - from.x) * eased, from.y + (to.y - from.y) * eased);
+    if (done === 1) this.#glide = undefined;
   }
 
   toMap(screenX: number, screenY: number): { x: number; y: number } {

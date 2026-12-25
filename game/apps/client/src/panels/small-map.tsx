@@ -5,14 +5,20 @@ import type { ZoomLevel } from '../render/camera.ts';
 export interface MapControl {
   /** Draws the small map on this canvas from now on. */
   showOn(canvas: HTMLCanvasElement): void;
-  /** Moves the large map to a point on the small one, from 0 to 1 across and down. */
-  goTo(across: number, down: number): void;
+  /**
+   * Moves the large map to a point on the small one, from 0 to 1 across and down. It glides there
+   * after a click, and follows at once while the pointer is dragged.
+   */
+  goTo(across: number, down: number, dragged: boolean): void;
   level(): ZoomLevel;
   setLevel(level: ZoomLevel): void;
   onLevelChange(listener: (level: ZoomLevel) => void): void;
 }
 
 const LEVELS: ZoomLevel[] = ['Strategic', 'Regional', 'Close'];
+
+/** Pixels that the pointer may move during a click. */
+const STILL = 4;
 
 export function SmallMap({ map }: { map: MapControl }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -21,21 +27,34 @@ export function SmallMap({ map }: { map: MapControl }) {
     if (canvas.current) map.showOn(canvas.current);
     map.onLevelChange(setLevel);
   }, [map]);
-  const go = (event: PointerEvent): void => {
-    if (!canvas.current || event.buttons === 0) return;
+  const pressed = useRef<{ x: number; y: number } | null>(null);
+  const go = ({ clientX, clientY }: PointerEvent, dragged: boolean): void => {
+    if (!canvas.current) return;
     const box = canvas.current.getBoundingClientRect();
-    map.goTo((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
+    map.goTo((clientX - box.left) / box.width, (clientY - box.top) / box.height, dragged);
+  };
+  const press = (event: PointerEvent): void => {
+    if (event.button !== 0) return;
+    pressed.current = { x: event.clientX, y: event.clientY };
+    go(event, false);
+  };
+  const drag = (event: PointerEvent): void => {
+    if (event.buttons === 0) pressed.current = null;
+    const from = pressed.current;
+    if (!from) return;
+    // A hand is never quite still while it clicks.
+    if (Math.hypot(event.clientX - from.x, event.clientY - from.y) < STILL) return;
+    pressed.current = { x: -Infinity, y: -Infinity };
+    go(event, true);
   };
   return (
     <div class="panel mini" role="region" aria-label="Small map">
       <canvas
         ref={canvas}
-        width="400"
-        height="280"
         role="img"
         aria-label="The whole land. Click to move there."
-        onPointerDown={go}
-        onPointerMove={go}
+        onPointerDown={press}
+        onPointerMove={drag}
       />
       <div class="zoombar">
         <span class="note">{level} view</span>

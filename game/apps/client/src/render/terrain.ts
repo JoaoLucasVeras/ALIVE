@@ -22,7 +22,7 @@ const ROUND = { cap: 'round', join: 'round' } as const;
  * The two light bands along a coast, from mockup 0.2: how wide the line is, half of which the land
  * covers, and how much of the light colour it adds to what lies under it.
  */
-const BANDS = [
+export const BANDS = [
   { width: 44, light: 0.35 },
   { width: 20, light: 0.55 },
 ] as const;
@@ -220,7 +220,7 @@ export function looksSame(a: SampleRegion, b: SampleRegion | undefined): boolean
 }
 
 /** Three kinds of ground have a second shade, in every third region. */
-function groundColour({ col, row }: Cell, terrain: Ground, theme: Theme): string {
+export function groundColour({ col, row }: Cell, terrain: Ground, theme: Theme): string {
   const second = (col + row) % 3 === 0;
   if (second && (terrain === 'plains' || terrain === 'desert' || terrain === 'tundra')) {
     return theme[`${terrain}2`];

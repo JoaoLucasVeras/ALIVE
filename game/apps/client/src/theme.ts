@@ -13,6 +13,11 @@ const light = {
   danger: '#c2412d',
   rival: '#d85a30',
   rival2: '#7f77dd',
+  // More peoples. Chosen so that no two look alike to somebody who is colour-blind.
+  rival3: '#2043a3',
+  rival4: '#90294b',
+  rival5: '#f3c530',
+  rival6: '#1e2228',
   plains: '#cfdfa6',
   plains2: '#c3d697',
   forest: '#9cc27a',
@@ -61,6 +66,10 @@ const dark: Theme = {
   // The mockup keeps its light rival colours in the dark theme.
   rival: light.rival,
   rival2: light.rival2,
+  rival3: '#1b3d9c',
+  rival4: light.rival4,
+  rival5: light.rival5,
+  rival6: '#e7ebf3',
   plains: '#5f7246',
   plains2: '#56683f',
   forest: '#4d6a3a',

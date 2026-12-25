@@ -3,7 +3,7 @@ import { Container, Sprite, Texture } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
 import { centre, HEX_WIDTH, RADIUS } from './map-units.ts';
-import { civColours } from './overlay.ts';
+import { peopleColour } from './peoples.ts';
 import type { SampleMap } from './sample-map.ts';
 import { cellKey } from './sample-map.ts';
 
@@ -64,7 +64,7 @@ export class MapLabels {
       add(centre(cell), 'far', [0, 0], (c) => {
         c.beginPath();
         c.arc(0, 0, 9, 0, Math.PI * 2);
-        c.fillStyle = civColours(theme)[civ] ?? theme.accent;
+        c.fillStyle = peopleColour(theme, civ);
         c.fill();
         c.strokeStyle = theme.labelHalo;
         c.lineWidth = 2;

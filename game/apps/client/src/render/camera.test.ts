@@ -66,6 +66,29 @@ describe('camera', () => {
     expect([cam.x, cam.y]).toEqual([1000, 800]);
   });
 
+  it('glides to a point, slowly at both ends, and any other move ends it', () => {
+    const cam = camera();
+    cam.lookAt(100, 100);
+    cam.glideTo(500, 300);
+    cam.update(0.07);
+    expect(cam.x).toBeLessThan(110);
+    cam.update(0.28);
+    expect([cam.x, cam.y]).toEqual([expect.closeTo(300), expect.closeTo(200)]);
+    cam.update(1);
+    expect([cam.x, cam.y]).toEqual([500, 300]);
+    cam.glideTo(100, 100);
+    cam.dragBy(0, 0);
+    cam.update(1);
+    expect(cam.x).toBe(500);
+  });
+
+  it('goes there at once with reduced motion', () => {
+    const cam = camera();
+    cam.smooth = false;
+    cam.glideTo(500, 300);
+    expect([cam.x, cam.y]).toEqual([500, 300]);
+  });
+
   it('names the three views and says when they change', () => {
     expect([0.3, 0.59, 0.6, 1.35, 1.36, 2.6].map(zoomLevel)).toEqual([
       'Strategic',
