@@ -18,14 +18,14 @@ const SPEEDS: { speed: Speed; sign: string; name: string }[] = [
 export function TopBar({ session, held }: { session: SessionView; held: boolean }) {
   const { civ, era, date, speed, people, stores, gained, stopped, deciding } = useGame(
     session,
-    ({ settlement, ...game }) => ({
+    ({ settlements, ...game }) => ({
       civ: game.civ,
       era: game.era,
       date: game.date,
       speed: game.speed,
-      people: settlement?.people ?? 0,
-      stores: settlement?.stores,
-      gained: settlement?.gained,
+      people: settlements.reduce((sum, { people }) => sum + people, 0),
+      stores: settlements[0]?.stores,
+      gained: settlements[0]?.gained,
       stopped: game.stopped !== undefined,
       deciding: game.decision !== undefined,
     }),

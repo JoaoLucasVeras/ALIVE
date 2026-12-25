@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 42 done, 0 now, 94 left to do (136 items).
+Count on 2026-12-25: 42 done, 1 now, 93 left to do (136 items).
 
 ## Done
 
@@ -138,7 +138,8 @@ Count on 2026-12-25: 42 done, 0 now, 94 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **38. Clicking and pointing on the map.** The region panel shows bars, as Lucas chose on 2026-12-25.
+  [Report 038](approvals/038-clicking/index.html) waits for Lucas's decision. (C05)
 
 ## Left to do
 
@@ -146,7 +147,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **38. Clicking and pointing on the map.** (C05)
 - [ ] **39. The top bar with real numbers.** (C08)
 - [ ] **40. The new game screen.** Look: [mockup 0.5](mockups/ALIVE-mockup-0.5.html). (C06)
 - [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:

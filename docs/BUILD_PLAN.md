@@ -523,6 +523,8 @@ concept's, from real world state.
 2. [ ] Region panel on the right when no settlement is selected.
 3. [ ] Keyboard: Tab cycles settlements, Esc clears selection.
 
+**Decided with Lucas 2026-12-25:** the region panel shows ground, what is left of each resource, and claims as bars.
+
 **Needs:** B02, A08, A09, A10. **Done when:** every region shows correct information
 from world state, its deposits included.
 

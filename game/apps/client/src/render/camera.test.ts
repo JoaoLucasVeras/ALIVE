@@ -8,6 +8,39 @@ function camera(): Camera {
   return made;
 }
 
+describe('moving land out from behind a panel', () => {
+  const setUp = (width: number, height: number): Camera => {
+    const camera = new Camera({ left: 0, top: 0, right: 5000, bottom: 5000 });
+    camera.resize(width, height);
+    camera.zoomTo(1);
+    camera.lookAt(2000, 2000);
+    camera.smooth = false;
+    return camera;
+  };
+
+  it('puts it beside the panel, or below it on a phone', () => {
+    const wide = setUp(1200, 800);
+    wide.uncover(2400, 1800, 56, { left: 880, right: 1190, top: 74, bottom: 500 });
+    expect(wide.toScreen(2400, 1800)).toEqual({ x: 816, y: 200 });
+    const phone = setUp(390, 844);
+    phone.uncover(2100, 1900, 56, { left: 90, right: 380, top: 118, bottom: 420 });
+    expect(phone.toScreen(2100, 1900)).toEqual({ x: 295, y: 484 });
+  });
+
+  it('leaves land alone that can be seen, and a glide that is on its way', () => {
+    const camera = setUp(1200, 800);
+    const panel = { left: 880, right: 1190, top: 74, bottom: 500 };
+    camera.uncover(2000, 2000, 56, panel);
+    camera.uncover(2400, 2300, 56, panel);
+    expect([camera.x, camera.y]).toEqual([2000, 2000]);
+    camera.smooth = true;
+    camera.glideTo(2300, 1800);
+    camera.uncover(2400, 1800, 56, panel);
+    camera.update(5);
+    expect([camera.x, camera.y]).toEqual([2300, 1800]);
+  });
+});
+
 describe('camera', () => {
   it('drags the map with the finger, at any zoom', () => {
     const cam = camera();

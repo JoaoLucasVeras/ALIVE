@@ -19,7 +19,7 @@ const DRAWN: Readonly<Record<Ground, Terrain>> = {
 };
 
 /** Where the camp stands on the screen: a little above the middle, as in the mockup. */
-const BELOW_CAMP = 30;
+export const BELOW_CAMP = 30;
 
 /** The land the player's people knows, ready to draw. */
 export function knownMap(view: PlayerView, name: string): SampleMap {

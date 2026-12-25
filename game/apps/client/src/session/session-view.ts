@@ -9,6 +9,8 @@ export interface SessionView<State = GameState> {
   subscribe(listener: () => void): () => void;
   /** The same object until something changes. */
   getState(): State;
+  /** What the player's people knows of a region. Undefined where there is none to tell about. */
+  region(id: number): RegionState | undefined;
   /** A command that breaks a rule is ignored. `checkCommand` says beforehand if it would. */
   send(command: PlayerCommand): void;
 }
@@ -23,8 +25,8 @@ export interface GameState {
   date: { year: number; season: Season; day: number };
   /** The speed that is set. A decision holds the game still whatever the speed. */
   speed: Speed;
-  /** Left out for a people without a home. */
-  settlement?: SettlementState;
+  /** The people's own, oldest first. Empty for a people without a home. */
+  settlements: readonly SettlementState[];
   guidance: Guidance;
   orders: RunningOrder[];
   /** Every order the player could give, best suggestion first. */
@@ -39,12 +41,14 @@ export interface GameState {
 
 /** One home. A part that is left out is not in the world yet, so its place stays empty. */
 export interface SettlementState {
+  id: number;
   name: string;
   tier: string;
   /** Shown beside the tier, such as "first home". */
-  title: string;
+  title?: string;
   people: number;
-  regions: number;
+  /** Ids of the regions it covers. The first is its centre. */
+  regions: readonly number[];
   next?: { tier: string; people: number; needs: string };
   homes?: string;
   /** How far each of the two huts is, from 0 to 1. */
@@ -56,6 +60,34 @@ export interface SettlementState {
   /** What an order has just added to a store. Shown for a few seconds. */
   gained: Partial<Record<Good, number>>;
   neighbours: string[];
+}
+
+/** A people that holds or claims land. */
+export interface Holder {
+  civ: number;
+  name: string;
+  /** Whether it is the player's own. */
+  you: boolean;
+}
+
+/** One region, as far as the player's people knows it. */
+export interface RegionState {
+  id: number;
+  /** In sight now, only remembered, or never seen. */
+  known: 'now' | 'before' | 'never';
+  /** The main ground first. The percentages add up to 100. */
+  ground: { name: string; percent: number }[];
+  climate?: string;
+  /** Water it lies at. */
+  beside: string[];
+  /** A rare place, such as a sacred grove. */
+  site?: string;
+  /** What is left is there only for what can run out, in land that is in sight now. */
+  resources: { name: string; left?: number; size?: number }[];
+  /** Null for nobody. Left out where it is not known. */
+  owner?: Holder | null;
+  /** Left out where it is not known. `percent` is a claim's part of all of them, together 100. */
+  claims?: { by: Holder; strength: number; percent: number }[];
 }
 
 export interface RunningOrder {

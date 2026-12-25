@@ -42,7 +42,7 @@ const newThread = (): Thread =>
  * Each session has its own thread and world. To start or load another game, make a new session,
  * and `close` this one when the new one is there. So a file that is refused costs nobody a game.
  */
-export class WorkerSession implements SessionView<WorldState> {
+export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
   readonly #thread: Thread;
   readonly #page: Page | undefined;
   readonly #look = (): void => this.#post({ type: 'hidden', hidden: this.#page?.hidden ?? false });

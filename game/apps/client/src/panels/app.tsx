@@ -1,27 +1,34 @@
 import type { Speed } from '@alive/sim';
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import type { Selection } from '../session/selection.ts';
+import { nextSettlement } from '../session/selection.ts';
 import type { SessionView } from '../session/session-view.ts';
 import { AdvisorsFeed } from './advisors-feed.tsx';
 import { DecisionCard } from './decision-card.tsx';
 import { GuidancePanel } from './guidance-panel.tsx';
 import { GuideCard } from './guide-card.tsx';
+import { HoverCard } from './hover-card.tsx';
 import { OrderComposer } from './order-composer.tsx';
+import { RegionPanel } from './region-panel.tsx';
 import { SettlementPanel } from './settlement-panel.tsx';
 import type { MapControl } from './small-map.tsx';
 import { SmallMap } from './small-map.tsx';
 import { StoppedCard } from './stopped-card.tsx';
 import { TopBar } from './top-bar.tsx';
+import { useSelection } from './use-selection.ts';
 
 type Side = 'guidance' | 'settlement';
 
 interface Props {
   session: SessionView;
   map: MapControl;
+  selection: Selection;
 }
 
 /** Every panel around the map. On a phone the side panels open with buttons, one at a time. */
-function App({ session, map }: Props) {
+function App({ session, map, selection }: Props) {
+  const picked = useSelection(selection, (from) => from.picked);
   const [side, setSide] = useState<Side>();
   const [composing, setComposing] = useState(false);
   const speedBefore = useRef<Speed>(1);
@@ -46,6 +53,44 @@ function App({ session, map }: Props) {
     return () => removeEventListener('keydown', onKey);
   }, [composing]);
 
+  // On a phone, what was tapped opens its panel.
+  useEffect(() => {
+    if (picked) setSide('settlement');
+  }, [picked]);
+  // The panel must not hide the land it is about.
+  useEffect(() => {
+    const panel = document.querySelector('.panel.right')?.getBoundingClientRect();
+    if (picked && panel && panel.width > 0) map.uncover(picked.region, panel);
+  }, [picked, side]);
+  useEffect(() => {
+    if (composing) return;
+    // Tab goes through the settlements, unless the keyboard is what brought the player to a button.
+    let clicked = false;
+    const onPress = (): void => void (clicked = true);
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') {
+        selection.pick(undefined);
+        leaveButton();
+      } else if (event.key === 'Tab') {
+        const onMap = clicked || document.activeElement === document.body;
+        clicked = false;
+        if (event.shiftKey || !onMap) return;
+        const next = nextSettlement(session.getState().settlements, selection.picked);
+        if (!next) return;
+        event.preventDefault();
+        leaveButton();
+        selection.pick(next);
+        map.showRegion(next.region);
+      }
+    };
+    addEventListener('keydown', onKey);
+    addEventListener('pointerdown', onPress, true);
+    return () => {
+      removeEventListener('keydown', onKey);
+      removeEventListener('pointerdown', onPress, true);
+    };
+  }, [composing]);
+
   const toggle = (name: Side, label: string) => (
     <button
       aria-expanded={side === name}
@@ -59,23 +104,49 @@ function App({ session, map }: Props) {
     <>
       <TopBar session={session} held={composing} />
       <GuidancePanel session={session} open={side === 'guidance'} onGiveOrder={openComposer} />
-      <SettlementPanel session={session} open={side === 'settlement'} />
+      {picked && picked.settlement === undefined ? (
+        <RegionPanel
+          session={session}
+          region={picked.region}
+          open={side === 'settlement'}
+          onClose={() => {
+            selection.pick(undefined);
+            setSide(undefined);
+          }}
+          onSettlement={(id) => selection.pick({ settlement: id, region: picked.region })}
+        />
+      ) : (
+        <SettlementPanel
+          session={session}
+          picked={picked?.settlement}
+          open={side === 'settlement'}
+          onLand={({ regions: [centre = 0] }) =>
+            selection.pick({ region: picked?.region ?? centre })
+          }
+        />
+      )}
       <AdvisorsFeed session={session} />
       {composing && <OrderComposer session={session} onClose={closeComposer} />}
       {!composing && <DecisionCard session={session} />}
       <StoppedCard session={session} />
       <GuideCard session={session} hidden={composing} onGiveOrder={openComposer} />
       <SmallMap map={map} />
+      {!composing && <HoverCard session={session} selection={selection} />}
       <div class="toggles">
         {toggle('guidance', 'Orders')}
-        {toggle('settlement', 'Settlement')}
+        {toggle('settlement', picked && picked.settlement === undefined ? 'Land' : 'Settlement')}
       </div>
     </>
   );
 }
 
-export function showPanels(place: HTMLElement, session: SessionView, map: MapControl): void {
-  render(<App session={session} map={map} />, place);
+/** Gives the keyboard back to the map, so Tab is for settlements again. */
+function leaveButton(): void {
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+}
+
+export function showPanels(place: HTMLElement, props: Props): void {
+  render(<App {...props} />, place);
 }
 
 /** Only the small map, for land without a game. */

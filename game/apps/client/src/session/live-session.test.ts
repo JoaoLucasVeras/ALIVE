@@ -33,14 +33,20 @@ describe('the panels on a real world', () => {
       era: 'Stone era',
       date: { year: 1, season: 'Spring', day: 1 },
       speed: 1,
-      settlement: { name: 'Ashvale', tier: 'Camp', people: 10, regions: 1 },
+      settlements: [{ name: 'Ashvale', tier: 'Camp', people: 10 }],
     });
     expect(world.getState().settlements[0]?.regions).toEqual([world.getState().start]);
   });
 
   it('makes nothing up that the world does not have', async () => {
     const { session } = await begin();
-    const { settlement, orders, offers, messages, decision } = session.getState();
+    const {
+      settlements: [settlement],
+      orders,
+      offers,
+      messages,
+      decision,
+    } = session.getState();
     expect(settlement).not.toHaveProperty('stores');
     expect(settlement).not.toHaveProperty('homes');
     expect(settlement).not.toHaveProperty('others');
@@ -65,11 +71,7 @@ describe('the panels on a real world', () => {
     clock.pass(500);
     expect(session.getState()).toMatchObject({
       civ: 'Fenwatch',
-      settlement: {
-        name: 'Old Reed',
-        people: 12,
-        workers: [{ job: 'Gathering', people: 5 }],
-      },
+      settlements: [{ name: 'Old Reed', people: 12, workers: [{ job: 'Gathering', people: 5 }] }],
     });
   });
 
@@ -84,7 +86,7 @@ describe('the panels on a real world', () => {
     expect(calls()).toBe(1);
     const after = session.getState();
     expect(after.date.day).toBe(2);
-    expect(after.settlement).toBe(before.settlement);
+    expect(after.settlements).toBe(before.settlements);
     expect(after.guidance).toBe(before.guidance);
     clock.pass(9 * DAY);
     expect(calls()).toBe(10);
@@ -141,7 +143,7 @@ describe('the panels on a real world', () => {
         world.settlements = [];
       },
     });
-    expect(session.getState().settlement).toBeUndefined();
+    expect(session.getState().settlements).toEqual([]);
     clock.pass(1000);
     expect(session.getState()).toMatchObject({ stopped: 'a broken rule', speed: 0 });
   });
@@ -153,6 +155,35 @@ describe('the panels on a real world', () => {
     world.send(stir);
     expect(calls()).toBe(0);
     expect(session.getState()).toBe(before);
+  });
+});
+
+describe('a region for the panels', () => {
+  it('stays up to date, and tells when land changes', async () => {
+    let wooded = -1;
+    const cut: System = {
+      name: 'cut',
+      every: 'tick',
+      run({ tick, deposits, regions }) {
+        const wood = deposits.find(
+          ({ resource, region }) => resource === 'wood' && regions[region]?.fog[0] === 2,
+        );
+        if (tick !== 4 || !wood) return;
+        wooded = wood.region;
+        wood.left = fx(400);
+      },
+    };
+    const { clock, session, calls } = await begin({ systems: [cut] });
+    clock.pass(400);
+    expect(calls()).toBe(0);
+    clock.pass(100);
+    expect(calls()).toBe(1);
+    expect(session.region(wooded)?.resources).toContainEqual({
+      name: 'Wood',
+      left: 400,
+      size: 1000,
+    });
+    expect(session.region(-1)).toBeUndefined();
   });
 });
 

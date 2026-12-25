@@ -50,7 +50,8 @@ Import a package by name, for example `import { ... } from '@alive/hex'`.
 
 ## The map
 
-`npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
+`npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. Click a region to read about
+it, press Tab for the next settlement, Shift and Tab for the panels, and Esc to clear. F3
 shows frames per second, time per frame, draw calls and the world number.
 
 | Address        | What it opens                                                                                                                                                                                                                                            |
@@ -75,7 +76,8 @@ does not wait for them, and uses a system font when offline.
 patches, rivers and roads, in pieces, and draws a piece again only when its land changes. `patches.ts` shapes the smaller
 patches of ground in a region, and `rivers.ts` turns the river edges of regions into smooth lines. `fog.ts` draws the fog in pieces and shows only those on the screen. `borders.ts` finds where a
 people's land ends, `territory.ts` draws it, and `peoples.ts` gives each people its colour and shape. `small-map.ts` draws
-the small map. `sample-map.ts` holds the
+the small map. `pointing.ts` tells which region is clicked or under the mouse, and `outline.ts` draws the lines around it.
+`sample-map.ts` holds the
 mockup's two maps.
 
 ## The world's regions

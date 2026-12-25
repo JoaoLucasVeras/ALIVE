@@ -1,4 +1,4 @@
-import type { Tier } from '@alive/sim';
+import type { Settlement, Tier } from '@alive/sim';
 import { guidanceOf, TICKS_PER_DAY, toNumber } from '@alive/sim';
 import { dateAfter } from './calendar.ts';
 import type { GameState, SettlementState } from './session-view.ts';
@@ -31,13 +31,12 @@ const NEXT: Readonly<Partial<Record<Tier, SettlementState['next']>>> = {
 export function describeGame(world: WorldState): GameState {
   const { civilisation, tick, speed, stopped } = world;
   const civ = civilisation.name || USUAL_NAME;
-  const settlement = describeSettlement(world, civ);
   return {
     civ,
     era: 'Stone era',
     date: dateAfter(Math.floor(tick / TICKS_PER_DAY)),
     speed,
-    ...(settlement && { settlement }),
+    settlements: world.settlements.map((home, i) => describeSettlement(home, civ, i === 0)),
     guidance: guidanceOf(civilisation),
     orders: [],
     offers: [],
@@ -47,17 +46,15 @@ export function describeGame(world: WorldState): GameState {
   };
 }
 
-/** The people's oldest home. Choosing between several comes with clicking on the map. */
-function describeSettlement({ settlements }: WorldState, civ: string): SettlementState | undefined {
-  const [home] = settlements;
-  if (!home) return undefined;
+function describeSettlement(home: Settlement, civ: string, first: boolean): SettlementState {
   const next = NEXT[home.tier];
   return {
+    id: home.id,
     name: home.name || civ,
     tier: TIERS[home.tier],
-    title: 'first home',
+    ...(first && { title: 'first home' }),
     people: Math.floor(toNumber(home.people)),
-    regions: home.regions.length,
+    regions: home.regions,
     ...(next && { next }),
     huts: [0, 0],
     workers: home.jobs.map(({ job, workers }) => ({ job, people: workers })),
