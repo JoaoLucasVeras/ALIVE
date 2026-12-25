@@ -291,8 +291,9 @@ is cosmetic, so it lives in the renderer, not the simulation.
 | Regional | Buildings, fields, forests, roads, contested regions |
 | Close | Villagers at work, carts, smoke, small detail |
 
-- **Only what is on screen is drawn,** and each region's terrain is cached
-  as a texture until it changes.
+- **Only what is on screen is drawn.** Terrain is kept in the graphics card's
+  memory as shapes, in pieces of 18 by 12 regions, until it changes. Shapes stay
+  sharp at every zoom and need less memory than textures.
 
 ## The interface
 

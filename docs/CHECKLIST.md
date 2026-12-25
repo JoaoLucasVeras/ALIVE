@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-24. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-25. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-24: 39 done, 0 now, 97 left to do (136 items).
+Count on 2026-12-25: 39 done, 1 now, 96 left to do (136 items).
 
 ## Done
 
@@ -132,7 +132,9 @@ Count on 2026-12-24: 39 done, 0 now, 97 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **35. Terrain drawn from the generated map:** main ground and coastlines from far away, mixed ground, rivers and
+  lakes from nearer. Look: mockups 0.1 and 0.2, and Lucas's choice for mixed ground. Report 035, waiting for Lucas's
+  decision. (B07)
 
 ## Left to do
 
@@ -140,7 +142,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **35. Terrain drawn from the generated map.** Look: mockups 0.1 and 0.2. (B07)
 - [ ] **36. Forests, hills, mountains and rivers.** (B08)
 - [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)
 - [ ] **38. Clicking and pointing on the map.** (C05)

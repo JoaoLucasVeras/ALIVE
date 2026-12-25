@@ -38,7 +38,8 @@ export interface Walker {
  * order of random numbers are the mockup's, so a tree stands exactly where the mockup has it.
  */
 export function decorate(map: SampleMap): {
-  placed: Placed[];
+  /** With the region that each one stands on. */
+  placed: (Placed & { cell: Cell })[];
   houses: Placed[];
   walkers: Walker[];
 } {
@@ -68,7 +69,7 @@ export function decorate(map: SampleMap): {
           ...nature.grass,
           ...here.map(({ field }) => field),
           ...nature.standing.filter(clear),
-        ];
+        ].map((each) => ({ ...each, cell: region.cell }));
       }),
     ],
     houses,

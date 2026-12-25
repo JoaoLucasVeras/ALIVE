@@ -1,6 +1,6 @@
 # Start here: the newest version of everything
 
-Updated 2026-12-24. If another file disagrees with this page, this page is right.
+Updated 2026-12-25. If another file disagrees with this page, this page is right.
 
 | What | Newest | Where |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Updated 2026-12-24. If another file disagrees with this page, this page is right
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.2** is finished, **0.3** is next | [`game/`](../game/README.md), started with `npm run dev` |
-| **The completion checklist** | Done, Now and Left to do, of 2026-12-24. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
+| **The completion checklist** | Done, Now and Left to do, of 2026-12-25. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
@@ -60,6 +60,7 @@ Updated 2026-12-24. If another file disagrees with this page, this page is right
 | [032](approvals/032-fast-fingerprint/index.html) | A faster fingerprint of the world | Approved, December 23, 2026 (revision 1, [online page](https://claude.ai/artifact/GaxwZJEgUsS421vWFP6sgt)) |
 | [033](approvals/033-world-thread/index.html) | The world beside the screen | Approved with changes, December 24, 2026 (revision 1, [online page](https://claude.ai/artifact/8QcPudMPQLyKXr7ZJRQnqH)) |
 | [034](approvals/034-live-panels/index.html) | The panels on a real world | Approved, December 24, 2026 (revision 1, [online page](https://claude.ai/artifact/BY2sTPFU41GByBvnf8QThe)) |
+| [035](approvals/035-terrain/index.html) | Terrain from the generated map | **Waiting for Lucas's decision** (revision 1, [online page](https://claude.ai/artifact/UY82s7aMoJ9dGfNSQ5pYrt)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

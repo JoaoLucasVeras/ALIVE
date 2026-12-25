@@ -53,13 +53,14 @@ Import a package by name, for example `import { ... } from '@alive/hex'`.
 `npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
 shows frames per second, time per frame, draw calls and the world number.
 
-| Address        | What it opens                                                       |
-| -------------- | ------------------------------------------------------------------- |
-| `/`            | A new medium world with a random number, and only your people in it |
-| `/?world=7`    | The world with that number                                          |
-| `/?sample`     | The mockup's camp, with the made-up game of `MockSession`           |
-| `/?towns`      | The mockup's villages and towns, only as a picture                  |
-| `/?grid=25x18` | A larger map like it, for speed tests                               |
+| Address        | What it opens                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| `/`            | A new medium world with a random number, and only your people in it                         |
+| `/?world=7`    | The world with that number                                                                  |
+| `/?land=7`     | All the land of world 7, without fog or a game. Also with `&size=large` or `&shape=islands` |
+| `/?sample`     | The mockup's camp, with the made-up game of `MockSession`                                   |
+| `/?towns`      | The mockup's villages and towns, only as a picture                                          |
+| `/?grid=25x18` | A larger map like it, for speed tests                                                       |
 
 Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
 all in both themes. Colours are in `apps/client/src/theme.ts`.
@@ -70,8 +71,9 @@ in `decoration.ts`, borders and fog in `overlay.ts`, names in `labels.ts`. Homes
 towns, in `sprites/towns.ts`, are new. The fonts come from Google Fonts, as in the mockup. The map
 does not wait for them, and uses a system font when offline.
 
-`known-map.ts` turns what the player's people knows into a map to draw: the main ground of each region, without
-rivers or patches yet. `fog.ts` draws the fog in pieces and shows only those on the screen. `sample-map.ts` holds the
+`known-map.ts` turns what the player's people knows into a map to draw. `terrain.ts` draws its land: ground, coasts,
+patches, rivers and roads, in pieces, and draws a piece again only when its land changes. `patches.ts` shapes the smaller
+patches of ground in a region, and `rivers.ts` turns the river edges of regions into smooth lines. `fog.ts` draws the fog in pieces and shows only those on the screen. `sample-map.ts` holds the
 mockup's two maps.
 
 ## The world's regions

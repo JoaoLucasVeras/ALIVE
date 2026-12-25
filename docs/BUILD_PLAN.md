@@ -477,9 +477,12 @@ frames.
 1. [ ] Strategic layer: flat region fills by main terrain, coastlines.
 2. [ ] Regional layer: terrain patches inside each hex from its mix, rivers
    as smooth curves, lakes.
-3. [ ] Cache each region's terrain as a texture; redraw only when it changes
-   (for example a forest shrinks).
+3. [ ] Keep drawn terrain in the graphics card's memory, in pieces of 18 by 12 regions; redraw a
+   piece only when it changes (for example a forest shrinks).
 4. [ ] Cull everything outside the screen.
+
+**Decided with Lucas 2026-12-25:** ground grows over the borders: a patch grows in from the region next
+to it that has the same ground, and otherwise lies inside. It covers exactly its share.
 
 **Needs:** B02, B04, B05. **Done when:** a large map renders at all zoom
 levels at 60 fps on the target laptop.

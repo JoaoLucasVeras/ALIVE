@@ -1,5 +1,6 @@
 // Lets PixiJS run on sites that do not allow code built from text.
 import 'pixi.js/unsafe-eval';
+import { LAND_SHAPES, MAP_SIZES } from '@alive/mapgen';
 import type { WebGLRenderer } from 'pixi.js';
 import { Application } from 'pixi.js';
 import { showPanels } from './panels/app.tsx';
@@ -22,14 +23,17 @@ interface Game {
   map: SampleMap;
   /** The towns are only a picture for now, so they have no game and no panels. */
   session?: SessionView;
+  /** Calls back when the player's people learns more of the land. */
+  onNewLand?: (show: (map: SampleMap) => void) => void;
   /** For the box behind F3. */
   about: string;
 }
 
 /**
  * A new world, unless the address asks for something else: `?world=7` for the world with that
- * number, `?sample` for the mockup's camp with its made-up game, `?towns` for the mockup's towns, or
- * `?grid=25x18` for a larger test map.
+ * number, `?sample` for the mockup's camp with its made-up game, `?towns` for the mockup's towns,
+ * `?land=7` for all the land of that world without a game, also with `&size=large` or
+ * `&shape=islands`, or `?grid=25x18` for a larger test map.
  */
 async function chosenGame(): Promise<Game> {
   const asked = new URLSearchParams(location.search);
@@ -41,14 +45,27 @@ async function chosenGame(): Promise<Game> {
   if (asked.has('sample')) {
     return { map: campMap(), session: MockSession.start(), about: 'sample camp' };
   }
+  const land = asked.get('land') ?? '';
+  if (/^\d{1,9}$/.test(land)) {
+    const { wholeLand } = await import('./render/whole-land.ts');
+    const size = MAP_SIZES.find((name) => name === asked.get('size'));
+    const shape = LAND_SHAPES.find((name) => name === asked.get('shape'));
+    const map = wholeLand(Number(land), { ...(size && { size }), ...(shape && { shape }) });
+    return { map, about: `land ${land}` };
+  }
   const number = asked.get('world') ?? '';
   const seed = /^\d{1,9}$/.test(number) ? Number(number) : Math.floor(Math.random() * WORLDS);
   // Rivals come with a later version, so nobody else plays yet.
   const world = await WorkerSession.start({ seed, civilisations: 1 });
   const session = new LiveSession(world);
+  const known = (): SampleMap => knownMap(world.getState(), session.getState().civ);
   return {
-    map: knownMap(world.getState(), session.getState().civ),
+    map: known(),
     session,
+    onNewLand: (show) =>
+      void world.subscribe(({ regions }) => {
+        if (regions) show(known());
+      }),
     about: `world ${seed}`,
   };
 }
@@ -79,7 +96,7 @@ async function loadFonts(): Promise<void> {
 const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
 
 async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promise<void> {
-  const { map, session, about } = game;
+  const { map, session, onNewLand, about } = game;
   let theme = THEMES[currentThemeName()];
   shareWithStyles(theme);
   const app = new Application<WebGLRenderer<HTMLCanvasElement>>();
@@ -133,6 +150,8 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
     session.subscribe(showHuts);
     showHuts();
   }
+
+  onNewLand?.((known) => view.update(known));
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const followCalm = (): void => void (camera.smooth = !calm.matches);
