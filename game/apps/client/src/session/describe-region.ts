@@ -1,7 +1,6 @@
-import { loadGameData } from '@alive/data';
-import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { toNumber } from '@alive/sim';
 import type { Rainfall, Site, Temperature, Terrain } from '@alive/mapgen';
+import { DESIGN } from './design-data.ts';
 import type { PlayerView } from './player-view.ts';
 import type { Holder, RegionState } from './session-view.ts';
 
@@ -32,7 +31,7 @@ const SITE: Readonly<Record<Site, string>> = {
   mountainPass: 'Mountain pass',
   sacredGrove: 'Sacred grove',
 };
-const RESOURCES = new Map(loadGameData(gameData).resources.map(({ id, name }) => [id, name]));
+const RESOURCES = new Map(DESIGN.resources.map(({ id, name }) => [id, name]));
 const nameOf = (resource: string): string => RESOURCES.get(resource) ?? resource;
 
 /**

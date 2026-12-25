@@ -18,6 +18,9 @@ them. Lucas chose both on 2026-12-25: see [report 037](../approvals/037-borders-
 **The panel about a region** and the small card beside the mouse are in no mockup. Lucas chose the look with bars on
 2026-12-25: see [report 038](../approvals/038-clicking/index.html).
 
+**The top bar on narrow screens** differs from mockup 0.1: boxes do not fade out or disappear, a button opens the rest.
+Lucas chose this on 2026-12-25: see [report 039](../approvals/039-top-bar/index.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

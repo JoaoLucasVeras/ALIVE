@@ -27,6 +27,10 @@ export interface GameState {
   speed: Speed;
   /** The people's own, oldest first. Empty for a people without a home. */
   settlements: readonly SettlementState[];
+  /** What the whole people has, in the order to show it. Left out while the world keeps no stores. */
+  stores?: readonly StoreState[];
+  /** Left out while nothing is being learned. */
+  research?: ResearchState;
   guidance: Guidance;
   orders: RunningOrder[];
   /** Every order the player could give, best suggestion first. */
@@ -37,6 +41,26 @@ export interface GameState {
   decision?: Decision;
   /** Why the game cannot go on, after a fault in it. */
   stopped?: string;
+}
+
+/** How much the people has of one thing. */
+export interface StoreState {
+  /** From the design data, or a group of them such as `food` or `tools`. */
+  id: string;
+  name: string;
+  amount: number;
+  /** Whole days until none is left, if it goes on as now. Left out when it does not go down. */
+  daysLeft?: number;
+  /** For food: how many of the three food groups people eat. */
+  foodGroups?: number;
+  /** What an order has just added. Shown for a few seconds. */
+  gained?: number;
+}
+
+export interface ResearchState {
+  technology: string;
+  /** From 0 to 100, rounded down. */
+  percent: number;
 }
 
 /** One home. A part that is left out is not in the world yet, so its place stays empty. */

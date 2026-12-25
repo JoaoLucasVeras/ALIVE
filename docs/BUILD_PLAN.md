@@ -535,6 +535,9 @@ from world state, its deposits included.
 3. [ ] Research chip (current technology and percent); clicking opens the
    tree once B17 is built.
 
+**Decided with Lucas 2026-12-25:** a box warns 15 days before its store runs out. When there is too little room,
+warnings keep their place and a button opens the other boxes, on phones too.
+
 **Needs:** C02. **Done when:** it matches the concept's top bar and
 truncates gracefully on narrow screens.
 

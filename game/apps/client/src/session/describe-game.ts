@@ -1,7 +1,8 @@
-import type { Settlement, Tier } from '@alive/sim';
+import type { Civilisation, Settlement, Tier } from '@alive/sim';
 import { guidanceOf, TICKS_PER_DAY, toNumber } from '@alive/sim';
 import { dateAfter } from './calendar.ts';
-import type { GameState, SettlementState } from './session-view.ts';
+import { DESIGN } from './design-data.ts';
+import type { GameState, ResearchState, SettlementState } from './session-view.ts';
 import type { WorldState } from './worker-session.ts';
 
 /** Until the opening story lets the player choose a name, a people has the first one it suggests. */
@@ -31,12 +32,14 @@ const NEXT: Readonly<Partial<Record<Tier, SettlementState['next']>>> = {
 export function describeGame(world: WorldState): GameState {
   const { civilisation, tick, speed, stopped } = world;
   const civ = civilisation.name || USUAL_NAME;
+  const research = researchOf(civilisation);
   return {
     civ,
-    era: 'Stone era',
+    era: eraOf(civilisation),
     date: dateAfter(Math.floor(tick / TICKS_PER_DAY)),
     speed,
     settlements: world.settlements.map((home, i) => describeSettlement(home, civ, i === 0)),
+    ...(research && { research }),
     guidance: guidanceOf(civilisation),
     orders: [],
     offers: [],
@@ -44,6 +47,21 @@ export function describeGame(world: WorldState): GameState {
     messages: [],
     ...(stopped !== undefined && { stopped }),
   };
+}
+
+/** The latest era whose opening technology the people knows. The first era needs none. */
+function eraOf({ technologies }: Civilisation): string {
+  const reached = DESIGN.eras.filter(
+    ({ signature }) => signature === null || technologies.includes(signature),
+  );
+  return `${reached.at(-1)?.name ?? ''} era`;
+}
+
+function researchOf({ research }: Civilisation): ResearchState | undefined {
+  const technology = DESIGN.technologies.find(({ id }) => id === research.technology);
+  if (!technology) return undefined;
+  const percent = Math.floor((research.done * 100) / technology.research);
+  return { technology: technology.name, percent: Math.min(100, percent) };
 }
 
 function describeSettlement(home: Settlement, civ: string, first: boolean): SettlementState {
