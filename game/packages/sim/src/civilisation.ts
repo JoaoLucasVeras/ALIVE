@@ -1,6 +1,7 @@
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Guidance } from './guidance.ts';
+import { startingGuidance } from './guidance.ts';
 import type { OpeningChoices } from './opening.ts';
 import { applyOpening } from './opening.ts';
 
@@ -38,4 +39,9 @@ export function createCivilisation(id: number, choices: OpeningChoices = {}): Ci
     trust: [],
     mapsFrom: [],
   };
+}
+
+/** What the rules for commands need to know of a people. Later steps add offers, decisions and deals. */
+export function guidanceOf({ focus, wayOfLife, orders }: Civilisation): Guidance {
+  return { ...startingGuidance(), focus, wayOfLife, orders };
 }

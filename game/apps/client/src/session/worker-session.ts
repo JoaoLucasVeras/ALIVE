@@ -1,6 +1,6 @@
-import type { Command, Speed, WorldSettings } from '@alive/sim';
+import type { Speed, WorldSettings } from '@alive/sim';
 import { SaveError } from '@alive/sim';
-import type { DayCode, FromWorker, Reason, ToWorker } from './messages.ts';
+import type { DayCode, FromWorker, Reason, ScreenCommand, ToWorker } from './messages.ts';
 import type { PlayerView, ViewChanges } from './player-view.ts';
 import { applyChanges } from './player-view.ts';
 import type { SessionView } from './session-view.ts';
@@ -105,7 +105,7 @@ export class WorkerSession implements SessionView<WorldState> {
     return this.#state;
   }
 
-  send(command: Command): void {
+  send(command: ScreenCommand): void {
     if (this.#ended === undefined) this.#post({ type: 'command', command });
   }
 

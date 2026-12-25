@@ -85,5 +85,6 @@ function colourOf({ owner, terrain, fog }: SampleRegion, theme: Theme): string {
   if (owner === 'contested') return theme.warn;
   if (owner !== undefined) return civColours(theme)[owner] ?? theme.accent;
   if (terrain === 'water') return theme.water;
+  if (terrain === 'desert' || terrain === 'tundra') return theme[terrain];
   return terrain === 'forest' ? theme.forest : theme.plains;
 }

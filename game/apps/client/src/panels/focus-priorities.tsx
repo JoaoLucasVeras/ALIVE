@@ -7,7 +7,7 @@ import { useGame } from './use-session.ts';
 import { FOCUS_NAMES, LEVEL_NAMES } from './words.ts';
 
 export function FocusPriorities({ session }: { session: SessionView }) {
-  const { guidance } = useGame(session);
+  const guidance = useGame(session, (game) => game.guidance);
   const [refused, setRefused] = useState(false);
   const set = (area: FocusArea, level: FocusLevel): void => {
     const command = { type: 'SetFocus', area, level } as const;

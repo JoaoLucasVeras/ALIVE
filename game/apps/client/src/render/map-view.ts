@@ -10,8 +10,9 @@ import { decorate, TOWN_SCALE } from './decoration.ts';
 import { FarSmoke } from './far-smoke.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, corners, HEX_UNITS, RADIUS } from './map-units.ts';
+import { Fog } from './fog.ts';
 import { drawOverlay } from './overlay.ts';
-import type { SampleMap, SampleRegion } from './sample-map.ts';
+import type { SampleMap, Terrain } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
@@ -25,7 +26,7 @@ const CARTS = [
 const PUFFS = 3;
 
 /**
- * The sample map on screen, drawn as in the mockup. From back to front: land, what stands on it,
+ * The map on screen, drawn as in the mockup. From back to front: land, what stands on it,
  * homes with people and carts, smoke, borders and fog, names.
  */
 export class MapView {
@@ -34,6 +35,7 @@ export class MapView {
   #world = new Container({ isRenderGroup: true });
   #land = { near: new Graphics(), far: new Graphics() };
   #overlay = { near: new Graphics(), far: new Graphics() };
+  #fog: Fog;
   #standing = new Container();
   /** Homes, people and carts, sorted so that people and carts pass behind and in front. */
   #streets = new Container({ sortableChildren: true });
@@ -55,6 +57,7 @@ export class MapView {
     this.#map = map;
     this.#atlas = atlas;
     this.#labels = new MapLabels(map);
+    this.#fog = new Fog(map);
     const campLayer = new Container();
     this.#world.addChild(
       this.#land.near,
@@ -65,6 +68,7 @@ export class MapView {
       campLayer,
       this.#overlay.near,
       this.#overlay.far,
+      this.#fog.root,
     );
     this.root.addChild(this.#world, this.#labels.root);
 
@@ -150,6 +154,7 @@ export class MapView {
     drawLand(this.#land.far.clear(), this.#map, theme, true);
     drawOverlay(this.#overlay.near.clear(), this.#map, theme, false);
     drawOverlay(this.#overlay.far.clear(), this.#map, theme, true);
+    this.#fog.paint(theme);
     this.#labels.paint(theme, sharpness);
     const old = this.#tin.texture;
     this.#tin.texture = tinMark(theme);
@@ -177,6 +182,7 @@ export class MapView {
     this.#world.scale.set(camera.zoom);
     const { x, y } = camera.toScreen(0, 0);
     this.#world.position.set(x, y);
+    this.#fog.follow(camera);
     this.#labels.follow(camera);
     this.#smokeFar?.follow(camera);
   }
@@ -226,20 +232,24 @@ function pointOn(line: Point[], along: number): Point {
   return { x: from.x + (to.x - from.x) * (place - i), y: from.y + (to.y - from.y) * (place - i) };
 }
 
-function groundColour({ cell, terrain }: SampleRegion, theme: Theme): string {
+function groundColour(cell: Cell, terrain: Terrain, theme: Theme): string {
   if (terrain === 'plains') return (cell.col + cell.row) % 3 ? theme.plains : theme.plains2;
   return theme[terrain];
 }
 
 function drawLand(land: Graphics, map: SampleMap, theme: Theme, far: boolean): void {
   for (const region of map.regions) {
+    if (!region.terrain) continue;
     // Slightly too large, so no gaps show between hexes.
-    land.poly(corners(region.cell, RADIUS + 0.6)).fill(groundColour(region, theme));
+    const colour = groundColour(region.cell, region.terrain, theme);
+    land.poly(corners(region.cell, RADIUS + 0.6)).fill(colour);
   }
   const round = { cap: 'round', join: 'round' } as const;
-  traceRiver(land, map.river);
-  land.stroke({ color: theme.water, width: 12, ...round });
-  if (!far) {
+  if (map.river.length > 0) {
+    traceRiver(land, map.river);
+    land.stroke({ color: theme.water, width: 12, ...round });
+  }
+  if (!far && map.river.length > 0) {
     traceRiver(land, map.river);
     land.stroke({ color: theme.water2, width: 3, ...round });
   }

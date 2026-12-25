@@ -4,6 +4,7 @@ export * from './civilisation.ts';
 export * from './commands.ts';
 export * from './deposit.ts';
 export * from './farmland.ts';
+export * from './first-camps.ts';
 export * from './fx.ts';
 export * from './guidance.ts';
 export { DailyFingerprint, hashWorld } from './hash-world.ts';

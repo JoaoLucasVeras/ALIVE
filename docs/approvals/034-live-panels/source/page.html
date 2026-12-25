@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The panels on a real world</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac)}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,sans-serif}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}label{color:var(--soft)}
+input,button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px}input{width:112px}button{cursor:pointer}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#count{color:var(--soft);font-size:13.5px;font-variant-numeric:tabular-nums;margin-left:auto}iframe{flex:1;border:0;width:100%;min-height:0}
+#cap{pointer-events:none;position:fixed;left:50%;top:138px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 20px/1.3 "Space Grotesk","Segoe UI",sans-serif;padding:10px 20px;border-radius:12px;width:max-content;max-width:620px;text-align:center;z-index:3}[hidden]{display:none!important}
+@media(max-width:760px){form{gap:6px;padding:6px 8px}input{width:92px}#count{margin:0;width:100%;font-size:12.5px}}
+</style></head><body>
+<form><label for="number">World number</label><input id="number" inputmode="numeric" maxlength="9" autocomplete="off"><button id="open">Open</button><button type="button" id="other">Another world</button><button type="button" id="sample">The old sample game</button><span id="count"></span></form>
+<iframe id="frame" title="ALIVE"></iframe><div id="cap" hidden></div>
+<script>
+const INSIDE=/*inside*/;
+const $=(id)=>document.getElementById(id),frame=$('frame');
+const NAMES={TopBar:'top bar',OrderList:'orders',FocusPriorities:'priorities',WayOfLife:'way of life',SettlementPanel:'settlement',AdvisorsFeed:'advisors'};
+let start={};
+function show(asked,sample){$('sample').setAttribute('aria-pressed',String(sample));start={};frame.srcdoc=INSIDE.replace('/*asked*/""',()=>JSON.stringify(asked));}
+function open(number){$('number').value=number;show(`?world=${number}`,false);}
+document.querySelector('form').onsubmit=(e)=>{e.preventDefault();const typed=$('number').value.replace(/\D/g,'');open(typed||'7');};
+$('other').onclick=()=>open(String(Math.floor(Math.random()*1e6)));
+$('sample').onclick=()=>show('?sample',true);
+setInterval(()=>{const drawn=frame.contentWindow?.drawn;$('count').textContent=drawn?.TopBar?'Times drawn: '+Object.entries(NAMES).map(([key,name])=>`${name} ${drawn[key]??0}`).join(' · '):'';},250);
+open('7');
+</script></body></html>

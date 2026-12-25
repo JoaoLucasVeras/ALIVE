@@ -13,18 +13,23 @@ interface Props {
 
 /** Asks for the first order, and says so once it is done. */
 export function GuideCard({ session, hidden, onGiveOrder }: Props) {
-  const { civ, orders, ordersFinished, decision } = useGame(session);
+  const { civ, running, canOrder, firstDone, waiting } = useGame(session, (game) => ({
+    civ: game.civ,
+    running: game.orders.length,
+    canOrder: game.offers.length > 0,
+    firstDone: game.ordersFinished > 0,
+    // A decision needs an answer, and a stopped game cannot go on, so those go first.
+    waiting: game.decision !== undefined || game.stopped !== undefined,
+  }));
   const [praise, setPraise] = useState<'not yet' | 'shown' | 'read'>('not yet');
-  const firstDone = ordersFinished > 0;
   useEffect(() => {
     if (!firstDone) return;
     const timer = setTimeout(() => setPraise('shown'), PRAISE_AFTER);
     return () => clearTimeout(timer);
   }, [firstDone]);
 
-  // A decision needs an answer, so it goes first.
-  if (hidden || decision) return null;
-  if (!firstDone && orders.length === 0) {
+  if (hidden || waiting) return null;
+  if (!firstDone && canOrder && running === 0) {
     return (
       <div class="panel decision guide" role="region" aria-label="Your first order">
         <div class="kicker">Your first order</div>

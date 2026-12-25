@@ -1,12 +1,15 @@
-import type { Command, SaveProblem, Speed, WorldSettings } from '@alive/sim';
+import type { DummyCommand, PlayerCommand, SaveProblem, Speed, WorldSettings } from '@alive/sim';
 import type { PlayerView, ViewChanges } from './player-view.ts';
+
+/** What the screen may command. The thread adds which people it is for. */
+export type ScreenCommand = PlayerCommand | DummyCommand;
 
 /** What the screen asks of the thread that runs the world. The first message starts or loads one. */
 export type ToWorker =
   | { type: 'start'; settings: WorldSettings; speed: Speed }
   | { type: 'load'; file: Uint8Array; speed: Speed }
   /** Speed and pause are the command `SetSpeed`. */
-  | { type: 'command'; command: Command }
+  | { type: 'command'; command: ScreenCommand }
   /** Whether the page is out of sight. Meanwhile the world stands still, and keeps its speed. */
   | { type: 'hidden'; hidden: boolean }
   /** `request` comes back with the answer. */

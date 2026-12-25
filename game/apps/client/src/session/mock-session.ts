@@ -1,6 +1,7 @@
 import type { FocusArea, Guidance, OrderKind, PlayerCommand, Speed } from '@alive/sim';
 import { checkCommand, FOCUS_AREAS, startingGuidance } from '@alive/sim';
 import { FOCUS_NAMES, LEVEL_NAMES, LIFE } from '../panels/words.ts';
+import { dateAfter } from './calendar.ts';
 import type { SampleDecision } from './sample-game.ts';
 import { FOOD_GATHERED, LIFE_ADVISORS, newcomers, OUTWARD, SAMPLE_ORDERS } from './sample-game.ts';
 import type {
@@ -11,11 +12,10 @@ import type {
   OrderOffer,
   RunningOrder,
   SessionView,
+  SettlementState,
 } from './session-view.ts';
 
 const DAY = 2; // seconds at normal speed
-const DAYS_IN_SEASON = 15;
-const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'] as const;
 const DONE_SHOWN = 4; // seconds a finished order keeps its slot
 const GAIN_SHOWN = 6;
 const DECISION_AFTER = 10; // days after the first order
@@ -25,6 +25,11 @@ const WORKERS = 6;
 // Default numbers: a worker gathers 1.2 food a day, and a person eats 0.4.
 const GATHERED = 1.2;
 const EATEN = 0.4;
+
+/** The sample game always has a home with stores. */
+export interface SampleState extends GameState {
+  settlement: SettlementState & Required<Pick<SettlementState, 'homes' | 'stores'>>;
+}
 
 interface Running {
   id: number;
@@ -56,7 +61,7 @@ export class MockSession implements SessionView {
   #decision: { id: number; card: SampleDecision } | undefined;
   #nextId = 1;
   #listeners = new Set<() => void>();
-  #state: GameState;
+  #state: SampleState;
 
   /** Begins the game, and keeps it going. */
   static start(): MockSession {
@@ -82,7 +87,7 @@ export class MockSession implements SessionView {
     return () => this.#listeners.delete(listener);
   }
 
-  getState(): GameState {
+  getState(): SampleState {
     return this.#state;
   }
 
@@ -183,7 +188,7 @@ export class MockSession implements SessionView {
     for (const listener of this.#listeners) listener();
   }
 
-  #describe(): GameState {
+  #describe(): SampleState {
     const day = Math.floor(this.#time / DAY + 1e-6);
     const offers = this.#offers();
     const guidance: Guidance = {
@@ -197,11 +202,7 @@ export class MockSession implements SessionView {
     return {
       civ: this.#civ,
       era: 'Stone era',
-      date: {
-        year: 1 + Math.floor(day / (DAYS_IN_SEASON * 4)),
-        season: SEASONS[Math.floor(day / DAYS_IN_SEASON) % 4] ?? 'Spring',
-        day: 1 + (day % DAYS_IN_SEASON),
-      },
+      date: dateAfter(day),
       speed: this.#speed,
       settlement: {
         name: this.#civ,

@@ -10,6 +10,7 @@ import { OrderComposer } from './order-composer.tsx';
 import { SettlementPanel } from './settlement-panel.tsx';
 import type { MapControl } from './small-map.tsx';
 import { SmallMap } from './small-map.tsx';
+import { StoppedCard } from './stopped-card.tsx';
 import { TopBar } from './top-bar.tsx';
 
 type Side = 'guidance' | 'settlement';
@@ -62,6 +63,7 @@ function App({ session, map }: Props) {
       <AdvisorsFeed session={session} />
       {composing && <OrderComposer session={session} onClose={closeComposer} />}
       {!composing && <DecisionCard session={session} />}
+      <StoppedCard session={session} />
       <GuideCard session={session} hidden={composing} onGiveOrder={openComposer} />
       <SmallMap map={map} />
       <div class="toggles">

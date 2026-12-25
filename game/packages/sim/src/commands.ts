@@ -99,5 +99,8 @@ export interface DummyCommand {
   amount: Fx;
 }
 
+/** A player's command, and the people it is for. Who receives it adds the people, never the sender. */
+export type GivenCommand = PlayerCommand & { civ: number };
+
 /** Everything that can change the world from outside. */
-export type Command = PlayerCommand | DummyCommand;
+export type Command = GivenCommand | DummyCommand;

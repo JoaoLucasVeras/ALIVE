@@ -32,6 +32,9 @@ const light = {
   field2: '#d4ae4e',
   road: '#d9c69c',
   shadow: 'rgba(0,0,0,0.14)',
+  // From mockup 0.2, as 0.1 has neither.
+  desert: '#ecdcaa',
+  tundra: '#e3eae0',
   fog: '#e8ebe8',
   fog2: '#dfe3df',
   label: '#1d2622',
@@ -75,6 +78,8 @@ const dark: Theme = {
   field2: '#8f7638',
   road: '#8d7d5c',
   shadow: 'rgba(0,0,0,0.3)',
+  desert: '#857650',
+  tundra: '#87928b',
   fog: '#1e2421',
   fog2: '#232a26',
   label: '#eef4f0',

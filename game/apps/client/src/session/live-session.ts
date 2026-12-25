@@ -1,0 +1,53 @@
+import type { PlayerCommand } from '@alive/sim';
+import { checkCommand } from '@alive/sim';
+import { describeGame } from './describe-game.ts';
+import { sameData } from './same-data.ts';
+import type { GameState, SessionView } from './session-view.ts';
+import type { WorkerSession } from './worker-session.ts';
+
+/**
+ * The real game for the panels: turns what the player knows of the world into what they show. It
+ * tells them only when something they show is different, not on every tick, and a part that did not
+ * change stays the same object.
+ */
+export class LiveSession implements SessionView {
+  readonly #world: WorkerSession;
+  readonly #listeners = new Set<() => void>();
+  #state: GameState;
+
+  constructor(world: WorkerSession) {
+    this.#world = world;
+    this.#state = describeGame(world.getState());
+    world.subscribe(() => this.#read());
+  }
+
+  subscribe(listener: () => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  getState(): GameState {
+    return this.#state;
+  }
+
+  send(command: PlayerCommand): void {
+    if (!checkCommand(command, this.#state.guidance)) this.#world.send(command);
+  }
+
+  #read(): void {
+    const next = keepSame(this.#state, describeGame(this.#world.getState()));
+    if (next === this.#state) return;
+    this.#state = next;
+    for (const listener of this.#listeners) listener();
+  }
+}
+
+/** The new state, with every part that holds the same as before replaced by the old object. */
+function keepSame(before: GameState, now: GameState): GameState {
+  if (sameData(before, now)) return before;
+  const parts = Object.entries(now).map(([name, part]) => {
+    const old: unknown = before[name as keyof GameState];
+    return [name, sameData(old, part) ? old : part];
+  });
+  return Object.fromEntries(parts) as GameState;
+}

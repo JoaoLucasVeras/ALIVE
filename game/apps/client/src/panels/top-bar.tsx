@@ -16,8 +16,22 @@ const SPEEDS: { speed: Speed; sign: string; name: string }[] = [
 
 /** `held` is true while the order box keeps the game still. */
 export function TopBar({ session, held }: { session: SessionView; held: boolean }) {
-  const { civ, era, date, speed, settlement, decision } = useGame(session);
-  const waiting = held || decision !== undefined;
+  const { civ, era, date, speed, people, stores, gained, stopped, deciding } = useGame(
+    session,
+    ({ settlement, ...game }) => ({
+      civ: game.civ,
+      era: game.era,
+      date: game.date,
+      speed: game.speed,
+      people: settlement?.people ?? 0,
+      stores: settlement?.stores,
+      gained: settlement?.gained,
+      stopped: game.stopped !== undefined,
+      deciding: game.decision !== undefined,
+    }),
+  );
+  const waiting = held || deciding || stopped;
+  const why = stopped ? 'The game has stopped' : 'The game waits for your answer';
   return (
     <div class="panel top">
       <div class="civ">
@@ -30,20 +44,21 @@ export function TopBar({ session, held }: { session: SessionView; held: boolean 
         </div>
       </div>
       <span class="era">{era}</span>
-      <div class="res" role="group" aria-label="Stores">
+      <div class="res" role="group" aria-label="People and stores">
         <div>
           <i style="background:var(--accent)" />
-          People {settlement.people}
+          People {people}
         </div>
-        {STORES.map(({ good, name, colour }) => (
-          <div key={good}>
-            <i style={{ background: colour }} />
-            <span>
-              {name} {settlement.stores[good]}
-              <Gain amount={settlement.gained[good]} />
-            </span>
-          </div>
-        ))}
+        {stores &&
+          STORES.map(({ good, name, colour }) => (
+            <div key={good}>
+              <i style={{ background: colour }} />
+              <span>
+                {name} {stores[good]}
+                <Gain amount={gained?.[good]} />
+              </span>
+            </div>
+          ))}
       </div>
       <div class="clock">
         <span class="date">
@@ -59,7 +74,7 @@ export function TopBar({ session, held }: { session: SessionView; held: boolean 
                 aria-label={choice.name}
                 aria-pressed={on}
                 disabled={waiting}
-                title={waiting ? 'The game waits for your answer' : choice.name}
+                title={waiting ? why : choice.name}
                 onClick={() => session.send({ type: 'SetSpeed', speed: choice.speed })}
               >
                 {choice.sign}
