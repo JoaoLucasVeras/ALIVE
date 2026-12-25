@@ -63,7 +63,7 @@ Updated 2026-12-25. If another file disagrees with this page, this page is right
 | [035](approvals/035-terrain/index.html) | Terrain from the generated map | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/UY82s7aMoJ9dGfNSQ5pYrt)) |
 | [036](approvals/036-nature/index.html) | Forests, hills and mountains | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/Vzd34Z7y4AqdDNcS4Q6dVL)) |
 | [037](approvals/037-borders-fog/index.html) | Borders, fog and the small map | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/FWMtB33WVxdTr8onPhpHo2)) |
-| [038](approvals/038-clicking/index.html) | Clicking and pointing on the map | **Waiting for Lucas's decision** (revision 1, [online page](https://claude.ai/artifact/1Gfj6SCPRRgJSEVqUHAUtU)) |
+| [038](approvals/038-clicking/index.html) | Clicking and pointing on the map | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/1Gfj6SCPRRgJSEVqUHAUtU)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

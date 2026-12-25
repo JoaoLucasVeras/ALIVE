@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 038 · Revision 1</div>
 <h1>Clicking and pointing on the map</h1>
 <p>Rest the mouse on land and a small card tells what your people know about it. Click or tap it, and a panel on the right tells more: its ground, what is left of each resource, who holds it and how strong each claim is. Tab goes from settlement to settlement, and Esc clears the selection.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>580 of 580</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 38, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>580 of 580</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 38, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>32 seconds, without sound, filmed as it really runs on a computer without a graphics card. The dark arrow stands for the mouse</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -79,7 +79,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Also added:</b> the two buttons between a settlement and its land, Shift and Tab to reach the panels, and the map sliding picked land out from behind the panel.</li>
 <li><b>Later, as planned:</b> ordering growth onto land from here, and who is winning contested land (item 124).</li>
 <li><b>New game rules:</b> none. This only shows what the world holds.</li>
-<li><b>Checklist:</b> item 38 moved from Left to do to Now. No items were added. That makes 42 done, 1 now and 93 left, 136 in all. With your approval item 38 moves to Done: 43 done, 0 now and 93 left.</li></ul>
+<li><b>Checklist:</b> item 38 moved from Left to do to Now. No items were added. That makes 42 done, 1 now and 93 left, 136 in all. With your approval item 38 moved to Done: 43 done, 0 now and 93 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Nobody claims land yet</td><td>In the game every claim list is empty, and your camp’s land is simply yours</td><td>Claims are item 62</td></tr>
@@ -87,10 +87,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Soil is not shown</td><td>How tired the soil is means nothing before farming</td><td>Comes with farming</td></tr>
 <tr><td>Land cannot be picked with the keyboard</td><td>Only settlements can. Reading about other land needs a mouse or a finger</td><td>Can be added if you want it</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Answer in the chat with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 038</kbd> I record your decision, move item 38 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 038 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 038</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>69994a0</code></td></tr><tr><th>Next if approved</th><td>The top bar with real numbers, item 39</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 25, 2026</td></tr><tr><th>Your exact words</th><td>“Approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>69994a0</code> and saved in the commit <code>3d99e57</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>The top bar with real numbers, item 39</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
