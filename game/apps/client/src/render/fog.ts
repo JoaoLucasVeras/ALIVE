@@ -1,18 +1,12 @@
 import { Container, Graphics } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
-import { centre, corners, HEX_WIDTH, RADIUS } from './map-units.ts';
+import { centre, corners, RADIUS } from './map-units.ts';
+import type { Piece } from './pieces.ts';
+import { cutIntoPieces, isOnScreen } from './pieces.ts';
 import type { SampleMap, SampleRegion } from './sample-map.ts';
 
-/** A piece of fog is this many regions wide and high. */
-const PIECE = 8;
-
-interface Piece {
-  regions: SampleRegion[];
-  draw: Graphics;
-  left: number;
-  top: number;
-}
+const PIECE = { cols: 8, rows: 8 };
 
 /**
  * The fog over a map. A real world is almost all fog, thousands of regions of it, so it is drawn in
@@ -20,42 +14,33 @@ interface Piece {
  */
 export class Fog {
   readonly root = new Container();
-  #pieces: Piece[];
+  #pieces: { piece: Piece<SampleRegion>; draw: Graphics }[];
 
   constructor(map: SampleMap) {
-    const pieces = new Map<string, Piece>();
-    for (const region of map.regions) {
-      if (region.fog === 'clear') continue;
-      const col = Math.floor(region.cell.col / PIECE) * PIECE;
-      const row = Math.floor(region.cell.row / PIECE) * PIECE;
-      const key = `${col},${row}`;
-      let piece = pieces.get(key);
-      if (!piece) {
-        const { x, y } = centre({ col, row });
-        const draw = this.root.addChild(new Graphics());
-        // Every second row begins half a hex to the right, and is counted in the width below.
-        piece = { regions: [], draw, left: x - HEX_WIDTH, top: y - RADIUS - 1 };
-        pieces.set(key, piece);
-      }
-      piece.regions.push(region);
-    }
-    this.#pieces = [...pieces.values()];
+    this.#pieces = cutIntoPieces(map.regions, PIECE).map((piece) => ({
+      piece,
+      draw: this.root.addChild(new Graphics()),
+    }));
   }
 
   paint(theme: Theme): void {
-    for (const { regions, draw } of this.#pieces) drawFog(draw.clear(), regions, theme);
+    for (const { piece, draw } of this.#pieces) drawFog(draw.clear(), piece.regions, theme);
+  }
+
+  /** Takes a map with other fog, and draws the pieces again where it is different. */
+  update(map: SampleMap, theme: Theme): void {
+    cutIntoPieces(map.regions, PIECE).forEach((piece, i) => {
+      const old = this.#pieces[i];
+      if (!old) return;
+      const same = piece.regions.every(({ fog }, k) => fog === old.piece.regions[k]?.fog);
+      old.piece = piece;
+      if (!same) drawFog(old.draw.clear(), piece.regions, theme);
+    });
   }
 
   /** Shows the pieces that the camera can see. */
-  follow({ x, y, zoom, width, height }: Camera): void {
-    const [across, down] = [width / 2 / zoom, height / 2 / zoom];
-    for (const { draw, left, top } of this.#pieces) {
-      draw.visible =
-        left < x + across &&
-        left + (PIECE + 2) * HEX_WIDTH > x - across &&
-        top < y + down &&
-        top + (PIECE + 1) * 1.5 * RADIUS > y - down;
-    }
+  follow(camera: Camera): void {
+    for (const { piece, draw } of this.#pieces) draw.visible = isOnScreen(piece, camera);
   }
 }
 

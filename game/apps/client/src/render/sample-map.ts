@@ -14,6 +14,10 @@ export interface SampleRegion {
   terrain?: Terrain;
   /** Which civilisation holds it, if any. */
   owner: number | 'contested' | undefined;
+  /** Smaller patches of other ground, each with its share of the region, from 0 to 1. */
+  patches?: { terrain: Terrain; share: number }[];
+  /** Edges that a river runs along, from 0 (east) clockwise. */
+  rivers?: number[];
   fog: 'clear' | 'dimmed' | 'hidden';
 }
 
@@ -40,7 +44,9 @@ export interface SampleMap {
   phoneStart?: View;
   regions: SampleRegion[];
   settlements: SampleSettlement[];
-  /** Cells the river and the roads pass through. */
+  /** A light band along the coast, seen from far away. From mockup 0.2, as 0.1 has none. */
+  coastlines?: boolean;
+  /** Cells the river and the roads pass through. A generated map has `rivers` in its regions. */
   river: Cell[];
   roads: Cell[][];
   tin?: Cell;

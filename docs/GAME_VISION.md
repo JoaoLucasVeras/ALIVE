@@ -799,3 +799,4 @@ To settle in the design document:
 | 2026-12-22 | A save from an older version of the game does not load, until release | The game says plainly which version made it. The rules change with every version. Saves that last come before 1.0, checklist item 98 |
 | 2026-12-24 | In single player the game pauses while another browser tab is showing | It goes on by itself, at the speed that was set. For now, in Lucas's words: "let's do the pause for now". Report 033 |
 | 2026-12-24 | The panels leave out what the world does not have yet | No made-up numbers: food, workers and orders come back with the steps that build them. Report 034 |
+| 2026-12-25 | Mixed ground grows over the borders of regions | Chosen by Lucas from three looks: a forest reaches a little into the plains beside it. Each patch covers its share of the region. Report 035 |

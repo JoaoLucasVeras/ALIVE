@@ -9,14 +9,18 @@ import type { Walker } from './decoration.ts';
 import { decorate, TOWN_SCALE } from './decoration.ts';
 import { FarSmoke } from './far-smoke.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
-import { centre, corners, HEX_UNITS, RADIUS } from './map-units.ts';
+import { centre, HEX_UNITS } from './map-units.ts';
 import { Fog } from './fog.ts';
 import { drawOverlay } from './overlay.ts';
-import type { SampleMap, Terrain } from './sample-map.ts';
+import type { Piece } from './pieces.ts';
+import { cutIntoPieces, isOnScreen } from './pieces.ts';
+import type { SampleMap, SampleRegion } from './sample-map.ts';
+import { cellKey } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
 import { personAt } from './sprites/people.ts';
+import { PIECE, Terrain } from './terrain.ts';
 
 /** Carts going back and forth: which road, how fast, and where they start. */
 const CARTS = [
@@ -33,9 +37,10 @@ export class MapView {
   readonly root = new Container();
   #map: SampleMap;
   #world = new Container({ isRenderGroup: true });
-  #land = { near: new Graphics(), far: new Graphics() };
+  #land: Terrain;
   #overlay = { near: new Graphics(), far: new Graphics() };
   #fog: Fog;
+  #theme: Theme;
   #standing = new Container();
   /** Homes, people and carts, sorted so that people and carts pass behind and in front. */
   #streets = new Container({ sortableChildren: true });
@@ -43,6 +48,8 @@ export class MapView {
   #homes: Sprite[] = [];
   #closeOnly: Sprite[] = [];
   #waves: { sprite: Sprite; y: number; start: number }[] = [];
+  /** What stands on the land, in pieces like the land, so that only what is on screen is drawn. */
+  #stands: { piece: Piece<SampleRegion>; root: Container }[];
   #walkers: { sprite: Sprite; walk: Walker }[] = [];
   #smoke: { sprite: Sprite; x: number; y: number; start: number }[] = [];
   #carts: { sprite: Sprite; road: Point[]; speed: number; start: number }[] = [];
@@ -58,10 +65,11 @@ export class MapView {
     this.#atlas = atlas;
     this.#labels = new MapLabels(map);
     this.#fog = new Fog(map);
+    this.#theme = theme;
+    this.#land = new Terrain(map, theme);
     const campLayer = new Container();
     this.#world.addChild(
-      this.#land.near,
-      this.#land.far,
+      this.#land.root,
       this.#standing,
       this.#streets,
       this.#life,
@@ -84,19 +92,27 @@ export class MapView {
       return parent.addChild(sprite);
     };
 
+    const standOn = new Map<string, Container>();
+    this.#stands = cutIntoPieces(map.regions, PIECE).map((piece) => {
+      const root = this.#standing.addChild(new Container());
+      for (const { cell } of piece.regions) standOn.set(cellKey(cell), root);
+      return { piece, root };
+    });
+    const stand = (cell: Cell): Container => standOn.get(cellKey(cell)) ?? this.#standing;
+
     for (const { cell, terrain } of map.regions) {
       if (terrain !== 'water') continue;
       const { x, y } = centre(cell);
       for (let i = 0; i < 3; i++) {
         const at = { x: x - 20 + i * 16, y: y - 14 + i * 12 };
-        const sprite = add(this.#standing, 'wave', at);
+        const sprite = add(stand(cell), 'wave', at);
         this.#closeOnly.push(sprite);
         this.#waves.push({ sprite, y: at.y, start: i + cell.col });
       }
     }
     const { placed, houses, walkers } = decorate(map);
-    for (const { name, x, y, size, turn, close } of placed) {
-      const sprite = add(this.#standing, name, { x, y }, size, turn);
+    for (const { cell, name, x, y, size, turn, close } of placed) {
+      const sprite = add(stand(cell), name, { x, y }, size, turn);
       if (close) this.#closeOnly.push(sprite);
     }
     for (const { name, x, y, size } of houses) {
@@ -150,8 +166,8 @@ export class MapView {
 
   /** Draws the land, borders and names in a theme's colours. Sprites follow the atlas. */
   paint(theme: Theme, sharpness: number): void {
-    drawLand(this.#land.near.clear(), this.#map, theme, false);
-    drawLand(this.#land.far.clear(), this.#map, theme, true);
+    if (theme !== this.#theme) this.#land.paint(theme);
+    this.#theme = theme;
     drawOverlay(this.#overlay.near.clear(), this.#map, theme, false);
     drawOverlay(this.#overlay.far.clear(), this.#map, theme, true);
     this.#fog.paint(theme);
@@ -161,6 +177,13 @@ export class MapView {
     if (old.source.resource) old.destroy(true);
   }
 
+  /** Shows land that was discovered or changed. What stands on it and who holds it stay as they are. */
+  update(map: SampleMap): void {
+    this.#map = map;
+    this.#land.update(map);
+    this.#fog.update(map, this.#theme);
+  }
+
   showHuts(progress: HutProgress): void {
     this.#camp?.showHuts(progress);
   }
@@ -168,10 +191,8 @@ export class MapView {
   showLevel(level: ZoomLevel): void {
     const far = level === 'Strategic';
     const close = level === 'Close';
-    for (const layer of [this.#land, this.#overlay]) {
-      layer.near.visible = !far;
-      layer.far.visible = far;
-    }
+    this.#overlay.near.visible = !far;
+    this.#overlay.far.visible = far;
     this.#standing.visible = !far;
     for (const sprite of this.#homes) sprite.visible = !far;
     this.#life.visible = close;
@@ -182,7 +203,9 @@ export class MapView {
     this.#world.scale.set(camera.zoom);
     const { x, y } = camera.toScreen(0, 0);
     this.#world.position.set(x, y);
+    this.#land.follow(camera);
     this.#fog.follow(camera);
+    for (const { piece, root } of this.#stands) root.visible = isOnScreen(piece, camera, 40);
     this.#labels.follow(camera);
     this.#smokeFar?.follow(camera);
   }
@@ -203,6 +226,7 @@ export class MapView {
     }
     if (!this.#life.visible) return;
     for (const { sprite, y, start } of this.#waves) {
+      if (!sprite.parent?.visible) continue;
       sprite.y = y + Math.sin(time * 1.5 + start) * 2;
     }
     for (const { sprite, walk } of this.#walkers) {
@@ -230,45 +254,4 @@ function pointOn(line: Point[], along: number): Point {
   const from = line[i] ?? { x: 0, y: 0 };
   const to = line[i + 1] ?? from;
   return { x: from.x + (to.x - from.x) * (place - i), y: from.y + (to.y - from.y) * (place - i) };
-}
-
-function groundColour(cell: Cell, terrain: Terrain, theme: Theme): string {
-  if (terrain === 'plains') return (cell.col + cell.row) % 3 ? theme.plains : theme.plains2;
-  return theme[terrain];
-}
-
-function drawLand(land: Graphics, map: SampleMap, theme: Theme, far: boolean): void {
-  for (const region of map.regions) {
-    if (!region.terrain) continue;
-    // Slightly too large, so no gaps show between hexes.
-    const colour = groundColour(region.cell, region.terrain, theme);
-    land.poly(corners(region.cell, RADIUS + 0.6)).fill(colour);
-  }
-  const round = { cap: 'round', join: 'round' } as const;
-  if (map.river.length > 0) {
-    traceRiver(land, map.river);
-    land.stroke({ color: theme.water, width: 12, ...round });
-  }
-  if (!far && map.river.length > 0) {
-    traceRiver(land, map.river);
-    land.stroke({ color: theme.water2, width: 3, ...round });
-  }
-  for (const road of map.roads) {
-    road.map(centre).forEach(({ x, y }, i) => (i ? land.lineTo(x, y) : land.moveTo(x, y)));
-    land.stroke({ color: theme.road, width: far ? 3 : 5, ...round });
-  }
-}
-
-function traceRiver(land: Graphics, river: Cell[]): void {
-  const points = river.map(centre);
-  // One bend is moved a little, as in the mockup, to pass beside the town.
-  const bend = points[4];
-  if (bend) points[4] = { x: bend.x - 18, y: bend.y + 10 };
-  points.forEach(({ x, y }, i) => {
-    const before = points[i - 1];
-    if (!before) land.moveTo(x, y);
-    else land.quadraticCurveTo(before.x, before.y, (before.x + x) / 2, (before.y + y) / 2);
-  });
-  const end = points.at(-1);
-  if (end) land.lineTo(end.x, end.y);
 }
