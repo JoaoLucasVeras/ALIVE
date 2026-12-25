@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 43 done, 1 now, 92 left to do (136 items).
+Count on 2026-12-25: 44 done, 0 now, 92 left to do (136 items).
 
 ## Done
 
@@ -137,12 +137,13 @@ Count on 2026-12-25: 43 done, 1 now, 92 left to do (136 items).
   apart, covered and pale land, and a small map that moves the view. Report 037, approved 2026-12-25. (B09)
 - [x] **38. Clicking and pointing on the map:** a small card beside the mouse, a panel with bars about any region, and
   Tab to go round the settlements. Only what the people knows is shown. Report 038, approved 2026-12-25. (C05)
+- [x] **39. The top bar with real numbers:** people, era, date, speed, and boxes for stores and research that appear once
+  the world has them. A box warns 15 days before a store runs out, and a button opens the boxes that do not fit.
+  Report 039, approved 2026-12-25. (C08)
 
 ## Now
 
-- [ ] **39. The top bar with real numbers.** A button opens the boxes that do not fit, and a box warns 15 days before
-  a store runs out, as Lucas chose on 2026-12-25. [Report 039](approvals/039-top-bar/index.html) waits for Lucas's
-  decision. (C08)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
