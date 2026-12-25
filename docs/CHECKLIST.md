@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-24: 38 done, 1 now, 97 left to do (136 items).
+Count on 2026-12-24: 39 done, 0 now, 97 left to do (136 items).
 
 ## Done
 
@@ -127,11 +127,12 @@ Count on 2026-12-24: 38 done, 1 now, 97 left to do (136 items).
   a time, so it no longer stops the game. Report 032, approved 2026-12-23. (A36)
 - [x] **33. The simulation in its own thread in the browser,** so that a heavy moment in the world never freezes the
   screen. It pauses while another browser tab is showing. Report 033, approved with changes 2026-12-24. (A19)
+- [x] **34. Live game data for the panels:** the game starts a new generated world with a first camp of ten, and the panels
+  show what that people knows. What the world does not have yet is left out. Report 034, approved 2026-12-24. (C12)
 
 ## Now
 
-- [ ] **34. Live game data for the panels,** replacing the sample game of report 010. The game starts a real world
-  with a first camp of ten. Report 034, waiting for Lucas's decision. (C12)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
