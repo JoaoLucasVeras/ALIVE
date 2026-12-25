@@ -11,6 +11,8 @@ const ATLAS_WIDTH = 2048;
 
 export interface Atlas {
   textures: Readonly<Record<SpriteName, Texture>>;
+  /** All sprites in one texture, for drawing many of them as one shape. */
+  whole: Texture;
   /** Draws every sprite again in another theme. Sprites on screen change by themselves. */
   paint(theme: Theme): void;
 }
@@ -67,6 +69,7 @@ export function createAtlas(theme: Theme): Atlas {
   ) as Record<SpriteName, Texture>;
   return {
     textures,
+    whole: new Texture({ source }),
     paint(next) {
       drawAtlas(canvas, next);
       source.update();

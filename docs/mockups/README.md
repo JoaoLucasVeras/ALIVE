@@ -9,6 +9,9 @@ Four mockups are current, and each covers a different part of the game:
 | [0.5](ALIVE-mockup-0.5.html) | Report 023, 2026-12-21 | Setting up a game: the two screens before the opening story. Everything after them is mockup 0.1, unchanged |
 | [0.1](ALIVE-mockup-0.1.html) | Report 004, 2026-12-18 | The opening, the Stone era camp and the panels, which 0.2 does not contain |
 
+**Trees, hills, mountains and berry bushes** no longer follow these mockups. Lucas chose new artwork on
+2026-12-25: see [report 036](../approvals/036-nature/index.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

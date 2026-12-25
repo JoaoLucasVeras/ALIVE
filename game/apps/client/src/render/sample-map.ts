@@ -18,6 +18,10 @@ export interface SampleRegion {
   patches?: { terrain: Terrain; share: number }[];
   /** Edges that a river runs along, from 0 (east) clockwise. */
   rivers?: number[];
+  /** Where winters are long. Trees there have snow on them. */
+  cold?: boolean;
+  /** How much of its forest is left, from 0 to 1. Left out where nobody sees it today. */
+  wood?: number;
   fog: 'clear' | 'dimmed' | 'hidden';
 }
 

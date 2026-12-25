@@ -1,17 +1,18 @@
 import type { Cell, Point } from '@alive/hex';
 import { neighbours } from '@alive/hex';
-import { centre, RADIUS } from './map-units.ts';
+import { regionsAround } from './changes.ts';
+import { centre } from './map-units.ts';
+import type { Placed } from './dress.ts';
+import { dress } from './dress.ts';
+import { farNatureOf } from './far-nature.ts';
+import type { Ground, Wild } from './nature.ts';
+import { natureOf } from './nature.ts';
+import { measureRivers } from './near-rivers.ts';
+import { placePatches } from './patches.ts';
+import { riverLines } from './rivers.ts';
 import type { SampleMap, SampleRegion, SampleSettlement } from './sample-map.ts';
 import { cellKey, cosmeticRandom } from './sample-map.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
-
-export interface Placed extends Point {
-  name: SpriteName;
-  size: number;
-  turn?: number;
-  /** Seen only from close by. */
-  close?: boolean;
-}
 
 /** How homes look and how close together they stand. Towns are drawn smaller, to fit. */
 const HOMES: Record<
@@ -22,6 +23,19 @@ const HOMES: Record<
   Village: { names: ['villageHouse', 'villageCottage'], size: 0.55, spread: 14 },
   Town: { names: ['townHouse', 'townRow', 'villageHouse', 'townHouse'], size: 0.5, spread: 10.5 },
 };
+/** Circles around the fire where nothing else stands: from the fire to the middle, and how large. */
+const CAMP_ROOM = [
+  [0, 0, 46],
+  [62, 8, 26],
+] as const;
+/** The camp's trees, bushes, and huts. */
+const AROUND_CAMP = [
+  [-82, -47, 32],
+  [-73, 31, 26],
+  [-14, 62, 26],
+  [-34, -50, 24],
+  [26, -56, 24],
+] as const;
 /** People and carts fit the homes around them. */
 export const TOWN_SCALE = 0.62;
 
@@ -33,16 +47,17 @@ export interface Walker {
   look: number;
 }
 
-/**
- * Everything that stands on the land, from back to front. For the land itself, the sizes, places and
- * order of random numbers are the mockup's, so a tree stands exactly where the mockup has it.
- */
-export function decorate(map: SampleMap): {
-  /** With the region that each one stands on. */
-  placed: (Placed & { cell: Cell })[];
+export interface Decoration {
   houses: Placed[];
   walkers: Walker[];
-} {
+  /** What stands on a region. */
+  near(region: SampleRegion): Placed[];
+  /** The same seen from far away: fewer and larger drawings. */
+  far(region: SampleRegion): Placed[];
+}
+
+/** Decides what stands where on a map. A region is worked out only when it is asked for. */
+export function decorate(map: SampleMap): Decoration {
   const plains = new Set(
     map.regions.filter((r) => r.terrain === 'plains').map((r) => cellKey(r.cell)),
   );
@@ -52,65 +67,45 @@ export function decorate(map: SampleMap): {
   const open = ({ x, y }: Point, room: number): boolean =>
     houses.every((house) => Math.hypot(house.x - x, house.y - y) > room);
   const fields = towns.flatMap((town) => town.fields).filter(({ field }) => open(field, 20));
-  // Trees keep away from the camp and its baskets.
+  // Trees keep away from homes, and everything but grass from the camp and its baskets. Around a camp
+  // on real land there is also room for its own trees, bushes and huts.
   const home = map.camp && centre(map.camp.cell);
-  const clear = ({ name, x, y }: Placed): boolean =>
-    name !== 'tree' ||
-    (open({ x, y }, 13) &&
-      (!home ||
-        (Math.hypot(x - home.x, y - home.y) > 46 &&
-          Math.hypot(x - home.x - 62, y - home.y - 8) > 26)));
+  const kept = home ? [...CAMP_ROOM, ...(map.coastlines ? AROUND_CAMP : [])] : [];
+  const clear = ({ kind, x, y, size }: Wild): boolean => {
+    const peak = kind === 'hill' || kind === 'mountain';
+    const more = peak ? 14 * size : 0;
+    return (
+      (peak || open({ x, y }, 13)) &&
+      kept.every(([dx, dy, room]) => {
+        const [fromX, fromY] = [(home?.x ?? 0) + dx, (home?.y ?? 0) + dy];
+        return Math.hypot(x - fromX, y - fromY) > room + more;
+      })
+    );
+  };
+  // In mockup 0.1 trees may stand in the river, and its maps have to stay as they are.
+  const toRiver = map.coastlines ? measureRivers(riverLines(map)) : () => Infinity;
+  const groundOf = (region: SampleRegion): Ground => ({
+    patches: placePatches(
+      region,
+      regionsAround(map, region.cell).map((other) => other?.terrain),
+    ),
+    toRiver,
+    reeds: map.coastlines ?? false,
+  });
   return {
-    placed: [
-      ...map.regions.flatMap((region) => {
-        const nature = natureOf(region);
-        const here = fields.filter(({ cell }) => cellKey(cell) === cellKey(region.cell));
-        return [
-          ...nature.grass,
-          ...here.map(({ field }) => field),
-          ...nature.standing.filter(clear),
-        ].map((each) => ({ ...each, cell: region.cell }));
-      }),
-    ],
     houses,
     walkers: towns.flatMap((town) => town.walkers),
-  };
-}
-
-function natureOf({ cell, terrain }: SampleRegion): { grass: Placed[]; standing: Placed[] } {
-  const random = cosmeticRandom(cell.col * 7919 + cell.row * 104729 + 3);
-  const { x, y } = centre(cell);
-  const scatter = (reach: number, flat = 1): Point => {
-    const angle = random() * 6.283;
-    const away = Math.sqrt(random()) * RADIUS * reach;
-    return { x: x + Math.cos(angle) * away, y: y + Math.sin(angle) * away * flat };
-  };
-  const trees: Placed[] = [];
-  const tree = (at: Point, radius: number): void =>
-    void trees.push({ name: 'tree', ...at, size: radius / 8 });
-  if (terrain === 'forest') for (let i = 0; i < 22; i++) tree(scatter(0.78, 0.9), 5 + random() * 3);
-  if (terrain === 'plains' || terrain === 'wetland') {
-    for (let i = 0; i < 3; i++) if (random() > 0.4) tree(scatter(0.7), 4 + random() * 2);
-  }
-  const tufts = Array.from({ length: 10 }, () => scatter(0.8));
-  const peaks: Placed[] = [];
-  for (let i = 0; i < 3; i++) {
-    if (terrain === 'mountain') {
-      const at = { x: x - 20 + i * 18 + random() * 6, y: y + 8 - random() * 10 };
-      peaks.push({ name: 'mountain', ...at, size: (16 + random() * 8) / 20 });
-    }
-    if (terrain === 'hills') {
-      const at = { x: x - 22 + i * 20 + random() * 6, y: y + 6 + random() * 8 };
-      peaks.push({ name: 'hill', ...at, size: (12 + random() * 5) / 20 });
-    }
-  }
-  trees.sort((a, b) => a.y - b.y);
-  return {
-    grass:
-      terrain === 'plains'
-        ? tufts.map((at) => ({ name: 'grass', ...at, size: 1, close: true }))
-        : [],
-    standing: [...peaks, ...trees],
+    near(region) {
+      const { grass, standing } = natureOf(region, groundOf(region));
+      const here = fields.filter(({ cell }) => cellKey(cell) === cellKey(region.cell));
+      return [
+        ...grass.map(dress),
+        ...here.map(({ field }) => field),
+        ...standing.filter(clear).map(dress),
+      ];
+    },
+    // Mockup 0.1 shows nothing from far away, mockup 0.2 does.
+    far: (region) => (map.coastlines ? farNatureOf(region, map, toRiver).map(dress) : []),
   };
 }
 
@@ -147,7 +142,7 @@ function townOf(town: SampleSettlement, plains: ReadonlySet<string>) {
       const at = { x: x - 26 + i * 18 + random() * 4, y: y - 10 + (i % 2) * 16 };
       fields.push({
         cell,
-        field: { name: 'field', ...at, size: 0.46, turn: random() * 0.4 - 0.2 },
+        field: { name: 'field', ...at, size: 0.46, flat: true, turn: random() * 0.4 - 0.2 },
       });
     }
   });

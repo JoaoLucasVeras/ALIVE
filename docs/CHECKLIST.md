@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 40 done, 0 now, 96 left to do (136 items).
+Count on 2026-12-25: 40 done, 1 now, 95 left to do (136 items).
 
 ## Done
 
@@ -134,7 +134,8 @@ Count on 2026-12-25: 40 done, 0 now, 96 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **36. Forests, hills, mountains and rivers.** Built, with new artwork at every zoom. Report 036 waits for Lucas's
+  decision. (B08)
 
 ## Left to do
 
@@ -142,7 +143,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **36. Forests, hills, mountains and rivers.** (B08)
 - [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)
 - [ ] **38. Clicking and pointing on the map.** (C05)
 - [ ] **39. The top bar with real numbers.** (C08)

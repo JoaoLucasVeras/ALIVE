@@ -1,9 +1,9 @@
 import type { Cell, Point } from '@alive/hex';
-import { cellToId, isInside, neighbours } from '@alive/hex';
 import { Color, Container, Graphics } from 'pixi.js';
 import { sameData } from '../session/same-data.ts';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
+import { regionsAround, regionsToRedraw } from './changes.ts';
 import { centre, corners, RADIUS } from './map-units.ts';
 import { placePatches } from './patches.ts';
 import type { Piece } from './pieces.ts';
@@ -99,20 +99,13 @@ export class Terrain {
 
   /** Takes a map with more land or other ground. Only the pieces that differ are drawn again. */
   update(map: SampleMap): void {
-    const before = this.#map;
-    const changed = map.regions.filter((region, id) => !looksSame(region, before.regions[id]));
+    const redraw = regionsToRedraw(this.#map, map, looksSame);
     this.#map = map;
     const pieces = cutIntoPieces(map.regions, PIECE);
     this.#pieces.forEach((drawn, i) => void (drawn.piece = pieces[i] ?? drawn.piece));
-    if (changed.length === 0) return;
-    // Coasts and patches depend on the regions next to them.
-    const near = new Set<SampleRegion>();
-    for (const region of changed) {
-      near.add(region);
-      for (const other of this.#around(region.cell)) if (other) near.add(other);
-    }
+    if (redraw.size === 0) return;
     for (const drawn of this.#pieces) {
-      if (drawn.piece.regions.some((region) => near.has(region))) this.#drawPiece(drawn);
+      if (drawn.piece.regions.some((region) => redraw.has(region))) this.#drawPiece(drawn);
     }
     this.#drawRivers();
   }
@@ -138,14 +131,6 @@ export class Terrain {
     }
   }
 
-  /** The regions across each edge, where they are on the map. */
-  #around(cell: Cell): (SampleRegion | undefined)[] {
-    const { size, regions } = this.#map;
-    return neighbours(cell).map((next) =>
-      isInside(size, next) ? regions[cellToId(size, next)] : undefined,
-    );
-  }
-
   #drawPiece({ piece, water, bands, ground, patches }: DrawnPiece): void {
     for (const draw of [water, ...bands, ground, patches]) draw.clear();
     let coast = false;
@@ -158,7 +143,7 @@ export class Terrain {
       const colour = groundColour(cell, terrain, this.#theme);
       under.poly(corners(cell, RADIUS + GROWN)).fill(colour);
       if (wet) continue;
-      const around = this.#around(cell);
+      const around = regionsAround(this.#map, cell);
       if (this.#map.coastlines) {
         around.forEach((other, edge) => {
           if (other?.terrain !== 'water') return;
@@ -227,7 +212,7 @@ function blend(under: string, over: string, alpha: number): string {
 }
 
 /** Whether two regions have the same land. Who holds it and the fog are drawn elsewhere. */
-function looksSame(a: SampleRegion, b: SampleRegion | undefined): boolean {
+export function looksSame(a: SampleRegion, b: SampleRegion | undefined): boolean {
   if (a === b) return true;
   return (
     a.terrain === b?.terrain && sameData(a.patches, b?.patches) && sameData(a.rivers, b?.rivers)

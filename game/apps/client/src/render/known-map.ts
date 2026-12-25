@@ -54,14 +54,16 @@ function knownRegions({ size, regions }: Pick<PlayerView, 'size' | 'regions'>): 
 }
 
 function drawnRegion({ land, now }: RegionView): SampleRegion {
+  const wood = now?.deposits.find(({ resource }) => resource === 'wood');
   return {
     ...drawnLand(land),
+    ...(wood && wood.size > 0 && { wood: wood.left / wood.size }),
     owner: now?.owner ?? undefined,
     fog: now ? 'clear' : 'dimmed',
   };
 }
 
-/** What the map draws of a region's land: its main ground, the patches in it and its rivers. */
+/** What the map draws of a region's land: its grounds, its rivers and whether it is cold. */
 export function drawnLand(land: Land): Omit<SampleRegion, 'owner' | 'fog'> {
   const [main, ...others] = land.mix;
   return {
@@ -72,5 +74,6 @@ export function drawnLand(land: Land): Omit<SampleRegion, 'owner' | 'fog'> {
       share: share / SCALE,
     })),
     rivers: land.rivers,
+    cold: land.temperature === 'cold',
   };
 }

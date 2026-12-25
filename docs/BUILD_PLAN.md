@@ -492,8 +492,11 @@ levels at 60 fps on the target laptop.
    from its seed (cosmetic, client-side randomness allowed here).
 2. [ ] Density follows the terrain mix and deposit amounts (fewer trees as a
    forest is cut).
-3. [ ] Level of detail: none at Strategic, simple at Regional, full at
+3. [ ] Level of detail: groves and single mountains at Strategic, single trees at Regional, full at
    Close (tufts of grass, moving waves).
+
+**Decided with Lucas 2026-12-25:** nature is visible at every zoom, with new artwork that replaces the
+mockups' trees, hills and mountains.
 
 **Needs:** B07. **Done when:** zooming from Strategic to Close looks like
 the concept at each level.

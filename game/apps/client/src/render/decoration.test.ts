@@ -4,31 +4,36 @@ import { centre } from './map-units.ts';
 import { campMap, townsMap } from './sample-map.ts';
 import { LOOKS, personAt } from './sprites/people.ts';
 
-it('decorates the land as the mockup does', () => {
+it('puts as much on the land as the mockup does', () => {
   const map = townsMap();
-  const { placed, houses, walkers } = decorate(map);
-  const count = (name: string): number => placed.filter((item) => item.name === name).length;
+  const { near, houses, walkers } = decorate(map);
+  const placed = map.regions.flatMap(near);
+  const count = (kind: string): number => placed.filter(({ name }) => name.startsWith(kind)).length;
   const land = (terrain: string): number => map.regions.filter((r) => r.terrain === terrain).length;
-  expect(count('mountain')).toBe(land('mountain') * 3);
+  expect(count('peak')).toBe(land('mountain') * 3);
   expect(count('hill')).toBe(land('hills') * 3);
   expect(count('grass')).toBe(land('plains') * 10);
-  expect(count('tree')).toBeGreaterThanOrEqual(land('forest') * 22);
+  expect(count('leafy') + count('fir')).toBeGreaterThanOrEqual(land('forest') * 22);
   // Eight more houses stand in Riverbend's second region.
   expect(houses.length).toBe(map.settlements.reduce((sum, s) => sum + s.houses, 0) + 8);
   expect(walkers.length).toBe(16 - 2 + 7 + 3 + 14 + 7 + 8);
 });
 
 it('puts everything in the same place every time', () => {
-  expect(decorate(campMap())).toEqual(decorate(campMap()));
+  const all = (): unknown => campMap().regions.flatMap(decorate(campMap()).near);
+  expect(all()).toEqual(all());
 });
 
 it('keeps trees out of the camp and out of homes', () => {
   const camp = campMap();
   const fire = centre(camp.camp?.cell ?? { col: 0, row: 0 });
   const near = (map: typeof camp, at: { x: number; y: number }, room: number): number =>
-    decorate(map).placed.filter(
-      ({ name, x, y }) => name === 'tree' && Math.hypot(x - at.x, y - at.y) < room,
-    ).length;
+    map.regions
+      .flatMap(decorate(map).near)
+      .filter(
+        ({ name, x, y }) =>
+          /^(leafy|fir)/.test(name) && Math.hypot(x - at.x, y - 6 - at.y) < room - 0.01,
+      ).length;
   expect(near(camp, fire, 46)).toBe(0);
   for (const house of decorate(townsMap()).houses) expect(near(townsMap(), house, 13)).toBe(0);
 });

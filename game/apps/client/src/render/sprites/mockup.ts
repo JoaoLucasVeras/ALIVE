@@ -1,14 +1,7 @@
-import type { Pen } from './pen.ts';
 import type { Sprite } from './sprite.ts';
 
 const BERRY = '#b8433a';
 const DOOR = '#3d2a1c';
-
-function tree(pen: Pen): void {
-  pen.ellipse(pen.t.shadow, 3.2, 5.6, 8, 4);
-  pen.circle(pen.t.tree, 0, 0, 8);
-  pen.circle(pen.t.tree2, -2.4, -2.4, 4.4);
-}
 
 /** The poles of a hut going up. `top` is how high they reach. */
 const poles = (top: number, beam = false): Sprite => ({
@@ -22,45 +15,11 @@ const poles = (top: number, beam = false): Sprite => ({
 
 /** The drawings of the mockup's Stone era camp, shape for shape. */
 export const FROM_MOCKUP = {
-  /** Drawn with a radius of 8, and shrunk on the map. */
-  tree: { box: [-9, -9, 13, 11], draw: tree },
-  berryBush: {
-    box: [-9, -9, 13, 11],
-    draw(pen) {
-      pen.c.save();
-      pen.c.scale(7 / 8, 7 / 8);
-      tree(pen);
-      pen.c.restore();
-      const berries = [
-        [-3, -1],
-        [2, 2],
-        [3, -3],
-        [-1, 3],
-      ] as const;
-      for (const [x, y] of berries) pen.circle(BERRY, x, y, 1.1);
-    },
-  },
   stump: {
     box: [-5, -5, 5, 5],
     draw(pen) {
       pen.rect(pen.t.roof2, -3, -2, 6, 5);
       pen.ellipse(pen.t.wall, 0, -2, 3.2, 1.7);
-    },
-  },
-  /** Hills and mountains are drawn with a size of 20. */
-  hill: {
-    box: [-22, -13, 22, 12],
-    draw(pen) {
-      pen.shape(pen.t.hills2, -20, 10, 0, -11, 20, 10);
-      pen.shape(pen.t.shadow, 0, -11, 20, 10, 4, 10);
-    },
-  },
-  mountain: {
-    box: [-22, -22, 22, 12],
-    draw(pen) {
-      pen.shape(pen.t.mountain, -20, 10, 0, -20, 20, 10);
-      pen.shape(pen.t.shadow, 0, -20, 20, 10, 4, 10);
-      pen.shape(pen.t.snow, -5.6, -9, 0, -20, 5.6, -9);
     },
   },
   wave: {

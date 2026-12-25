@@ -32,8 +32,8 @@ interface Game {
 /**
  * A new world, unless the address asks for something else: `?world=7` for the world with that
  * number, `?sample` for the mockup's camp with its made-up game, `?towns` for the mockup's towns,
- * `?land=7` for all the land of that world without a game, also with `&size=large` or
- * `&shape=islands`, or `?grid=25x18` for a larger test map.
+ * `?land=7` for all the land of that world without a game, also with `&size=large`,
+ * `&shape=islands` or `&wood=40` for forests that are cut, or `?grid=25x18` for a larger test map.
  */
 async function chosenGame(): Promise<Game> {
   const asked = new URLSearchParams(location.search);
@@ -50,7 +50,9 @@ async function chosenGame(): Promise<Game> {
     const { wholeLand } = await import('./render/whole-land.ts');
     const size = MAP_SIZES.find((name) => name === asked.get('size'));
     const shape = LAND_SHAPES.find((name) => name === asked.get('shape'));
-    const map = wholeLand(Number(land), { ...(size && { size }), ...(shape && { shape }) });
+    const [, percent = '100'] = /^(\d{1,3})$/.exec(asked.get('wood') ?? '') ?? [];
+    const settings = { ...(size && { size }), ...(shape && { shape }) };
+    const map = wholeLand(Number(land), settings, Number(percent) / 100);
     return { map, about: `land ${land}` };
   }
   const number = asked.get('world') ?? '';
