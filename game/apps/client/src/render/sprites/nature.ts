@@ -1,26 +1,7 @@
 import type { Sprite } from './sprite.ts';
 
-type Crown = readonly [x: number, y: number, radius: number];
-
-/** The mockup's tree with more than one round crown. */
-function tree(...crowns: Crown[]): Sprite {
-  return {
-    box: [-12, -14, 14, 12],
-    draw(pen) {
-      pen.ellipse(pen.t.shadow, 3.2, 5.6, 8, 4);
-      for (const [x, y, radius] of crowns) pen.circle(pen.t.tree, x, y, radius);
-      for (const [x, y, radius] of crowns) {
-        pen.circle(pen.t.tree2, x - radius * 0.3, y - radius * 0.3, radius * 0.55);
-      }
-    },
-  };
-}
-
-/** Not in the mockup, and not on the map yet. */
+/** From mockup 0.2. */
 export const NATURE = {
-  treeTall: tree([0, 2, 7], [0, -5, 5.4]),
-  treeWide: tree([-3.6, 1, 6], [4, 1.4, 5.4]),
-  treeFull: tree([-3.6, 2, 5.6], [3.8, 2, 5.4], [0, -3.6, 5.8]),
   reeds: {
     box: [-9, -15, 9, 5],
     draw(pen) {
@@ -34,6 +15,23 @@ export const NATURE = {
       for (const [x, lean, height] of stems) {
         pen.line(pen.t.tree, 1.1, x, 1, x + lean, -height);
         pen.line(pen.t.roof2, 2, x + lean, -height, x + lean * 0.8, -height + 3);
+      }
+    },
+  },
+  palm: {
+    box: [-10, -22, 13, 5],
+    draw(pen) {
+      pen.ellipse(pen.t.shadow, 3, 2, 7, 2.4);
+      pen.curve(pen.t.roof2, 1.9, 0, 2, -1, -6, 2, -13);
+      const leaves = [
+        [-8, -11],
+        [-6, -17],
+        [1, -20],
+        [9, -16],
+        [10, -10],
+      ] as const;
+      for (const [x, y] of leaves) {
+        pen.curve(pen.t.tree2, 2.2, 2, -13, (x + 2) / 2, y - 3, x, y);
       }
     },
   },

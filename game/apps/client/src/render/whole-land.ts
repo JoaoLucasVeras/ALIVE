@@ -10,9 +10,9 @@ import type { SampleMap } from './sample-map.ts';
 
 /**
  * All the land of a world, without fog and without a game, for looking at maps and for speed tests.
- * A usual world with this number has the same land.
+ * A usual world with this number has the same land. `wood` is how much of every forest is left.
  */
-export function wholeLand(seed: number, settings: Partial<MapSettings> = {}): SampleMap {
+export function wholeLand(seed: number, settings: Partial<MapSettings> = {}, wood = 1): SampleMap {
   const map = generateMap(
     { ...USUAL_MAP, civilisations: 1, ...settings },
     createStream(seed, 'map'),
@@ -22,7 +22,12 @@ export function wholeLand(seed: number, settings: Partial<MapSettings> = {}): Sa
   return {
     size: map.size,
     start: { x, y, zoom: 0.9 },
-    regions: map.regions.map((land) => ({ ...drawnLand(land), owner: undefined, fog: 'clear' })),
+    regions: map.regions.map((land) => ({
+      ...drawnLand(land),
+      owner: undefined,
+      wood,
+      fog: 'clear',
+    })),
     coastlines: true,
     settlements: [],
     river: [],

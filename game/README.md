@@ -53,14 +53,14 @@ Import a package by name, for example `import { ... } from '@alive/hex'`.
 `npm run dev` shows the map. Drag, pinch, use the wheel, the arrow keys or + and - to move. F3
 shows frames per second, time per frame, draw calls and the world number.
 
-| Address        | What it opens                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------- |
-| `/`            | A new medium world with a random number, and only your people in it                         |
-| `/?world=7`    | The world with that number                                                                  |
-| `/?land=7`     | All the land of world 7, without fog or a game. Also with `&size=large` or `&shape=islands` |
-| `/?sample`     | The mockup's camp, with the made-up game of `MockSession`                                   |
-| `/?towns`      | The mockup's villages and towns, only as a picture                                          |
-| `/?grid=25x18` | A larger map like it, for speed tests                                                       |
+| Address        | What it opens                                                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`            | A new medium world with a random number, and only your people in it                                                                              |
+| `/?world=7`    | The world with that number                                                                                                                       |
+| `/?land=7`     | All the land of world 7, without fog or a game. Also with `&size=large`, `&shape=islands`, or `&wood=40` for forests with 40% of their wood left |
+| `/?sample`     | The mockup's camp, with the made-up game of `MockSession`                                                                                        |
+| `/?towns`      | The mockup's villages and towns, only as a picture                                                                                               |
+| `/?grid=25x18` | A larger map like it, for speed tests                                                                                                            |
 
 Every picture is drawn by code in `apps/client/src/render/sprites`; `/gallery.html` shows them
 all in both themes. Colours are in `apps/client/src/theme.ts`.

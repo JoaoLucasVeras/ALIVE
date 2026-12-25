@@ -1,4 +1,4 @@
-import type { Cell, Point } from '@alive/hex';
+import type { Point } from '@alive/hex';
 import { HEX_HALF_WIDTH } from '@alive/hex';
 import { Container, Graphics, Sprite } from 'pixi.js';
 import type { Theme } from '../theme.ts';
@@ -12,15 +12,13 @@ import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
 import { Fog } from './fog.ts';
 import { drawOverlay } from './overlay.ts';
-import type { Piece } from './pieces.ts';
-import { cutIntoPieces, isOnScreen } from './pieces.ts';
-import type { SampleMap, SampleRegion } from './sample-map.ts';
-import { cellKey } from './sample-map.ts';
+import type { SampleMap } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
 import { personAt } from './sprites/people.ts';
-import { PIECE, Terrain } from './terrain.ts';
+import { Standing } from './standing.ts';
+import { Terrain } from './terrain.ts';
 
 /** Carts going back and forth: which road, how fast, and where they start. */
 const CARTS = [
@@ -41,15 +39,13 @@ export class MapView {
   #overlay = { near: new Graphics(), far: new Graphics() };
   #fog: Fog;
   #theme: Theme;
-  #standing = new Container();
+  #standing: Standing;
+  #tinLayer = new Container();
   /** Homes, people and carts, sorted so that people and carts pass behind and in front. */
   #streets = new Container({ sortableChildren: true });
   #life = new Container();
   #homes: Sprite[] = [];
   #closeOnly: Sprite[] = [];
-  #waves: { sprite: Sprite; y: number; start: number }[] = [];
-  /** What stands on the land, in pieces like the land, so that only what is on screen is drawn. */
-  #stands: { piece: Piece<SampleRegion>; root: Container }[];
   #walkers: { sprite: Sprite; walk: Walker }[] = [];
   #smoke: { sprite: Sprite; x: number; y: number; start: number }[] = [];
   #carts: { sprite: Sprite; road: Point[]; speed: number; start: number }[] = [];
@@ -67,10 +63,13 @@ export class MapView {
     this.#fog = new Fog(map);
     this.#theme = theme;
     this.#land = new Terrain(map, theme);
+    const { houses, walkers } = decorate(map);
+    this.#standing = new Standing(map, atlas);
     const campLayer = new Container();
     this.#world.addChild(
       this.#land.root,
-      this.#standing,
+      this.#standing.root,
+      this.#tinLayer,
       this.#streets,
       this.#life,
       campLayer,
@@ -92,29 +91,6 @@ export class MapView {
       return parent.addChild(sprite);
     };
 
-    const standOn = new Map<string, Container>();
-    this.#stands = cutIntoPieces(map.regions, PIECE).map((piece) => {
-      const root = this.#standing.addChild(new Container());
-      for (const { cell } of piece.regions) standOn.set(cellKey(cell), root);
-      return { piece, root };
-    });
-    const stand = (cell: Cell): Container => standOn.get(cellKey(cell)) ?? this.#standing;
-
-    for (const { cell, terrain } of map.regions) {
-      if (terrain !== 'water') continue;
-      const { x, y } = centre(cell);
-      for (let i = 0; i < 3; i++) {
-        const at = { x: x - 20 + i * 16, y: y - 14 + i * 12 };
-        const sprite = add(stand(cell), 'wave', at);
-        this.#closeOnly.push(sprite);
-        this.#waves.push({ sprite, y: at.y, start: i + cell.col });
-      }
-    }
-    const { placed, houses, walkers } = decorate(map);
-    for (const { cell, name, x, y, size, turn, close } of placed) {
-      const sprite = add(stand(cell), name, { x, y }, size, turn);
-      if (close) this.#closeOnly.push(sprite);
-    }
     for (const { name, x, y, size } of houses) {
       const sprite = add(this.#streets, name, { x, y }, size);
       sprite.zIndex = y + 10 * size;
@@ -124,7 +100,7 @@ export class MapView {
       const { x, y } = centre(map.tin);
       this.#tin.position.set(x + 18, y - 14);
       this.#tin.anchor.copyFrom(TIN_ORIGIN);
-      this.#standing.addChild(this.#tin);
+      this.#tinLayer.addChild(this.#tin);
     }
     if (map.camp) {
       this.#camp = new CampView(map.camp.cell, atlas);
@@ -177,10 +153,11 @@ export class MapView {
     if (old.source.resource) old.destroy(true);
   }
 
-  /** Shows land that was discovered or changed. What stands on it and who holds it stay as they are. */
+  /** Shows land that was discovered or changed, with what stands on it. Who holds it stays as it is. */
   update(map: SampleMap): void {
     this.#map = map;
     this.#land.update(map);
+    this.#standing.update(map);
     this.#fog.update(map, this.#theme);
   }
 
@@ -193,7 +170,8 @@ export class MapView {
     const close = level === 'Close';
     this.#overlay.near.visible = !far;
     this.#overlay.far.visible = far;
-    this.#standing.visible = !far;
+    this.#standing.showLevel(level);
+    this.#tinLayer.visible = !far;
     for (const sprite of this.#homes) sprite.visible = !far;
     this.#life.visible = close;
     for (const sprite of this.#closeOnly) sprite.visible = close;
@@ -205,7 +183,7 @@ export class MapView {
     this.#world.position.set(x, y);
     this.#land.follow(camera);
     this.#fog.follow(camera);
-    for (const { piece, root } of this.#stands) root.visible = isOnScreen(piece, camera, 40);
+    this.#standing.follow(camera);
     this.#labels.follow(camera);
     this.#smokeFar?.follow(camera);
   }
@@ -225,10 +203,7 @@ export class MapView {
       sprite.zIndex = at.y + 5 * TOWN_SCALE;
     }
     if (!this.#life.visible) return;
-    for (const { sprite, y, start } of this.#waves) {
-      if (!sprite.parent?.visible) continue;
-      sprite.y = y + Math.sin(time * 1.5 + start) * 2;
-    }
+    this.#standing.animate(time);
     for (const { sprite, walk } of this.#walkers) {
       const { from, to, speed, start } = walk;
       const along = (Math.sin(time * speed + start) + 1) / 2;

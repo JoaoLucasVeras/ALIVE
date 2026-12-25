@@ -25,12 +25,14 @@ const BUSHES = [
   [-86, 18],
   [-60, 46],
 ] as const;
+/** From back to front. */
 const GROVE = [
+  [-78, -62],
+  [-96, -50],
   [-66, -46],
   [-84, -34],
-  [-96, -50],
-  [-78, -62],
 ] as const;
+const GROVE_TREES = ['leafyC', 'firA', 'leafyA', 'leafyB'] as const;
 const STUMP = [-104, -32] as const;
 const STORE = [58, 8] as const;
 const BASKETS = [
@@ -112,7 +114,9 @@ export class CampView {
     add('firewood', [0, 0]);
     this.#flame = add('flame', [0, 5]);
     for (const spot of BUSHES) add('berryBush', spot);
-    for (const spot of GROVE) add('tree', spot, 9 / 8);
+    GROVE.forEach(([left, top], i) => {
+      add(GROVE_TREES[i % GROVE_TREES.length] ?? 'leafyA', [left, top + 6], 1.05);
+    });
     add('stump', STUMP);
     for (const [left, top] of BASKETS) add('basket', [STORE[0] + left, STORE[1] + top]);
     add('houseFrame', SITE);
