@@ -511,8 +511,9 @@ button.slot:hover {
 }
 .mini canvas {
   display: block;
-  width: 200px;
-  height: 140px;
+  /* As wide as the buttons below it, whatever its own size. */
+  width: 0;
+  min-width: 100%;
   border-radius: 7px;
   cursor: pointer;
 }

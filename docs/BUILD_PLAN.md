@@ -501,13 +501,16 @@ mockups' trees, hills and mountains.
 **Needs:** B07. **Done when:** zooming from Strategic to Close looks like
 the concept at each level.
 
-#### B09 · Borders, fog and minimap
-1. [ ] Borders on edges between different owners in each civilisation's
+#### B09 · Borders, fog and minimap ✅
+1. [x] Borders on edges between different owners in each civilisation's
    colour. Contested land comes with B19.
-2. [ ] Fog: unknown regions covered; seen regions dimmed.
-3. [ ] Minimap: owners, terrain, fog, the current view rectangle; click to
+2. [x] Fog: unknown regions covered; seen regions dimmed.
+3. [x] Minimap: owners, terrain, fog, the current view rectangle; click to
    move the camera.
-4. [ ] Colour-blind-safe owner colours plus a pattern per civilisation.
+4. [x] Colour-blind-safe owner colours plus a pattern per civilisation.
+
+**Decided with Lucas 2026-12-25:** four of the mockup's seven colours are replaced, as they had pairs that
+look alike to colour-blind players, and each people has a small shape along the inside of its border.
 
 **Look:** mockup 0.2.
 

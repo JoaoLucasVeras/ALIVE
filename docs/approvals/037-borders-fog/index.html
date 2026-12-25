@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 037</title>
+<meta name="claude:search" content="Approval report for the ALIVE browser game borders, fog of war and small map: the playable map, a clip, pictures beside the mockup, test results, known problems and a decision to make. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 037 · Revision 1</div>
+<h1>Borders, fog and the small map</h1>
+<p>Every people’s land now has a border in its own colour, with its own small shape along the inside. Land nobody has seen is covered, and land you only remember is pale. The small map shows the land, who holds it, the fog and where you are looking, and a click takes you there.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>557 of 557</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 37, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>46 seconds, without sound, filmed as it really runs on a computer without a graphics card</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Open the map</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. The row above the map belongs to this page: pick a world number and what to show. In the real game your people is one small camp and there are no rivals yet, so “Made-up countries”, “Countries and fog”, “A large world” and “A world of islands” give every people some land to look at. “Usual sight” can be changed to see the map as colour-blind players do. The small map is hidden on a phone, as in the mockup.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody>
+<tr><td>Borders</td><td>A line wherever a people’s land ends, just inside it, and a light colour over the land. The colour is stronger from far away</td><td>You see at once who holds what</td></tr>
+<tr><td>Your first camp</td><td>Only its own region is marked, lightly and without shapes, because a band has no border yet</td><td>It matches mockup 0.2 and the rules for the stages of a people</td></tr>
+<tr><td>Seven colours, eight shapes</td><td>Dots, triangles, squares, bars, rings, crosses, diamonds and chevrons. In a huge world with 16 peoples colours repeat, but never with the same shape</td><td>Players who are colour-blind can tell peoples apart</td></tr>
+<tr><td>Borders you cannot see</td><td>Where a rival’s land runs into land you do not see today, no border is drawn</td><td>The map never claims to know where that land ends</td></tr>
+<tr><td>Fog</td><td>Unknown land is covered with small clouds, and with a few large ones from farthest away. Remembered land is pale</td><td>You know what you know, and what is old news</td></tr>
+<tr><td>Small map</td><td>Ground, coasts, rivers, groves, the colours of the peoples, fog, and a frame around your view. It keeps the shape of the world</td><td>You find your way on a large world</td></tr>
+<tr><td>Click or drag on it</td><td>A click glides there in 0.7 seconds, as in the mockup. Dragging follows the pointer. With reduced motion it jumps</td><td>Quick travel without getting lost</td></tr>
+<tr><td>Keeps up with the game</td><td>New land, lost sight and new owners show on both maps, and only what changed is drawn again</td><td>Until now, borders and the small map stayed as they were when the game began</td></tr>
+</tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Can you tell the seven peoples apart?</b> Choose “A large world”, then try each kind of colour blindness.</li><li><b>Are the shapes the right size,</b> near and zoomed out?</li><li><b>Is the small map clear enough</b> when only a little land is known? Open “The game”.</li></ol>
+<h2>How it looks</h2>
+<p>The same countries in mockup 0.2 and in the game. For this comparison both leave out trees and towns, and the game uses the mockup’s colours without shapes.</p>
+<div class="shots"><figure><img src="mockup.jpg" alt="Mockup 0.2"><figcaption>Mockup 0.2</figcaption></figure><figure><img src="built.jpg" alt="The game"><figcaption>The game</figcaption></figure><figure><img src="small-mockup.jpg" alt="The mockup’s small map"><figcaption>The mockup’s small map</figcaption></figure><figure><img src="small-built.jpg" alt="The game’s small map"><figcaption>The game’s small map</figcaption></figure></div>
+<p style="margin-top:22px">This is the picture you chose look 2 from. Green, orange and purple stay as in the mockup. Blue, wine, yellow and black are new.</p>
+<figure><img src="choice.jpg" alt="The three looks. You chose 2"><figcaption>The three looks. You chose 2</figcaption></figure>
+<div class="shots" style="margin-top:14px"><figure><img src="game.jpg" alt="Your first camp, world 7"><figcaption>Your first camp, world 7</figcaption></figure><figure><img src="near.jpg" alt="A made-up country, nearer"><figcaption>A made-up country, nearer</figcaption></figure><figure><img src="fog.jpg" alt="The same, zoomed out"><figcaption>The same, zoomed out</figcaption></figure><figure><img src="large.jpg" alt="Seven peoples on a large world"><figcaption>Seven peoples on a large world</figcaption></figure><figure><img src="islands.jpg" alt="World 12 as islands"><figcaption>World 12 as islands</figcaption></figure><figure><img src="dark-game.jpg" alt="Dark theme, your first camp"><figcaption>Dark theme, your first camp</figcaption></figure><figure><img src="dark-fog.jpg" alt="Dark theme, zoomed out"><figcaption>Dark theme, zoomed out</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="Phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody>
+<tr><td>All tests of the game</td><td>557 of 557 passed, 22 of them new. Style and types pass too</td><td class=ok>Passed</td></tr>
+<tr><td>Beside mockup 0.2</td><td>Seven views in both themes. On the large map 0.9% of pixels or fewer are clearly different, most of them moving waves and the soft edges of lines. On the small map it is about 1%, from the strip at its ends, which is the colour of fog here and of water in the mockup</td><td class=ok>Passed</td></tr>
+<tr><td>Colour blindness</td><td>A test works out how the seven colours look to usual, red-blind, green-blind and blue-blind eyes, in both themes. The closest two are at least 8 apart, on a scale where the mockup’s closest two were 2.5</td><td class=ok>Passed</td></tr>
+<tr><td>Borders</td><td>They close around land, around holes and at the end of the map, and stay open next to land nobody sees</td><td class=ok>Passed</td></tr>
+<tr><td>While the game runs</td><td>Two regions were discovered, and their fog went on both maps. Then two regions were given to your people, and the border grew around them</td><td class=ok>Passed</td></tr>
+<tr><td>Small map</td><td>Two clicks and a drag each brought the view to within about 1% of the place</td><td class=ok>Passed</td></tr>
+<tr><td>Many maps</td><td>9 maps, with large worlds and islands, opened and zoomed all the way in and out without a fault</td><td class=ok>Passed</td></tr>
+<tr><td>Dark theme and sizes</td><td>Changing to dark and back gives the same picture. Nothing runs off the page from 320 to 1920 wide</td><td class=ok>Passed</td></tr>
+<tr><td>The game’s own work for each picture</td><td>Moving over a large and a huge world at 1920 by 1080, five zooms each: usually 0.5 to 1.8 ms, against 0.3 to 1.6 ms before this step. The budget is 8 ms. The first picture of land that was never on the screen takes longer, up to 163 ms here, as before this step</td><td class=ok>Passed</td></tr>
+<tr><td>Changes on a large world</td><td>New owners take about 8 ms on the large map and 3 ms on the small one. New land takes about 33 ms on the small one</td><td class=ok>Passed</td></tr>
+</tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: the speed on your laptop with this step, Firefox, Safari, a real phone, and the opinion of a colour-blind player. Colour blindness is worked out, not tried with people. Rivals’ borders were only seen with made-up countries. GitHub runs the tests on Windows and Linux before anything reaches <code>main</code>.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> borders between owners, covered and dimmed land, the small map with owners, terrain, fog and the view, clicking it to move, colours that are safe for colour-blind players, and a pattern for each people.</li>
+<li><b>Different from mockup 0.2:</b> four of its seven colours, because it had pairs that look alike to colour-blind players, and the shapes, which it did not have. You chose both as look 2.</li>
+<li><b>Later, as planned:</b> contested land (item 75), the broken border of a tribe (item 65), and the borders of kingdoms and empires with their towers and names (item 111).</li>
+<li><b>Also added:</b> <code>&amp;peoples</code> and <code>&amp;fog</code> in the address of the test view, for made-up countries. Test views without a game now show the small map too.</li>
+<li><b>New game rules:</b> none. This is only drawing.</li>
+<li><b>Checklist:</b> item 37 moved from Left to do to Now. No items were added. That makes 41 done, 1 now and 94 left, 136 in all. With your approval item 37 moved to Done: 42 done, 0 now and 94 left.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>Nobody but you is in the game yet</td><td>In the game you see one marked region. Real borders come when peoples grow</td><td>Items 62, 65 and 69</td></tr>
+<tr><td>Yellow shapes are faint on yellow land</td><td>From far away the crosses of the yellow people are hard to see. Its colour is the easiest to recognise</td><td>Can be made darker if it bothers you</td></tr>
+<tr><td>The small map shows colour, not shapes</td><td>It is too small for them. Colour-blind players rely on the colours there</td><td>None</td></tr>
+<tr><td>A small camp is tiny on the small map</td><td>Early in a game most of it is fog</td><td>The mockup is the same</td></tr>
+<tr><td>A whole known world takes a moment on the small map</td><td>About 0.3 seconds for a large world and 1 second for a huge one, only when it opens or the theme changes</td><td>Item 108, the huge world</td></tr>
+</tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 037</kbd> I record your decision, move item 37 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 037 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 037</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 25, 2026</td></tr><tr><th>Your exact words</th><td>“I approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>4b61947</code> and saved in the commit <code>c67a809</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Clicking and pointing on the map, item 38</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','play.html','borders, fog and the small map');
+</script></body></html>

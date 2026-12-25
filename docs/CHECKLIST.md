@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 41 done, 0 now, 95 left to do (136 items).
+Count on 2026-12-25: 42 done, 0 now, 94 left to do (136 items).
 
 ## Done
 
@@ -133,6 +133,8 @@ Count on 2026-12-25: 41 done, 0 now, 95 left to do (136 items).
   lakes from nearer. A large map runs at 60 pictures a second on Lucas's laptop. Report 035, approved 2026-12-25. (B07)
 - [x] **36. Forests, hills, mountains and rivers:** new artwork at every zoom, everything on its own ground and clear of
   rivers, and forests that thin out with their wood. Report 036, approved 2026-12-25. (B08)
+- [x] **37. Borders, fog and the small map:** a colour and a shape for each people that colour-blind players can tell
+  apart, covered and pale land, and a small map that moves the view. Report 037, approved 2026-12-25. (B09)
 
 ## Now
 
@@ -144,7 +146,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **37. Borders, fog and the small map.** Look: mockup 0.2. (B09)
 - [ ] **38. Clicking and pointing on the map.** (C05)
 - [ ] **39. The top bar with real numbers.** (C08)
 - [ ] **40. The new game screen.** Look: [mockup 0.5](mockups/ALIVE-mockup-0.5.html). (C06)

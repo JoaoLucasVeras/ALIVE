@@ -77,3 +77,8 @@ function App({ session, map }: Props) {
 export function showPanels(place: HTMLElement, session: SessionView, map: MapControl): void {
   render(<App session={session} map={map} />, place);
 }
+
+/** Only the small map, for land without a game. */
+export function showOnlySmallMap(place: HTMLElement, map: MapControl): void {
+  render(<SmallMap map={map} />, place);
+}

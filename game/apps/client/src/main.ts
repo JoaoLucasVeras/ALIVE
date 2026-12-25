@@ -3,7 +3,8 @@ import 'pixi.js/unsafe-eval';
 import { LAND_SHAPES, MAP_SIZES } from '@alive/mapgen';
 import type { WebGLRenderer } from 'pixi.js';
 import { Application } from 'pixi.js';
-import { showPanels } from './panels/app.tsx';
+import { showOnlySmallMap, showPanels } from './panels/app.tsx';
+import type { MapControl } from './panels/small-map.tsx';
 import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
@@ -33,7 +34,8 @@ interface Game {
  * A new world, unless the address asks for something else: `?world=7` for the world with that
  * number, `?sample` for the mockup's camp with its made-up game, `?towns` for the mockup's towns,
  * `?land=7` for all the land of that world without a game, also with `&size=large`,
- * `&shape=islands` or `&wood=40` for forests that are cut, or `?grid=25x18` for a larger test map.
+ * `&shape=islands`, `&wood=40` for forests that are cut, or `&peoples` for made-up countries with
+ * `&fog` over what the first of them does not see, or `?grid=25x18` for a larger test map.
  */
 async function chosenGame(): Promise<Game> {
   const asked = new URLSearchParams(location.search);
@@ -52,7 +54,11 @@ async function chosenGame(): Promise<Game> {
     const shape = LAND_SHAPES.find((name) => name === asked.get('shape'));
     const [, percent = '100'] = /^(\d{1,3})$/.exec(asked.get('wood') ?? '') ?? [];
     const settings = { ...(size && { size }), ...(shape && { shape }) };
-    const map = wholeLand(Number(land), settings, Number(percent) / 100);
+    const map = wholeLand(Number(land), settings, {
+      wood: Number(percent) / 100,
+      peoples: asked.has('peoples'),
+      fog: asked.has('fog'),
+    });
     return { map, about: `land ${land}` };
   }
   const number = asked.get('world') ?? '';
@@ -133,27 +139,37 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
     view.paint(theme, sharpness());
   });
 
+  /** The map as it is now. */
+  let shown = map;
   let smallMap: SmallMap | undefined;
-  if (session) {
-    showPanels(panels, session, {
-      showOn: (canvas) => void (smallMap = new SmallMap(canvas, map, theme)),
-      goTo(across, down) {
-        const { x, y } = pointOnSmallMap(map, across, down);
-        camera.lookAt(x, y);
-      },
-      level: () => camera.level,
-      setLevel(level) {
-        camera.stopZoom();
-        camera.zoomBy(LEVEL_ZOOMS[level] / camera.zoom);
-      },
-      onLevelChange: (listener) => camera.onLevelChange(listener),
-    });
+  const control: MapControl = {
+    showOn: (canvas) => void (smallMap = new SmallMap(canvas, shown, atlas, theme)),
+    goTo(across, down, dragged) {
+      const { x, y } = pointOnSmallMap(map, across, down);
+      if (!dragged) return camera.glideTo(x, y);
+      camera.stopGlide();
+      camera.lookAt(x, y);
+    },
+    level: () => camera.level,
+    setLevel(level) {
+      camera.stopZoom();
+      camera.zoomBy(LEVEL_ZOOMS[level] / camera.zoom);
+    },
+    onLevelChange: (listener) => camera.onLevelChange(listener),
+  };
+  if (!session) showOnlySmallMap(panels, control);
+  else {
+    showPanels(panels, session, control);
     const showHuts = (): void => view.showHuts(session.getState().settlement?.huts ?? [0, 0]);
     session.subscribe(showHuts);
     showHuts();
   }
 
-  onNewLand?.((known) => view.update(known));
+  onNewLand?.((known) => {
+    shown = known;
+    view.update(known);
+    smallMap?.update(known);
+  });
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const followCalm = (): void => void (camera.smooth = !calm.matches);
@@ -163,9 +179,9 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
   onThemeChange((name) => {
     theme = THEMES[name];
     shareWithStyles(theme);
-    smallMap?.paint(theme);
     app.renderer.background.color = theme.fog;
     atlas.paint(theme);
+    smallMap?.paint(theme);
     view.paint(theme, sharpness());
   });
   // The names are drawn again once their letters have arrived.

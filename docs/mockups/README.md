@@ -12,6 +12,9 @@ Four mockups are current, and each covers a different part of the game:
 **Trees, hills, mountains and berry bushes** no longer follow these mockups. Lucas chose new artwork on
 2026-12-25: see [report 036](../approvals/036-nature/index.html).
 
+**The colours of peoples** also differ from mockup 0.2 from the fourth on, and borders have small shapes along
+them. Lucas chose both on 2026-12-25: see [report 037](../approvals/037-borders-fog/index.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

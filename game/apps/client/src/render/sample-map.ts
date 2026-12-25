@@ -47,6 +47,11 @@ export interface SampleMap {
   /** The same for a phone, if it differs. */
   phoneStart?: View;
   regions: SampleRegion[];
+  /**
+   * Every people is still a band. It has no border yet: only the land it stands on is marked, and
+   * as lightly from far away as from near.
+   */
+  bands?: boolean;
   settlements: SampleSettlement[];
   /** A light band along the coast, seen from far away. From mockup 0.2, as 0.1 has none. */
   coastlines?: boolean;
@@ -145,6 +150,7 @@ export function campMap(): SampleMap {
         fog: away > 4 ? 'hidden' : away === 4 ? 'dimmed' : 'clear',
       };
     }),
+    bands: true,
     settlements: [],
     river: RIVER,
     roads: [],

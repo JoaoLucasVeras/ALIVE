@@ -30,6 +30,7 @@ export function connectCameraInput(element: HTMLElement, camera: Camera): (s: nu
     element.setPointerCapture(event.pointerId);
     fingers.set(event.pointerId, local(event));
     camera.stopZoom();
+    camera.stopGlide();
     element.classList.add('dragging');
   });
   element.addEventListener('pointermove', (event) => {

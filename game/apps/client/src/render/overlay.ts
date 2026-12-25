@@ -1,41 +1,19 @@
 import type { Point } from '@alive/hex';
-import { neighbours } from '@alive/hex';
 import type { Graphics } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import { centre, corners, RADIUS } from './map-units.ts';
 import type { SampleMap } from './sample-map.ts';
-import { cellKey } from './sample-map.ts';
 
-export const civColours = (theme: Theme): [string, string, string] => [
-  theme.accent,
-  theme.rival,
-  theme.rival2,
-];
-
-/** Who holds what, and the contested land between them. Drawn over the land, and under the fog. */
-export function drawOverlay(draw: Graphics, map: SampleMap, theme: Theme, far: boolean): void {
-  const colours = civColours(theme);
-  const owners = new Map(map.regions.map(({ cell, owner }) => [cellKey(cell), owner]));
+/**
+ * Contested land between two peoples, and the meter of who is winning it, as the mockup's towns have
+ * them. Drawn over the land, and under the fog.
+ */
+export function drawContested(draw: Graphics, map: SampleMap, theme: Theme, far: boolean): void {
   for (const { cell, owner } of map.regions) {
-    if (owner === 'contested') {
-      stripes(corners(cell), centre(cell)).forEach(({ shape, odd }) => {
-        draw
-          .poly(shape)
-          .fill({ color: odd ? theme.accent : theme.rival, alpha: far ? 0.45 : 0.22 });
-      });
-    } else if (owner !== undefined) {
-      const color = colours[owner] ?? theme.accent;
-      draw.poly(corners(cell)).fill({ color, alpha: far ? 0.38 : 0.1 });
-      const inner = corners(cell, RADIUS - 2);
-      neighbours(cell).forEach((next, edge) => {
-        const key = cellKey(next);
-        if (owners.has(key) && owners.get(key) === owner) return;
-        const from = inner[edge] as Point;
-        const to = inner[(edge + 1) % 6] as Point;
-        draw.moveTo(from.x, from.y).lineTo(to.x, to.y);
-        draw.stroke({ color, width: far ? 5 : 3, cap: 'round' });
-      });
-    }
+    if (owner !== 'contested') continue;
+    stripes(corners(cell), centre(cell)).forEach(({ shape, odd }) => {
+      draw.poly(shape).fill({ color: odd ? theme.accent : theme.rival, alpha: far ? 0.45 : 0.22 });
+    });
   }
   if (map.meter) {
     const meter = centre(map.meter);

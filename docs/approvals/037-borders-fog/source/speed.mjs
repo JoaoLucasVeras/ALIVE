@@ -1,0 +1,18 @@
+// Times the game's own work for each picture while the view moves over a whole world, and how long
+// the small map takes: node docs/approvals/037-borders-fog/source/speed.mjs [client/src folder of another version]
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { build } from '../../../../game/node_modules/esbuild/lib/main.js';
+const src = process.argv[2] ?? fileURLToPath(new URL('../../../../game/apps/client/src', import.meta.url)), old = !!process.argv[2];
+const code = `
+import { Application } from 'pixi.js'; import { Camera } from '${src}/render/camera.ts'; import { MapView } from '${src}/render/map-view.ts'; import { SmallMap } from '${src}/render/small-map.ts'; import { wholeLand } from '${src}/render/whole-land.ts'; import { createAtlas } from '${src}/render/sprites/atlas.ts'; import { THEMES } from '${src}/theme.ts';
+const app = new Application(); await app.init({ preference: 'webgl', width: 1920, height: 1080, antialias: true }); document.body.append(app.canvas); app.ticker.stop(); const theme = THEMES.light, atlas = createAtlas(theme), out = {};
+for (const size of ['large', 'huge']) { const map = ${old} ? wholeLand(7, { size }) : wholeLand(7, { size }, { peoples: true, fog: false }); let t = performance.now(); const view = new MapView(map, atlas, theme, 1); out[size] = { build: performance.now() - t }; app.stage.addChild(view.root); const camera = new Camera(view.bounds); camera.resize(1920, 1080); camera.smooth = false;
+  t = performance.now(); const small = ${old} ? new SmallMap(document.createElement('canvas'), map, theme) : new SmallMap(document.createElement('canvas'), map, atlas, theme); out[size].small = performance.now() - t; small.follow(camera);
+  if (!${old}) { const regions = map.regions.map((r, i) => (r.terrain !== 'water' && i % 1000 < 5 ? { ...r, owner: 1 } : r)); const next = { ...map, regions }; t = performance.now(); view.update(next); out[size].viewOwner = performance.now() - t; t = performance.now(); small.update(next); out[size].smallOwner = performance.now() - t; const fogged = { ...next, regions: regions.map((r, i) => (i % 1000 < 5 ? { ...r, terrain: 'plains' } : r)) }; t = performance.now(); small.update(fogged); out[size].smallLand = performance.now() - t; }
+  const times = [], worst = []; for (const zoom of [0.3, 0.42, 0.9, 1.35, 2.2]) { camera.zoomTo(zoom); view.showLevel(camera.level); camera.lookAt(500, 2500); const here = []; for (let i = 0; i < 60; i++) { camera.dragBy(-25, 0); const s = performance.now(); view.follow(camera); small.follow(camera); app.render(); here.push(performance.now() - s); await new Promise((r) => setTimeout(r)); } here.sort((a, b) => a - b); times.push(here[30]); worst.push(here[59]); } Object.assign(out[size], { usual: times, worst }); app.stage.removeChildren(); view.root.destroy({ children: true }); }
+document.title = JSON.stringify(out);`;
+const { outputFiles } = await build({ stdin: { contents: code, loader: 'ts', resolveDir: fileURLToPath(new URL('../../../../game', import.meta.url)) }, bundle: true, format: 'esm', target: 'es2022', write: false });
+const { chromium } = createRequire(import.meta.url)('playwright'), browser = await chromium.launch(), p = await browser.newPage({ viewport: { width: 1920, height: 1080 } }); p.on('pageerror', (e) => console.error(e.message));
+await p.setContent(`<script type="module">${outputFiles[0].text.replaceAll('</script', '<\\/script')}</script>`); await p.waitForFunction(() => document.title, undefined, { timeout: 120_000 });
+console.log(JSON.stringify(JSON.parse(await p.title()), (k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v))); await browser.close();
