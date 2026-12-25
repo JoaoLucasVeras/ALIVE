@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 39 done, 1 now, 96 left to do (136 items).
+Count on 2026-12-25: 40 done, 0 now, 96 left to do (136 items).
 
 ## Done
 
@@ -129,12 +129,12 @@ Count on 2026-12-25: 39 done, 1 now, 96 left to do (136 items).
   screen. It pauses while another browser tab is showing. Report 033, approved with changes 2026-12-24. (A19)
 - [x] **34. Live game data for the panels:** the game starts a new generated world with a first camp of ten, and the panels
   show what that people knows. What the world does not have yet is left out. Report 034, approved 2026-12-24. (C12)
+- [x] **35. Terrain drawn from the generated map:** main ground and coastlines from far away, mixed ground, rivers and
+  lakes from nearer. A large map runs at 60 pictures a second on Lucas's laptop. Report 035, approved 2026-12-25. (B07)
 
 ## Now
 
-- [ ] **35. Terrain drawn from the generated map:** main ground and coastlines from far away, mixed ground, rivers and
-  lakes from nearer. Look: mockups 0.1 and 0.2, and Lucas's choice for mixed ground. Report 035, waiting for Lucas's
-  decision. (B07)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 

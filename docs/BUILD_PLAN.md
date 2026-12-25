@@ -473,13 +473,13 @@ run directly, and the interface stays responsive at fast speed.
 **Needs:** A19. **Done when:** panels update every tick without dropping
 frames.
 
-#### B07 · Terrain rendering
-1. [ ] Strategic layer: flat region fills by main terrain, coastlines.
-2. [ ] Regional layer: terrain patches inside each hex from its mix, rivers
+#### B07 · Terrain rendering ✅
+1. [x] Strategic layer: flat region fills by main terrain, coastlines.
+2. [x] Regional layer: terrain patches inside each hex from its mix, rivers
    as smooth curves, lakes.
-3. [ ] Keep drawn terrain in the graphics card's memory, in pieces of 18 by 12 regions; redraw a
+3. [x] Keep drawn terrain in the graphics card's memory, in pieces of 18 by 12 regions; redraw a
    piece only when it changes (for example a forest shrinks).
-4. [ ] Cull everything outside the screen.
+4. [x] Cull everything outside the screen.
 
 **Decided with Lucas 2026-12-25:** ground grows over the borders: a patch grows in from the region next
 to it that has the same ground, and otherwise lies inside. It covers exactly its share.
