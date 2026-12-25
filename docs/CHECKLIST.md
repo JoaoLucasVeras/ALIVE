@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 41 done, 1 now, 94 left to do (136 items).
+Count on 2026-12-25: 42 done, 0 now, 94 left to do (136 items).
 
 ## Done
 
@@ -133,11 +133,12 @@ Count on 2026-12-25: 41 done, 1 now, 94 left to do (136 items).
   lakes from nearer. A large map runs at 60 pictures a second on Lucas's laptop. Report 035, approved 2026-12-25. (B07)
 - [x] **36. Forests, hills, mountains and rivers:** new artwork at every zoom, everything on its own ground and clear of
   rivers, and forests that thin out with their wood. Report 036, approved 2026-12-25. (B08)
+- [x] **37. Borders, fog and the small map:** a colour and a shape for each people that colour-blind players can tell
+  apart, covered and pale land, and a small map that moves the view. Report 037, approved 2026-12-25. (B09)
 
 ## Now
 
-- [ ] **37. Borders, fog and the small map.** Look: mockup 0.2, with the colours and shapes Lucas chose on 2026-12-25.
-  [Report 037](approvals/037-borders-fog/index.html) waits for Lucas's decision. (B09)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
