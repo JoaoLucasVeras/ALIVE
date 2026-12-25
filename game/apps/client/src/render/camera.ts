@@ -2,6 +2,8 @@ export const MIN_ZOOM = 0.3;
 export const MAX_ZOOM = 2.6;
 const ZOOM_SECONDS = 0.15;
 const GLIDE_SECONDS = 0.7;
+/** Pixels to keep free beside a panel. */
+const BESIDE = 8;
 
 export type ZoomLevel = 'Strategic' | 'Regional' | 'Close';
 
@@ -16,6 +18,9 @@ export interface Bounds {
   right: number;
   bottom: number;
 }
+
+/** A part of the screen, in pixels. */
+export type Box = Bounds;
 
 interface ZoomMove {
   from: number;
@@ -81,6 +86,25 @@ export class Camera {
     this.stopZoom();
     if (!this.smooth) return this.lookAt(x, y);
     this.#glide = { from: { x: this.x, y: this.y }, to: { x, y }, seconds: 0 };
+  }
+
+  /**
+   * Glides so that a circle on the map is not behind a box on the screen: to the left of it where
+   * there is room, and else below it. Stays where it is when it is clear already, or on its way.
+   */
+  uncover(x: number, y: number, radius: number, box: Box): void {
+    if (this.#glide) return;
+    const at = this.toScreen(x, y);
+    const wide = radius * this.zoom + BESIDE;
+    const isClear =
+      at.x + wide <= box.left ||
+      at.x - wide >= box.right ||
+      at.y + wide <= box.top ||
+      at.y - wide >= box.bottom;
+    if (isClear) return;
+    const left = box.left - wide;
+    const [toLeft, down] = left >= wide ? [at.x - left, 0] : [0, box.bottom + wide - at.y];
+    this.glideTo(this.x + toLeft / this.zoom, this.y - down / this.zoom);
   }
 
   stopGlide(): void {

@@ -1,5 +1,7 @@
 import type { FocusArea, Guidance, OrderKind, PlayerCommand, Speed } from '@alive/sim';
 import { checkCommand, FOCUS_AREAS, startingGuidance } from '@alive/sim';
+import { cellToId } from '@alive/hex';
+import { campMap } from '../render/sample-map.ts';
 import { FOCUS_NAMES, LEVEL_NAMES, LIFE } from '../panels/words.ts';
 import { dateAfter } from './calendar.ts';
 import type { SampleDecision } from './sample-game.ts';
@@ -15,6 +17,7 @@ import type {
   SettlementState,
 } from './session-view.ts';
 
+const HOME = cellToId(campMap().size, campMap().camp?.cell ?? { col: 0, row: 0 });
 const DAY = 2; // seconds at normal speed
 const DONE_SHOWN = 4; // seconds a finished order keeps its slot
 const GAIN_SHOWN = 6;
@@ -28,7 +31,7 @@ const EATEN = 0.4;
 
 /** The sample game always has a home with stores. */
 export interface SampleState extends GameState {
-  settlement: SettlementState & Required<Pick<SettlementState, 'homes' | 'stores'>>;
+  settlements: [SettlementState & Required<Pick<SettlementState, 'homes' | 'stores'>>];
 }
 
 interface Running {
@@ -89,6 +92,11 @@ export class MockSession implements SessionView {
 
   getState(): SampleState {
     return this.#state;
+  }
+
+  /** The sample's land is only a picture. */
+  region(): undefined {
+    return undefined;
   }
 
   send(command: PlayerCommand): void {
@@ -204,27 +212,32 @@ export class MockSession implements SessionView {
       era: 'Stone era',
       date: dateAfter(day),
       speed: this.#speed,
-      settlement: {
-        name: this.#civ,
-        tier: 'Camp',
-        title: 'first home',
-        people: PEOPLE,
-        regions: 1,
-        next: {
-          tier: 'Village',
-          people: 50,
-          needs: 'a storehouse (20 wood) and food for one season',
+      settlements: [
+        {
+          id: 0,
+          name: this.#civ,
+          tier: 'Camp',
+          title: 'first home',
+          people: PEOPLE,
+          regions: [HOME],
+          next: {
+            tier: 'Village',
+            people: 50,
+            needs: 'a storehouse (20 wood) and food for one season',
+          },
+          homes: this.#finished.has('buildHuts')
+            ? '2 huts, with room for 10 people'
+            : 'Three tents',
+          huts: this.#huts(),
+          workers: this.#workers(),
+          others: 'The other four are children and elders.',
+          stores: { ...this.#stores, food: Math.round(this.#stores.food) },
+          gained: Object.fromEntries(this.#gained.map(({ good, amount }) => [good, amount])),
+          neighbours: this.#finished.has('scoutEast')
+            ? ['Korran · camp in the east · Strangers no more']
+            : [],
         },
-        homes: this.#finished.has('buildHuts') ? '2 huts, with room for 10 people' : 'Three tents',
-        huts: this.#huts(),
-        workers: this.#workers(),
-        others: 'The other four are children and elders.',
-        stores: { ...this.#stores, food: Math.round(this.#stores.food) },
-        gained: Object.fromEntries(this.#gained.map(({ good, amount }) => [good, amount])),
-        neighbours: this.#finished.has('scoutEast')
-          ? ['Korran · camp in the east · Strangers no more']
-          : [],
-      },
+      ],
       guidance,
       orders: this.#orders.map((order) => this.#describeOrder(order)),
       offers,

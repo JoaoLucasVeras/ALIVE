@@ -1,5 +1,6 @@
 // Lets PixiJS run on sites that do not allow code built from text.
 import 'pixi.js/unsafe-eval';
+import { idToCell } from '@alive/hex';
 import { LAND_SHAPES, MAP_SIZES } from '@alive/mapgen';
 import type { WebGLRenderer } from 'pixi.js';
 import { Application } from 'pixi.js';
@@ -9,13 +10,16 @@ import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
 import { MapView } from './render/map-view.ts';
-import { knownMap } from './render/known-map.ts';
+import { BELOW_CAMP, knownMap } from './render/known-map.ts';
+import { centre, RADIUS } from './render/map-units.ts';
+import { connectPointing } from './render/pointing.ts';
 import type { SampleMap } from './render/sample-map.ts';
 import { campMap, townsMap } from './render/sample-map.ts';
 import { pointOnSmallMap, SmallMap } from './render/small-map.ts';
 import { createAtlas } from './render/sprites/atlas.ts';
 import { MockSession } from './session/mock-session.ts';
 import { LiveSession } from './session/live-session.ts';
+import { pickAt, pickedLand, Selection } from './session/selection.ts';
 import type { SessionView } from './session/session-view.ts';
 import { WorkerSession } from './session/worker-session.ts';
 import { currentThemeName, onThemeChange, shareWithStyles, THEMES } from './theme.ts';
@@ -150,6 +154,14 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
       camera.stopGlide();
       camera.lookAt(x, y);
     },
+    showRegion(id) {
+      const { x, y } = centre(idToCell(map.size, id));
+      camera.glideTo(x, y + BELOW_CAMP);
+    },
+    uncover(id, panel) {
+      const { x, y } = centre(idToCell(map.size, id));
+      camera.uncover(x, y, RADIUS, panel);
+    },
     level: () => camera.level,
     setLevel(level) {
       camera.stopZoom();
@@ -157,12 +169,33 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
     },
     onLevelChange: (listener) => camera.onLevelChange(listener),
   };
+  let followMouse: ((seconds: number) => void) | undefined;
   if (!session) showOnlySmallMap(panels, control);
   else {
-    showPanels(panels, session, control);
-    const showHuts = (): void => view.showHuts(session.getState().settlement?.huts ?? [0, 0]);
+    const selection = new Selection();
+    showPanels(panels, { session, map: control, selection });
+    const showHuts = (): void => view.showHuts(session.getState().settlements[0]?.huts ?? [0, 0]);
     session.subscribe(showHuts);
     showHuts();
+    const showPicked = (): void => {
+      const { picked, pointed } = selection;
+      view.showPicked(pickedLand(session.getState().settlements, picked), pointed?.region);
+    };
+    selection.subscribe(showPicked);
+    session.subscribe(showPicked);
+    // The sample game has a settlement, but nothing to tell about its land.
+    const isThere = (region: number): boolean =>
+      session.region(region) !== undefined ||
+      pickAt(session.getState().settlements, region).settlement !== undefined;
+    followMouse = connectPointing(place, camera, map.size, {
+      pick: (region) =>
+        selection.pick(
+          region !== undefined && isThere(region)
+            ? pickAt(session.getState().settlements, region)
+            : undefined,
+        ),
+      point: (pointed) => selection.point(pointed && isThere(pointed.region) ? pointed : undefined),
+    });
   }
 
   onNewLand?.((known) => {
@@ -190,6 +223,7 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
   const moveCamera = connectCameraInput(place, camera);
   app.ticker.add((ticker) => {
     moveCamera(ticker.elapsedMS / 1000);
+    followMouse?.(ticker.elapsedMS / 1000);
     const { speed, decision } = session?.getState() ?? { speed: 1 };
     const pace = decision ? 0 : speed;
     if (camera.smooth && pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);

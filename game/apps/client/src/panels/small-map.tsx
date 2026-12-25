@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { ZoomLevel } from '../render/camera.ts';
+import type { Box, ZoomLevel } from '../render/camera.ts';
 
 /** What the small map needs from the large one. */
 export interface MapControl {
@@ -10,6 +10,10 @@ export interface MapControl {
    * after a click, and follows at once while the pointer is dragged.
    */
   goTo(across: number, down: number, dragged: boolean): void;
+  /** Glides to a region. */
+  showRegion(id: number): void;
+  /** Moves a region out from behind a panel. Does nothing where it is not behind it. */
+  uncover(id: number, panel: Box): void;
   level(): ZoomLevel;
   setLevel(level: ZoomLevel): void;
   onLevelChange(listener: (level: ZoomLevel) => void): void;

@@ -11,6 +11,7 @@ import { FarSmoke } from './far-smoke.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
 import { Fog } from './fog.ts';
+import { Outline } from './outline.ts';
 import { drawContested } from './overlay.ts';
 import type { SampleMap } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
@@ -30,7 +31,7 @@ const PUFFS = 3;
 
 /**
  * The map on screen, drawn as in the mockup. From back to front: land, what stands on it, the
- * colours of the peoples, homes with people and carts, smoke, borders, fog, names.
+ * colours of the peoples, homes with people and carts, smoke, borders, fog, what is picked, names.
  */
 export class MapView {
   readonly root = new Container();
@@ -40,6 +41,7 @@ export class MapView {
   #territory: Territory;
   #contested = { near: new Graphics(), far: new Graphics() };
   #fog: Fog;
+  #outline: Outline;
   #theme: Theme;
   #standing: Standing;
   #tinLayer = new Container();
@@ -63,6 +65,7 @@ export class MapView {
     this.#atlas = atlas;
     this.#labels = new MapLabels(map);
     this.#fog = new Fog(map);
+    this.#outline = new Outline(map.size, theme);
     this.#theme = theme;
     this.#land = new Terrain(map, theme);
     this.#territory = new Territory(map, theme);
@@ -81,6 +84,7 @@ export class MapView {
       this.#contested.far,
       this.#territory.lines,
       this.#fog.root,
+      this.#outline.root,
     );
     this.root.addChild(this.#world, this.#labels.root);
 
@@ -153,6 +157,7 @@ export class MapView {
     drawContested(this.#contested.near.clear(), this.#map, theme, false);
     drawContested(this.#contested.far.clear(), this.#map, theme, true);
     this.#fog.paint(theme);
+    this.#outline.paint(theme);
     this.#labels.paint(theme, sharpness);
     const old = this.#tin.texture;
     this.#tin.texture = tinMark(theme);
@@ -166,6 +171,11 @@ export class MapView {
     this.#standing.update(map);
     this.#territory.update(map);
     this.#fog.update(map, this.#theme);
+  }
+
+  /** Draws a line around the regions the player picked, and around the one under the mouse. */
+  showPicked(picked: readonly number[], pointed: number | undefined): void {
+    this.#outline.show(picked, pointed);
   }
 
   showHuts(progress: HutProgress): void {
@@ -191,6 +201,7 @@ export class MapView {
     this.#land.follow(camera);
     this.#territory.follow(camera);
     this.#fog.follow(camera);
+    this.#outline.follow(camera.zoom);
     this.#standing.follow(camera);
     this.#labels.follow(camera);
     this.#smokeFar?.follow(camera);

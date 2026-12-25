@@ -250,7 +250,8 @@
   height: 100%;
   background: var(--accent);
 }
-.jobs span:last-child {
+.jobs span:last-child,
+.jobs.land > span:nth-child(3n) {
   text-align: right;
   color: var(--muted);
 }
@@ -270,6 +271,50 @@
   display: block;
   color: var(--muted);
   font-size: 10.5px;
+}
+.close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  width: 30px;
+  height: 30px;
+  margin: -5px -8px -5px 0;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1;
+}
+.close:hover {
+  background: var(--line);
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.dot.none {
+  border: 1.5px solid var(--muted);
+}
+.jobs.land {
+  grid-template-columns: minmax(70px, max-content) 1fr minmax(38px, max-content);
+}
+.jobs.land + .note {
+  margin-top: 5px;
+}
+.btn.here {
+  margin-top: 8px;
+}
+#panels > .hover {
+  position: fixed;
+  max-width: 250px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  pointer-events: none;
+  z-index: 3;
+}
+.hover b {
+  font: 600 14px/1.25 var(--display);
 }
 .advisors {
   left: var(--edge-left);

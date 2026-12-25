@@ -9,7 +9,12 @@ const day = 2; // seconds
 
 describe('the sample game', () => {
   it('starts like the mockup: ten people, three tents, year 1', () => {
-    const { settlement, date, orders, offers } = new MockSession().getState();
+    const {
+      settlements: [settlement],
+      date,
+      orders,
+      offers,
+    } = new MockSession().getState();
     expect(settlement).toMatchObject({ people: 10, homes: 'Three tents', huts: [0, 0] });
     expect(settlement.stores).toEqual({ food: 60, wood: 10, stone: 5 });
     expect(date).toEqual({ year: 1, season: 'Spring', day: 1 });
@@ -46,9 +51,14 @@ describe('the sample game', () => {
     expect(session.getState().orders[0]).toMatchObject({ daysLeft: 15, progress: 0 });
     wait(session, 10 * day + 0.1);
     answer();
-    const before = session.getState().settlement.stores.food;
+    const before = session.getState().settlements[0].stores.food;
     wait(session, 5 * day);
-    const { settlement, orders, ordersFinished, messages } = session.getState();
+    const {
+      settlements: [settlement],
+      orders,
+      ordersFinished,
+      messages,
+    } = session.getState();
     expect(settlement.stores.food).toBeGreaterThan(before + 45);
     expect(settlement.gained).toEqual({ food: 54 });
     expect(orders[0]?.done).toBe(true);
@@ -56,21 +66,24 @@ describe('the sample game', () => {
     expect(messages[0]?.text).toContain('54 more food');
     wait(session, 7);
     expect(session.getState().orders).toEqual([]);
-    expect(session.getState().settlement.gained).toEqual({});
+    expect(session.getState().settlements[0].gained).toEqual({});
   });
 
   it('raises the huts one after the other, and only once', () => {
     const session = new MockSession();
     session.send({ type: 'GiveOrder', order: 'buildHuts' });
     wait(session, 9 * day);
-    const [first, second] = session.getState().settlement.huts;
+    const [first, second] = session.getState().settlements[0].huts;
     expect(first).toBeCloseTo(0.5, 1);
     expect(second).toBe(0);
     wait(session, 2 * day);
     const { decision } = session.getState();
     session.send({ type: 'AnswerDecision', id: decision?.id ?? 0, option: 0 });
     wait(session, 9 * day);
-    const { settlement, offers } = session.getState();
+    const {
+      settlements: [settlement],
+      offers,
+    } = session.getState();
     expect(settlement.huts).toEqual([1, 1]);
     expect(settlement.homes).toContain('2 huts');
     expect(offers.find(({ order }) => order === 'buildHuts')?.blocked).toBe(
@@ -81,7 +94,7 @@ describe('the sample game', () => {
   it('moves workers for orders: six work, and the numbers always add up', () => {
     const session = new MockSession();
     const jobs = (): Record<string, number> =>
-      Object.fromEntries(session.getState().settlement.workers.map((w) => [w.job, w.people]));
+      Object.fromEntries(session.getState().settlements[0].workers.map((w) => [w.job, w.people]));
     expect(jobs()).toEqual({ Gathering: 3, Building: 3 });
     session.send({ type: 'GiveOrder', order: 'scoutEast' });
     expect(jobs()).toEqual({ Gathering: 3, Building: 1, Scouting: 2 });
@@ -145,6 +158,6 @@ describe('the sample game', () => {
   it('changes a little as time passes, without any orders', () => {
     const session = new MockSession();
     wait(session, 10 * day);
-    expect(session.getState().settlement.stores.food).toBeLessThan(60);
+    expect(session.getState().settlements[0].stores.food).toBeLessThan(60);
   });
 });

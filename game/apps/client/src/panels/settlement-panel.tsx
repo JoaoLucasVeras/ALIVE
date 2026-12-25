@@ -1,5 +1,5 @@
 import { Fragment } from 'preact';
-import type { SessionView } from '../session/session-view.ts';
+import type { SessionView, SettlementState } from '../session/session-view.ts';
 import { Gain } from './gain.tsx';
 import { useGame } from './use-session.ts';
 
@@ -9,8 +9,21 @@ const STORES = [
   ['stone', 'Stone'],
 ] as const;
 
-export function SettlementPanel({ session, open }: { session: SessionView; open: boolean }) {
-  const settlement = useGame(session, (game) => game.settlement);
+interface Props {
+  session: SessionView;
+  /** Which one is picked. The first home when none is. */
+  picked: number | undefined;
+  open: boolean;
+  /** Shows the land it stands on. */
+  onLand: (settlement: SettlementState) => void;
+}
+
+export function SettlementPanel({ session, picked, open, onLand }: Props) {
+  const settlement = useGame(
+    session,
+    ({ settlements }) => settlements.find(({ id }) => id === picked) ?? settlements[0],
+    picked,
+  );
   if (!settlement) return null;
   const { name, tier, title, people, regions, next, workers, stores, gained } = settlement;
   const working = workers.reduce((sum, job) => sum + job.people, 0) || 1;
@@ -23,13 +36,16 @@ export function SettlementPanel({ session, open }: { session: SessionView; open:
     >
       <div class="title">
         <b>{name}</b>
-        <span class="tier">
-          {tier} · {title}
-        </span>
+        <span class="tier">{title ? `${tier} · ${title}` : tier}</span>
       </div>
       <div class="note">
-        {people} people · {regions} region{regions > 1 ? 's' : ''}
+        {people} people · {regions.length} region{regions.length > 1 ? 's' : ''}
       </div>
+      {session.region(regions[0] ?? -1) && (
+        <button class="btn here" onClick={() => onLand(settlement)}>
+          See the land here
+        </button>
+      )}
       {next && (
         <>
           <h3>Next tier: {next.tier}</h3>
