@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 041 · Revision 1</div>
 <h1>The opening story</h1>
 <p>After the setup screens, a short story now brings ten people out of the snow to a valley. You name them, choose how they live and what comes first. “Begin” makes the world with those choices, and the fog lifts from its real land. “Skip story” gets you into the game in two clicks.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>652 of 652</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 26, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 41, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>652 of 652</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 26, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 41, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>69 seconds, without sound, filmed as it really runs on a computer without a graphics card</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -81,7 +81,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Chosen by Claude:</b> quick start tells no story and names your people Ashvale. The name is not remembered for the next game.</li>
 <li><b>Later, as planned:</b> the smoke in the east belongs to other peoples, who join the world in version 0.6. In all 60 test worlds somebody would live to the east, within 12 regions. What the way of life and priorities change in the world comes from version 0.4 on.</li>
 <li><b>New game rules:</b> none. The 24 letters for a name come from the mockup.</li>
-<li><b>Checklist:</b> item 41 moved from Left to do to Now. No items were added. That makes 45 done, 1 now and 90 left, 136 in all.</li></ul>
+<li><b>Checklist:</b> item 41 moved from Left to do to Now. No items were added. That makes 45 done, 1 now and 90 left, 136 in all. With your approval item 41 moved to Done: 46 done, 0 now and 90 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>The valley of the story is a picture</td><td>The land changes under the fog when the world begins, and can have no river or be dry</td><td>Your answer to the first question</td></tr>
@@ -89,10 +89,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>On a very slow computer the story takes longer</td><td>Below 20 pictures a second it slows down instead of jumping</td><td>To be measured on your laptop with version 0.3</td></tr>
 <tr><td>The letters come from the internet</td><td>Without it, a system font is used</td><td>Item 102, if you agree</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Answer in the chat with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 041</kbd> I record your decision, move item 41 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 041 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 041</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>Not yet given</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>4cfdef8</code></td></tr><tr><th>Next if approved</th><td>Item 102, the two fonts inside the game, if you want them. It is the last item of version 0.3</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 26, 2026</td></tr><tr><th>Your exact words</th><td>“Approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>4cfdef8</code> and saved in the commit <code>2b6c882</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Item 102, the two fonts inside the game, if you want them. It is the last item of version 0.3</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

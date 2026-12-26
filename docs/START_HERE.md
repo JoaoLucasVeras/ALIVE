@@ -66,7 +66,7 @@ Updated 2026-12-26. If another file disagrees with this page, this page is right
 | [038](approvals/038-clicking/index.html) | Clicking and pointing on the map | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/1Gfj6SCPRRgJSEVqUHAUtU)) |
 | [039](approvals/039-top-bar/index.html) | The top bar with real numbers | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/6uUnGaRheFYGdEhUeyFu2r)) |
 | [040](approvals/040-new-game/index.html) | The new game screen | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/6dJSDJTkeArtKfAXvCBC9q)) |
-| [041](approvals/041-opening-story/index.html) | The opening story | Waiting for Lucas's decision (revision 1, [online page](https://claude.ai/artifact/3esfChfQggKzahf7qSPdrV)) |
+| [041](approvals/041-opening-story/index.html) | The opening story | Approved, December 26, 2026 (revision 1, [online page](https://claude.ai/artifact/3esfChfQggKzahf7qSPdrV)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

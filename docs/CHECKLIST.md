@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-26: 45 done, 1 now, 90 left to do (136 items).
+Count on 2026-12-26: 46 done, 0 now, 90 left to do (136 items).
 
 ## Done
 
@@ -143,11 +143,12 @@ Count on 2026-12-26: 45 done, 1 now, 90 left to do (136 items).
 - [x] **40. The new game screen:** two screens before a game, for the world and for how it is won, and a quick start.
   The last choices are remembered, and what cannot be played yet is grey and says "comes later".
   Report 040, approved 2026-12-25. (C06)
+- [x] **41. The opening story:** the walk to the valley, naming your people, way of life, priorities, Begin and Skip.
+  The game begins with those choices. Report 041, approved 2026-12-26. (C25)
 
 ## Now
 
-- [ ] **41. The opening story:** the walk to the valley, naming your people, way of life, priorities, Begin and Skip.
-  The game begins with those choices. Report 041, waiting for approval. (C25)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
