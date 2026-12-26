@@ -2,9 +2,9 @@
 import 'pixi.js/unsafe-eval';
 import { idToCell } from '@alive/hex';
 import { LAND_SHAPES, MAP_SIZES } from '@alive/mapgen';
-import type { WebGLRenderer } from 'pixi.js';
-import { Application } from 'pixi.js';
+import type { WorldSettings } from '@alive/sim';
 import { showOnlySmallMap, showPanels } from './panels/app.tsx';
+import { showNewGame } from './panels/new-game.tsx';
 import type { MapControl } from './panels/small-map.tsx';
 import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
@@ -16,13 +16,15 @@ import { connectPointing } from './render/pointing.ts';
 import type { SampleMap } from './render/sample-map.ts';
 import { campMap, townsMap } from './render/sample-map.ts';
 import { pointOnSmallMap, SmallMap } from './render/small-map.ts';
-import { createAtlas } from './render/sprites/atlas.ts';
+import { Stage } from './render/stage.ts';
+import { OpeningScene } from './render/opening-scene.ts';
+import { lastGame, rememberGame } from './session/last-game.ts';
+import { gameFrom, OPEN_NOW, randomWorld, worldSettings } from './session/new-game.ts';
 import { MockSession } from './session/mock-session.ts';
 import { LiveSession } from './session/live-session.ts';
 import { pickAt, pickedLand, Selection } from './session/selection.ts';
 import type { SessionView } from './session/session-view.ts';
 import { WorkerSession } from './session/worker-session.ts';
-import { currentThemeName, onThemeChange, shareWithStyles, THEMES } from './theme.ts';
 
 interface Game {
   map: SampleMap;
@@ -35,13 +37,13 @@ interface Game {
 }
 
 /**
- * A new world, unless the address asks for something else: `?world=7` for the world with that
- * number, `?sample` for the mockup's camp with its made-up game, `?towns` for the mockup's towns,
+ * The game the address asks for, without the screens before it: `?world=7` for the usual world with
+ * that number, `?sample` for the mockup's camp with its made-up game, `?towns` for the mockup's towns,
  * `?land=7` for all the land of that world without a game, also with `&size=large`,
  * `&shape=islands`, `&wood=40` for forests that are cut, or `&peoples` for made-up countries with
  * `&fog` over what the first of them does not see, or `?grid=25x18` for a larger test map.
  */
-async function chosenGame(): Promise<Game> {
+async function askedGame(): Promise<Game | undefined> {
   const asked = new URLSearchParams(location.search);
   const [, cols, rows] = /^(\d{1,2})x(\d{1,2})$/.exec(asked.get('grid') ?? '') ?? [];
   if (Number(cols) && Number(rows)) {
@@ -66,9 +68,13 @@ async function chosenGame(): Promise<Game> {
     return { map, about: `land ${land}` };
   }
   const number = asked.get('world') ?? '';
-  const seed = /^\d{1,9}$/.test(number) ? Number(number) : Math.floor(Math.random() * WORLDS);
-  // Rivals come with a later version, so nobody else plays yet.
-  const world = await WorkerSession.start({ seed, civilisations: 1 });
+  if (/^\d{1,9}$/.test(number)) return newWorld({ seed: Number(number), civilisations: 1 });
+  return undefined;
+}
+
+/** Starts a world with these settings. */
+async function newWorld(settings: WorldSettings): Promise<Game> {
+  const world = await WorkerSession.start(settings);
   const session = new LiveSession(world);
   const known = (): SampleMap => knownMap(world.getState(), session.getState().civ);
   return {
@@ -78,52 +84,35 @@ async function chosenGame(): Promise<Game> {
       void world.subscribe(({ regions }) => {
         if (regions) show(known());
       }),
-    about: `world ${seed}`,
+    about: `world ${settings.seed}`,
   };
 }
-/** How many worlds to pick from when the address names none. */
-const WORLDS = 1_000_000;
 
-/** Above 2, sharper pixels cost a lot and are hard to see. */
-const sharpness = (): number => Math.min(2, devicePixelRatio || 1);
-
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap';
-
-/** Loads the mockup's fonts. The map does not wait for them, as a slow network can take seconds. */
-async function loadFonts(): Promise<void> {
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = FONTS;
-  const loaded = new Promise((resolve) => {
-    link.onload = link.onerror = resolve;
+/** Lets the player set up a game, and makes its world. */
+function setUpGame(stage: Stage, place: HTMLElement, panels: HTMLElement): Promise<Game> {
+  const scene = new OpeningScene(stage, place);
+  return new Promise((resolve) => {
+    showNewGame(panels, {
+      first: gameFrom(lastGame(), OPEN_NOW, randomWorld()),
+      open: OPEN_NOW,
+      async onStart(chosen, quick) {
+        const game = await newWorld(worldSettings(chosen, OPEN_NOW));
+        // A quick start does not replace what the player once chose with care.
+        if (!quick) rememberGame(chosen);
+        scene.close();
+        resolve(game);
+      },
+    });
   });
-  document.head.append(link);
-  await loaded;
-  const needed = ['600 13px "Space Grotesk"', '500 11px Inter', '600 7px Inter'];
-  await Promise.allSettled(needed.map((font) => document.fonts.load(font)));
 }
 
 /** What the three zoom buttons do. */
 const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
 
-async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promise<void> {
+function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage): void {
   const { map, session, onNewLand, about } = game;
-  let theme = THEMES[currentThemeName()];
-  shareWithStyles(theme);
-  const app = new Application<WebGLRenderer<HTMLCanvasElement>>();
-  await app.init({
-    preference: 'webgl',
-    background: theme.fog,
-    resizeTo: place,
-    resolution: sharpness(),
-    autoDensity: true,
-    antialias: true,
-  });
-  place.append(app.canvas);
-
-  const atlas = createAtlas(theme);
-  const view = new MapView(map, atlas, theme, sharpness());
+  const { app, atlas } = stage;
+  const view = new MapView(map, atlas, stage.theme, stage.sharpness);
   app.stage.addChild(view.root);
 
   const camera = new Camera(view.bounds);
@@ -135,19 +124,12 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
   view.showLevel(camera.level);
   camera.onLevelChange((level) => view.showLevel(level));
   app.renderer.on('resize', fit);
-  addEventListener('resize', () => {
-    // Moving to another screen or zooming the page can change the sharpness.
-    if (app.renderer.resolution === sharpness()) return;
-    app.renderer.resolution = sharpness();
-    app.resize();
-    view.paint(theme, sharpness());
-  });
 
   /** The map as it is now. */
   let shown = map;
   let smallMap: SmallMap | undefined;
   const control: MapControl = {
-    showOn: (canvas) => void (smallMap = new SmallMap(canvas, shown, atlas, theme)),
+    showOn: (canvas) => void (smallMap = new SmallMap(canvas, shown, atlas, stage.theme)),
     goTo(across, down, dragged) {
       const { x, y } = pointOnSmallMap(map, across, down);
       if (!dragged) return camera.glideTo(x, y);
@@ -209,16 +191,10 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
   followCalm();
   calm.addEventListener('change', followCalm);
 
-  onThemeChange((name) => {
-    theme = THEMES[name];
-    shareWithStyles(theme);
-    app.renderer.background.color = theme.fog;
-    atlas.paint(theme);
-    smallMap?.paint(theme);
-    view.paint(theme, sharpness());
+  stage.onPaint(() => {
+    smallMap?.paint(stage.theme);
+    view.paint(stage.theme, stage.sharpness);
   });
-  // The names are drawn again once their letters have arrived.
-  void loadFonts().then(() => view.paint(theme, sharpness()));
 
   const moveCamera = connectCameraInput(place, camera);
   app.ticker.add((ticker) => {
@@ -233,19 +209,22 @@ async function start(place: HTMLElement, panels: HTMLElement, game: Game): Promi
   addFrameStats(app, () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}\n${about}`);
 }
 
-const place = document.getElementById('game');
-const panels = document.getElementById('panels');
-if (place && panels) {
-  const fail = (what: string) => (error: unknown) => {
+async function play(place: HTMLElement, panels: HTMLElement): Promise<void> {
+  const noMap = 'The map could not start. ALIVE needs a browser with WebGL 2 turned on.';
+  let problem = noMap;
+  try {
+    const stage = await Stage.open(place);
+    problem = 'The world could not be made. Load the page again to try another one.';
+    const game = (await askedGame()) ?? (await setUpGame(stage, place, panels));
+    problem = noMap;
+    start(place, panels, game, stage);
+  } catch (error) {
     console.error(error);
     place.className = 'problem';
-    place.textContent = what;
-  };
-  chosenGame().then(
-    (game) =>
-      start(place, panels, game).catch(
-        fail('The map could not start. ALIVE needs a browser with WebGL 2 turned on.'),
-      ),
-    fail('The world could not be made. Load the page again to try another one.'),
-  );
+    place.textContent = problem;
+  }
 }
+
+const place = document.getElementById('game');
+const panels = document.getElementById('panels');
+if (place && panels) void play(place, panels);

@@ -21,6 +21,9 @@ them. Lucas chose both on 2026-12-25: see [report 037](../approvals/037-borders-
 **The top bar on narrow screens** differs from mockup 0.1: boxes do not fade out or disappear, a button opens the rest.
 Lucas chose this on 2026-12-25: see [report 039](../approvals/039-top-bar/index.html).
 
+**Choices that come later** on the setup screens are not in mockup 0.5: they are grey and say "comes later". Lucas chose
+this on 2026-12-25: see [report 040](../approvals/040-new-game/index.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

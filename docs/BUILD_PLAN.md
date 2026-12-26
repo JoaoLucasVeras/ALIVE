@@ -541,17 +541,20 @@ warnings keep their place and a button opens the other boxes, on phones too.
 **Needs:** C02. **Done when:** it matches the concept's top bar and
 truncates gracefully on narrow screens.
 
-#### C06 · New game screen
-1. [ ] Two screens before the opening story (look:
+#### C06 · New game screen ✅
+1. [x] Two screens before the opening story (look:
    [mockup 0.5](mockups/ALIVE-mockup-0.5.html)): size, land, number and
    behaviour of rivals, optional rule "places can change sides" (off), world
    number (random by default); then length, the four ways to win with their
    numbers, and whether rivals can win.
-2. [ ] Starts a world through `SessionView`; remembers the last settings
+2. [x] Starts a world through `SessionView`; remembers the last settings
    locally.
-3. [ ] "Quick start" with the usual settings.
-4. [ ] A choice the version cannot play yet is shown as "comes later" and
+3. [x] "Quick start" with the usual settings.
+4. [x] A choice the version cannot play yet is shown as "comes later" and
    cannot be picked. See [Building in versions](#building-in-versions).
+
+**Decided with Lucas 2026-12-25:** what comes later keeps its place, in grey, with "comes later" in small words. What is
+open is `OPEN_NOW` in `apps/client/src/session/new-game.ts`: a step that makes a choice playable opens it there.
 
 **Look:** mockup 0.5.
 

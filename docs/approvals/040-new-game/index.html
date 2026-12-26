@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 040</title>
+<meta name="claude:search" content="Approval report for the ALIVE browser game new game screen: the playable screens, a clip, pictures beside the mockup, test results, known problems and a decision to make. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 040 · Revision 1</div>
+<h1>The new game screen</h1>
+<p>Two screens now come before a game, as in mockup 0.5. The first sets the world, the second how the game is won. The game then makes that world and begins. What it cannot play yet is grey and says “comes later”, in the look you chose.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>610 of 610</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 40, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>49 seconds, without sound, filmed as it really runs on a computer without a graphics card. The second half shows the screens with every choice open, as they will be later on</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Open the game</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. The row above the game belongs to this page. “Start over” goes back to the first screen. “With every choice open, as later on” shows the whole approved look: its rivals are only camps for now, and winning does nothing yet.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody>
+<tr><td>What kind of world?</td><td>Size, land, rivals, how they behave, whether places can change sides, and the world number. Today you can pick small, medium or large, and the number</td><td>Every game can be another world</td></tr>
+<tr><td>World number</td><td>Up to nine digits. It is new each time you open the screen, and “New” picks another</td><td>Two people who type the same number get the same world</td></tr>
+<tr><td>How is the game won?</td><td>Length, the four ways with their numbers, and whether rivals can win. All of it comes later, and the Envoy says so</td><td>You know from the start what you are playing for</td></tr>
+<tr><td>Quick start</td><td>One click: a medium world of one continent with a random number</td><td>Playing at once, without reading anything</td></tr>
+<tr><td>Comes later</td><td>Grey, cannot be picked by mouse or keyboard, and never reaches the world. One list says what is open, so a later step opens its choice there</td><td>The game promises nothing it cannot do</td></tr>
+<tr><td>Last choices</td><td>Kept in the browser on that computer, without the world number. A quick start leaves them alone</td><td>You do not set the same things again</td></tr>
+<tr><td>The people in the snow</td><td>The scene of the opening waits behind the screens, with falling snow and moving mist</td><td>The story goes on from there in the next step</td></tr>
+</tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>The second screen:</b> nothing on it can be picked yet. Is it good to show it anyway, or should Continue start the game until version 0.8?</li><li><b>A new world number each time:</b> the game remembers your other choices, but not the number, so you do not get the same world again by accident. Is that right?</li></ol>
+<h2>How it looks</h2>
+<p>With every choice open, the cards match mockup 0.5. The mountains behind them have the artwork you chose in report 036.</p>
+<div class="shots"><figure><img src="mockup-world.jpg" alt="Mockup 0.5, first screen"><figcaption>Mockup 0.5, first screen</figcaption></figure><figure><img src="later-world.jpg" alt="The game with every choice open"><figcaption>The game, with every choice open</figcaption></figure><figure><img src="mockup-goals.jpg" alt="Mockup 0.5, second screen"><figcaption>Mockup 0.5, second screen</figcaption></figure><figure><img src="later-goals.jpg" alt="The game with every choice open, second screen"><figcaption>The game, with every choice open</figcaption></figure><figure><img src="world.jpg" alt="The game today, first screen"><figcaption>The game today, first screen</figcaption></figure><figure><img src="goals.jpg" alt="The game today, second screen"><figcaption>The game today, second screen</figcaption></figure></div>
+<div class="shots" style="margin-top:14px"><figure><img src="dark.jpg" alt="Dark theme"><figcaption>Dark theme</figcaption></figure><div class="shots"><figure class="ph"><img src="phone.jpg" alt="Phone size, first screen"><figcaption>Phone size, first screen. It scrolls</figcaption></figure><figure class="ph"><img src="phone-goals.jpg" alt="Phone size, second screen"><figcaption>Phone size, second screen</figcaption></figure></div></div>
+<figure style="max-width:760px;margin-top:14px"><img src="choice.jpg" alt="The three looks for what comes later. You chose 1"><figcaption>The three looks for what comes later. You chose 1</figcaption></figure>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody>
+<tr><td>All tests of the game</td><td>610 of 610 passed, 17 of them new. Style and types pass, and the fixed game of 100 days gives the same result as before</td><td class=ok>Passed</td></tr>
+<tr><td>Beside mockup 0.5</td><td>Both cards with every choice open, pixel by pixel: 5 states, both themes, computer and phone size. The place and size are always the same. The last 9 runs, 180 pairs of pictures, had no clearly different pixel. In 3 earlier runs one of the four windows had 51 to 184, less than one in a thousand. I could not make that happen again, so its cause is not known</td><td class=ok>Passed</td></tr>
+<tr><td>Choices reach the world</td><td>Small, medium and large make worlds of 800, 1,800 and 3,250 land regions with the number you typed. In the browser, small and large games began within 3 seconds here</td><td class=ok>Passed</td></tr>
+<tr><td>Quick start</td><td>One click gave a medium world with a random number, and the remembered choices stayed as they were</td><td class=ok>Passed</td></tr>
+<tr><td>Comes later</td><td>None of the 7 grey controls on the first screen and 8 on the second can be used. The keyboard skips them</td><td class=ok>Passed</td></tr>
+<tr><td>Keyboard only</td><td>Tab, arrows and Enter go through both screens and back</td><td class=ok>Passed</td></tr>
+<tr><td>World number</td><td>Letters are dropped. Empty and zero go back to the number before</td><td class=ok>Passed</td></tr>
+<tr><td>Every choice open</td><td>Every number of every goal, both ends, and the last way to win, which stays on. All choices came back the next time</td><td class=ok>Passed</td></tr>
+<tr><td>Things that go wrong</td><td>With browser storage blocked the game still starts. When a world cannot be made, the screen says so and lets you try again</td><td class=ok>Passed</td></tr>
+<tr><td>Window sizes</td><td>82 windows, from 1920 × 1080 to 320 × 600, and phones on their side: nothing is cut off, and the buttons are always in sight</td><td class=ok>Passed</td></tr>
+</tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: your laptop, Firefox, Safari, a real phone, and a screen reader. The scene ran at about the same speed as the map here, 21 and 23 pictures a second without a graphics card. GitHub runs the tests on Windows and Linux before anything reaches <code>main</code>.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> both screens, quick start, the last settings, and “comes later” for exactly the choices the plan lists.</li>
+<li><b>Different from the mockup:</b> the grey choices, which you chose, and no “Jump to mid game”, which belonged to the mockup. On phones the card reaches the bottom edge. On phones held sideways the card is higher, to leave room for the choices.</li>
+<li><b>Chosen by Claude:</b> the world number is not remembered, and a quick start does not replace your last choices.</li>
+<li><b>Later, as planned:</b> rivals in version 0.6, other lands in 0.7, and the rest in 0.8. The last Knowledge eras come with 0.9 to 0.11.</li>
+<li><b>New game rules:</b> none. The goals and their numbers are those of report 020 and 023.</li>
+<li><b>Checklist:</b> item 40 moved from Left to do to Now. No items were added. That makes 44 done, 1 now and 91 left, 136 in all. With your approval item 40 moved to Done: 45 done, 0 now and 91 left.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>“Start the story” has no story yet</td><td>The game begins at once</td><td>The opening story is the next step, item 41</td></tr>
+<tr><td>No way back to these screens from a game</td><td>Load the page again for a new game. The old one is lost</td><td>Saving and loading get buttons with item 136</td></tr>
+<tr><td>A long game needs the Modern era</td><td>When winning opens in version 0.8, Long and the late Knowledge eras have to stay grey until 0.11</td><td>With item 78, winning</td></tr>
+<tr><td>The letters come from the internet</td><td>Without it, a system font is used</td><td>Item 102, if you agree</td></tr>
+</tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 040</kbd> I record your decision, move item 40 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 040 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 040</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 25, 2026</td></tr><tr><th>Your exact words</th><td>“I approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>d3069c7</code> and saved in the commit <code>8541fdc</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>The opening story, item 41</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','play.html','the new game screen');
+</script></body></html>

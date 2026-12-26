@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 44 done, 0 now, 92 left to do (136 items).
+Count on 2026-12-25: 45 done, 0 now, 91 left to do (136 items).
 
 ## Done
 
@@ -140,6 +140,9 @@ Count on 2026-12-25: 44 done, 0 now, 92 left to do (136 items).
 - [x] **39. The top bar with real numbers:** people, era, date, speed, and boxes for stores and research that appear once
   the world has them. A box warns 15 days before a store runs out, and a button opens the boxes that do not fit.
   Report 039, approved 2026-12-25. (C08)
+- [x] **40. The new game screen:** two screens before a game, for the world and for how it is won, and a quick start.
+  The last choices are remembered, and what cannot be played yet is grey and says "comes later".
+  Report 040, approved 2026-12-25. (C06)
 
 ## Now
 
@@ -151,7 +154,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **40. The new game screen.** Look: [mockup 0.5](mockups/ALIVE-mockup-0.5.html). (C06)
 - [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:
   mockup 0.1. (C25)
 - [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
