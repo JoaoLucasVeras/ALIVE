@@ -56,8 +56,8 @@ shows frames per second, time per frame, draw calls and the world number.
 
 | Address        | What it opens                                                                                                                                                                                                                                            |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`            | A new medium world with a random number, and only your people in it                                                                                                                                                                                      |
-| `/?world=7`    | The world with that number                                                                                                                                                                                                                               |
+| `/`            | The screens that set up a new game, then its world, with only your people in it                                                                                                                                                                          |
+| `/?world=7`    | The usual world with that number, without those screens                                                                                                                                                                                                  |
 | `/?land=7`     | All the land of world 7, without fog or a game. Also with `&size=large`, `&shape=islands`, or `&wood=40` for forests with 40% of their wood left. `&peoples` gives every people some made-up land, and `&fog` covers what the first of them does not see |
 | `/?sample`     | The mockup's camp, with the made-up game of `MockSession`                                                                                                                                                                                                |
 | `/?towns`      | The mockup's villages and towns, only as a picture                                                                                                                                                                                                       |
@@ -79,6 +79,19 @@ people's land ends, `territory.ts` draws it, and `peoples.ts` gives each people 
 the small map. `pointing.ts` tells which region is clicked or under the mouse, and `outline.ts` draws the lines around it.
 `sample-map.ts` holds the
 mockup's two maps.
+
+## Setting up a game
+
+`panels/new-game.tsx` shows the two screens of mockup 0.5: `world-form.tsx` for the world and `goal-form.tsx` for how it is
+won. Their words are in `setup-words.ts`. `opening-scene.ts` draws the people in the snow behind them, and `stage.ts` holds
+the canvas that the scene and the map share.
+
+`session/new-game.ts` holds what can be chosen. `OPEN_NOW` says what this version can play: everything else is grey, says
+"comes later", and never reaches the world. A step that makes a choice work opens it there, and passes it on in
+`worldSettings`. The goals and their sizes are in `packages/sim/src/goals.ts`; nobody can win yet.
+
+`last-game.ts` keeps the last choices in the browser, without the world number, which is new each time. A quick start uses
+the usual settings and leaves the kept choices alone.
 
 ## The world's regions
 

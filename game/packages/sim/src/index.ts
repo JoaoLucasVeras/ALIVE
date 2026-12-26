@@ -6,6 +6,7 @@ export * from './deposit.ts';
 export * from './farmland.ts';
 export * from './first-camps.ts';
 export * from './fx.ts';
+export * from './goals.ts';
 export * from './guidance.ts';
 export { DailyFingerprint, hashWorld } from './hash-world.ts';
 export * from './mover.ts';

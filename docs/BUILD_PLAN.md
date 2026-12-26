@@ -553,6 +553,9 @@ truncates gracefully on narrow screens.
 4. [ ] A choice the version cannot play yet is shown as "comes later" and
    cannot be picked. See [Building in versions](#building-in-versions).
 
+**Decided with Lucas 2026-12-25:** what comes later keeps its place, in grey, with "comes later" in small words. What is
+open is `OPEN_NOW` in `apps/client/src/session/new-game.ts`: a step that makes a choice playable opens it there.
+
 **Look:** mockup 0.5.
 
 **Needs:** C02, A08. **Done when:** every open option reaches `createWorld`

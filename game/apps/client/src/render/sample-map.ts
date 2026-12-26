@@ -165,6 +165,20 @@ export function campMap(): SampleMap {
   };
 }
 
+/** The same land without anybody on it, and without fog. The opening walks through it. */
+export function openingMap(): SampleMap {
+  const { size, start, regions, river } = campMap();
+  return {
+    size,
+    start,
+    regions: regions.map((region) => ({ ...region, owner: undefined, fog: 'clear' })),
+    settlements: [],
+    river,
+    roads: [],
+    places: [],
+  };
+}
+
 /** The land of the mockup's mid game. A larger size repeats it, for speed tests. */
 export function townsMap(size: GridSize = { cols: COLS, rows: ROWS }): SampleMap {
   const land = Array.from({ length: size.cols * size.rows }, (_, id) => {
