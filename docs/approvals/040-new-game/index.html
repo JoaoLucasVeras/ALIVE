@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 040 · Revision 1</div>
 <h1>The new game screen</h1>
 <p>Two screens now come before a game, as in mockup 0.5. The first sets the world, the second how the game is won. The game then makes that world and begins. What it cannot play yet is grey and says “comes later”, in the look you chose.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>610 of 610</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 40, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>610 of 610</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 25, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 40, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>49 seconds, without sound, filmed as it really runs on a computer without a graphics card. The second half shows the screens with every choice open, as they will be later on</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -80,7 +80,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Chosen by Claude:</b> the world number is not remembered, and a quick start does not replace your last choices.</li>
 <li><b>Later, as planned:</b> rivals in version 0.6, other lands in 0.7, and the rest in 0.8. The last Knowledge eras come with 0.9 to 0.11.</li>
 <li><b>New game rules:</b> none. The goals and their numbers are those of report 020 and 023.</li>
-<li><b>Checklist:</b> item 40 moved from Left to do to Now. No items were added. That makes 44 done, 1 now and 91 left, 136 in all.</li></ul>
+<li><b>Checklist:</b> item 40 moved from Left to do to Now. No items were added. That makes 44 done, 1 now and 91 left, 136 in all. With your approval item 40 moved to Done: 45 done, 0 now and 91 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>“Start the story” has no story yet</td><td>The game begins at once</td><td>The opening story is the next step, item 41</td></tr>
@@ -88,9 +88,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>A long game needs the Modern era</td><td>When winning opens in version 0.8, Long and the late Knowledge eras have to stay grey until 0.11</td><td>With item 78, winning</td></tr>
 <tr><td>The letters come from the internet</td><td>Without it, a system font is used</td><td>Item 102, if you agree</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Decision</h2>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 040</kbd> I record your decision, move item 40 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 040 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 040</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>d3069c7</code></td></tr><tr><th>If approved, next</th><td>The opening story, item 41</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 25, 2026</td></tr><tr><th>Your exact words</th><td>“I approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>d3069c7</code> and saved in the commit <code>8541fdc</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>The opening story, item 41</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
