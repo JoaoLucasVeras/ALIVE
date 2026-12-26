@@ -1,7 +1,7 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { LAND_REGIONS, LAND_SHAPES, MAP_SIZES } from '@alive/mapgen';
-import { createWorld, GOAL_SIZES, turnWay, USUAL_GOALS } from '@alive/sim';
+import { createWorld, GOAL_SIZES, startingGuidance, turnWay, USUAL_GOALS } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
 import { lastGame, rememberGame } from './last-game.ts';
 import type { NewGame, OpenChoices } from './new-game.ts';
@@ -139,3 +139,13 @@ describe('the last choices', () => {
 function isWater(terrain: string | undefined): boolean {
   return terrain === 'sea' || terrain === 'lake';
 }
+
+it('gives what was chosen in the story to the player only', () => {
+  const { focus, wayOfLife } = startingGuidance();
+  const people = { name: 'Fenwatch', focus: { ...focus, culture: 'high' as const }, wayOfLife };
+  const settings = worldSettings({ ...OWN, size: 'small', rivals: 2 }, ALL_OPEN, people);
+  const { civilisations } = createWorld(settings, data);
+  expect(civilisations.map(({ name }) => name)).toEqual(['Fenwatch', '', '']);
+  expect(civilisations.map((civ) => civ.focus.culture)).toEqual(['high', 'normal', 'normal']);
+  expect(worldSettings(OWN, OPEN_NOW).openings).toBeUndefined();
+});

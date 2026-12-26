@@ -138,3 +138,35 @@ describe('camera', () => {
     expect(heard).toEqual(['Close', 'Strategic', 'Regional']);
   });
 });
+
+describe('flying from the opening into the game', () => {
+  const to = { x: 700, y: 300, zoom: 1.45 };
+
+  it('moves and zooms at once, and ends exactly there', () => {
+    const cam = camera();
+    cam.zoomTo(0.8);
+    cam.flyTo(to);
+    cam.update(0.8);
+    expect(cam.x).toBeCloseTo(600);
+    expect(cam.y).toBeCloseTo(350);
+    expect(cam.zoom).toBeGreaterThan(0.8);
+    expect(cam.zoom).toBeLessThan(1.45);
+    cam.update(1);
+    expect(cam.x).toBeCloseTo(to.x);
+    expect(cam.y).toBeCloseTo(to.y);
+    expect(cam.zoom).toBeCloseTo(to.zoom);
+  });
+
+  it('stops when the player takes over, and jumps without motion', () => {
+    const cam = camera();
+    cam.flyTo(to);
+    cam.update(0.4);
+    cam.dragBy(10, 0);
+    const { x, zoom } = cam;
+    cam.update(5);
+    expect([cam.x, cam.zoom]).toEqual([x, zoom]);
+    cam.smooth = false;
+    cam.flyTo(to);
+    expect([cam.x, cam.y, cam.zoom]).toEqual([to.x, to.y, to.zoom]);
+  });
+});

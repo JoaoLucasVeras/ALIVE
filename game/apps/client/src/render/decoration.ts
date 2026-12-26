@@ -69,7 +69,8 @@ export function decorate(map: SampleMap): Decoration {
   const fields = towns.flatMap((town) => town.fields).filter(({ field }) => open(field, 20));
   // Trees keep away from homes, and everything but grass from the camp and its baskets. Around a camp
   // on real land there is also room for its own trees, bushes and huts.
-  const home = map.camp && centre(map.camp.cell);
+  const campAt = map.camp?.cell ?? map.campToCome;
+  const home = campAt && centre(campAt);
   const kept = home ? [...CAMP_ROOM, ...(map.coastlines ? AROUND_CAMP : [])] : [];
   const clear = ({ kind, x, y, size }: Wild): boolean => {
     const peak = kind === 'hill' || kind === 'mountain';

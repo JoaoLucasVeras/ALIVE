@@ -125,6 +125,7 @@
   place-items: center;
   text-align: center;
   font: 500 13px/1.25 var(--body);
+  text-wrap: balance;
   padding: 7px 6px;
   min-height: 36px;
   cursor: pointer;

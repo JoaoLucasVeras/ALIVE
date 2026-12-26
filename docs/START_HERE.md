@@ -1,6 +1,6 @@
 # Start here: the newest version of everything
 
-Updated 2026-12-25. If another file disagrees with this page, this page is right.
+Updated 2026-12-26. If another file disagrees with this page, this page is right.
 
 | What | Newest | Where |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Updated 2026-12-25. If another file disagrees with this page, this page is right
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.2** is finished, **0.3** is next | [`game/`](../game/README.md), started with `npm run dev` |
-| **The completion checklist** | Done, Now and Left to do, of 2026-12-25. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
+| **The completion checklist** | Done, Now and Left to do, of 2026-12-26. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
@@ -66,6 +66,7 @@ Updated 2026-12-25. If another file disagrees with this page, this page is right
 | [038](approvals/038-clicking/index.html) | Clicking and pointing on the map | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/1Gfj6SCPRRgJSEVqUHAUtU)) |
 | [039](approvals/039-top-bar/index.html) | The top bar with real numbers | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/6uUnGaRheFYGdEhUeyFu2r)) |
 | [040](approvals/040-new-game/index.html) | The new game screen | Approved, December 25, 2026 (revision 1, [online page](https://claude.ai/artifact/6dJSDJTkeArtKfAXvCBC9q)) |
+| [041](approvals/041-opening-story/index.html) | The opening story | Approved, December 26, 2026 (revision 1, [online page](https://claude.ai/artifact/3esfChfQggKzahf7qSPdrV)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

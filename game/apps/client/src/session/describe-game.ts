@@ -2,11 +2,12 @@ import type { Civilisation, Settlement, Tier } from '@alive/sim';
 import { guidanceOf, TICKS_PER_DAY, toNumber } from '@alive/sim';
 import { dateAfter } from './calendar.ts';
 import { DESIGN } from './design-data.ts';
+import { NAME_IDEAS } from './story.ts';
 import type { GameState, ResearchState, SettlementState } from './session-view.ts';
 import type { WorldState } from './worker-session.ts';
 
-/** Until the opening story lets the player choose a name, a people has the first one it suggests. */
-const USUAL_NAME = 'Ashvale';
+/** A quick start asks for no name, so the people gets the first one the opening story suggests. */
+const USUAL_NAME = NAME_IDEAS[0];
 
 const TIERS: Readonly<Record<Tier, string>> = {
   camp: 'Camp',

@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-25. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-26. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 45 done, 0 now, 91 left to do (136 items).
+Count on 2026-12-26: 46 done, 0 now, 90 left to do (136 items).
 
 ## Done
 
@@ -143,6 +143,8 @@ Count on 2026-12-25: 45 done, 0 now, 91 left to do (136 items).
 - [x] **40. The new game screen:** two screens before a game, for the world and for how it is won, and a quick start.
   The last choices are remembered, and what cannot be played yet is grey and says "comes later".
   Report 040, approved 2026-12-25. (C06)
+- [x] **41. The opening story:** the walk to the valley, naming your people, way of life, priorities, Begin and Skip.
+  The game begins with those choices. Report 041, approved 2026-12-26. (C25)
 
 ## Now
 
@@ -154,8 +156,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:
-  mockup 0.1. (C25)
 - [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
   Needs Lucas's OK. (C28)
 

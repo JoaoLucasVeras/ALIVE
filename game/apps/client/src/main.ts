@@ -6,6 +6,7 @@ import type { WorldSettings } from '@alive/sim';
 import { showOnlySmallMap, showPanels } from './panels/app.tsx';
 import { showNewGame } from './panels/new-game.tsx';
 import type { MapControl } from './panels/small-map.tsx';
+import { showStory } from './panels/story.tsx';
 import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
@@ -17,13 +18,16 @@ import type { SampleMap } from './render/sample-map.ts';
 import { campMap, townsMap } from './render/sample-map.ts';
 import { pointOnSmallMap, SmallMap } from './render/small-map.ts';
 import { Stage } from './render/stage.ts';
+import type { RevealedMap } from './render/opening-scene.ts';
 import { OpeningScene } from './render/opening-scene.ts';
 import { lastGame, rememberGame } from './session/last-game.ts';
+import type { NewGame } from './session/new-game.ts';
 import { gameFrom, OPEN_NOW, randomWorld, worldSettings } from './session/new-game.ts';
 import { MockSession } from './session/mock-session.ts';
 import { LiveSession } from './session/live-session.ts';
 import { pickAt, pickedLand, Selection } from './session/selection.ts';
 import type { SessionView } from './session/session-view.ts';
+import { Story } from './session/story.ts';
 import { WorkerSession } from './session/worker-session.ts';
 
 interface Game {
@@ -34,6 +38,15 @@ interface Game {
   onNewLand?: (show: (map: SampleMap) => void) => void;
   /** For the box behind F3. */
   about: string;
+  /** The map as the opening story left it on the screen. */
+  shown?: RevealedMap | undefined;
+}
+
+/** A game with a world of its own. */
+interface WorldGame extends Game {
+  session: LiveSession;
+  /** Ends it, with its thread. */
+  close: () => void;
 }
 
 /**
@@ -72,9 +85,9 @@ async function askedGame(): Promise<Game | undefined> {
   return undefined;
 }
 
-/** Starts a world with these settings. */
-async function newWorld(settings: WorldSettings): Promise<Game> {
-  const world = await WorkerSession.start(settings);
+/** Starts a world with these settings. With `waits`, time does not pass until the game begins. */
+async function newWorld(settings: WorldSettings, waits = false): Promise<WorldGame> {
+  const world = await WorkerSession.start(settings, { speed: waits ? 0 : 1 });
   const session = new LiveSession(world);
   const known = (): SampleMap => knownMap(world.getState(), session.getState().civ);
   return {
@@ -85,24 +98,64 @@ async function newWorld(settings: WorldSettings): Promise<Game> {
         if (regions) show(known());
       }),
     about: `world ${settings.seed}`,
+    close: () => world.close(),
   };
 }
 
-/** Lets the player set up a game, and makes its world. */
+/** Lets the player set up a game, tells the opening story, and makes its world. */
 function setUpGame(stage: Stage, place: HTMLElement, panels: HTMLElement): Promise<Game> {
   const scene = new OpeningScene(stage, place);
   return new Promise((resolve) => {
-    showNewGame(panels, {
-      first: gameFrom(lastGame(), OPEN_NOW, randomWorld()),
-      open: OPEN_NOW,
-      async onStart(chosen, quick) {
-        const game = await newWorld(worldSettings(chosen, OPEN_NOW));
-        // A quick start does not replace what the player once chose with care.
-        if (!quick) rememberGame(chosen);
-        scene.close();
-        resolve(game);
-      },
-    });
+    const choose = (first: NewGame, failed: boolean): void =>
+      showNewGame(panels, {
+        first,
+        open: OPEN_NOW,
+        failed,
+        async onStart(chosen, quick) {
+          if (!quick) {
+            rememberGame(chosen);
+            return tell(chosen);
+          }
+          // A quick start does not replace what the player once chose with care, and tells no story.
+          const game = await newWorld(worldSettings(chosen, OPEN_NOW));
+          scene.close();
+          resolve(game);
+        },
+      });
+
+    const tell = (chosen: NewGame): void => {
+      let game: WorldGame | undefined;
+      const story = new Story({
+        onBegin(people) {
+          newWorld(worldSettings(chosen, OPEN_NOW, people), true).then(
+            (made) => {
+              game = made;
+              scene.reveal(made.map);
+              story.lift();
+            },
+            (error: unknown) => {
+              console.error(error);
+              scene.forget();
+              choose(chosen, true);
+            },
+          );
+        },
+        onPlay() {
+          if (!game) return;
+          const shown = scene.close();
+          game.session.send({ type: 'SetSpeed', speed: 1 });
+          resolve({ ...game, shown });
+        },
+      });
+      const again = (): void => {
+        game?.close();
+        game = undefined;
+        scene.rewind();
+        story.again();
+      };
+      scene.tell(story, showStory(panels, { story, onAgain: again }));
+    };
+    choose(gameFrom(lastGame(), OPEN_NOW, randomWorld()), false);
   });
 }
 
@@ -112,15 +165,21 @@ const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
 function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage): void {
   const { map, session, onNewLand, about } = game;
   const { app, atlas } = stage;
-  const view = new MapView(map, atlas, stage.theme, stage.sharpness);
+  const view = game.shown?.view ?? new MapView(map, atlas, stage.theme, stage.sharpness);
   app.stage.addChild(view.root);
 
   const camera = new Camera(view.bounds);
   const fit = (): void => camera.resize(app.screen.width, app.screen.height);
   fit();
   const start = (innerWidth <= 860 && map.phoneStart) || map.start;
-  camera.zoomTo(start.zoom);
-  camera.lookAt(start.x, start.y);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const followCalm = (): void => void (camera.smooth = !calm.matches);
+  followCalm();
+  calm.addEventListener('change', followCalm);
+  const { x, y, zoom } = game.shown?.at ?? start;
+  camera.zoomTo(zoom);
+  camera.lookAt(x, y);
+  if (game.shown) camera.flyTo(start);
   view.showLevel(camera.level);
   camera.onLevelChange((level) => view.showLevel(level));
   app.renderer.on('resize', fit);
@@ -156,9 +215,13 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
   else {
     const selection = new Selection();
     showPanels(panels, { session, map: control, selection });
-    const showHuts = (): void => view.showHuts(session.getState().settlements[0]?.huts ?? [0, 0]);
-    session.subscribe(showHuts);
-    showHuts();
+    const showCamp = (): void => {
+      const { settlements, guidance } = session.getState();
+      view.showHuts(settlements[0]?.huts ?? [0, 0]);
+      view.showLife(guidance.wayOfLife);
+    };
+    session.subscribe(showCamp);
+    showCamp();
     const showPicked = (): void => {
       const { picked, pointed } = selection;
       view.showPicked(pickedLand(session.getState().settlements, picked), pointed?.region);
@@ -185,11 +248,6 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     view.update(known);
     smallMap?.update(known);
   });
-
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const followCalm = (): void => void (camera.smooth = !calm.matches);
-  followCalm();
-  calm.addEventListener('change', followCalm);
 
   stage.onPaint(() => {
     smallMap?.paint(stage.theme);

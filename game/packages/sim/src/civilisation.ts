@@ -8,7 +8,7 @@ import { applyOpening } from './opening.ts';
 /** One people. The systems that fill in the empty fields come in later steps. */
 export interface Civilisation {
   id: number;
-  /** Empty until the opening story gives it one. */
+  /** Chosen in the opening story. Empty for a people that was given none. */
   name: string;
   focus: Guidance['focus'];
   wayOfLife: Guidance['wayOfLife'];
@@ -23,14 +23,14 @@ export interface Civilisation {
 }
 
 /**
- * A people that knows nothing yet, and starts with its own priorities and way of life. Without
- * choices that is everything Normal, and the middle choice everywhere.
+ * A people that knows nothing yet, and starts with its own name, priorities and way of life. Without
+ * choices it has no name, everything is Normal, and it has the middle choice everywhere.
  */
 export function createCivilisation(id: number, choices: OpeningChoices = {}): Civilisation {
   const { focus, wayOfLife } = applyOpening(choices);
   return {
     id,
-    name: '',
+    name: choices.name ?? '',
     focus,
     wayOfLife,
     orders: [],

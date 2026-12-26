@@ -10,28 +10,35 @@ interface Props {
   /** What the screens begin with. */
   first: NewGame;
   open: OpenChoices;
+  /** Whether a world with these settings could not be made, and the player should try another. */
+  failed?: boolean;
   /**
-   * Makes the world. The screens stay until something else is shown in their place, and show the
-   * reason when it fails, so the player can try again.
+   * Makes the world, or tells the story first. The screens stay until something else is shown in
+   * their place, and show the reason when it fails, so the player can try again.
    */
   onStart: (game: NewGame, quick: boolean) => Promise<void>;
 }
 
+const FAILED = 'This world could not be made. Try another world number.';
+
 /** The two screens before a game: what kind of world, and how it is won. */
-function NewGameScreens({ first, open, onStart }: Props) {
+function NewGameScreens({ first, open, failed, onStart }: Props) {
   const [game, setGame] = useState(first);
   const [screen, setScreen] = useState<'world' | 'goals'>('world');
   const [refused, setRefused] = useState(false);
   const [making, setMaking] = useState(false);
-  const [problem, setProblem] = useState<string>();
+  const [problem, setProblem] = useState(failed ? FAILED : undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const areas = useRef<HTMLDivElement>(null);
   // A new screen begins at its top, also for a screen reader.
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
     if (areas.current) areas.current.scrollTop = 0;
-    setProblem(undefined);
   }, [screen]);
+  const show = (next: 'world' | 'goals'): void => {
+    setProblem(undefined);
+    setScreen(next);
+  };
 
   const start = (chosen: NewGame, quick: boolean): void => {
     if (making) return;
@@ -40,7 +47,7 @@ function NewGameScreens({ first, open, onStart }: Props) {
     onStart(chosen, quick).catch((error: unknown) => {
       console.error(error);
       setMaking(false);
-      setProblem('This world could not be made. Try another world number.');
+      setProblem(FAILED);
     });
   };
   const onWorld = screen === 'world';
@@ -56,7 +63,7 @@ function NewGameScreens({ first, open, onStart }: Props) {
           onSubmit={(event) => {
             event.preventDefault();
             if (making) return;
-            if (onWorld) setScreen('goals');
+            if (onWorld) show('goals');
             else start(game, false);
           }}
         >
@@ -116,7 +123,7 @@ function NewGameScreens({ first, open, onStart }: Props) {
                 disabled={making}
                 onClick={() => {
                   setRefused(false);
-                  setScreen('world');
+                  show('world');
                 }}
               >
                 Back

@@ -1,0 +1,82 @@
+/* The opening story, from mockup 0.1. Works together with new-game.css. */
+.story.told {
+  background: linear-gradient(
+    transparent calc(var(--words-top, 70%) - 110px),
+    var(--fog) calc(var(--words-top, 70%) + 6px)
+  );
+}
+.told > .words {
+  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 18px;
+}
+.told p {
+  margin: 0;
+  font: 600 clamp(24px, 3.2vw, 38px) / 1.22 var(--display);
+  max-width: 24ch;
+  text-wrap: balance;
+  min-height: 2.44em;
+  display: grid;
+  align-content: end;
+  /* A long name without spaces. */
+  overflow-wrap: anywhere;
+}
+.told p:focus {
+  outline: none;
+}
+.told button {
+  pointer-events: auto;
+}
+.told .acts {
+  justify-content: center;
+  margin: 0;
+}
+.told form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  width: min(560px, 100%);
+  pointer-events: auto;
+}
+.told label {
+  font: 600 clamp(24px, 3.2vw, 36px) / 1.2 var(--display);
+  text-wrap: balance;
+}
+.told .say {
+  width: min(440px, 100%);
+  margin: 4px 0 0;
+}
+.told .say input {
+  font: 600 20px var(--display);
+  text-align: center;
+  padding: 9px 12px;
+}
+
+.life .top2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.life .top2 b {
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--accent-ink);
+}
+.life h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.three label.full:not(:has(:checked)) {
+  color: var(--muted);
+  opacity: 0.55;
+}
+@media (max-width: 860px) {
+  .life:not(.setup) .areas {
+    gap: 9px;
+  }
+}

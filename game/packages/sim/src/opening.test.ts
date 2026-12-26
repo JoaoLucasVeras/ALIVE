@@ -12,7 +12,7 @@ import {
 } from './guidance.ts';
 import { hashWorld } from './hash-world.ts';
 import type { OpeningChoices } from './opening.ts';
-import { applyOpening, checkOpening } from './opening.ts';
+import { applyOpening, checkOpening, MAX_NAME, tidyName } from './opening.ts';
 import { step } from './step.ts';
 import type { World, WorldSettings } from './world.ts';
 import { createWorld } from './world.ts';
@@ -155,6 +155,53 @@ describe('the rules for those choices', () => {
 
   it('stop choices for more peoples than play', () => {
     expect(() => newWorld([{}, {}, {}, {}])).toThrow('Choices for 4 peoples, but only 3 play');
+  });
+});
+
+describe('the name of a people', () => {
+  const nameOf = (world: World, id = 0) => world.civilisations[id]?.name;
+
+  it('is part of the new world, and rivals get none', () => {
+    const world = newWorld([{ ...MINE, name: 'Stonemere' }]);
+    expect([0, 1, 2].map((id) => nameOf(world, id))).toEqual(['Stonemere', '', '']);
+    expect(guidanceOf(world, 0)).toEqual(MINE);
+    expect(hashWorld(world)).not.toBe(hashWorld(newWorld([MINE])));
+  });
+
+  it('changes nothing else in the world', () => {
+    const [plain, named] = [newWorld(), newWorld([{ name: 'Stonemere' }])];
+    const own = named.civilisations[0];
+    if (own) own.name = '';
+    expect(named).toEqual(plain);
+  });
+
+  it.each(['A', 'x'.repeat(MAX_NAME), 'Åse & <Søn>', '山の民', 'People of the 2nd River', '🔥🌊'])(
+    'may be %s',
+    (name) => {
+      expect(checkOpening({ name })).toBeUndefined();
+      expect(nameOf(newWorld([{ name }]))).toBe(name);
+    },
+  );
+
+  it.each([
+    ['empty', ''],
+    ['only a space', ' '],
+    ['too long', 'x'.repeat(MAX_NAME + 1)],
+    ['with a space at the end', 'Ashvale '],
+    ['with two spaces', 'Ash  vale'],
+    ['on two lines', 'Ash\nvale'],
+    ['with a hidden control character', 'Ash\u0007vale'],
+    ['with half a character', 'Ash\ud83d'],
+    ['a number', 7],
+    ['nothing', null],
+  ])('is refused when it is %s', (_, name) => {
+    expect(checkOpening(sent({ name }))).toBe('unknown value');
+    expect(() => newWorld([sent({ name })])).toThrow('people 0 are not allowed');
+  });
+
+  it('is tidied from what was typed', () => {
+    expect(tidyName('  The   River \t folk ')).toBe('The River folk');
+    expect(tidyName(' \n ')).toBe('');
   });
 });
 

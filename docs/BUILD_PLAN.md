@@ -561,8 +561,11 @@ open is `OPEN_NOW` in `apps/client/src/session/new-game.ts`: a step that makes a
 **Needs:** C02, A08. **Done when:** every open option reaches `createWorld`
 settings and a game starts.
 
-#### C25 · Opening story
-1. [ ] Story, naming, way of life, priorities, Begin and Skip, after the new game screen.
+#### C25 · Opening story ✅
+1. [x] Story, naming, way of life, priorities, Begin and Skip, after the new game screen.
+
+**When orders work (C13):** the last button gets its words from the mockup back, "Give your first order". Until then it
+says "Start playing".
 
 **Look:** mockup 0.1.
 

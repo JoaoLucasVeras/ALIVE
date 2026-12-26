@@ -63,6 +63,8 @@ export interface SampleMap {
   meter?: Cell;
   /** The first camp, with its ten people. */
   camp?: { cell: Cell; name: string };
+  /** Where the people of the opening will make their camp. Nothing but grass grows there. */
+  campToCome?: Cell;
   /** Where smoke from an unknown camp rises out of the fog. */
   smoke?: Cell;
   /** Names of places, which may lie between cells. */
@@ -173,6 +175,7 @@ export function openingMap(): SampleMap {
     start,
     regions: regions.map((region) => ({ ...region, owner: undefined, fog: 'clear' })),
     settlements: [],
+    campToCome: HOME,
     river,
     roads: [],
     places: [],

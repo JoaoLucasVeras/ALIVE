@@ -2,6 +2,7 @@ export const MIN_ZOOM = 0.3;
 export const MAX_ZOOM = 2.6;
 const ZOOM_SECONDS = 0.15;
 const GLIDE_SECONDS = 0.7;
+const FLY_SECONDS = 1.6;
 /** Pixels to keep free beside a panel. */
 const BESIDE = 8;
 
@@ -30,10 +31,18 @@ interface ZoomMove {
   screenY: number;
 }
 
+interface View {
+  x: number;
+  y: number;
+  zoom: number;
+}
+
 interface Glide {
-  from: { x: number; y: number };
-  to: { x: number; y: number };
+  from: View;
+  to: View;
   seconds: number;
+  /** How long it takes, in seconds. */
+  lasts: number;
 }
 
 /** What part of the map is on screen. `x` and `y` are the map point in the middle of the screen. */
@@ -85,7 +94,19 @@ export class Camera {
   glideTo(x: number, y: number): void {
     this.stopZoom();
     if (!this.smooth) return this.lookAt(x, y);
-    this.#glide = { from: { x: this.x, y: this.y }, to: { x, y }, seconds: 0 };
+    this.#glideTo({ x, y, zoom: this.zoom }, GLIDE_SECONDS);
+  }
+
+  /** Glides and zooms at once, slowly, as from the opening into the game. */
+  flyTo(to: Readonly<View>): void {
+    this.stopZoom();
+    if (this.smooth) return this.#glideTo(to, FLY_SECONDS);
+    this.zoomTo(to.zoom);
+    this.lookAt(to.x, to.y);
+  }
+
+  #glideTo(to: View, lasts: number): void {
+    this.#glide = { from: { x: this.x, y: this.y, zoom: this.zoom }, to, seconds: 0, lasts };
   }
 
   /**
@@ -154,9 +175,10 @@ export class Camera {
     const glide = this.#glide;
     if (!glide) return;
     glide.seconds += seconds;
-    const done = Math.min(1, glide.seconds / GLIDE_SECONDS);
+    const done = Math.min(1, glide.seconds / glide.lasts);
     const eased = done < 0.5 ? 4 * done ** 3 : 1 - (2 - 2 * done) ** 3 / 2;
     const { from, to } = glide;
+    if (from.zoom !== to.zoom) this.zoomTo(from.zoom * (to.zoom / from.zoom) ** eased);
     this.lookAt(from.x + (to.x - from.x) * eased, from.y + (to.y - from.y) * eased);
     if (done === 1) this.#glide = undefined;
   }
