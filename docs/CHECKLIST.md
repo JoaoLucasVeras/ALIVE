@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-25: 43 done, 0 now, 93 left to do (136 items).
+Count on 2026-12-25: 44 done, 0 now, 92 left to do (136 items).
 
 ## Done
 
@@ -137,6 +137,9 @@ Count on 2026-12-25: 43 done, 0 now, 93 left to do (136 items).
   apart, covered and pale land, and a small map that moves the view. Report 037, approved 2026-12-25. (B09)
 - [x] **38. Clicking and pointing on the map:** a small card beside the mouse, a panel with bars about any region, and
   Tab to go round the settlements. Only what the people knows is shown. Report 038, approved 2026-12-25. (C05)
+- [x] **39. The top bar with real numbers:** people, era, date, speed, and boxes for stores and research that appear once
+  the world has them. A box warns 15 days before a store runs out, and a button opens the boxes that do not fit.
+  Report 039, approved 2026-12-25. (C08)
 
 ## Now
 
@@ -148,7 +151,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.3, The opening on a real map
 
-- [ ] **39. The top bar with real numbers.** (C08)
 - [ ] **40. The new game screen.** Look: [mockup 0.5](mockups/ALIVE-mockup-0.5.html). (C06)
 - [ ] **41. The opening story:** story, naming, way of life, priorities, Begin, Skip. Look:
   mockup 0.1. (C25)

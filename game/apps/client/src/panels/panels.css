@@ -100,11 +100,65 @@
   font-weight: 600;
   font-size: 12px;
 }
-.top > .res {
+.top {
+  /* What opens from the bar lies over the panels below it. */
+  z-index: 1;
+}
+.boxes {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+.top > .boxes {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, #000 92%, transparent);
+}
+/* Does not fit now, but is still measured. */
+.boxes .unseen {
+  position: absolute;
+  visibility: hidden;
+}
+.more {
+  flex: none;
+  width: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ui-solid);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.more:hover {
+  border-color: var(--accent);
+}
+.res.rest {
+  position: absolute;
+  /* Just below the bar. */
+  top: calc(100% + 16px);
+  right: 0;
+  flex-direction: column;
+  max-height: calc(100vh - 170px);
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ui-solid);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+.res .low {
+  border-color: var(--warn);
+}
+.diet {
+  display: inline-flex;
+  gap: 2px;
+}
+.diet em {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.diet em.off {
+  background: var(--line);
 }
 .res {
   display: flex;
@@ -663,8 +717,21 @@ button.slot:hover {
   .clock {
     margin-left: 0;
   }
-  .res {
-    display: none;
+  .civ b {
+    /* Leaves room for the era beside it. */
+    max-width: min(190px, calc(100vw - 182px));
+  }
+  .top > .boxes {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 580px) {
+  /* The bar has three lines. */
+  .left,
+  .right {
+    top: 146px;
+    max-height: calc(100% - 353px);
   }
 }
 .guide {

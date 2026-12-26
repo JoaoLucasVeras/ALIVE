@@ -528,12 +528,15 @@ concept's, from real world state.
 **Needs:** B02, A08, A09, A10. **Done when:** every region shows correct information
 from world state, its deposits included.
 
-#### C08 · Top bar
-1. [ ] Civilisation, era, date (day, season, year from the tick), speed and
+#### C08 · Top bar ✅
+1. [x] Civilisation, era, date (day, season, year from the tick), speed and
    pause.
-2. [ ] Resource chips with warnings (for example "Tools 22, 18 days").
-3. [ ] Research chip (current technology and percent); clicking opens the
+2. [x] Resource chips with warnings (for example "Tools 22, 18 days").
+3. [x] Research chip (current technology and percent); clicking opens the
    tree once B17 is built.
+
+**Decided with Lucas 2026-12-25:** a box warns 15 days before its store runs out. When there is too little room,
+warnings keep their place and a button opens the other boxes, on phones too.
 
 **Needs:** C02. **Done when:** it matches the concept's top bar and
 truncates gracefully on narrow screens.

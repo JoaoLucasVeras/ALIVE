@@ -22,6 +22,31 @@ describe('the sample game', () => {
     expect(offers.map(({ order }) => order)).toEqual(['buildHuts', 'gatherFood', 'scoutEast']);
   });
 
+  it('has the same stores in the top bar as in the camp', () => {
+    const session = new MockSession();
+    session.send({ type: 'GiveOrder', order: 'gatherFood' });
+    for (let i = 0; i < 20; i++) {
+      wait(session, 2 * day);
+      const { stores, settlements } = session.getState();
+      const amounts = Object.fromEntries((stores ?? []).map(({ id, amount }) => [id, amount]));
+      expect(amounts).toEqual(settlements[0].stores);
+      const food = stores?.find(({ id }) => id === 'food');
+      expect(food?.gained).toBe(settlements[0].gained.food);
+    }
+  });
+
+  it('says how many days the food lasts, and only while it goes down', () => {
+    const session = new MockSession();
+    const days = () => session.getState().stores?.find(({ id }) => id === 'food')?.daysLeft;
+    expect(days()).toBe(150);
+    session.send({ type: 'SetWayOfLife', area: 'work', choice: 2 });
+    expect(days()).toBe(21);
+    wait(session, 10 * day);
+    expect(days()).toBe(11);
+    session.send({ type: 'SetWayOfLife', area: 'work', choice: 0 });
+    expect(days()).toBeUndefined();
+  });
+
   it('counts days, seasons and years', () => {
     const session = new MockSession();
     wait(session, 15 * day);

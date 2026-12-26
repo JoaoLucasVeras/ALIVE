@@ -1,11 +1,12 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { idToCell } from '@alive/hex';
-import type { DummyCommand, System, World } from '@alive/sim';
-import { fx, loadWorld, placeFirstCamps, SYSTEMS } from '@alive/sim';
+import type { DummyCommand, Fx, System, World } from '@alive/sim';
+import { add, fx, loadWorld, placeFirstCamps, SYSTEMS } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
 import { knownMap } from '../render/known-map.ts';
 import { dateAfter } from './calendar.ts';
+import { describeGame } from './describe-game.ts';
 import type { HostOptions } from './game-host.ts';
 import { LiveSession } from './live-session.ts';
 import { TestClock, testThread } from './test-thread.ts';
@@ -48,6 +49,8 @@ describe('the panels on a real world', () => {
       decision,
     } = session.getState();
     expect(settlement).not.toHaveProperty('stores');
+    expect(session.getState()).not.toHaveProperty('stores');
+    expect(session.getState()).not.toHaveProperty('research');
     expect(settlement).not.toHaveProperty('homes');
     expect(settlement).not.toHaveProperty('others');
     expect(settlement?.workers).toEqual([]);
@@ -73,6 +76,55 @@ describe('the panels on a real world', () => {
       civ: 'Fenwatch',
       settlements: [{ name: 'Old Reed', people: 12, workers: [{ job: 'Gathering', people: 5 }] }],
     });
+  });
+
+  it('names the era after the last opening technology that is known', async () => {
+    const { world } = await begin();
+    const view = world.getState();
+    const era = (...technologies: string[]) =>
+      describeGame({ ...view, civilisation: { ...view.civilisation, technologies } }).era;
+    expect(era()).toBe('Stone era');
+    expect(era('flint_knapping', 'pottery')).toBe('Stone era');
+    const known: string[] = [];
+    for (const { name, signature } of data.eras) {
+      if (signature) known.push(signature);
+      expect(era(...known)).toBe(`${name} era`);
+    }
+  });
+
+  it('shows what is being learned, rounded down', async () => {
+    const { world } = await begin();
+    const view = world.getState();
+    for (const { id, name, research: price } of data.technologies) {
+      const learn = (done: number) =>
+        describeGame({
+          ...view,
+          civilisation: { ...view.civilisation, research: { technology: id, done: done as Fx } },
+        }).research;
+      expect(learn(0)).toEqual({ technology: name, percent: 0 });
+      expect(learn(Math.ceil(price * 0.62))).toEqual({ technology: name, percent: 62 });
+      expect(learn(price - 1)).toEqual({ technology: name, percent: 99 });
+      expect(learn(price)).toEqual({ technology: name, percent: 100 });
+    }
+  });
+
+  it('shows research that begins and goes on in the world', async () => {
+    const learn: System = {
+      name: 'learn',
+      every: 'tick',
+      run({ civilisations: [people] }) {
+        if (!people) return;
+        people.research = { technology: 'pottery', done: add(people.research.done, fx(1)) };
+      },
+    };
+    const { clock, session } = await begin({ systems: [...SYSTEMS, learn] });
+    clock.pass(500);
+    const { research } = session.getState();
+    expect(research?.technology).toBe('Pottery');
+    const first = research?.percent ?? 0;
+    expect(first).toBeGreaterThan(0);
+    clock.pass(500);
+    expect(session.getState().research?.percent).toBeGreaterThan(first);
   });
 
   it('tells the panels once a day, not on every tick, and keeps the other parts', async () => {

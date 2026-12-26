@@ -15,6 +15,7 @@ import type {
   RunningOrder,
   SessionView,
   SettlementState,
+  StoreState,
 } from './session-view.ts';
 
 const HOME = cellToId(campMap().size, campMap().camp?.cell ?? { col: 0, row: 0 });
@@ -109,9 +110,7 @@ export class MockSession implements SessionView {
   advance(seconds: number): void {
     const moved = this.#decision ? 0 : seconds * this.#speed;
     this.#time += moved;
-    const work = this.#guidance.wayOfLife.work;
-    const gatherers = [5, 3, 1][work] ?? 0;
-    const perDay = gatherers * GATHERED - PEOPLE * EATEN;
+    const perDay = this.#foodPerDay();
     this.#stores.food = Math.max(0, this.#stores.food + (perDay * moved) / DAY);
 
     for (const running of this.#orders) {
@@ -129,6 +128,29 @@ export class MockSession implements SessionView {
       this.#decision = { id: this.#nextId++, card: newcomers(this.#civ) };
     }
     if (moved > 0 || tidied) this.#changed();
+  }
+
+  /** What is gathered less what is eaten. Orders do not change it in the sample game. */
+  #foodPerDay(): number {
+    const gatherers = [5, 3, 1][this.#guidance.wayOfLife.work] ?? 0;
+    return gatherers * GATHERED - PEOPLE * EATEN;
+  }
+
+  #describeStores(): StoreState[] {
+    const { food, wood, stone } = this.#stores;
+    const gained = this.#gained.find(({ good }) => good === 'food')?.amount;
+    const perDay = this.#foodPerDay();
+    return [
+      {
+        id: 'food',
+        name: 'Food',
+        amount: Math.round(food),
+        ...(perDay < 0 && { daysLeft: Math.floor(food / -perDay + 1e-6) }),
+        ...(gained !== undefined && { gained }),
+      },
+      { id: 'wood', name: 'Wood', amount: wood },
+      { id: 'stone', name: 'Stone', amount: stone },
+    ];
   }
 
   #apply(command: PlayerCommand): void {
@@ -238,6 +260,7 @@ export class MockSession implements SessionView {
             : [],
         },
       ],
+      stores: this.#describeStores(),
       guidance,
       orders: this.#orders.map((order) => this.#describeOrder(order)),
       offers,

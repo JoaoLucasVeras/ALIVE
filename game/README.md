@@ -186,6 +186,7 @@ const file = await session.save();
 | ------------------- | -------------------------------------------------------------------------------------------- |
 | `worker-session.ts` | The screen's side. `start` and `load` make a session, and `close` ends it with its thread    |
 | `live-session.ts`   | The real game for the panels. It calls them only when something they show is different       |
+| `design-data.ts`    | The design data for the screen: names, eras and prices                                       |
 | `describe-game.ts`  | What the panels show of the world. What the world does not have yet is left out              |
 | `messages.ts`       | Everything the two sides can say to each other                                               |
 | `worker.ts`         | The thread itself: only a clock, the design data and a `GameHost`                            |
@@ -293,6 +294,10 @@ The panels of mockup 0.1 are small Preact components in `apps/client/src/panels`
 game only through `SessionView`, in `session/session-view.ts`, and change it only by sending
 commands. `LiveSession` stands behind it, or `MockSession` for the sample game. `useGame(session, pick)` gives a panel its
 part of the game and draws it again only when that part is different.
+
+The top bar shows `stores` and `research` of the game as boxes, in `store-box.tsx`, and leaves them out while the world has
+none. A step that adds stores to the world fills them in `describe-game.ts`. `box-row.tsx` shows the boxes that fit, by the
+rules of `fit-boxes.ts`, and puts the rest behind a button.
 
 The commands are in `packages/sim/src/commands.ts`, each with its rules, and `check-command.ts`
 checks them. The panels and the simulation use the same check.
