@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { decorate } from './decoration.ts';
 import { centre } from './map-units.ts';
-import { campMap, townsMap } from './sample-map.ts';
+import { campMap, openingMap, townsMap } from './sample-map.ts';
 import { LOOKS, personAt } from './sprites/people.ts';
 
 it('puts as much on the land as the mockup does', () => {
@@ -35,11 +35,14 @@ it('keeps trees out of the camp and out of homes', () => {
           /^(leafy|fir)/.test(name) && Math.hypot(x - at.x, y - 6 - at.y) < room - 0.01,
       ).length;
   expect(near(camp, fire, 46)).toBe(0);
+  const valley = openingMap();
+  expect(valley.camp).toBeUndefined();
+  expect(near(valley, centre(valley.campToCome ?? { col: 0, row: 0 }), 46)).toBe(0);
   for (const house of decorate(townsMap()).houses) expect(near(townsMap(), house, 13)).toBe(0);
 });
 
-it('draws ten people and a visitor, standing still or in mid step', () => {
-  expect(LOOKS.length).toBe(11);
+it('draws ten people and three visitors, standing still or in mid step', () => {
+  expect(LOOKS.length).toBe(13);
   expect(personAt(3, undefined)).toBe('person:3:0');
   expect(personAt(3, Math.PI / 2)).toBe('person:3:5');
   expect(personAt(3, -Math.PI / 2)).toBe('person:3:5');

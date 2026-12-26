@@ -3,6 +3,7 @@ import { HEX_HALF_WIDTH } from '@alive/hex';
 import { Container, Graphics, Sprite } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Bounds, Camera, ZoomLevel } from './camera.ts';
+import type { WayOfLife } from './camp-life.ts';
 import type { HutProgress } from './camp-view.ts';
 import { CampView } from './camp-view.ts';
 import type { Walker } from './decoration.ts';
@@ -178,6 +179,21 @@ export class MapView {
     this.#outline.show(picked, pointed);
   }
 
+  /** The camp acts out how its people live. */
+  showLife(way: WayOfLife): void {
+    this.#camp?.showLife(way);
+  }
+
+  /** People in the camp go on from where they were in the opening. */
+  continueFrom(camp: CampView): void {
+    this.#camp?.continueFrom(camp);
+  }
+
+  /** For the opening: how strongly the names are written, from 0 to 1. */
+  showNames(strength: number): void {
+    this.#labels.root.alpha = strength;
+  }
+
   showHuts(progress: HutProgress): void {
     this.#camp?.showHuts(progress);
   }
@@ -205,6 +221,11 @@ export class MapView {
     this.#standing.follow(camera);
     this.#labels.follow(camera);
     this.#smokeFar?.follow(camera);
+  }
+
+  /** Goes on from this time, in seconds, so that nothing jumps when another drawing took over. */
+  startAt(seconds: number): void {
+    this.#seconds = seconds;
   }
 
   /** Moves people, carts, smoke and waves on. */

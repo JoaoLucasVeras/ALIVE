@@ -8,7 +8,7 @@ export interface Look {
 
 const CLOAKS = ['#8a5a3c', '#6b4a3a', '#a06a45', '#5c5a4a', '#7a4f52'];
 
-/** The ten people of the mockup, then a visitor. */
+/** The ten people of the mockup, then three visitors. */
 export const LOOKS: readonly Look[] = [
   ...Array.from({ length: 10 }, (_, i) => ({
     cloak: CLOAKS[i % 5] ?? '',
@@ -16,12 +16,15 @@ export const LOOKS: readonly Look[] = [
     small: i === 4 || i === 7,
   })),
   { cloak: '#4f6b78', pack: true, small: false },
+  { cloak: '#75653f', pack: true, small: false },
+  { cloak: '#4f6b78', pack: false, small: true },
 ];
+/** The first of the visitors. */
 export const VISITOR = 10;
 
 /** How far the feet are apart, from standing still to a full step. */
 export const STRIDES = 6;
-type LookId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+type LookId = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 type Stride = 0 | 1 | 2 | 3 | 4 | 5;
 export type PersonName = `person:${LookId}:${Stride}`;
 

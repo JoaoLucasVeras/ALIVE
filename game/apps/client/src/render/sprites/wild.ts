@@ -6,6 +6,9 @@ const LIGHT = 'rgba(255,250,205,0.2)';
 const SHADE = 'rgba(18,34,30,0.2)';
 const DEEP = 'rgba(18,34,30,0.36)';
 
+/** How large the trees beside the camp are. */
+export const TREE_IN_CAMP = 1.05;
+
 type Crown = readonly [x: number, y: number, radius: number];
 /** A leafy tree: a short trunk and a crown of several rounds, lit from the upper left. */
 const leafy = (...crowns: Crown[]): Sprite => ({

@@ -56,7 +56,7 @@ shows frames per second, time per frame, draw calls and the world number.
 
 | Address        | What it opens                                                                                                                                                                                                                                            |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`            | The screens that set up a new game, then its world, with only your people in it                                                                                                                                                                          |
+| `/`            | The screens that set up a new game, the opening story, then its world, with only your people in it                                                                                                                                                       |
 | `/?world=7`    | The usual world with that number, without those screens                                                                                                                                                                                                  |
 | `/?land=7`     | All the land of world 7, without fog or a game. Also with `&size=large`, `&shape=islands`, or `&wood=40` for forests with 40% of their wood left. `&peoples` gives every people some made-up land, and `&fog` covers what the first of them does not see |
 | `/?sample`     | The mockup's camp, with the made-up game of `MockSession`                                                                                                                                                                                                |
@@ -93,6 +93,20 @@ the canvas that the scene and the map share.
 `last-game.ts` keeps the last choices in the browser, without the world number, which is new each time. A quick start uses
 the usual settings and leaves the kept choices alone.
 
+## The opening story
+
+After the setup screens the story of mockup 0.1 tells itself. The player names their people, picks a way of life and sets
+priorities. "Begin" makes the world with those choices. "Skip story" leads to the name, and its Begin starts the game.
+Quick start and `?world=7` tell no story.
+
+`session/story.ts` knows how far the story is and what was chosen, and draws nothing. `render/opening-scene.ts` draws the
+valley, the walk, the mist, the snow and the smoke, and lifts the fog from the real land. `render/camp-life.ts` says who
+does what in the camp for each way of life. The camp in the game uses it too, so a change in the panel shows there.
+`panels/story.tsx` holds the words and screens, with `life-form.tsx` and `priorities-form.tsx`.
+
+The valley is always the same picture. The world is made at Begin, waits without passing time, and takes the valley's
+place under the mist, with its camp where the valley's was.
+
 ## The world's regions
 
 `createWorld(settings, data)` in `@alive/sim` starts a game. The settings are the world number
@@ -122,9 +136,10 @@ A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people 
 
 ### The choices made before a game
 
-`openings` in the settings holds what each people chose before the game began: its priorities (`focus`) and its
-`wayOfLife`. The list is in the order of the peoples, and the choices become part of the new world. What is left out
-starts at Normal, or at the middle choice, and rivals start that way too. `checkOpening(choices)` says why choices are not
+`openings` in the settings holds what each people chose before the game began: its `name` of at most 24 letters, its
+priorities (`focus`) and its `wayOfLife`. The list is in the order of the peoples, and the choices become part of the new world. What is left out
+starts at Normal, at the middle choice, or without a name, and rivals start that way too. `tidyName(typed)` takes the
+spaces out that do not belong in a name. `checkOpening(choices)` says why choices are not
 allowed, such as a third High priority, and `createWorld` refuses them.
 
 ### The first camps

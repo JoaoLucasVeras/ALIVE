@@ -564,6 +564,9 @@ settings and a game starts.
 #### C25 · Opening story
 1. [ ] Story, naming, way of life, priorities, Begin and Skip, after the new game screen.
 
+**When orders work (C13):** the last button gets its words from the mockup back, "Give your first order". Until then it
+says "Start playing".
+
 **Look:** mockup 0.1.
 
 **Needs:** C06, A34. **Done when:** it looks like the mockup, a new player starts in about a

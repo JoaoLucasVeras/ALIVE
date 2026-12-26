@@ -1,6 +1,6 @@
 import type { LandShape, MapSize } from '@alive/mapgen';
 import { PEOPLES, USUAL_MAP } from '@alive/mapgen';
-import type { Goals, WorldSettings } from '@alive/sim';
+import type { Goals, OpeningChoices, WorldSettings } from '@alive/sim';
 import { GOAL_SIZES, USUAL_GOALS, WAYS_TO_WIN } from '@alive/sim';
 
 export const MOODS = ['calm', 'normal', 'fierce'] as const;
@@ -65,10 +65,18 @@ export const withSize = (game: NewGame, size: MapSize): NewGame => ({
   rivals: mostRivals(size),
 });
 
-/** What the world needs to know. What is not open yet does not reach it. */
-export function worldSettings(game: NewGame, open: OpenChoices): WorldSettings {
+/**
+ * What the world needs to know. What is not open yet does not reach it. `people` is what the player
+ * chose in the opening story, if it was told.
+ */
+export function worldSettings(
+  game: NewGame,
+  open: OpenChoices,
+  people?: OpeningChoices,
+): WorldSettings {
   const { size, shape, rivals, world } = game;
-  return { seed: world, size, shape, civilisations: open.rivals ? rivals + 1 : 1 };
+  const settings = { seed: world, size, shape, civilisations: open.rivals ? rivals + 1 : 1 };
+  return people ? { ...settings, openings: [people] } : settings;
 }
 
 /** A world number for somebody who did not choose one. It has six digits, so it is easy to share. */

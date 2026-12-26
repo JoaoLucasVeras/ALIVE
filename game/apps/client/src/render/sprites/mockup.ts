@@ -65,6 +65,62 @@ export const FROM_MOCKUP = {
       pen.line(pen.t.roof2, 1.8, -10, -11, 10, -11);
     },
   },
+  /** The first posts of a house, where little is built. */
+  housePosts: {
+    box: [-11, -14, 11, 2],
+    draw(pen) {
+      for (const x of [-9, 9]) pen.line(pen.t.roof2, 1.8, x, 0, x, -12);
+    },
+  },
+  /** 0,0 is the middle of its wall. */
+  smallHouse: {
+    box: [-9, -12, 10, 9],
+    draw(pen) {
+      pen.rect(pen.t.shadow, -3.5, -1, 11, 8);
+      pen.rect(pen.t.wall, -5.5, -4, 11, 8);
+      pen.shape(pen.t.roof, -6.5, -3.4, 0, -10, 6.5, -3.4);
+    },
+  },
+  log: {
+    box: [-1, -1, 20, 5],
+    draw(pen) {
+      pen.rect(pen.t.roof2, 0, 0, 16, 4);
+      pen.circle(pen.t.wall, 16, 2, 2);
+    },
+  },
+  /** A bowl of food, beside the fire. */
+  bowl: {
+    box: [-5, -3, 5, 3],
+    draw(pen) {
+      pen.ellipse(pen.t.wall, 0, 0, 3.6, 1.8);
+      pen.ellipse(pen.t.field2, 0, -0.6, 2.5, 1.1);
+    },
+  },
+  bench: {
+    box: [-10, 0, 4, 5],
+    draw(pen) {
+      pen.rect(pen.t.roof2, -9, 1, 12, 3);
+    },
+  },
+  spark: {
+    box: [-2, -2, 2, 2],
+    draw(pen) {
+      pen.circle('#f0be50', 0, 0, 1.5);
+    },
+  },
+  fencePost: {
+    box: [-2, -11, 2, 2],
+    draw(pen) {
+      pen.line(pen.t.roof2, 2.4, 0, 0, 0, -9);
+    },
+  },
+  /** The torch of somebody who shares what they know. */
+  torchGlow: {
+    box: [-14, -14, 14, 14],
+    draw(pen) {
+      pen.glow('255,190,80', 0.9, 13);
+    },
+  },
   basket: {
     box: [-7, -7, 9, 7],
     draw(pen) {
