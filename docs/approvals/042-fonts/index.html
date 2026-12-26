@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 042</title>
+<meta name="claude:search" content="Approval report for the two fonts of the ALIVE browser game: a playable page with a switch between the fonts and the system font, a clip, pictures beside the mockup, test results, known problems and a decision to make. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 042 · Revision 1</div>
+<h1>The two fonts inside the game</h1>
+<p>The game’s two fonts, Inter for the text and Space Grotesk for the titles, used to come from Google each time you played. They are now files of the game itself. The game looks exactly as before, and it keeps that look without internet.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>657 of 657</dd></div><div><dt>Known problems</dt><dd>3, none blocking this step</dd></div><div><dt>Date</dt><dd>December 26, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 102, in Now</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>38 seconds, without sound, filmed with the internet cut off, on a computer without a graphics card</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Open the game</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. The two buttons in the row above the game switch between the fonts and what you saw offline before. The titles change most. The row belongs to this page, not to the game.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody>
+<tr><td>The font files</td><td>Ten files, 267 KB together. Each holds one group of letters, such as the usual Latin ones or Greek, in every thickness the look uses</td><td>The game no longer depends on another company’s server</td></tr>
+<tr><td>Only what is needed</td><td>An ordinary game reads two of the ten, 71 KB. A name such as Łódź makes it read one more</td><td>The game stays quick to open</td></tr>
+<tr><td>Names on the map</td><td>They are drawn as pictures, so they are now drawn again whenever more letters arrive</td><td>A name with rare letters gets the right font on the map too. Before, only the first letters to arrive were drawn again</td></tr>
+<tr><td>The licences</td><td>Both fonts are free to use and share, also in a game that is sold. Their licence texts lie beside them</td><td>That is what the licence asks for</td></tr>
+</tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>The titles:</b> switch between the two buttons above the game. With the fonts, does everything look as you know it?</li></ol>
+<h2>How it looks</h2>
+<p>The mockup, with the internet, is on the left. The game, without it, is on the right. The people and trees differ as in report 041, and what cannot be played yet is grey.</p>
+<div class="shots"><figure><img src="mockup-setup.jpg" alt="Mockup: setting up a world"><figcaption>Mockup: setting up a world</figcaption></figure><figure><img src="setup.jpg" alt="The game offline: setting up a world"><figcaption>The game offline: setting up a world</figcaption></figure><figure><img src="mockup-life.jpg" alt="Mockup: the way of life"><figcaption>Mockup: the way of life</figcaption></figure><figure><img src="life.jpg" alt="The game offline: the way of life"><figcaption>The game offline: the way of life</figcaption></figure></div>
+<p style="margin-top:22px">Offline before is on the left, offline now on the right. The font on the left is the one of the computer that took the pictures. On your Windows laptop it would be Segoe UI.</p>
+<div class="shots"><figure><img src="before-close.jpg" alt="Before, from close by"><figcaption>Before, from close by</figcaption></figure><figure><img src="close.jpg" alt="Now, from close by"><figcaption>Now, from close by</figcaption></figure><figure><img src="before-game.jpg" alt="Before: the game"><figcaption>Before: the game</figcaption></figure><figure><img src="game.jpg" alt="Now: the game"><figcaption>Now: the game</figcaption></figure><figure><img src="dark-setup.jpg" alt="Dark theme, setting up a world"><figcaption>Dark theme, setting up a world</figcaption></figure><figure><img src="dark.jpg" alt="Dark theme, the game"><figcaption>Dark theme, the game</figcaption></figure></div>
+<div class="three" style="margin-top:14px;max-width:760px"><figure><img src="phone-name.jpg" alt="Phone size, a name with rare letters"><figcaption>Phone size, a name with rare letters</figcaption></figure><figure><img src="phone-life.jpg" alt="Phone size, the way of life"><figcaption>Phone size, the way of life</figcaption></figure><figure><img src="phone-game.jpg" alt="Phone size, the name on the map"><figcaption>Phone size, the name on the map</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody>
+<tr><td>All tests of the game</td><td>657 of 657 passed, 5 of them new. Style and types pass, and the fixed game of 100 days gives the same result as before</td><td class=ok>Passed</td></tr>
+<tr><td>The same letters as before</td><td>40 screens of the game of report 041 with the internet, beside this one without it: from the first screen to the game, the mockup’s camp and the towns, in both themes, at computer and phone size. 39 are the same in every pixel. In the last one only the day differs, day 4 beside day 3, because the clock had moved on</td><td class=ok>Passed</td></tr>
+<tr><td>The check can fail</td><td>The game of report 041 without the internet differed on all 40 screens, so a missing font would have been seen</td><td class=ok>Passed</td></tr>
+<tr><td>Beside the mockup</td><td>The 17 moments of report 041 again, in both themes, at computer and phone size. The differences stay within those of that report: on the cards at most 1 pixel in 5,000 is clearly different. The smoke screen and the last screen differ for the reasons given in that report</td><td class=ok>Passed</td></tr>
+<tr><td>No internet at all</td><td>The finished game, as players would get it, with everything outside it blocked: it asked for nothing from outside, on the story, an ordinary game and the page with all artwork</td><td class=ok>Passed</td></tr>
+<tr><td>Letters that arrive late</td><td>The file with the rare letters was held back for 4 seconds. The map first drew Łódź in the system font, and then again in the right one</td><td class=ok>Passed</td></tr>
+<tr><td>It stays that way</td><td>A new test fails if an address on the internet ever gets into the game’s own code, or if a font file or a licence is missing</td><td class=ok>Passed</td></tr>
+</tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: your laptop, Firefox, Safari and a real phone. Google gives those other browsers slightly different files of the same fonts, and the game now gives everyone the files that Chrome on Windows gets. GitHub runs the tests on Windows and Linux before anything reaches <code>main</code>.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> Inter and Space Grotesk are in the game’s own files, and the game shows the same letters with the network off.</li>
+<li><b>New:</b> names on the map are drawn again for rare letters, and the page with all artwork now has the fonts too.</li>
+<li><b>Not changed:</b> versions 0.1 and 0.2 for teammates, the mockups and the reports still fetch the fonts from the internet. The next version will carry its own.</li>
+<li><b>New game rules:</b> none. No new software was added.</li>
+<li><b>Checklist:</b> item 102 moved from Left to do to Now. No items were added. That makes 46 done, 1 now and 89 left, 136 in all. With your approval, every item of version 0.3 is done.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>Space Grotesk has no Greek or Cyrillic letters</td><td>A people named Жуя is written in a system font, as in the mockup and as before</td><td>None for now. If you want, Inter can step in for such names</td></tr>
+<tr><td>The pause sign is in neither font</td><td>Its two bars come from the computer’s own font, as before</td><td>None, it looks right</td></tr>
+<tr><td>On a slow connection the letters can still arrive late</td><td>A system font shows for a moment, as before</td><td>To be looked at when the game is put online</td></tr>
+</tbody></table></div>
+<section class="sign"><h2>Your decision</h2>
+<p>Answer in the chat with one of these:</p>
+<ul><li><kbd>Approve 042</kbd> I record your decision, move item 102 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 042 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 042</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>Not yet given</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>ef9c9b1</code></td></tr><tr><th>Next if approved</th><td>Version 0.3 is then complete. Next is version 0.4, a living camp, which starts with item 42: births, deaths, food, growth and winter</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','play.html','the two fonts');
+</script></body></html>

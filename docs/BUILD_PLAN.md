@@ -575,7 +575,7 @@ minute, and Skip starts in two clicks.
 #### C28 · The two fonts inside the game
 1. [ ] Put Inter and Space Grotesk in the game's own files, so lettering works offline.
 
-**Decide with Lucas first:** whether to add them (checklist item 102). It can be left out without blocking anything.
+**Decided 2026-12-26:** Lucas wants them in the game (checklist item 102).
 
 **Needs:** C01. **Done when:** the game shows the same letters with the network off.
 

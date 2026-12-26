@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-26: 46 done, 0 now, 90 left to do (136 items).
+Count on 2026-12-26: 46 done, 1 now, 89 left to do (136 items).
 
 ## Done
 
@@ -148,16 +148,12 @@ Count on 2026-12-26: 46 done, 0 now, 90 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **102. The two fonts inside the game,** Inter and Space Grotesk, so that it looks the same without internet.
+  Report 042, waiting for approval. (C28)
 
 ## Left to do
 
 In the [build order](BUILD_PLAN.md#build-order), version by version.
-
-### Version 0.3, The opening on a real map
-
-- [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
-  Needs Lucas's OK. (C28)
 
 ### Version 0.4, A living camp
 
