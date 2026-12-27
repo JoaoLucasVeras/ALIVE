@@ -572,8 +572,8 @@ says "Start playing".
 **Needs:** C06, A34. **Done when:** it looks like the mockup, a new player starts in about a
 minute, and Skip starts in two clicks.
 
-#### C28 · The two fonts inside the game
-1. [ ] Put Inter and Space Grotesk in the game's own files, so lettering works offline.
+#### C28 · The two fonts inside the game ✅
+1. [x] Put Inter and Space Grotesk in the game's own files, so lettering works offline.
 
 **Decided 2026-12-26:** Lucas wants them in the game (checklist item 102).
 

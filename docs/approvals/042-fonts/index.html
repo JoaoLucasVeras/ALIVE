@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 042 · Revision 1</div>
 <h1>The two fonts inside the game</h1>
 <p>The game’s two fonts, Inter for the text and Space Grotesk for the titles, used to come from Google each time you played. They are now files of the game itself. The game looks exactly as before, and it keeps that look without internet.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>657 of 657</dd></div><div><dt>Known problems</dt><dd>3, none blocking this step</dd></div><div><dt>Date</dt><dd>December 26, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 102, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>657 of 657</dd></div><div><dt>Known problems</dt><dd>3, none blocking this step</dd></div><div><dt>Date</dt><dd>December 26, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 102, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>38 seconds, without sound, filmed with the internet cut off, on a computer without a graphics card</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -74,17 +74,17 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>New:</b> names on the map are drawn again for rare letters, and the page with all artwork now has the fonts too.</li>
 <li><b>Not changed:</b> versions 0.1 and 0.2 for teammates, the mockups and the reports still fetch the fonts from the internet. The next version will carry its own.</li>
 <li><b>New game rules:</b> none. No new software was added.</li>
-<li><b>Checklist:</b> item 102 moved from Left to do to Now. No items were added. That makes 46 done, 1 now and 89 left, 136 in all. With your approval, every item of version 0.3 is done.</li></ul>
+<li><b>Checklist:</b> item 102 moved from Left to do to Now. No items were added. That makes 46 done, 1 now and 89 left, 136 in all. With your approval item 102 moved to Done: 47 done, 0 now and 89 left. Every item of version 0.3 is done.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Space Grotesk has no Greek or Cyrillic letters</td><td>A people named Жуя is written in a system font, as in the mockup and as before</td><td>None for now. If you want, Inter can step in for such names</td></tr>
 <tr><td>The pause sign is in neither font</td><td>Its two bars come from the computer’s own font, as before</td><td>None, it looks right</td></tr>
 <tr><td>On a slow connection the letters can still arrive late</td><td>A system font shows for a moment, as before</td><td>To be looked at when the game is put online</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Answer in the chat with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 042</kbd> I record your decision, move item 102 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 042 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 042</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>Not yet given</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>ef9c9b1</code></td></tr><tr><th>Next if approved</th><td>Version 0.3 is then complete. Next is version 0.4, a living camp, which starts with item 42: births, deaths, food, growth and winter</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 27, 2026</td></tr><tr><th>Your exact words</th><td>“Approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>ef9c9b1</code> and saved in the commit <code>e934cda</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Version 0.3 is complete. Next is version 0.4, a living camp, which starts with item 42: births, deaths, food, growth and winter</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
