@@ -587,15 +587,15 @@ minute, and Skip starts in two clicks.
 
 One camp that lives by itself. It stays on one region: spreading comes in 0.5.
 
-#### A12 · Population
-1. [ ] Population, housing capacity, growth (0.5% a day when fed and housed,
+#### A12 · Population ✅
+1. [x] Population, housing capacity, growth (0.5% a day when fed and housed,
    in fixed point), hunger (growth stops, then 1% a day leave after 5 days).
-2. [ ] Workers are 60% of the population.
-3. [ ] Winter: how much less grows and is gathered.
-4. [ ] The three food settings of the decision log, to compare by playing.
-5. [ ] Diet groups eaten per day; growth multiplier for 1, 2 or 3 groups.
+2. [x] Workers are 60% of the population.
+3. [x] Winter: how much less grows and is gathered.
+4. [x] The three food settings of the decision log, to compare by playing.
+5. [x] Diet groups eaten per day; growth multiplier for 1, 2 or 3 groups.
 
-**Decided 2026-12-27:** the winter numbers, and that tents stay. After playing, Lucas decides which food setting stays.
+**Decided 2026-12-27:** the winter numbers, and that tents stay. Each person eats 0.4.
 
 **Needs:** A06. **Done when:** tests reproduce the default numbers (camp to
 village in about 5 years when fed).

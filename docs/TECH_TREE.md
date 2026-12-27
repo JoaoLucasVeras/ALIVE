@@ -199,7 +199,7 @@ Starting values for balancing. Time is in game days: one day lasts 2 seconds at 
 
 | Rule | Default |
 | --- | --- |
-| Food eaten | 0.4 food per person per day, from any food group. Being compared: eat 0.4; eat 0.5; eat 1 and all food work brings 2.5 times as much |
+| Food eaten | 0.4 food per person per day, from any food group. Also compared in report 043: eat 0.5; eat 1 and all food work brings 2.5 times as much |
 | Workers | 60% of the population works; the rest are children and elders |
 | Housing | Each house holds 5 people, and the tents of a new camp 10; growth stops when they are full |
 | Growth | 0.5% of the population per day when fed and housed (about 5 years from camp to village) |

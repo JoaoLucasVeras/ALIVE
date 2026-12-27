@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 043 · Revision 1</div>
 <h1>Births, food and winter</h1>
 <p>People now eat every day. A fed camp with room grows, faster on a varied diet. A hungry one stops growing, and after five hungry days it loses people. Winter brings in much less food. In the game itself you see nothing new yet: its camps have no food store until work and stores are built, so they neither grow nor starve. The page below lets you play the rules now.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>689 of 689</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 27, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 42, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>689 of 689</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 27, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 42, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>44 seconds, without sound</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -87,7 +87,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Details the plan left open, filled in by me:</b> people eat in equal parts from the food groups; places that share a store go hungry together; one full meal ends hunger; a place with less than one person stands empty; meat and milk count as animals in winter.</li>
 <li><b>Changed by winter:</b> a forest that is cut bare needs longer than the 200 days of report 028, because less grows back in winter. The fixed fingerprints of the game changed too, as they must when a rule changes.</li>
 <li><b>New software:</b> none.</li>
-<li><b>Checklist:</b> item 42 moved from Left to do to Now. No items were added. That makes 47 done, 1 now and 88 left, 136 in all.</li></ul>
+<li><b>Checklist:</b> item 42 moved from Left to do to Now. No items were added. That makes 47 done, 1 now and 88 left, 136 in all. With your approval item 42 moved to Done: 48 done, 0 now and 88 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Camps in the game have no store yet</td><td>They stay at ten people, as before</td><td>Items 43 to 47: work, gathering, stores and building</td></tr>
@@ -95,10 +95,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Food takes most of the hands</td><td>With 0.4, a camp on berries needs over half of its workers only to eat, before it saves anything</td><td>Tools save work from item 44 on. Then the numbers are looked at again</td></tr>
 <tr><td>Sugar, spices and dye plants grow the same in winter</td><td>Hardly matters before the later eras</td><td>Your winter was about food. To be decided with the step that gathers them</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Answer in the chat with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 043</kbd> I record your decision, move item 42 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux. The game keeps 0.4 for now.</li><li><kbd>Approve 043 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 043</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>b836e38</code></td></tr><tr><th>Next, if approved</th><td>Item 43: who does which job</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 27, 2026, with what this report recommends: 0.4 stays, and varied food is looked at again with tools and farms</td></tr><tr><th>Your exact words</th><td>“It looks good for now. Let’s go with what you recommend”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>b836e38</code> and saved in the commit <code>dc443c4</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Item 43: who does which job</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

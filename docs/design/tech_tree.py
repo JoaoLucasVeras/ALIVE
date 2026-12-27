@@ -261,7 +261,7 @@ DEFAULTS = {
     'people': {'foodPerDay': 0.4, 'foodWorkMultiplier': 1, 'workersPercent': 60, 'peoplePerHouse': 5, 'peopleInTents': 10,
                'growthPercentPerDay': 0.5,
                'growthByFoodGroups': [1.0, 1.15, 1.3], 'hungryDaysBeforeLoss': 5, 'hungerLossPercentPerDay': 1},
-    # To compare by playing; one of them stays (decision of 2026-12-19). `people` has the first.
+    # Compared in report 043. The first stays (decision of 2026-12-27), and `people` has it.
     'foodSettings': [{'id': 'eat_less', 'foodPerDay': 0.4, 'foodWorkMultiplier': 1},
                      {'id': 'eat_half', 'foodPerDay': 0.5, 'foodWorkMultiplier': 1},
                      {'id': 'gather_more', 'foodPerDay': 1, 'foodWorkMultiplier': 2.5}],
@@ -338,9 +338,9 @@ MILL_WORKERS, OTHER_WORKERS = 2, 1
 _P, _S, _C, _R, _W = (DEFAULTS[k] for k in ('people', 'storage', 'crafting', 'research', 'winter'))
 TIME = DEFAULTS['time']
 _FOOD_SETTINGS = '; '.join(f"eat {s['foodPerDay']}" + (f" and all food work brings {s['foodWorkMultiplier']} times as much" if s['foodWorkMultiplier'] != 1 else '')
-                          for s in DEFAULTS['foodSettings'])
+                          for s in DEFAULTS['foodSettings'][1:])
 PEOPLE = [
-    ('Food eaten', f"{_P['foodPerDay']} food per person per day, from any food group. Being compared: {_FOOD_SETTINGS}"),
+    ('Food eaten', f"{_P['foodPerDay']} food per person per day, from any food group. Also compared in report 043: {_FOOD_SETTINGS}"),
     ('Workers', f"{_P['workersPercent']}% of the population works; the rest are children and elders"),
     ('Housing', f"Each house holds {_P['peoplePerHouse']} people, and the tents of a new camp {_P['peopleInTents']}; growth stops when they are full"),
     ('Growth', f"{_P['growthPercentPerDay']}% of the population per day when fed and housed (about 5 years from camp to village)"),
