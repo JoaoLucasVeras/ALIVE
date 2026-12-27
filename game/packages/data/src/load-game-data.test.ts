@@ -218,7 +218,7 @@ describe('refusing broken data', () => {
 
   it('refuses a file from another version without a flood of messages', () => {
     const problems = problemsAfter((d) => (d.schemaVersion = 3));
-    expect(problems).toEqual(['schemaVersion is 3, but this game reads 4']);
+    expect(problems).toEqual(['schemaVersion is 3, but this game reads 5']);
   });
 
   it.each([null, undefined, 7, 'text', [], {}])('refuses %j instead of a file', (value) => {

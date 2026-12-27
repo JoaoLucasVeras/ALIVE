@@ -16,6 +16,7 @@ import { createRegion } from './region.ts';
 import type { RngStreams } from '@alive/data/rng';
 import { createStreams } from '@alive/data/rng';
 import type { Settlement } from './settlement.ts';
+import type { Store } from './store.ts';
 
 /** A row of a table. Tables are always sorted by id. Later tasks add each table's fields. */
 export interface Row {
@@ -61,7 +62,7 @@ export interface World {
   /** Their ids count up from 0, without gaps. */
   civilisations: Civilisation[];
   settlements: Settlement[];
-  stores: Row[];
+  stores: Store[];
   movers: Mover[];
   deals: Row[];
   events: Row[];

@@ -14,12 +14,17 @@ import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
 const data = loadGameData(gameData);
+/** Winter, when less grows back, has its own tests. */
+const noWinter = {
+  ...data,
+  defaults: { ...data.defaults, winter: { ...data.defaults.winter, regrowthMultiplier: fx(1) } },
+};
 const newWorld = (seed = 1): World => createWorld({ seed, civilisations: 3 }, data, testMap());
 const generated = (seed: number): World =>
   createWorld({ seed, civilisations: 3, size: 'small' }, data);
 
 function day(world: World, days = 1): void {
-  for (let i = 0; i < days * TICKS_PER_DAY; i++) step(world, data);
+  for (let i = 0; i < days * TICKS_PER_DAY; i++) step(world, noWinter);
 }
 
 /** The first deposit of a resource, on a map that has every kind. */

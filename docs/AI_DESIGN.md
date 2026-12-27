@@ -307,6 +307,6 @@ These are not decided here.
 | **Tools hardly pay for themselves.** Making them takes about 14% of all work for flint and 26% for bronze, so the real gain is about 8% and 11%, not 25% and 50% | Better tools should feel like a leap | Items 44 and 93 |
 | **One trade is small.** 10 tin make 10 tools, about 3 days' wear for 140 workers | The mockup's deal cannot supply a town | Item 70 |
 | **Mockup 0.1 says 22 tools last 18 days.** With the game's numbers they last 7 | The mockup is only a sample; this note uses the game's numbers | None needed |
-| **Winter has no numbers.** Nothing says how much less grows in winter | "Save for winter" cannot be planned for yet | Item 42 |
+| **Winter had no numbers.** Decided 2026-12-27: plants bring a quarter, animals and regrowth half | 15 days of food last the winter, 8 are a little short, 4 cost people | Done, item 42 |
 | **How many people can work in one building** is not stated | The smithy's speed depends on it | Item 46 |
-| **Food eaten is 1 a day in the data,** while the decision of 2026-12-19 is to start with 0.4 | This note uses 0.4 | Item 42 |
+| **Food eaten was 1 a day in the data,** while the decision of 2026-12-19 is to start with 0.4 | The data now has 0.4, as this note | Done, item 42 |

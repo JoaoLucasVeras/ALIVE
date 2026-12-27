@@ -55,7 +55,7 @@ describe('the first camps', () => {
   it('gives the same world for the same number, on every computer', async () => {
     expect(hashWorld(begun())).toBe(hashWorld(begun()));
     expect(hashWorld(begun(8))).not.toBe(hashWorld(begun(7)));
-    expect(hashWorld(begun())).toBe('5a8d0dc1e104d8e2');
+    expect(hashWorld(begun())).toBe('e77e3220fd963328');
     const back = await loadWorld(await saveWorld(begun(), data), data);
     expect(hashWorld(back)).toBe(hashWorld(begun()));
   });

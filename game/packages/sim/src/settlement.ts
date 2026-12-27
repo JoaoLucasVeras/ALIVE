@@ -18,7 +18,11 @@ export interface Settlement {
   /** Ids from the design data. Two of the same building are listed twice. */
   buildings: string[];
   jobs: { job: string; workers: number }[];
-  /** The store it shares with the places its roads reach. */
+  /** Days in a row without enough to eat. 0 when fed. */
+  hungryDays: number;
+  /** How many food groups people ate from today. 0 when nobody was fed. */
+  foodGroups: number;
+  /** The store it shares with the places its roads reach. Without one nobody eats, starves or is born yet. */
   store: number | null;
 }
 
@@ -34,6 +38,8 @@ export function createSettlement(id: number, civ: number | null, region: number)
     roles: [],
     buildings: [],
     jobs: [],
+    hungryDays: 0,
+    foodGroups: 0,
     store: null,
   };
 }

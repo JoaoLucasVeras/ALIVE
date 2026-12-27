@@ -258,8 +258,15 @@ EFFECTS = {'yield': 'Raise a yield', 'recipe': 'Unlock a recipe', 'building': 'U
 DEFAULTS = {
     'time': {'secondsPerDay': 2, 'daysPerSeason': 15, 'daysPerYear': 60,
              'speeds': {'slow': 0.5, 'normal': 1, 'fast': 2}},
-    'people': {'foodPerDay': 1, 'workersPercent': 60, 'peoplePerHouse': 5, 'growthPercentPerDay': 0.5,
+    'people': {'foodPerDay': 0.4, 'foodWorkMultiplier': 1, 'workersPercent': 60, 'peoplePerHouse': 5, 'peopleInTents': 10,
+               'growthPercentPerDay': 0.5,
                'growthByFoodGroups': [1.0, 1.15, 1.3], 'hungryDaysBeforeLoss': 5, 'hungerLossPercentPerDay': 1},
+    # To compare by playing; one of them stays (decision of 2026-12-19). `people` has the first.
+    'foodSettings': [{'id': 'eat_less', 'foodPerDay': 0.4, 'foodWorkMultiplier': 1},
+                     {'id': 'eat_half', 'foodPerDay': 0.5, 'foodWorkMultiplier': 1},
+                     {'id': 'gather_more', 'foodPerDay': 1, 'foodWorkMultiplier': 2.5}],
+    # What is left of a day's work, and of what grows back, in the last season of the year.
+    'winter': {'plantFoodMultiplier': 0.25, 'animalFoodMultiplier': 0.5, 'regrowthMultiplier': 0.5},
     'storage': {'storehouseHoldsOfEachGood': 200, 'potteryFoodMultiplier': 2, 'basketsFoodMultiplier': 1.5,
                 'potterySpoilageMultiplier': 0.5},
     'farmland': {'fertilityLossPercentPerDay': 0.1, 'fertilityRestPercentPerDay': 0.1},
@@ -328,15 +335,18 @@ BATCH_DAYS = [2, 2, 1.5, 1.5, 1, None, None]        # per era; None: no number d
 KNOWLEDGE = {'clay tablets': 2, 'scrolls': 3, 'books': 5, 'printed books': 8, 'journals': 12, 'data': 20}
 MILL_WORKERS, OTHER_WORKERS = 2, 1
 
-_P, _S, _C, _R = (DEFAULTS[k] for k in ('people', 'storage', 'crafting', 'research'))
+_P, _S, _C, _R, _W = (DEFAULTS[k] for k in ('people', 'storage', 'crafting', 'research', 'winter'))
 TIME = DEFAULTS['time']
+_FOOD_SETTINGS = '; '.join(f"eat {s['foodPerDay']}" + (f" and all food work brings {s['foodWorkMultiplier']} times as much" if s['foodWorkMultiplier'] != 1 else '')
+                          for s in DEFAULTS['foodSettings'])
 PEOPLE = [
-    ('Food eaten', f"{_P['foodPerDay']} food per person per day, from any food group"),
+    ('Food eaten', f"{_P['foodPerDay']} food per person per day, from any food group. Being compared: {_FOOD_SETTINGS}"),
     ('Workers', f"{_P['workersPercent']}% of the population works; the rest are children and elders"),
-    ('Housing', f"Each house holds {_P['peoplePerHouse']} people; growth stops when houses are full"),
+    ('Housing', f"Each house holds {_P['peoplePerHouse']} people, and the tents of a new camp {_P['peopleInTents']}; growth stops when they are full"),
     ('Growth', f"{_P['growthPercentPerDay']}% of the population per day when fed and housed (about 5 years from camp to village)"),
     ('Varied diet', '1 food group: growth x{}; 2 groups: x{} and happier; 3 groups: x{} and happier still'.format(*_P['growthByFoodGroups'])),
     ('Hunger', f"Without food, growth stops at once; after {_P['hungryDaysBeforeLoss']} hungry days, {_P['hungerLossPercentPerDay']}% of people leave or die each day"),
+    ('Winter', f"The last season. Berries, grain and fruit bring {_W['plantFoodMultiplier']:.0%}, hunting, fishing and herds {_W['animalFoodMultiplier']:.0%}, and deposits regrow at {_W['regrowthMultiplier']:.0%}. Other work is the same all year"),
     ('Storage', f"A storehouse holds {_S['storehouseHoldsOfEachGood']} of each good; pottery doubles food storage, baskets add {_S['basketsFoodMultiplier'] - 1:.0%}"),
 ]
 # raw resource: units gathered per worker per day, before tools
@@ -503,7 +513,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 

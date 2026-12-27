@@ -595,7 +595,7 @@ One camp that lives by itself. It stays on one region: spreading comes in 0.5.
 4. [ ] The three food settings of the decision log, to compare by playing.
 5. [ ] Diet groups eaten per day; growth multiplier for 1, 2 or 3 groups.
 
-**Decide with Lucas first:** the winter numbers. After playing, which food setting stays.
+**Decided 2026-12-27:** the winter numbers, and that tents stay. After playing, Lucas decides which food setting stays.
 
 **Needs:** A06. **Done when:** tests reproduce the default numbers (camp to
 village in about 5 years when fed).

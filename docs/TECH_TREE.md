@@ -199,12 +199,13 @@ Starting values for balancing. Time is in game days: one day lasts 2 seconds at 
 
 | Rule | Default |
 | --- | --- |
-| Food eaten | 1 food per person per day, from any food group |
+| Food eaten | 0.4 food per person per day, from any food group. Being compared: eat 0.4; eat 0.5; eat 1 and all food work brings 2.5 times as much |
 | Workers | 60% of the population works; the rest are children and elders |
-| Housing | Each house holds 5 people; growth stops when houses are full |
+| Housing | Each house holds 5 people, and the tents of a new camp 10; growth stops when they are full |
 | Growth | 0.5% of the population per day when fed and housed (about 5 years from camp to village) |
 | Varied diet | 1 food group: growth x1.0; 2 groups: x1.15 and happier; 3 groups: x1.3 and happier still |
 | Hunger | Without food, growth stops at once; after 5 hungry days, 1% of people leave or die each day |
+| Winter | The last season. Berries, grain and fruit bring 25%, hunting, fishing and herds 50%, and deposits regrow at 50%. Other work is the same all year |
 | Storage | A storehouse holds 200 of each good; pottery doubles food storage, baskets add 50% |
 
 ### Gathering

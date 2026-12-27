@@ -1,3 +1,4 @@
+import type { GameData } from '@alive/data';
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { neighbourIds } from '@alive/hex';
@@ -5,13 +6,17 @@ import { testMap } from '@alive/mapgen';
 import type { Command, World } from '@alive/sim';
 import {
   createSettlement,
+  createStore,
   createWorld,
   DailyFingerprint,
   fx,
   hashWorld,
+  mul,
+  putIn,
   rng,
   step,
   TICKS_PER_DAY,
+  yieldOn,
 } from '@alive/sim';
 
 export interface FixedGame {
@@ -40,7 +45,10 @@ export function playFixedGame(
   const days: string[] = [];
   const walkLuck = rng.createStream(seed, 'test scouts');
   for (let i = 0; i < ticks; i++) {
-    if (world.tick % TICKS_PER_DAY === 0) wander(world, walkLuck);
+    if (world.tick % TICKS_PER_DAY === 0) {
+      wander(world, walkLuck);
+      bringFood(world, data);
+    }
     step(world, data, randomCommands(commandLuck));
     const day = fingerprint.afterStep(world);
     if (day === undefined) continue;
@@ -50,10 +58,31 @@ export function playFixedGame(
   return { seed, ticks, days, final: hashWorld(world) };
 }
 
+/** Each camp has another diet, and one of them too few gatherers for the winter. */
+const DIETS = [
+  { foods: ['berries', 'fish', 'wild_grain'], workers: 3 },
+  { foods: ['berries', 'game'], workers: 4 },
+  { foods: ['berries'], workers: 4 },
+];
+
+/** Stands in for work, until people do it. */
+function bringFood(world: World, data: GameData): void {
+  const day = world.tick / TICKS_PER_DAY;
+  world.stores.forEach((store, civ) => {
+    const { foods = [], workers = 0 } = DIETS[civ] ?? {};
+    for (const food of data.resources.filter(({ id }) => foods.includes(id))) {
+      putIn(store, food.id, mul(yieldOn(day, food, data) ?? fx(0), fx(workers)));
+    }
+  });
+}
+
 /** A camp and a scout for each people, until the game makes its own. The first two share maps. */
 function settle(world: World): void {
   world.starts.forEach((region, civ) => {
-    world.settlements.push(createSettlement(civ, civ, region));
+    world.stores.push(createStore(civ));
+    const buildings = ['house', 'house', 'house'];
+    const camp = createSettlement(civ, civ, region);
+    world.settlements.push({ ...camp, people: fx(10), store: civ, buildings });
     world.movers.push({ id: civ, civ, kind: 'scout', region });
     const start = world.regions[region];
     if (start) start.owner = civ;

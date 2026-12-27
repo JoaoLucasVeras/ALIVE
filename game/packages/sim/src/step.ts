@@ -2,9 +2,10 @@ import type { GameData } from '@alive/data';
 import type { Command } from './commands.ts';
 import type { System } from './system.ts';
 import { SYSTEMS } from './systems/index.ts';
+import { TICKS_PER_DAY } from './ticks.ts';
 import type { World } from './world.ts';
 
-export const TICKS_PER_DAY = 20;
+export { TICKS_PER_DAY } from './ticks.ts';
 
 /** Moves the world forward by one tick. Changes `world` itself. `data` is the one it was made with. */
 export function step(

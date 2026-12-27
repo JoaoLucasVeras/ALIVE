@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-27: 47 done, 0 now, 89 left to do (136 items).
+Count on 2026-12-27: 47 done, 1 now, 88 left to do (136 items).
 
 ## Done
 
@@ -150,7 +150,8 @@ Count on 2026-12-27: 47 done, 0 now, 89 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **42. People: births, deaths, food and growth,** and winter. The three food settings can be compared in the
+  report. Report 043, waiting for approval. (A12)
 
 ## Left to do
 
@@ -158,7 +159,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **42. People: births, deaths, food and growth,** and winter. Compare the three food settings here. (A12)
 - [ ] **43. Work: who does which job.** (A13)
 - [ ] **44. Gathering and tools.** (A14)
 - [ ] **45. Stores, roads and spoilage.** (A15)
