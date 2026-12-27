@@ -5,7 +5,7 @@ import type * as T from './types.ts';
 import { BRANCHES, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -193,6 +193,7 @@ function readDefaults(defaults: Reader): T.Defaults {
   const time = section('time');
   const speeds = time.at.field('speeds');
   const people = section('people');
+  const winter = section('winter');
   const storage = section('storage');
   const crafting = section('crafting');
   const factory = crafting.at.field('factory');
@@ -211,8 +212,10 @@ function readDefaults(defaults: Reader): T.Defaults {
     },
     people: {
       foodPerDay: people.amount('foodPerDay'),
+      foodWorkMultiplier: people.amount('foodWorkMultiplier'),
       workersPercent: people.amount('workersPercent'),
       peoplePerHouse: people.whole('peoplePerHouse'),
+      peopleInTents: people.whole('peopleInTents'),
       growthPercentPerDay: people.amount('growthPercentPerDay'),
       growthByFoodGroups: people.at
         .field('growthByFoodGroups')
@@ -220,6 +223,19 @@ function readDefaults(defaults: Reader): T.Defaults {
         .map((at) => at.positive()),
       hungryDaysBeforeLoss: people.whole('hungryDaysBeforeLoss'),
       hungerLossPercentPerDay: people.amount('hungerLossPercentPerDay'),
+    },
+    foodSettings: defaults
+      .field('foodSettings')
+      .list()
+      .map((row) => ({
+        id: row.field('id').text(),
+        foodPerDay: row.field('foodPerDay').positive(),
+        foodWorkMultiplier: row.field('foodWorkMultiplier').positive(),
+      })),
+    winter: {
+      plantFoodMultiplier: winter.at.field('plantFoodMultiplier').amount(),
+      animalFoodMultiplier: winter.at.field('animalFoodMultiplier').amount(),
+      regrowthMultiplier: winter.at.field('regrowthMultiplier').amount(),
     },
     storage: {
       storehouseHoldsOfEachGood: storage.amount('storehouseHoldsOfEachGood'),

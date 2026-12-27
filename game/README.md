@@ -164,6 +164,23 @@ region, its resource, what is `left` and its full `size`. How much each holds an
 The environment system runs once a day, after gathering: living deposits regrow, and soil that was not farmed recovers.
 `step(world, data)` gives every system the design data.
 
+### People, food and winter
+
+A settlement with a `store` eats once a day (`systems/eating.ts`), and then grows or shrinks (`systems/population.ts`). One
+without a store does neither: that is every camp in the game until work and stores are built. `world.stores` has a row
+for each store, with its `goods` sorted by id. Change it with `putIn` and `takeOut`.
+
+| Function                       | What it does                                                              |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| `roomFor(settlement, data)`    | How many people have a home: the tents and the houses                     |
+| `workersOf(settlement, data)`  | How many can work, as whole people                                        |
+| `yieldOn(day, resource, data)` | What one worker brings home that day, before tools. Less food in winter   |
+| `isWinter(day, data)`          | Whether a day is in the last season of the year                           |
+| `withFoodSetting(data, id)`    | The design data with another way to balance food, to compare them by play |
+
+`foodGroups` of a settlement says how many food groups it ate from today, and `hungryDays` how many days in a row it had
+too little. The numbers are `people`, `foodSettings` and `winter` in `DEFAULTS` of `docs/design/tech_tree.py`.
+
 ### What each people sees
 
 `updateSight` runs once a day, after diplomacy, and fills in `region.fog` for every people. How far each sees is `sight` in

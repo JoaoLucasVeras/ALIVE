@@ -10,7 +10,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -106,10 +106,13 @@ export function smallGameData() {
         speeds: { slow: 0.5, normal: 1, fast: 2 },
       },
       people: {
-        ...{ foodPerDay: 1, workersPercent: 60, peoplePerHouse: 5, growthPercentPerDay: 0.5 },
+        ...{ foodPerDay: 0.4, foodWorkMultiplier: 1, workersPercent: 60 },
+        ...{ peoplePerHouse: 5, peopleInTents: 10, growthPercentPerDay: 0.5 },
         ...{ growthByFoodGroups: [1, 1.15, 1.3], hungryDaysBeforeLoss: 5 },
         hungerLossPercentPerDay: 1,
       },
+      foodSettings: [{ id: 'eat_less', foodPerDay: 0.4, foodWorkMultiplier: 1 }],
+      winter: { plantFoodMultiplier: 0.25, animalFoodMultiplier: 0.5, regrowthMultiplier: 0.5 },
       storage: {
         ...{ storehouseHoldsOfEachGood: 200, potteryFoodMultiplier: 2 },
         ...{ basketsFoodMultiplier: 1.5, potterySpoilageMultiplier: 0.5 },

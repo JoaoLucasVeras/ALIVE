@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-27: 47 done, 0 now, 89 left to do (136 items).
+Count on 2026-12-27: 48 done, 0 now, 88 left to do (136 items).
 
 ## Done
 
@@ -147,6 +147,8 @@ Count on 2026-12-27: 47 done, 0 now, 89 left to do (136 items).
   The game begins with those choices. Report 041, approved 2026-12-26. (C25)
 - [x] **102. The two fonts inside the game,** Inter and Space Grotesk, so that it looks the same without internet.
   Report 042, approved 2026-12-27. (C28)
+- [x] **42. People: births, deaths, food and growth,** and winter. Each person eats 0.4 food a day. Camps in the game
+  start to eat once they have a store, items 43 to 47. Report 043, approved 2026-12-27. (A12)
 
 ## Now
 
@@ -158,7 +160,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **42. People: births, deaths, food and growth,** and winter. Compare the three food settings here. (A12)
 - [ ] **43. Work: who does which job.** (A13)
 - [ ] **44. Gathering and tools.** (A14)
 - [ ] **45. Stores, roads and spoilage.** (A15)

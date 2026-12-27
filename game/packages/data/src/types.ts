@@ -187,6 +187,12 @@ export interface KnowledgeGood {
   researchPerDay: Fx;
 }
 
+export interface FoodSetting {
+  id: string;
+  foodPerDay: Fx;
+  foodWorkMultiplier: Fx;
+}
+
 export interface Defaults {
   time: {
     secondsPerDay: number;
@@ -196,14 +202,22 @@ export interface Defaults {
   };
   people: {
     foodPerDay: Fx;
+    /** How many times the usual amount all food work brings in. */
+    foodWorkMultiplier: Fx;
     workersPercent: Fx;
     peoplePerHouse: number;
+    /** Room in the tents a camp begins with. */
+    peopleInTents: number;
     growthPercentPerDay: Fx;
     /** For eating from 1, 2 and 3 food groups. */
     growthByFoodGroups: Fx[];
     hungryDaysBeforeLoss: number;
     hungerLossPercentPerDay: Fx;
   };
+  /** Ways to balance food, to compare by playing. `people` has the first. One of them will stay. */
+  foodSettings: FoodSetting[];
+  /** What is left in the last season of the year, 1 for all of it. */
+  winter: { plantFoodMultiplier: Fx; animalFoodMultiplier: Fx; regrowthMultiplier: Fx };
   storage: {
     storehouseHoldsOfEachGood: Fx;
     potteryFoodMultiplier: Fx;

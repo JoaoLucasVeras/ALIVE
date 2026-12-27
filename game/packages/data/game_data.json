@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "eras": [
     {
       "id": "stone",
@@ -6688,9 +6688,11 @@
       }
     },
     "people": {
-      "foodPerDay": 1,
+      "foodPerDay": 0.4,
+      "foodWorkMultiplier": 1,
       "workersPercent": 60,
       "peoplePerHouse": 5,
+      "peopleInTents": 10,
       "growthPercentPerDay": 0.5,
       "growthByFoodGroups": [
         1.0,
@@ -6699,6 +6701,28 @@
       ],
       "hungryDaysBeforeLoss": 5,
       "hungerLossPercentPerDay": 1
+    },
+    "foodSettings": [
+      {
+        "id": "eat_less",
+        "foodPerDay": 0.4,
+        "foodWorkMultiplier": 1
+      },
+      {
+        "id": "eat_half",
+        "foodPerDay": 0.5,
+        "foodWorkMultiplier": 1
+      },
+      {
+        "id": "gather_more",
+        "foodPerDay": 1,
+        "foodWorkMultiplier": 2.5
+      }
+    ],
+    "winter": {
+      "plantFoodMultiplier": 0.25,
+      "animalFoodMultiplier": 0.5,
+      "regrowthMultiplier": 0.5
     },
     "storage": {
       "storehouseHoldsOfEachGood": 200,

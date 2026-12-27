@@ -64,7 +64,10 @@ export interface Deal extends Row {
 }
 
 /** Peoples and places are stand-ins, so their tables differ from the game's. */
-export interface TestWorld extends Omit<World, 'civilisations' | 'settlements' | 'movers'> {
+export interface TestWorld extends Omit<
+  World,
+  'civilisations' | 'settlements' | 'stores' | 'movers'
+> {
   regions: Region[];
   civilisations: Civilisation[];
   settlements: Settlement[];
