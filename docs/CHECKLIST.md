@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-26. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-27. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-26: 46 done, 0 now, 90 left to do (136 items).
+Count on 2026-12-27: 47 done, 0 now, 89 left to do (136 items).
 
 ## Done
 
@@ -145,6 +145,8 @@ Count on 2026-12-26: 46 done, 0 now, 90 left to do (136 items).
   Report 040, approved 2026-12-25. (C06)
 - [x] **41. The opening story:** the walk to the valley, naming your people, way of life, priorities, Begin and Skip.
   The game begins with those choices. Report 041, approved 2026-12-26. (C25)
+- [x] **102. The two fonts inside the game,** Inter and Space Grotesk, so that it looks the same without internet.
+  Report 042, approved 2026-12-27. (C28)
 
 ## Now
 
@@ -153,11 +155,6 @@ Nothing. The next step waits for Lucas's go-ahead.
 ## Left to do
 
 In the [build order](BUILD_PLAN.md#build-order), version by version.
-
-### Version 0.3, The opening on a real map
-
-- [ ] **102. Put the two fonts inside the game,** so lettering works offline (reports 009 to 011).
-  Needs Lucas's OK. (C28)
 
 ### Version 0.4, A living camp
 

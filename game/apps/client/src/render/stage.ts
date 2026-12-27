@@ -8,22 +8,8 @@ import { createAtlas } from './sprites/atlas.ts';
 /** Above 2, sharper pixels cost a lot and are hard to see. */
 const sharpest = (): number => Math.min(2, devicePixelRatio || 1);
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap';
-
-/** Loads the mockup's fonts. Nothing waits for them, as a slow network can take seconds. */
-async function loadFonts(): Promise<void> {
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = FONTS;
-  const loaded = new Promise((resolve) => {
-    link.onload = link.onerror = resolve;
-  });
-  document.head.append(link);
-  await loaded;
-  const needed = ['600 13px "Space Grotesk"', '500 11px Inter', '600 7px Inter'];
-  await Promise.allSettled(needed.map((font) => document.fonts.load(font)));
-}
+/** The letters most names on the map use, asked for early. They come from `fonts/fonts.css`. */
+const LETTERS = ['600 13px "Space Grotesk"', '500 11px Inter'];
 
 /** Where everything is drawn: one canvas, its sprites and the theme, for the opening and the map. */
 export class Stage {
@@ -66,8 +52,9 @@ export class Stage {
       app.resize();
       this.#paint();
     });
-    // The names are drawn again once their letters have arrived.
-    void loadFonts().then(() => this.#paint());
+    // The names are drawn again whenever letters have arrived: a typed name can need more of them.
+    document.fonts.addEventListener('loadingdone', () => this.#paint());
+    void Promise.allSettled(LETTERS.map((font) => document.fonts.load(font)));
   }
 
   get theme(): Theme {

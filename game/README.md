@@ -69,8 +69,9 @@ all in both themes. Colours are in `apps/client/src/theme.ts`.
 The look comes from the Stone era camp of [mockup 0.1](../docs/mockups/README.md): shapes in
 `sprites/mockup.ts` and `sprites/people.ts`, the living camp in `camp-view.ts`, places on the land
 in `decoration.ts`, contested land in `overlay.ts`, names in `labels.ts`. Homes for villages and
-towns, in `sprites/towns.ts`, are new. The fonts come from Google Fonts, as in the mockup. The map
-does not wait for them, and uses a system font when offline.
+towns, in `sprites/towns.ts`, are new. The mockup's two fonts, Inter and Space Grotesk, are
+files in `apps/client/src/fonts`, so the game needs no internet. A browser reads only the groups of letters it needs, and
+the names on the map are drawn again when more of them arrive.
 
 `known-map.ts` turns what the player's people knows into a map to draw. `terrain.ts` draws its land: ground, coasts,
 patches, rivers and roads, in pieces, and draws a piece again only when its land changes. `patches.ts` shapes the smaller
