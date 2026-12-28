@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-27: 48 done, 0 now, 88 left to do (136 items).
+Count on 2026-12-27: 48 done, 1 now, 88 left to do (137 items).
 
 ## Done
 
@@ -152,7 +152,8 @@ Count on 2026-12-27: 48 done, 0 now, 88 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **137. Version 0.3 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j),
+  with notes on what changed. Report 044 waits for Lucas's decision. Added 2026-12-27.
 
 ## Left to do
 

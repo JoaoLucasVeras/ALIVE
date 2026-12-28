@@ -69,6 +69,7 @@ Updated 2026-12-27. If another file disagrees with this page, this page is right
 | [041](approvals/041-opening-story/index.html) | The opening story | Approved, December 26, 2026 (revision 1, [online page](https://claude.ai/artifact/3esfChfQggKzahf7qSPdrV)) |
 | [042](approvals/042-fonts/index.html) | The two fonts inside the game | Approved, December 27, 2026 (revision 1, [online page](https://claude.ai/artifact/7PXhXSKMgc7q3PTQAbggig)) |
 | [043](approvals/043-people-food-winter/index.html) | Births, food and winter | Approved, December 27, 2026 (revision 1, [online page](https://claude.ai/artifact/WRL8gc2JMogmQG31qDWYm7)) |
+| [044](approvals/044-version-0-3/index.html) | Version 0.3 for teammates | **Waiting for Lucas's decision** (revision 1) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
