@@ -181,6 +181,17 @@ for each store, with its `goods` sorted by id. Change it with `putIn` and `takeO
 `foodGroups` of a settlement says how many food groups it ate from today, and `hungryDays` how many days in a row it had
 too little. The numbers are `people`, `foodSettings` and `winter` in `DEFAULTS` of `docs/design/tech_tree.py`.
 
+### Who does which job
+
+Every settlement has a `plan`: what its people want done, with a share for each job, the most important first. The AI fills
+it in once it is built; until then every plan in the game is empty and nobody works. Each morning `systems/labour.ts` turns
+the plan into `jobs`, with whole workers, before anything else of the day happens. There are five kinds of job: `gather` one
+`resource`, `craft` in one kind of `building`, `build`, `haul` and `learn`.
+
+`shareWorkers(workers, plan)` in `jobs.ts` does the sharing. All workers get a job, never more than there are. Only the size
+of a share next to the others counts. With too few workers the largest shares come first, and then the earliest in the plan.
+One more worker never takes somebody away from another job.
+
 ### What each people sees
 
 `updateSight` runs once a day, after diplomacy, and fills in `region.fog` for every people. How far each sees is `sight` in

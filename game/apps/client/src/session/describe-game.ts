@@ -1,5 +1,5 @@
-import type { Civilisation, Settlement, Tier } from '@alive/sim';
-import { guidanceOf, TICKS_PER_DAY, toNumber } from '@alive/sim';
+import type { Civilisation, JobKind, Settlement, Tier } from '@alive/sim';
+import { guidanceOf, JOB_KINDS, TICKS_PER_DAY, toNumber } from '@alive/sim';
 import { dateAfter } from './calendar.ts';
 import { DESIGN } from './design-data.ts';
 import { NAME_IDEAS } from './story.ts';
@@ -14,6 +14,15 @@ const TIERS: Readonly<Record<Tier, string>> = {
   village: 'Village',
   town: 'Town',
   city: 'City',
+};
+
+/** The words of mockup 0.1. Which resource or building it is for comes with the real settlement panel. */
+const JOBS: Readonly<Record<JobKind, string>> = {
+  gather: 'Gathering',
+  craft: 'Crafting',
+  build: 'Building',
+  haul: 'Hauling',
+  learn: 'Learning',
 };
 
 /** What the next tier asks for, from the table of tiers in docs/GAME_VISION.md. */
@@ -76,8 +85,15 @@ function describeSettlement(home: Settlement, civ: string, first: boolean): Sett
     regions: home.regions,
     ...(next && { next }),
     huts: [0, 0],
-    workers: home.jobs.map(({ job, workers }) => ({ job, people: workers })),
+    workers: workersByKind(home),
     gained: {},
     neighbours: [],
   };
+}
+
+function workersByKind({ jobs }: Settlement): SettlementState['workers'] {
+  return JOB_KINDS.map((kind) => ({
+    job: JOBS[kind],
+    people: jobs.reduce((sum, job) => sum + (job.kind === kind ? job.workers : 0), 0),
+  })).filter(({ people }) => people > 0);
 }

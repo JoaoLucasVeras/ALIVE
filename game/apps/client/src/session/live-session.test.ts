@@ -67,14 +67,27 @@ describe('the panels on a real world', () => {
         people.name = 'Fenwatch';
         camp.name = 'Old Reed';
         camp.people = fx(12.7);
-        camp.jobs = [{ job: 'Gathering', workers: 5 }];
+        camp.jobs = [
+          { kind: 'learn', workers: 1 },
+          { kind: 'gather', resource: 'berries', workers: 3 },
+          { kind: 'gather', resource: 'wood', workers: 2 },
+        ];
       },
     };
     const { clock, session } = await begin({ systems: [...SYSTEMS, change] });
     clock.pass(500);
     expect(session.getState()).toMatchObject({
       civ: 'Fenwatch',
-      settlements: [{ name: 'Old Reed', people: 12, workers: [{ job: 'Gathering', people: 5 }] }],
+      settlements: [
+        {
+          name: 'Old Reed',
+          people: 12,
+          workers: [
+            { job: 'Gathering', people: 5 },
+            { job: 'Learning', people: 1 },
+          ],
+        },
+      ],
     });
   });
 

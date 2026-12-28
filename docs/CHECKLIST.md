@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-27: 48 done, 0 now, 88 left to do (136 items).
+Count on 2026-12-27: 48 done, 1 now, 87 left to do (136 items).
 
 ## Done
 
@@ -152,7 +152,7 @@ Count on 2026-12-27: 48 done, 0 now, 88 left to do (136 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **43. Work: who does which job.** Report 045, waiting for approval. (A13)
 
 ## Left to do
 
@@ -160,7 +160,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **43. Work: who does which job.** (A13)
 - [ ] **44. Gathering and tools.** (A14)
 - [ ] **45. Stores, roads and spoilage.** (A15)
 - [ ] **46. Crafting.** (A16)

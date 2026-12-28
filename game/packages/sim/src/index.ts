@@ -10,6 +10,7 @@ export * from './gathering.ts';
 export * from './goals.ts';
 export * from './guidance.ts';
 export { DailyFingerprint, hashWorld } from './hash-world.ts';
+export * from './jobs.ts';
 export * from './mover.ts';
 export * from './opening.ts';
 export * from './population.ts';
