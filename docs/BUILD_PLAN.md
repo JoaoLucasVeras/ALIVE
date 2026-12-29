@@ -350,6 +350,8 @@ switched to a real session by changing one line.
 
 The first version with a world of its own. The camp stands on the map but does not live yet.
 
+Finished and shared with teammates (report 044).
+
 #### A08 · Map state ✅
 1. [x] Region table: coordinates, terrain mix (fixed-point fractions),
    climate, river edges, coast flag, special site, owner, claim strength

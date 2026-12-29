@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-27. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-28. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-27: 48 done, 0 now, 88 left to do (136 items).
+Count on 2026-12-28: 49 done, 0 now, 88 left to do (137 items).
 
 ## Done
 
@@ -149,6 +149,8 @@ Count on 2026-12-27: 48 done, 0 now, 88 left to do (136 items).
   Report 042, approved 2026-12-27. (C28)
 - [x] **42. People: births, deaths, food and growth,** and winter. Each person eats 0.4 food a day. Camps in the game
   start to eat once they have a store, items 43 to 47. Report 043, approved 2026-12-27. (A12)
+- [x] **137. Version 0.3 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j),
+  with notes on what changed. This finishes version 0.3. Report 044, approved 2026-12-28.
 
 ## Now
 

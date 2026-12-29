@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE game versions</title>
+<meta name="claude:search" content="Version page for the ALIVE browser game: version 0.2 to open in the page, with a mockup of the larger world, the design data and an example of how a civilization thinks. Lists what is new, what to try, what is not playable yet, known problems and how to send feedback, and keeps version 0.1. White memo with green accents; also called release notes or changelog.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+h3{font:600 17px/1.3 Inter,"Segoe UI",system-ui,sans-serif;margin:22px 0 6px}a{color:var(--green)}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{position:relative}.hero button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;min-height:54px;padding:0 28px;box-shadow:0 4px 24px #0006;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.three h3{margin:10px 0 4px}.three p{font-size:15px}.three img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%;background:var(--bg)}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{color:#12221c;background:#fff;border-radius:8px;padding:0 14px;flex:none}.full button:focus-visible{outline-color:#5fd3ac}
+@media(max-width:700px){.three{grid-template-columns:1fr}.scroll thead{display:none}.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}.scroll tr{border-bottom:1px solid var(--line);padding:10px 0}.scroll td{border:0;padding:2px 0}.scroll td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}.scroll td:first-child{font-weight:600}}
+</style></head><body><main>
+<div class="soft">ALIVE · Game versions</div>
+<h1>Version 0.2: the foundations</h1>
+<p>This is the start of the real game. The Stone era camp and its panels now run as real game code, and underneath there is a base to build everything else on. You can look around, give orders and tell us how it feels. <b>There is not a full game to play yet</b>: about two minutes of it is there, and the rest is a look ahead.</p>
+<dl class="facts"><div><dt>Version</dt><dd>0.2, early build</dd></div><div><dt>Date</dt><dd>December 21, 2026</dd></div><div><dt>Runs in</dt><dd>A browser, nothing to install</dd></div><div><dt>Time needed</dt><dd>About 10 minutes</dd></div></dl>
+<h2 style="margin-top:28px">Open the game</h2>
+<div class="hero"><img src="v02-game.jpg" alt="The Stone era camp with two new huts, and the panels around the map"><button type="button" data-open="game.html" data-name="ALIVE 0.2">Open version 0.2</button></div>
+<p class="soft" style="margin-top:8px">It fills this window, and a bar at the top closes it. Progress is not saved. Best on a computer; it also fits a phone.</p>
+<h3>What to try</h3>
+<ol><li>Drag the map, and zoom with the wheel, two fingers or, on a computer, the buttons under the small map.</li><li>Give your first order. Pick one, or type it in your own words, such as “build some huts”.</li><li>Press <b>2×</b> and watch the huts go up. A decision comes ten days after your first order.</li><li>Set Exploration or Trade to High, then see which order your advisors suggest first.</li></ol>
+<h3>Or watch it</h3>
+<figure><video src="v02-clip.mp4" poster="v02-order.jpg" controls muted playsinline preload="metadata"></video><figcaption>About a minute: first the game, then the mockup of the larger world. The captions and the orange ring were added for the clip.</figcaption></figure>
+<h2>A look ahead</h2>
+<p>These three pages show where the game is going. They are not part of the game yet.</p>
+<div class="three">
+<section><img src="v02-city.jpg" alt="A walled city spread over seven regions"><h3>The larger world</h3><p>A mockup of a people growing from one camp to an empire. Press <b>Play the story</b>, then <b>Lift the fog</b>. Choose <b>The first home</b> to follow one camp as it becomes a city.</p><button type="button" data-open="world.html" data-name="The larger world, a mockup">Open the world</button></section>
+<section><img src="v02-thinking.jpg" alt="Workers shared out between goals, with the advisors’ reasons"><h3>How a civilization thinks</h3><p>You guide, and your people decide the details. Here is one example day: change the priorities or let the harvest fail, and see what they do and why.</p><button type="button" data-open="thinking.html" data-name="How a civilization thinks, an example">Open the example</button></section>
+<section><img src="v02-data.jpg" alt="What bronze is made from and used for"><h3>Everything you can make</h3><p>All 28 resources and 56 goods designed so far. Look up bronze or bread and follow the links to what it is made from. The second box shows the game refusing broken data.</p><button type="button" data-open="data.html" data-name="Everything you can make">Open the list</button></section>
+</div>
+<h2>What is new since 0.1</h2>
+<p>Version 0.1 was a prototype that showed how the game should look. In 0.2 the real game starts to replace it.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>What changed</th></tr></thead><tbody><tr><td data-l="Part"><b>The map</b></td><td data-l="What changed">The camp from 0.1 is now drawn by the real game. You can drag, zoom and use the keyboard, and it follows your light or dark theme.</td></tr><tr><td data-l="Part"><b>The panels</b></td><td data-l="What changed">Orders, priorities, way of life, the camp, advisors, decisions and the small map now work in the real game.</td></tr><tr><td data-l="Part"><b>The base underneath</b></td><td data-l="What changed">The game’s own clock, numbers and chance give exactly the same result each time, tested on Windows and Linux. Saved games and playing together will need this. You cannot see it yet.</td></tr><tr><td data-l="Part"><b>The design data</b></td><td data-l="What changed">All seven eras designed so far, with their goods, buildings and technologies, can be read and checked by the game. Which later eras the finished game includes is not decided.</td></tr><tr><td data-l="Part"><b>The larger world</b></td><td data-l="What changed">A mockup of bigger worlds, places that spread over several regions, and five stages from band to empire.</td></tr><tr><td data-l="Part"><b>How a civilization thinks</b></td><td data-l="What changed">A written design for the AI that runs your people and every rival, with an example to try.</td></tr></tbody></table></div>
+<h2>What is not playable yet</h2>
+<div class="scroll"><table><thead><tr><th>Not yet</th><th>What you will see instead</th></tr></thead><tbody><tr><td data-l="Not yet"><b>The story and naming your people</b></td><td data-l="What you will see instead">They come back in version 0.3. Until then, play them in version 0.1, below.</td></tr><tr><td data-l="Not yet"><b>A new map each game</b></td><td data-l="What you will see instead">The same hand-drawn map every time.</td></tr><tr><td data-l="Not yet"><b>A living camp</b></td><td data-l="What you will see instead">A small example game stands behind the panels, with three orders and one decision. People act for show, and nobody is born or goes hungry.</td></tr><tr><td data-l="Not yet"><b>Priorities and way of life that matter</b></td><td data-l="What you will see instead">Daily work moves workers, and some priorities change the suggested orders. The rest changes only words.</td></tr><tr><td data-l="Not yet"><b>Villages, rivals, trade and war</b></td><td data-l="What you will see instead">You can see peoples and cities in the larger world, but nothing there is simulated.</td></tr></tbody></table></div>
+<h2>Known problems</h2>
+<ul><li>If you welcome the Reed People, the camp still shows ten people.</li><li>Scouts do not walk on the map, and the fog stays after they come home.</li><li>Food can reach zero and nothing happens.</li><li>Clicking a region on the game’s map does nothing.</li><li>The game needs a browser with WebGL 2. If the map cannot start, it says so.</li><li>Tested only in Chrome and Chromium, at computer and phone sizes. Firefox, Safari and real phones are not tested, so tell us if you use one.</li></ul>
+<h2>What we would like to know</h2>
+<ol><li>Does the camp feel alive and pleasant to look at? What would you change first?</li><li>Did you find your way around the panels without help? Where did you stop and wonder?</li><li>In the larger world, can you tell the five stages apart? Is it a world you would like to play in?</li><li>In the example day, did you understand why your people did what they did?</li></ol>
+<p>When you report a problem, say <b>version 0.2</b>, which page you had open, what you did, what happened, and your browser. A screenshot helps. Send it to the person who shared this page with you.</p>
+<h2>What comes next</h2>
+<p>First we settle how large the world is and how places, peoples and war work in it. Then version 0.3 brings the story and your camp to a new map in every game.</p>
+<h2>All versions</h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>What it added</th></tr></thead><tbody><tr><td data-l="Version"><b>0.2</b></td><td data-l="Date">December 21, 2026</td><td data-l="What it added">The real game’s map and panels, the larger world mockup, the design data, and how a civilization thinks</td></tr><tr><td data-l="Version"><b>0.1</b></td><td data-l="Date">December 19, 2026</td><td data-l="What it added">Story, naming, way of life, priorities, first orders, short tour, mid game preview</td></tr></tbody></table></div>
+<p style="margin-top:16px"><button type="button" data-open="version-0-1.html" data-name="Version 0.1">Open version 0.1</button></p>
+</main><script>
+for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>{
+const box=document.createElement('div'),bar=document.createElement('div'),name=document.createElement('b'),shut=document.createElement('button'),f=document.createElement('iframe');
+box.className='full';box.setAttribute('role','dialog');box.setAttribute('aria-label',b.dataset.name);name.textContent=b.dataset.name;shut.type='button';shut.textContent='Close';f.src=b.dataset.open;f.title=b.dataset.name;f.allow='fullscreen';f.onload=()=>f.focus();
+bar.append(name,shut);box.append(bar,f);
+shut.onclick=()=>{box.remove();document.body.style.overflow='';b.focus()};
+document.body.append(box);document.body.style.overflow='hidden';f.focus()};
+</script></body></html>
