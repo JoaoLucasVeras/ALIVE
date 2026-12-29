@@ -22,6 +22,8 @@ export interface Settlement {
   plan: WorkPlan;
   /** Who does what today, in the order of the plan. */
   jobs: Workers[];
+  /** How fast everybody works today: 1 by hand, and more with tools. */
+  workRate: Fx;
   /** Days in a row without enough to eat. 0 when fed. */
   hungryDays: number;
   /** How many food groups people ate from today. 0 when nobody was fed. */
@@ -43,6 +45,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     buildings: [],
     plan: [],
     jobs: [],
+    workRate: fx(1),
     hungryDays: 0,
     foodGroups: 0,
     store: null,

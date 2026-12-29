@@ -66,6 +66,11 @@ export interface Resource extends Storable {
   technology: string | null;
   /** Gathered by one worker in a day, before tools. Null: not decided. */
   perWorkerPerDay: Fx | null;
+  /**
+   * The resource whose gatherers also bring this home, in the proportion of the two yields. Null for
+   * what is only gathered for itself.
+   */
+  comesWith: string | null;
   /** Where a new map has it. The first kind of place that fits counts. Empty: made by people. */
   places: ResourcePlace[];
 }

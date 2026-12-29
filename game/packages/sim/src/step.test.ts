@@ -70,6 +70,7 @@ describe('when systems run', () => {
       'movers',
       'civilisation AI',
       'labour',
+      'tools',
       'gathering',
       'crafting',
       'stores',

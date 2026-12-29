@@ -357,6 +357,8 @@ YIELD = {
  'salt': 0.6, 'coal': 0.8, 'potatoes and maize': 2.5, 'sugar': 0.8, 'cotton': 0.8, 'coffee': 0.6, 'oil': 1.0,
  'horses': None, 'amber': None, 'marble': None, 'herbs': None, 'spices': None, 'silk': None,   # not decided
 }
+# What comes along with something else, in the proportion of their two yields: 0.2 hides for every 0.8 game.
+COMES_WITH = {'hides': 'game'}
 DEPOSITS = [
     ('Forest', f"{DEPOSIT['Forest'][2][0]:,} wood. Regrows {DEPOSIT['Forest'][1]}% of its size per day; cut faster than that and it shrinks"),
     ('Game', f"{DEPOSIT['Game'][2][0]:,} game. Regrows {DEPOSIT['Game'][1]}% per day"),
@@ -489,6 +491,7 @@ def validate():
         if r not in YIELD: errs.append(f'raw {r}: no default yield')
         if v[2] and v[2] not in TECH: errs.append(f'raw {r}: unknown tech {v[2]}')
     for r in RAW:
+        if r in COMES_WITH and COMES_WITH[r] not in RAW: errs.append(f'raw {r}: comes with unknown {COMES_WITH[r]}')
         if (r in PLACES) == (r in MADE_BY_PEOPLE): errs.append(f'raw {r}: must be in PLACES or in MADE_BY_PEOPLE')
     for r, ways in PLACES.items():
         if r not in RAW: errs.append(f'places: unknown resource {r}')
@@ -513,7 +516,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -619,7 +622,8 @@ def game_data():
                   'neededGoodQty': NEED_QTY[e], 'batchDays': BATCH_DAYS[e]} for e, name in enumerate(ERAS)],
         'resources': by_id({'id': slug(r), 'name': r.capitalize(), 'group': kind(g), 'food': food(g), 'found': where,
                             'technology': slug(TECH[by][0]) if by else None, 'perWorkerPerDay': YIELD[r],
-                            'spoilsPercentPerDay': spoils.get(r), 'places': PLACES.get(r, [])} for r, (g, where, by) in RAW.items()),
+                            'spoilsPercentPerDay': spoils.get(r),
+                            'comesWith': material(COMES_WITH[r]) if r in COMES_WITH else None, 'places': PLACES.get(r, [])} for r, (g, where, by) in RAW.items()),
         'goods': by_id({'id': slug(g), 'name': g.capitalize(), 'food': FOOD_GOODS.get(g), 'purpose': v[3],
                         'spoilsPercentPerDay': spoils.get(g)} for g, v in GOODS.items()),
         'recipes': by_id({'id': slug(g), 'makes': slug(g), 'qty': BATCH_OUTPUT.get(g, 1), 'building': building_id(b),
@@ -658,7 +662,7 @@ def numbers_md():
     o += [f'| {a} | {b} |' for a, b in PEOPLE]
     o += ['', '### Gathering\n', 'Units gathered per worker per day, before the tool multiplier.\n',
           '| Resource | Per worker per day |\n| --- | --- |']
-    o += [f"| {r.capitalize()} | {'not decided' if YIELD[r] is None else YIELD[r]} |" for r in RAW]
+    o += [f"| {r.capitalize()} | {'not decided' if YIELD[r] is None else YIELD[r]}{f', brought along by whoever gathers {COMES_WITH[r]}' if r in COMES_WITH else ''} |" for r in RAW]
     o += ['', '### Where resources lie\n', 'How many of the regions that fit have the resource. Patches count where it says so; '
           'otherwise the main ground of the region decides.\n', '| Resource | Regions |\n| --- | --- |']
     o += [f"| {r.capitalize()} | {'; '.join(map(place_text, ways))} |" for r, ways in PLACES.items()]

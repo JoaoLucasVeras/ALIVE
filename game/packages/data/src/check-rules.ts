@@ -15,6 +15,13 @@ export function checkRules(data: GameData, problems: string[]): void {
       problems.push(`resources[${id}] lies in more than 100% of a place`);
     }
   }
+  const yields = new Map(data.resources.map((row) => [row.id, row.perWorkerPerDay]));
+  for (const { id, comesWith } of data.resources) {
+    if (comesWith === id) problems.push(`resources[${id}] comes with itself`);
+    if (comesWith !== null && (yields.get(id) === null || yields.get(comesWith) === null)) {
+      problems.push(`resources[${id}] comes with "${comesWith}", but one of them has no yield`);
+    }
+  }
   const lying = new Set<string>();
   for (const { id, size, resources } of data.deposits) {
     if (size.min > size.max) problems.push(`deposits[${id}].size has min above max`);

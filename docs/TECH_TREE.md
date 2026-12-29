@@ -218,7 +218,7 @@ Units gathered per worker per day, before the tool multiplier.
 | Stone | 0.6 |
 | Clay | 0.8 |
 | Reeds | 1.0 |
-| Hides | 0.2 |
+| Hides | 0.2, brought along by whoever gathers game |
 | Sand | 1.0 |
 | Dye plants | 0.5 |
 | Berries | 1.2 |

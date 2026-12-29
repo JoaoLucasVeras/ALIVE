@@ -192,6 +192,20 @@ the plan into `jobs`, with whole workers, before anything else of the day happen
 of a share next to the others counts. With too few workers the largest shares come first, and then the earliest in the plan.
 One more worker never takes somebody away from another job.
 
+### Gathering and tools
+
+Once the jobs are given out, `systems/tools.ts` hands out tools and `systems/gathering.ts` brings things home. Both leave a
+settlement without a `store` alone, which is every camp in the game until stores are built.
+
+- **Tools.** Everyone with a job wears out a part of a tool, so that it lasts its `lifetimeDays`. The best kind in the store
+  goes first. `workRate` of a settlement says how fast it works that day: 1 by hand, 1.25 with flint for everybody, and
+  something between when there are too few. Crafting and building will use it too. Tools in the store are new ones: those in
+  people's hands are not counted, so one flint tool keeps six workers going for five days.
+- **Gathering.** Workers times `yieldOn` times `workRate`, from the regions the settlement covers. What runs down never gives
+  more than it has left, and the fullest region is used first. A people needs the resource's `technology` first.
+- **What comes along.** A resource with `comesWith` comes home with another, in the proportion of the two yields: one of
+  `hides` for every four of `game`. It is `COMES_WITH` in `docs/design/tech_tree.py`.
+
 ### What each people sees
 
 `updateSight` runs once a day, after diplomacy, and fills in `region.fog` for every people. How far each sees is `sight` in

@@ -5,7 +5,7 @@ import type * as T from './types.ts';
 import { BRANCHES, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -68,6 +68,7 @@ function readTables(file: Reader): T.GameData {
       found: row.field('found').text(),
       technology: row.field('technology').orNull(technology),
       perWorkerPerDay: row.field('perWorkerPerDay').orNull((at) => at.positive()),
+      comesWith: row.field('comesWith').orNull((at) => at.ref(resources, 'a resource')),
       places: row.field('places').list().map(readPlace),
     })),
     goods: rows('goods').map((row) => ({

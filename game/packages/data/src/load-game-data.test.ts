@@ -86,6 +86,24 @@ const BROKEN: [string, (data: Data) => void, string][] = [
     'deposits[forest].resources[0] names a resource that does not exist: "flint"',
   ],
   [
+    'something that comes with what does not exist',
+    (d) => (at(d.resources, 1).comesWith = 'mithril'),
+    'resources[stone].comesWith names a resource that does not exist: "mithril"',
+  ],
+  [
+    'something that comes with itself',
+    (d) => (at(d.resources, 1).comesWith = 'stone'),
+    'resources[stone] comes with itself',
+  ],
+  [
+    'something that comes along, in an amount that is not decided',
+    (d) => {
+      at(d.resources, 1).comesWith = 'wood';
+      at(d.resources, 2).perWorkerPerDay = null;
+    },
+    'resources[stone] comes with "wood", but one of them has no yield',
+  ],
+  [
     'technologies that wait for each other',
     (d) => {
       at(d.technologies, 0).era = 'stone';
@@ -218,7 +236,7 @@ describe('refusing broken data', () => {
 
   it('refuses a file from another version without a flood of messages', () => {
     const problems = problemsAfter((d) => (d.schemaVersion = 3));
-    expect(problems).toEqual(['schemaVersion is 3, but this game reads 5']);
+    expect(problems).toEqual(['schemaVersion is 3, but this game reads 6']);
   });
 
   it.each([null, undefined, 7, 'text', [], {}])('refuses %j instead of a file', (value) => {

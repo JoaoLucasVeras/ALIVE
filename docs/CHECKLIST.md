@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-28. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-29. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-28: 50 done, 0 now, 87 left to do (137 items).
+Count on 2026-12-29: 50 done, 1 now, 86 left to do (137 items).
 
 ## Done
 
@@ -156,7 +156,7 @@ Count on 2026-12-28: 50 done, 0 now, 87 left to do (137 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **44. Gathering and tools.** Report 046, waiting for approval. (A14)
 
 ## Left to do
 
@@ -164,7 +164,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **44. Gathering and tools.** (A14)
 - [ ] **45. Stores, roads and spoilage.** (A15)
 - [ ] **46. Crafting.** (A16)
 - [ ] **47. Building.** (A17)

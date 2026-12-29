@@ -124,9 +124,9 @@ without simulating individuals.
 | 2 | Movers advance; arrivals deliver goods or found settlements | Every tick |
 | 3 | Civilisation AI plans (one civilisation per tick, in turn) | Daily per civilisation |
 | 4 | Labour: assign workers to jobs from the AI's plan | Daily |
-| 5 | Gathering from deposits, with tool multipliers | Daily |
+| 5 | Tools: the day's wear, and how fast each place works; then gathering from deposits at that rate | Daily |
 | 6 | Crafting in buildings | Daily |
-| 7 | Stores: merge or split road-connected groups; tool wear | Daily |
+| 7 | Stores: merge or split road-connected groups | Daily |
 | 8 | Eating, diet groups, spoilage | Daily |
 | 9 | Population growth, hunger, housing | Daily |
 | 10 | Research and teaching | Daily |
