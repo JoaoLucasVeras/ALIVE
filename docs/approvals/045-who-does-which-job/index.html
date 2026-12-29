@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 045 · Revision 1</div>
 <h1>Who does which job</h1>
 <p>Everyone who can work now gets a job each morning. A place has a plan with a share for each job, and the game turns the shares into whole workers, never more than there are. In the game itself you see nothing new yet: the plans are made by the civilisation’s AI, which comes later in this version, so every plan is still empty. The page below lets you try the rule now.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>705 of 705</dd></div><div><dt>Known problems</dt><dd>3, none blocking this step</dd></div><div><dt>Date</dt><dd>December 27, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 43, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>705 of 705</dd></div><div><dt>Known problems</dt><dd>3, none blocking this step</dd></div><div><dt>Date</dt><dd>December 27, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 43, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>46 seconds, without sound</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -79,17 +79,17 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Changed:</b> two fixed fingerprints of the game, because every place now also has a plan. The fixed test game gathers with its real workers instead of a made-up number.</li>
 <li><b>New software:</b> none. <b>New rules for the design:</b> none.</li>
 <li><b>Report number:</b> this is 045, not 044 as announced, because 044 is the report on version 0.3.</li>
-<li><b>Checklist:</b> item 43 moved from Left to do to Now. No items were added. That makes 48 done, 1 now and 87 left, 136 in all.</li></ul>
+<li><b>Checklist:</b> item 43 moved from Left to do to Now. No items were added. That makes 48 done, 1 now and 87 left, 136 in all. With your approval item 43 moved to Done: 49 done, 0 now and 87 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Nobody works in the game yet</td><td>Every plan is empty, so camps look the same as before</td><td>The AI fills the plans in, item 55. Gathering, stores, crafting and building come first, items 44 to 47</td></tr>
 <tr><td>A small camp can get too few food workers</td><td>With “Food first”, three people bring 3.6 berries a day, and ten people eat 4</td><td>The AI asks for enough food workers before anything else, item 55</td></tr>
 <tr><td>The rule does not know what a job needs</td><td>A plan could send people to a building that is not there, or to a resource that is used up</td><td>Gathering and crafting check this, items 44 and 46</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Answer in the chat with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 045</kbd> I record your decision, move item 43 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 045 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 045</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>e85ad07</code></td></tr><tr><th>Next, if approved</th><td>Item 44: gathering and tools</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 28, 2026, together with report 044. The rule for small jobs stays as it is</td></tr><tr><th>Your exact words</th><td>“I approve both”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>e85ad07</code> and saved in the commit <code>31a4a10</code>. Afterwards only the records were added, and version 0.3 was brought in</td></tr><tr><th>Next</th><td>Item 44: gathering and tools</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

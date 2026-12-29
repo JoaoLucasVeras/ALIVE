@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-27: 48 done, 1 now, 87 left to do (136 items).
+Count on 2026-12-27: 49 done, 0 now, 87 left to do (136 items).
 
 ## Done
 
@@ -149,10 +149,12 @@ Count on 2026-12-27: 48 done, 1 now, 87 left to do (136 items).
   Report 042, approved 2026-12-27. (C28)
 - [x] **42. People: births, deaths, food and growth,** and winter. Each person eats 0.4 food a day. Camps in the game
   start to eat once they have a store, items 43 to 47. Report 043, approved 2026-12-27. (A12)
+- [x] **43. Work: who does which job.** A plan with shares becomes whole workers each morning. Nobody works in the game
+  until its AI makes the plans, item 55. Report 045, approved 2026-12-28. (A13)
 
 ## Now
 
-- [ ] **43. Work: who does which job.** Report 045, waiting for approval. (A13)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
