@@ -1,6 +1,6 @@
 # Start here: the newest version of everything
 
-Updated 2026-12-27. If another file disagrees with this page, this page is right.
+Updated 2026-12-28. If another file disagrees with this page, this page is right.
 
 | What | Newest | Where |
 | --- | --- | --- |
@@ -8,9 +8,9 @@ Updated 2026-12-27. If another file disagrees with this page, this page is right
 | **The mockup of war on the map** | **0.3**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.3.html](mockups/ALIVE-mockup-0.3.html) |
 | **The mockup of setting up a game** | **0.5**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.5.html](mockups/ALIVE-mockup-0.5.html) |
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
-| **The version teammates play** | **0.2** | [versions/0.2](versions/0.2/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
+| **The version teammates play** | **0.3** | [versions/0.3](versions/0.3/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.3** is finished, **0.4** is next | [`game/`](../game/README.md), started with `npm run dev` |
-| **The completion checklist** | Done, Now and Left to do, of 2026-12-27. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
+| **The completion checklist** | Done, Now and Left to do, of 2026-12-28. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
@@ -69,6 +69,7 @@ Updated 2026-12-27. If another file disagrees with this page, this page is right
 | [041](approvals/041-opening-story/index.html) | The opening story | Approved, December 26, 2026 (revision 1, [online page](https://claude.ai/artifact/3esfChfQggKzahf7qSPdrV)) |
 | [042](approvals/042-fonts/index.html) | The two fonts inside the game | Approved, December 27, 2026 (revision 1, [online page](https://claude.ai/artifact/7PXhXSKMgc7q3PTQAbggig)) |
 | [043](approvals/043-people-food-winter/index.html) | Births, food and winter | Approved, December 27, 2026 (revision 1, [online page](https://claude.ai/artifact/WRL8gc2JMogmQG31qDWYm7)) |
+| [044](approvals/044-version-0-3/index.html) | Version 0.3 for teammates | Approved, December 28, 2026 (revision 1, [online page](https://claude.ai/artifact/6AbJZKXowLdCTaVg6hiFdr)) |
 | [045](approvals/045-who-does-which-job/index.html) | Who does which job | Approved, December 28, 2026 (revision 1, [online page](https://claude.ai/artifact/8ncXB4qVrKoXCJNYoTh4Rt)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.

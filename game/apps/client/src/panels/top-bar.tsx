@@ -45,7 +45,7 @@ export function TopBar({ session, held }: { session: SessionView; held: boolean 
         </div>
         <div>
           <b title={civ}>{civ}</b>
-          <span>Version 0.2 · prototype</span>
+          <span>Version 0.3 · prototype</span>
         </div>
       </div>
       <span class="era">{era}</span>
