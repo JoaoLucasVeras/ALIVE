@@ -36,8 +36,8 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 </style></head><body><main>
 <div class="soft">ALIVE · Approval report 044 · Revision 1</div>
 <h1>Version 0.3 for your teammates</h1>
-<p>This is the next version of the page your teammates use, with version 0.3 on it and notes on what is new, what to try and what is not playable yet. <b>Your teammates still see version 0.2</b> until you approve this.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>32 of 32 for the page, and 657 of 657 for the game</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 27, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 137, new, in Now</dd></div></dl>
+<p>This is the next version of the page your teammates use, with version 0.3 on it and notes on what is new, what to try and what is not playable yet. You approved it, and it is now on <a href="https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j">the page your teammates use</a>.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>32 of 32 for the page, and 657 of 657 for the game</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 27, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 137, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="page/v03-clip.mp4" poster="page/v03-life.jpg" controls muted playsinline preload="metadata"></video><figcaption>52 seconds, without sound. This is the clip your teammates will see. It was filmed on a computer without a graphics card, so the slow parts are played faster</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -76,7 +76,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>New:</b> the page’s words, four pictures and the clip.</li>
 <li><b>Left out:</b> the example of how a civilization thinks and the list of goods are now only behind version 0.2. The list is from before the six new resources.</li>
 <li><b>New game rules:</b> none. No new software was added.</li>
-<li><b>Checklist, added:</b> item 137, version 0.3 for teammates, in Now. Versions 0.1 and 0.2 had an item of their own, and 0.3 had none. Without the work running beside it, that makes 48 done, 1 now and 88 left, 137 in all.</li></ul>
+<li><b>Checklist, added:</b> item 137, version 0.3 for teammates, in Now. Versions 0.1 and 0.2 had an item of their own, and 0.3 had none. Without the work running beside it, that makes 48 done, 1 now and 88 left, 137 in all. With your approval it moved to Done: 49 done, 0 now and 88 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Little to do after the opening</td><td>Teammates may be done in ten minutes</td><td>Listed on the page. Version 0.4, items 43 to 57</td></tr>
@@ -85,9 +85,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Other browsers are untested</td><td>Someone with Safari or Firefox may see faults first</td><td>The page asks them to tell you</td></tr>
 <tr><td>Feedback has no fixed place</td><td>The page says to send it to whoever shared the link, which is you</td><td>Tell me if you want one, such as a form or a group chat</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 044</kbd> I update the page your teammates use, record your decision and merge this into <code>main</code>. The link stays the same, so they only need to open it again.</li><li><kbd>Approve 044 with changes</kbd> List the changes. I make them, then do the same.</li><li><kbd>Reject 044</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game of commit <code>b836e38</code> with its new label, and the page in commit <code>e59a545</code></td></tr><tr><th>Next, if approved</th><td>Your teammates play 0.3, and version 0.4 goes on with who does which job</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 28, 2026</td></tr><tr><th>Your exact words</th><td>“I approve both”, about reports 044 and 045</td></tr><tr><th>Version covered</th><td>The game of commit <code>b836e38</code> with its new label, and the page in commit <code>e59a545</code></td></tr><tr><th>Next</th><td>Your teammates play 0.3, and version 0.4 goes on with who does which job</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
