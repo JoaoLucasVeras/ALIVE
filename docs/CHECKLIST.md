@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-28: 49 done, 0 now, 88 left to do (137 items).
+Count on 2026-12-28: 50 done, 0 now, 87 left to do (137 items).
 
 ## Done
 
@@ -151,6 +151,8 @@ Count on 2026-12-28: 49 done, 0 now, 88 left to do (137 items).
   start to eat once they have a store, items 43 to 47. Report 043, approved 2026-12-27. (A12)
 - [x] **137. Version 0.3 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j),
   with notes on what changed. This finishes version 0.3. Report 044, approved 2026-12-28.
+- [x] **43. Work: who does which job.** A plan with shares becomes whole workers each morning. Nobody works in the game
+  until its AI makes the plans, item 55. Report 045, approved 2026-12-28. (A13)
 
 ## Now
 
@@ -162,7 +164,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **43. Work: who does which job.** (A13)
 - [ ] **44. Gathering and tools.** (A14)
 - [ ] **45. Stores, roads and spoilage.** (A15)
 - [ ] **46. Crafting.** (A16)

@@ -3,7 +3,7 @@ import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { neighbourIds } from '@alive/hex';
 import { testMap } from '@alive/mapgen';
-import type { Command, World } from '@alive/sim';
+import type { Command, System, WorkPlan, World } from '@alive/sim';
 import {
   createSettlement,
   createStore,
@@ -15,6 +15,7 @@ import {
   putIn,
   rng,
   step,
+  SYSTEMS,
   TICKS_PER_DAY,
   yieldOn,
 } from '@alive/sim';
@@ -47,9 +48,8 @@ export function playFixedGame(
   for (let i = 0; i < ticks; i++) {
     if (world.tick % TICKS_PER_DAY === 0) {
       wander(world, walkLuck);
-      bringFood(world, data);
     }
-    step(world, data, randomCommands(commandLuck));
+    step(world, data, randomCommands(commandLuck), systems);
     const day = fingerprint.afterStep(world);
     if (day === undefined) continue;
     days.push(day);
@@ -58,31 +58,52 @@ export function playFixedGame(
   return { seed, ticks, days, final: hashWorld(world) };
 }
 
-/** Each camp has another diet, and one of them too few gatherers for the winter. */
-const DIETS = [
-  { foods: ['berries', 'fish', 'wild_grain'], workers: 3 },
-  { foods: ['berries', 'game'], workers: 4 },
-  { foods: ['berries'], workers: 4 },
+/** Each camp has another plan, and the last one too few gatherers for the winter. */
+const PLANS: readonly WorkPlan[] = [
+  [
+    { kind: 'gather', resource: 'berries', share: fx(4) },
+    { kind: 'gather', resource: 'fish', share: fx(3) },
+    { kind: 'gather', resource: 'wild_grain', share: fx(2) },
+    { kind: 'build', share: fx(1) },
+    { kind: 'learn', share: fx(1) },
+  ],
+  [
+    { kind: 'gather', resource: 'game', share: fx(3) },
+    { kind: 'gather', resource: 'berries', share: fx(3) },
+    { kind: 'haul', share: fx(0.5) },
+  ],
+  [
+    { kind: 'gather', resource: 'berries', share: fx(2) },
+    { kind: 'craft', building: 'knappers_hut', share: fx(1) },
+  ],
 ];
 
-/** Stands in for work, until people do it. */
-function bringFood(world: World, data: GameData): void {
-  const day = world.tick / TICKS_PER_DAY;
-  world.stores.forEach((store, civ) => {
-    const { foods = [], workers = 0 } = DIETS[civ] ?? {};
-    for (const food of data.resources.filter(({ id }) => foods.includes(id))) {
-      putIn(store, food.id, mul(yieldOn(day, food, data) ?? fx(0), fx(workers)));
+/** Stands in for gathering, until that step is built: whoever gathers brings home a day's yield. */
+function gather(world: World, data: GameData): void {
+  const day = Math.trunc(world.tick / TICKS_PER_DAY);
+  for (const { jobs, store } of world.settlements) {
+    const held = world.stores.find(({ id }) => id === store);
+    if (!held) continue;
+    for (const job of jobs) {
+      if (job.kind !== 'gather') continue;
+      const resource = data.resources.find(({ id }) => id === job.resource);
+      if (!resource) throw new Error(`No such resource: ${job.resource}`);
+      putIn(held, resource.id, mul(yieldOn(day, resource, data) ?? fx(0), fx(job.workers)));
     }
-  });
+  }
 }
+const systems: readonly System[] = SYSTEMS.map((system) =>
+  system.name === 'gathering' ? { name: 'gathering', every: 'day', run: gather } : system,
+);
 
 /** A camp and a scout for each people, until the game makes its own. The first two share maps. */
 function settle(world: World): void {
   world.starts.forEach((region, civ) => {
     world.stores.push(createStore(civ));
     const buildings = ['house', 'house', 'house'];
+    const plan = PLANS[civ]?.map((row) => ({ ...row })) ?? [];
     const camp = createSettlement(civ, civ, region);
-    world.settlements.push({ ...camp, people: fx(10), store: civ, buildings });
+    world.settlements.push({ ...camp, people: fx(10), store: civ, buildings, plan });
     world.movers.push({ id: civ, civ, kind: 'scout', region });
     const start = world.regions[region];
     if (start) start.owner = civ;

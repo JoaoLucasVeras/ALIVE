@@ -602,12 +602,12 @@ One camp that lives by itself. It stays on one region: spreading comes in 0.5.
 **Needs:** A06. **Done when:** tests reproduce the default numbers (camp to
 village in about 5 years when fed).
 
-#### A13 · Labour
-1. [ ] Jobs: gather (one per resource), craft (per building), build, haul,
+#### A13 · Labour ✅
+1. [x] Jobs: gather (one per resource), craft (per building), build, haul,
    learn.
-2. [ ] `assignLabour(settlement, plan)` turns the AI's shares into worker
+2. [x] `assignLabour(settlement, plan)` turns the AI's shares into worker
    counts, never more than available.
-3. [ ] Tests for rounding and shortages.
+3. [x] Tests for rounding and shortages.
 
 **Needs:** A12. **Done when:** shares always add up to the worker total.
 

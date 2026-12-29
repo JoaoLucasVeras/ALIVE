@@ -1,5 +1,6 @@
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
+import type { Workers, WorkPlan } from './jobs.ts';
 
 export const TIERS = ['camp', 'village', 'town', 'city'] as const;
 export type Tier = (typeof TIERS)[number];
@@ -17,7 +18,10 @@ export interface Settlement {
   roles: string[];
   /** Ids from the design data. Two of the same building are listed twice. */
   buildings: string[];
-  jobs: { job: string; workers: number }[];
+  /** What its people want done. Their AI fills this in. Without a plan nobody works yet. */
+  plan: WorkPlan;
+  /** Who does what today, in the order of the plan. */
+  jobs: Workers[];
   /** Days in a row without enough to eat. 0 when fed. */
   hungryDays: number;
   /** How many food groups people ate from today. 0 when nobody was fed. */
@@ -37,6 +41,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     people: fx(0),
     roles: [],
     buildings: [],
+    plan: [],
     jobs: [],
     hungryDays: 0,
     foodGroups: 0,
