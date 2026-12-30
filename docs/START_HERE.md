@@ -71,7 +71,7 @@ Updated 2026-12-29. If another file disagrees with this page, this page is right
 | [043](approvals/043-people-food-winter/index.html) | Births, food and winter | Approved, December 27, 2026 (revision 1, [online page](https://claude.ai/artifact/WRL8gc2JMogmQG31qDWYm7)) |
 | [044](approvals/044-version-0-3/index.html) | Version 0.3 for teammates | Approved, December 28, 2026 (revision 1, [online page](https://claude.ai/artifact/6AbJZKXowLdCTaVg6hiFdr)) |
 | [045](approvals/045-who-does-which-job/index.html) | Who does which job | Approved, December 28, 2026 (revision 1, [online page](https://claude.ai/artifact/8ncXB4qVrKoXCJNYoTh4Rt)) |
-| [046](approvals/046-gathering-and-tools/index.html) | Gathering and tools | Waiting for Lucas's decision (revision 1, [online page](https://claude.ai/artifact/UbCDxJhSZ6f8EbL4RN18vV)) |
+| [046](approvals/046-gathering-and-tools/index.html) | Gathering and tools | Approved, December 29, 2026 (revision 1, [online page](https://claude.ai/artifact/UbCDxJhSZ6f8EbL4RN18vV)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
