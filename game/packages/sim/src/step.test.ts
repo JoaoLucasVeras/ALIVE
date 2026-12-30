@@ -75,6 +75,7 @@ describe('when systems run', () => {
       'crafting',
       'stores',
       'eating',
+      'spoilage',
       'population',
       'research',
       'territory',

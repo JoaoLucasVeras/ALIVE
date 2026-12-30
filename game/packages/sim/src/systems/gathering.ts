@@ -1,36 +1,46 @@
 import type { GameData, Resource } from '@alive/data';
 import { depositsIn, kindsByResource, takeFrom } from '../deposit.ts';
 import type { Fx } from '../fx.ts';
-import { add, div, fx, mul, sub } from '../fx.ts';
+import { add, div, fx, min, mul, sub } from '../fx.ts';
 import { yieldOn } from '../gathering.ts';
 import { dayOf } from '../season.ts';
 import type { Settlement } from '../settlement.ts';
+import { homesByStore, roomOf, spaceFor } from '../storage.ts';
 import { putIn } from '../store.ts';
 import type { World } from '../world.ts';
 
 /**
  * Gatherers bring home what they can carry in a day, faster with tools, and never more than the land
- * has left. A place gathers in the regions it covers. Without a store there is nowhere to bring it.
+ * has left or their store has room for. What does not fit stays on the land. A place gathers in the
+ * regions it covers. Without a store there is nowhere to bring it.
  */
 export function gather(
   world: World,
-  data: Pick<GameData, 'resources' | 'deposits' | 'defaults'>,
+  data: Pick<GameData, 'resources' | 'goods' | 'deposits' | 'defaults'>,
 ): void {
   const day = dayOf(world);
   const resources = new Map(data.resources.map((row) => [row.id, row]));
   const runsDown = kindsByResource(data);
   const alongside = data.resources.filter(({ comesWith }) => comesWith !== null);
-  const stores = new Map(world.stores.map((row) => [row.id, row]));
+  const homes = homesByStore(world);
+  const stores = new Map(
+    world.stores.map((store) => [
+      store.id,
+      { store, room: roomOf(world, homes.get(store.id) ?? [], data) },
+    ]),
+  );
   for (const home of world.settlements) {
-    const store = home.store === null ? undefined : stores.get(home.store);
-    if (!store) continue;
+    const shared = home.store === null ? undefined : stores.get(home.store);
+    if (!shared) continue;
+    const { store, room } = shared;
     for (const job of home.jobs) {
       if (job.kind !== 'gather') continue;
       const resource = resources.get(job.resource);
       if (!resource) throw new RangeError(`No such resource: ${job.resource}`);
       const each = yieldOn(day, resource, data);
       if (each === null || !knowsHow(world, home, resource)) continue;
-      const wanted = mul(mul(each, fx(job.workers)), home.workRate);
+      const carried = mul(mul(each, fx(job.workers)), home.workRate);
+      const wanted = min(carried, spaceFor(store, resource.id, room));
       const found = runsDown.has(resource.id)
         ? takeNear(world, home, resource.id, wanted)
         : liesNear(world, home, resource.id)
@@ -38,8 +48,9 @@ export function gather(
           : fx(0);
       putIn(store, resource.id, found);
       for (const extra of alongside) {
-        if (extra.comesWith === resource.id)
-          putIn(store, extra.id, comesAlong(found, resource, extra));
+        if (extra.comesWith !== resource.id) continue;
+        const along = comesAlong(found, resource, extra);
+        putIn(store, extra.id, min(along, spaceFor(store, extra.id, room)));
       }
     }
   }

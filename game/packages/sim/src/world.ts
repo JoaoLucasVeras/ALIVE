@@ -13,6 +13,7 @@ import type { OpeningChoices } from './opening.ts';
 import { checkOpening } from './opening.ts';
 import type { Region } from './region.ts';
 import { createRegion } from './region.ts';
+import type { Road } from './roads.ts';
 import type { RngStreams } from '@alive/data/rng';
 import { createStreams } from '@alive/data/rng';
 import type { Settlement } from './settlement.ts';
@@ -62,6 +63,8 @@ export interface World {
   /** Their ids count up from 0, without gaps. */
   civilisations: Civilisation[];
   settlements: Settlement[];
+  /** Sorted by id, so by the regions they start in. */
+  roads: Road[];
   stores: Store[];
   movers: Mover[];
   deals: Row[];
@@ -116,6 +119,7 @@ export function createWorld(
       createCivilisation(id, openings[id]),
     ),
     settlements: [],
+    roads: [],
     stores: [],
     movers: [],
     deals: [],

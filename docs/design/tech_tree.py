@@ -267,7 +267,7 @@ DEFAULTS = {
                      {'id': 'gather_more', 'foodPerDay': 1, 'foodWorkMultiplier': 2.5}],
     # What is left of a day's work, and of what grows back, in the last season of the year.
     'winter': {'plantFoodMultiplier': 0.25, 'animalFoodMultiplier': 0.5, 'regrowthMultiplier': 0.5},
-    'storage': {'storehouseHoldsOfEachGood': 200, 'potteryFoodMultiplier': 2, 'basketsFoodMultiplier': 1.5,
+    'storage': {'storehouseHoldsOfEachGood': 200, 'placeHoldsOfEachGood': 50, 'potteryFoodMultiplier': 2, 'basketsFoodMultiplier': 1.5,
                 'potterySpoilageMultiplier': 0.5},
     'farmland': {'fertilityLossPercentPerDay': 0.1, 'fertilityRestPercentPerDay': 0.1},
     'crafting': {'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
@@ -347,7 +347,7 @@ PEOPLE = [
     ('Varied diet', '1 food group: growth x{}; 2 groups: x{} and happier; 3 groups: x{} and happier still'.format(*_P['growthByFoodGroups'])),
     ('Hunger', f"Without food, growth stops at once; after {_P['hungryDaysBeforeLoss']} hungry days, {_P['hungerLossPercentPerDay']}% of people leave or die each day"),
     ('Winter', f"The last season. Berries, grain and fruit bring {_W['plantFoodMultiplier']:.0%}, hunting, fishing and herds {_W['animalFoodMultiplier']:.0%}, and deposits regrow at {_W['regrowthMultiplier']:.0%}. Other work is the same all year"),
-    ('Storage', f"A storehouse holds {_S['storehouseHoldsOfEachGood']} of each good; pottery doubles food storage, baskets add {_S['basketsFoodMultiplier'] - 1:.0%}"),
+    ('Storage', f"A storehouse holds {_S['storehouseHoldsOfEachGood']} of each good, a place without one {_S['placeHoldsOfEachGood']}; pottery doubles food storage, baskets add {_S['basketsFoodMultiplier'] - 1:.0%}"),
 ]
 # raw resource: units gathered per worker per day, before tools
 YIELD = {
@@ -516,7 +516,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 

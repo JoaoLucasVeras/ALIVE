@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-29. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2026-12-30. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-29: 51 done, 0 now, 86 left to do (137 items).
+Count on 2026-12-30: 51 done, 1 now, 85 left to do (137 items).
 
 ## Done
 
@@ -158,7 +158,8 @@ Count on 2026-12-29: 51 done, 0 now, 86 left to do (137 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **45. Stores, roads and spoilage.** Places joined by road share one store, a store has only so much room, and food
+  goes bad. Report 047 waits for Lucas's decision. (A15)
 
 ## Left to do
 
@@ -166,7 +167,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **45. Stores, roads and spoilage.** (A15)
 - [ ] **46. Crafting.** (A16)
 - [ ] **47. Building.** (A17)
 - [ ] **48. Replays and the replay checker.** (A18)
@@ -308,7 +308,9 @@ One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each
 ### Across several versions
 
 - [ ] **105. Numbers the design does not give yet:** what farms, pastures, plantations and coal mines cost
-  (before item 47); how fast coffee, sugar, and potatoes and maize spoil (with the Renaissance); the food
+  (before item 47); how fast coffee, sugar, and potatoes and maize spoil (with the Renaissance); how long a road can be for
+  places to share a store before the wheel (before item 122); how much slower fire keeping makes food spoil, and how
+  much more foragers carry with baskets (before item 60); the food
   group of canned food, how long a batch takes in the Industrial and Modern eras, and how their first
   buildings are paid for, decided in item 22 and still to go into the data (with those eras). The size of
   forests, game herds and fishing grounds was decided on 2026-12-22, for item 29.

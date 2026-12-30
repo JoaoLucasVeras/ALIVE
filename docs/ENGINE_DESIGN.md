@@ -107,7 +107,8 @@ Plain data, easy to save and compare:
 | Deposits | Per region: forests, game, fish, quarries, ore and tin veins, coal and oil, with what is left and the full size. Farmland fertility is kept in the region itself |
 | Civilisations | Guidance (focus, orders, way of life), known technologies, research progress, trust with others, who shares maps with it, advisor messages |
 | Settlements | Region(s), tier, population, role(s), buildings, workers by job, stores link |
-| Stores | One store per road-connected group of settlements: amounts of every good |
+| Roads | One row for each pair of neighbouring regions with a road between them |
+| Stores | One store per road-connected group of settlements: amounts of every good. Named after the first settlement in it |
 | Movers | Caravans, settlers, scouts: route, cargo, arrival tick |
 | Deals | Trade agreements, knowledge agreements, treaties, alliances |
 | Events | Pending decisions, active droughts and other events |
@@ -126,8 +127,8 @@ without simulating individuals.
 | 4 | Labour: assign workers to jobs from the AI's plan | Daily |
 | 5 | Tools: the day's wear, and how fast each place works; then gathering from deposits at that rate | Daily |
 | 6 | Crafting in buildings | Daily |
-| 7 | Stores: merge or split road-connected groups | Daily |
-| 8 | Eating, diet groups, spoilage | Daily |
+| 7 | Stores: merge or split road-connected groups; what is over the room is lost | Daily |
+| 8 | Eating and diet groups, then spoilage | Daily |
 | 9 | Population growth, hunger, housing | Daily |
 | 10 | Research and teaching | Daily |
 | 11 | Territory: claims, contested regions, influence | Daily |

@@ -206,7 +206,7 @@ Starting values for balancing. Time is in game days: one day lasts 2 seconds at 
 | Varied diet | 1 food group: growth x1.0; 2 groups: x1.15 and happier; 3 groups: x1.3 and happier still |
 | Hunger | Without food, growth stops at once; after 5 hungry days, 1% of people leave or die each day |
 | Winter | The last season. Berries, grain and fruit bring 25%, hunting, fishing and herds 50%, and deposits regrow at 50%. Other work is the same all year |
-| Storage | A storehouse holds 200 of each good; pottery doubles food storage, baskets add 50% |
+| Storage | A storehouse holds 200 of each good, a place without one 50; pottery doubles food storage, baskets add 50% |
 
 ### Gathering
 

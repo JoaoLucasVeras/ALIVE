@@ -4,12 +4,15 @@ import { neighbourIds } from '@alive/hex';
 import { testMap } from '@alive/mapgen';
 import type { Command, Fx, WorkPlan, World } from '@alive/sim';
 import {
+  buildRoad,
   createSettlement,
   createStore,
   createWorld,
+  cutRoad,
   DailyFingerprint,
   fx,
   hashWorld,
+  openStore,
   putIn,
   rng,
   step,
@@ -44,6 +47,7 @@ export function playFixedGame(
   for (let i = 0; i < ticks; i++) {
     if (world.tick % TICKS_PER_DAY === 0) {
       wander(world, walkLuck);
+      changeRoad(world);
     }
     step(world, data, randomCommands(commandLuck));
     const day = fingerprint.afterStep(world);
@@ -93,7 +97,7 @@ function settle(world: World): void {
     const { plan = [], tools = fx(0) } = CAMPS[civ] ?? {};
     putIn(store, 'flint_tools', tools);
     world.stores.push(store);
-    const buildings = ['house', 'house', 'house'];
+    const buildings = ['house', 'house', 'house', ...(civ === 1 ? ['storehouse'] : [])];
     const camp = createSettlement(civ, civ, region);
     world.settlements.push({
       ...{ ...camp, people: fx(10), store: civ, buildings },
@@ -103,12 +107,28 @@ function settle(world: World): void {
     const start = world.regions[region];
     if (start) start.owner = civ;
   });
+  // The first people has another camp beside its own, where nobody works.
+  const [home = 0] = world.starts;
+  const second = createSettlement(world.settlements.length, 0, nextTo(world, home));
+  world.settlements.push({ ...second, people: fx(7) });
+  putIn(openStore(world, second), 'berries', fx(20));
+  world.civilisations[1]?.technologies.push('pottery');
   // The hills of the second people have no wood, but the forest beside them has.
   world.settlements[1]?.regions.push(68);
   world.civilisations.forEach(({ id, mapsFrom }) => {
     if (id < 2) mapsFrom.push(1 - id);
   });
 }
+
+/** The road between the two camps of the first people is there for ten days, and gone for ten. */
+function changeRoad(world: World): void {
+  const [home = 0] = world.starts;
+  const change = Math.trunc(world.tick / TICKS_PER_DAY / 10) % 2 === 0 ? buildRoad : cutRoad;
+  change(world, home, nextTo(world, home));
+}
+
+const nextTo = ({ size, regions }: World, home: number): number =>
+  neighbourIds(size, home).find((id) => regions[id]?.mix[0]?.terrain !== 'sea') ?? home;
 
 /** Each scout takes one step a day in any direction. */
 function wander(world: World, luck: rng.RngStream): void {

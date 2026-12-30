@@ -3,7 +3,7 @@ import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { testMap } from '@alive/mapgen';
 import { describe, expect, it } from 'vitest';
 import type { Fx } from '../fx.ts';
-import { add, fx, mul, toNumber } from '../fx.ts';
+import { add, fx, mul, sub, toNumber } from '../fx.ts';
 import { yieldOn } from '../gathering.ts';
 import { deserialize, serialize } from '../save/index.ts';
 import type { Settlement } from '../settlement.ts';
@@ -106,8 +106,14 @@ describe('the land', () => {
 
   it('never runs out of what has no deposit', () => {
     const { world, held } = place({ clay: 100 });
-    for (let day = 0; day < 50; day++) gather(world, data);
-    expect(held('clay')).toBe(4000);
+    let got = 0;
+    // The store is emptied every night, so that there is always room.
+    for (let day = 0; day < 50; day++) {
+      gather(world, data);
+      got += held('clay');
+      world.stores[0]?.goods.pop();
+    }
+    expect(got).toBe(50 * 50);
   });
 
   it('is used where most is left, and then elsewhere', () => {
@@ -195,7 +201,7 @@ describe('hides', () => {
   });
 });
 
-it('in a whole day people get jobs, take tools, and gather before they eat', () => {
+it('in a whole day people get jobs, take tools, and gather before they eat and food spoils', () => {
   const { world, home, held } = place({ berries: 1 });
   home.people = fx(10);
   home.plan = [{ kind: 'gather', resource: 'berries', share: fx(1) }];
@@ -205,6 +211,7 @@ it('in a whole day people get jobs, take tools, and gather before they eat', () 
   if (!berries) throw new Error('no berries');
   const each = yieldOn(0, berries, data) ?? fx(0);
   expect(home.workRate).toBe(fx(1.25));
-  expect(fx(held('berries'))).toBe(mul(mul(each, fx(6)), fx(1.25)) - fx(4));
+  // This people knows pottery, so berries lose 1% and not 2%.
+  expect(fx(held('berries'))).toBe(mul(sub(mul(mul(each, fx(6)), fx(1.25)), fx(4)), fx(0.99)));
   expect([held('flint_tools'), home.hungryDays]).toEqual([0.8, 0]);
 });

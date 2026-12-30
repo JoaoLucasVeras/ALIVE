@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "eras": [
     {
       "id": "stone",
@@ -6760,6 +6760,7 @@
     },
     "storage": {
       "storehouseHoldsOfEachGood": 200,
+      "placeHoldsOfEachGood": 50,
       "potteryFoodMultiplier": 2,
       "basketsFoodMultiplier": 1.5,
       "potterySpoilageMultiplier": 0.5

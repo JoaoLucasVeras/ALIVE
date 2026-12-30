@@ -167,7 +167,7 @@ The environment system runs once a day, after gathering: living deposits regrow,
 ### People, food and winter
 
 A settlement with a `store` eats once a day (`systems/eating.ts`), and then grows or shrinks (`systems/population.ts`). One
-without a store does neither: that is every camp in the game until work and stores are built. `world.stores` has a row
+without a store does neither: that is every camp in the game until its AI is built. `world.stores` has a row
 for each store, with its `goods` sorted by id. Change it with `putIn` and `takeOut`.
 
 | Function                       | What it does                                                              |
@@ -195,16 +195,32 @@ One more worker never takes somebody away from another job.
 ### Gathering and tools
 
 Once the jobs are given out, `systems/tools.ts` hands out tools and `systems/gathering.ts` brings things home. Both leave a
-settlement without a `store` alone, which is every camp in the game until stores are built.
+settlement without a `store` alone, which is every camp in the game until its AI is built.
 
 - **Tools.** Everyone with a job wears out a part of a tool, so that it lasts its `lifetimeDays`. The best kind in the store
   goes first. `workRate` of a settlement says how fast it works that day: 1 by hand, 1.25 with flint for everybody, and
   something between when there are too few. Crafting and building will use it too. Tools in the store are new ones: those in
   people's hands are not counted, so one flint tool keeps six workers going for five days.
-- **Gathering.** Workers times `yieldOn` times `workRate`, from the regions the settlement covers. What runs down never gives
-  more than it has left, and the fullest region is used first. A people needs the resource's `technology` first.
+- **Gathering.** Workers times `yieldOn` times `workRate`, from the regions the settlement covers, and never more than the
+  store has room for. What runs down never gives more than it has left, and the fullest region is used first. A people needs the resource's `technology` first.
 - **What comes along.** A resource with `comesWith` comes home with another, in the proportion of the two yields: one of
   `hides` for every four of `game`. It is `COMES_WITH` in `docs/design/tech_tree.py`.
+
+### Stores, roads and spoiling
+
+`openStore(world, settlement)` gives a settlement a store, and from then on its people eat. No camp in the game has one
+until the AI is built, because nobody would fill it.
+
+- **Roads.** `buildRoad(world, a, b)` lays a road between two land regions that touch, and `cutRoad` takes it away. A long
+  road is several of these, one row each in `world.roads`. `roadNetworks(world)` says what can be reached from where.
+- **Sharing.** Once a day, after gathering, `systems/stores.ts` gives the places of one people that a road joins one store.
+  When they are no longer joined, each side gets its part by how many people live there. What does not fit on one side goes
+  to the other, so cutting a road loses nothing. A store has the id of the first settlement that shares it.
+- **Room.** `roomOf(world, homes, data)` in `storage.ts` says how much of each good fits: 200 for each storehouse, and
+  `placeHoldsOfEachGood` for a place without one. `basket_weaving` and `pottery` make more room for food, 1.5 and 2 times,
+  so 3 times together. Gatherers leave on the land what does not fit. Use `spaceFor` before anything else is put in: what is over the
+  room is lost the same day.
+- **Spoiling.** After the meal `systems/spoilage.ts` takes `spoilsPercentPerDay` of each food, half of it with pottery.
 
 ### What each people sees
 
