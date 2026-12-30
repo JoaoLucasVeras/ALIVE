@@ -611,13 +611,13 @@ village in about 5 years when fed).
 
 **Needs:** A12. **Done when:** shares always add up to the worker total.
 
-#### A14 · Gathering and tools
-1. [ ] Daily gathering: workers × yield × tool multiplier, limited by the
+#### A14 · Gathering and tools ✅
+1. [x] Daily gathering: workers × yield × tool multiplier, limited by the
    deposit.
-2. [ ] Tool wear: each worker uses up tools by their lifetime; running out
+2. [x] Tool wear: each worker uses up tools by their lifetime; running out
    drops the multiplier.
-3. [ ] By-products (hides from game).
-4. [ ] Report how much work tools really save. [AI_DESIGN.md](AI_DESIGN.md) found
+3. [x] By-products (hides from game).
+4. [x] Report how much work tools really save. [AI_DESIGN.md](AI_DESIGN.md) found
    about 8% for flint, which may feel like too little.
 
 **Needs:** A09, A13. **Done when:** tests match the default yield table and

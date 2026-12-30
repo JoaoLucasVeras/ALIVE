@@ -4,8 +4,10 @@ import { updateSight } from '../sight.ts';
 import { runDummy } from './dummy.ts';
 import { eat } from './eating.ts';
 import { runEnvironment } from './environment.ts';
+import { gather } from './gathering.ts';
 import { assignLabour } from './labour.ts';
 import { updatePopulation } from './population.ts';
+import { handOutTools } from './tools.ts';
 
 const notBuiltYet = (): void => undefined;
 
@@ -20,7 +22,8 @@ export const SYSTEMS: readonly System[] = [
     run: notBuiltYet,
   },
   { name: 'labour', every: 'day', run: assignLabour },
-  { name: 'gathering', every: 'day', run: notBuiltYet },
+  { name: 'tools', every: 'day', run: handOutTools },
+  { name: 'gathering', every: 'day', run: gather },
   { name: 'crafting', every: 'day', run: notBuiltYet },
   { name: 'stores', every: 'day', run: notBuiltYet },
   { name: 'eating', every: 'day', run: eat },

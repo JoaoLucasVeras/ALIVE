@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "eras": [
     {
       "id": "stone",
@@ -75,6 +75,7 @@
       "technology": null,
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 20,
@@ -100,6 +101,7 @@
       "technology": null,
       "perWorkerPerDay": 1.2,
       "spoilsPercentPerDay": 2,
+      "comesWith": null,
       "places": [
         {
           "percent": 40,
@@ -124,6 +126,7 @@
       "technology": null,
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 80,
@@ -158,6 +161,7 @@
       "technology": "coal_mining",
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 15,
@@ -181,6 +185,7 @@
       "technology": "plantations",
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 50,
@@ -207,6 +212,7 @@
       "technology": "prospecting",
       "perWorkerPerDay": 0.5,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 20,
@@ -230,6 +236,7 @@
       "technology": "plantations",
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 50,
@@ -256,6 +263,7 @@
       "technology": null,
       "perWorkerPerDay": 0.5,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 10,
@@ -293,6 +301,7 @@
       "technology": "fishing_nets",
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 3,
+      "comesWith": null,
       "places": [
         {
           "percent": 80,
@@ -328,6 +337,7 @@
       "technology": null,
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": 3,
+      "comesWith": null,
       "places": [
         {
           "percent": 50,
@@ -352,6 +362,7 @@
       "technology": "prospecting",
       "perWorkerPerDay": 0.2,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 6,
@@ -386,6 +397,7 @@
       "technology": "agriculture",
       "perWorkerPerDay": 2.0,
       "spoilsPercentPerDay": 0.5,
+      "comesWith": null,
       "places": []
     },
     {
@@ -397,6 +409,7 @@
       "technology": null,
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 2,
+      "comesWith": null,
       "places": [
         {
           "percent": 50,
@@ -422,6 +435,7 @@
       "technology": null,
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 8,
@@ -446,6 +460,7 @@
       "technology": null,
       "perWorkerPerDay": 0.2,
       "spoilsPercentPerDay": null,
+      "comesWith": "game",
       "places": []
     },
     {
@@ -457,6 +472,7 @@
       "technology": null,
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 10,
@@ -480,6 +496,7 @@
       "technology": "prospecting",
       "perWorkerPerDay": 0.5,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 25,
@@ -503,6 +520,7 @@
       "technology": null,
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 10,
@@ -527,6 +545,7 @@
       "technology": "animal_domestication",
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 3,
+      "comesWith": null,
       "places": []
     },
     {
@@ -538,6 +557,7 @@
       "technology": "animal_domestication",
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 4,
+      "comesWith": null,
       "places": []
     },
     {
@@ -549,6 +569,7 @@
       "technology": "oil_drilling",
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 8,
@@ -583,6 +604,7 @@
       "technology": null,
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 2,
+      "comesWith": null,
       "places": [
         {
           "percent": 50,
@@ -608,6 +630,7 @@
       "technology": "new_crops",
       "perWorkerPerDay": 2.5,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 50,
@@ -634,6 +657,7 @@
       "technology": null,
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 100,
@@ -668,6 +692,7 @@
       "technology": "salt_panning",
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 10,
@@ -702,6 +727,7 @@
       "technology": null,
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 100,
@@ -736,6 +762,7 @@
       "technology": null,
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 30,
@@ -761,6 +788,7 @@
       "technology": null,
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 12,
@@ -788,6 +816,7 @@
       "technology": null,
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 100,
@@ -812,6 +841,7 @@
       "technology": "plantations",
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 40,
@@ -840,6 +870,7 @@
       "technology": "prospecting",
       "perWorkerPerDay": 0.3,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 12,
@@ -863,6 +894,7 @@
       "technology": null,
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": 0.5,
+      "comesWith": null,
       "places": [
         {
           "percent": 50,
@@ -886,6 +918,7 @@
       "technology": null,
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": [
         {
           "percent": 100,
@@ -909,6 +942,7 @@
       "technology": "animal_domestication",
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
+      "comesWith": null,
       "places": []
     }
   ],

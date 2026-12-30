@@ -10,7 +10,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 5,
+    schemaVersion: 6,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -25,16 +25,19 @@ export function smallGameData() {
       {
         ...{ id: 'berries', name: 'Berries', group: 'food', food: 'extras', found: 'Forest' },
         ...{ technology: null, perWorkerPerDay: 1.2, spoilsPercentPerDay: 2 },
+        comesWith: null as string | null,
         places: [{ ...place }],
       },
       {
         ...{ id: 'stone', name: 'Stone', group: 'material', food: null, found: 'Hills' },
         ...{ technology: null, perWorkerPerDay: 0.6, spoilsPercentPerDay: null },
+        comesWith: null as string | null,
         places: [{ ...place, ground: ['hills'] }],
       },
       {
         ...{ id: 'wood', name: 'Wood', group: 'material', food: null, found: 'Forest' },
-        ...{ technology: null, perWorkerPerDay: 1, spoilsPercentPerDay: null },
+        ...{ technology: null, perWorkerPerDay: 1 as number | null, spoilsPercentPerDay: null },
+        comesWith: null,
         places: [{ ...place, percent: 100 }],
       },
     ],

@@ -1,9 +1,8 @@
-import type { GameData } from '@alive/data';
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { neighbourIds } from '@alive/hex';
 import { testMap } from '@alive/mapgen';
-import type { Command, System, WorkPlan, World } from '@alive/sim';
+import type { Command, Fx, WorkPlan, World } from '@alive/sim';
 import {
   createSettlement,
   createStore,
@@ -11,13 +10,10 @@ import {
   DailyFingerprint,
   fx,
   hashWorld,
-  mul,
   putIn,
   rng,
   step,
-  SYSTEMS,
   TICKS_PER_DAY,
-  yieldOn,
 } from '@alive/sim';
 
 export interface FixedGame {
@@ -49,7 +45,7 @@ export function playFixedGame(
     if (world.tick % TICKS_PER_DAY === 0) {
       wander(world, walkLuck);
     }
-    step(world, data, randomCommands(commandLuck), systems);
+    step(world, data, randomCommands(commandLuck));
     const day = fingerprint.afterStep(world);
     if (day === undefined) continue;
     days.push(day);
@@ -58,56 +54,57 @@ export function playFixedGame(
   return { seed, ticks, days, final: hashWorld(world) };
 }
 
-/** Each camp has another plan, and the last one too few gatherers for the winter. */
-const PLANS: readonly WorkPlan[] = [
-  [
-    { kind: 'gather', resource: 'berries', share: fx(4) },
-    { kind: 'gather', resource: 'fish', share: fx(3) },
-    { kind: 'gather', resource: 'wild_grain', share: fx(2) },
-    { kind: 'build', share: fx(1) },
-    { kind: 'learn', share: fx(1) },
-  ],
-  [
-    { kind: 'gather', resource: 'game', share: fx(3) },
-    { kind: 'gather', resource: 'berries', share: fx(3) },
-    { kind: 'haul', share: fx(0.5) },
-  ],
-  [
-    { kind: 'gather', resource: 'berries', share: fx(2) },
-    { kind: 'craft', building: 'knappers_hut', share: fx(1) },
-  ],
+/**
+ * Each camp has another plan. The first asks for fish, which it has not, the second hunts in two
+ * regions, and the last has too few hunters for the winter. The tools run out along the way.
+ */
+const CAMPS: readonly { plan: WorkPlan; tools: Fx }[] = [
+  {
+    plan: [
+      { kind: 'gather', resource: 'berries', share: fx(4) },
+      { kind: 'gather', resource: 'wild_grain', share: fx(2) },
+      { kind: 'gather', resource: 'fish', share: fx(0.5) },
+      { kind: 'build', share: fx(0.5) },
+    ],
+    tools: fx(6),
+  },
+  {
+    plan: [
+      { kind: 'gather', resource: 'game', share: fx(5) },
+      { kind: 'gather', resource: 'wood', share: fx(1) },
+      { kind: 'haul', share: fx(0.5) },
+    ],
+    tools: fx(12),
+  },
+  {
+    plan: [
+      { kind: 'gather', resource: 'game', share: fx(5) },
+      { kind: 'gather', resource: 'stone', share: fx(1) },
+      { kind: 'craft', building: 'knappers_hut', share: fx(1) },
+    ],
+    tools: fx(0),
+  },
 ];
-
-/** Stands in for gathering, until that step is built: whoever gathers brings home a day's yield. */
-function gather(world: World, data: GameData): void {
-  const day = Math.trunc(world.tick / TICKS_PER_DAY);
-  for (const { jobs, store } of world.settlements) {
-    const held = world.stores.find(({ id }) => id === store);
-    if (!held) continue;
-    for (const job of jobs) {
-      if (job.kind !== 'gather') continue;
-      const resource = data.resources.find(({ id }) => id === job.resource);
-      if (!resource) throw new Error(`No such resource: ${job.resource}`);
-      putIn(held, resource.id, mul(yieldOn(day, resource, data) ?? fx(0), fx(job.workers)));
-    }
-  }
-}
-const systems: readonly System[] = SYSTEMS.map((system) =>
-  system.name === 'gathering' ? { name: 'gathering', every: 'day', run: gather } : system,
-);
 
 /** A camp and a scout for each people, until the game makes its own. The first two share maps. */
 function settle(world: World): void {
   world.starts.forEach((region, civ) => {
-    world.stores.push(createStore(civ));
+    const store = createStore(civ);
+    const { plan = [], tools = fx(0) } = CAMPS[civ] ?? {};
+    putIn(store, 'flint_tools', tools);
+    world.stores.push(store);
     const buildings = ['house', 'house', 'house'];
-    const plan = PLANS[civ]?.map((row) => ({ ...row })) ?? [];
     const camp = createSettlement(civ, civ, region);
-    world.settlements.push({ ...camp, people: fx(10), store: civ, buildings, plan });
+    world.settlements.push({
+      ...{ ...camp, people: fx(10), store: civ, buildings },
+      plan: plan.map((row) => ({ ...row })),
+    });
     world.movers.push({ id: civ, civ, kind: 'scout', region });
     const start = world.regions[region];
     if (start) start.owner = civ;
   });
+  // The hills of the second people have no wood, but the forest beside them has.
+  world.settlements[1]?.regions.push(68);
   world.civilisations.forEach(({ id, mapsFrom }) => {
     if (id < 2) mapsFrom.push(1 - id);
   });
