@@ -40,6 +40,13 @@ const things = (standing: Standing): number =>
     .flatMap(({ children }) => children)
     .filter((child) => child instanceof Mesh)
     .reduce((sum, mesh) => sum + (mesh as Mesh).geometry.indexBuffer.data.length / 6, 0);
+/** Takes in a newer map, and draws all that changed. */
+function renew(standing: Standing, map: SampleMap): number {
+  let pieces = 0;
+  standing.update(map);
+  while (standing.redrawNext()) pieces += 1;
+  return pieces;
+}
 const cut = (map: SampleMap, wood: number): SampleMap => ({
   ...map,
   regions: map.regions.map((r): SampleRegion => (r.terrain === 'forest' ? { ...r, wood } : r)),
@@ -79,13 +86,13 @@ describe('what stands on the land, on the screen', () => {
     const standing = shown(0.9, cut(world, 1));
     const before = drawn(standing);
     const full = things(standing);
-    standing.update(cut(world, 0.99));
+    renew(standing, cut(world, 0.99));
     standing.follow(look(0.9));
     expect(drawn(standing)).toEqual(before);
-    standing.update(cut(world, 0.3));
+    renew(standing, cut(world, 0.3));
     standing.follow(look(0.9));
     expect(things(standing)).toBeLessThan(full);
-    standing.update(cut(world, 1));
+    renew(standing, cut(world, 1));
     standing.follow(look(0.9));
     expect(things(standing)).toBe(full);
   });
@@ -98,9 +105,29 @@ describe('what stands on the land, on the screen', () => {
     }));
     const standing = shown(0.9, { ...world, regions: hidden });
     expect(things(standing)).toBe(0);
-    standing.update(world);
+    renew(standing, world);
     standing.follow(look(0.9));
     expect(things(standing)).toBe(things(shown(0.9)));
+  });
+
+  it('makes room for a new home, one piece at a time', () => {
+    const standing = shown(0.9);
+    const before = things(standing);
+    const pieces = drawn(standing).length;
+    const homes = world.regions
+      .filter(({ terrain, cell }) => terrain === 'forest' && cell.col > 18 && cell.row > 18)
+      .slice(0, 1)
+      .map(({ cell }) => ({
+        ...{ id: 1, name: 'Oakridge', civ: 0, tier: 'camp' as const, people: 10, regions: 1 },
+        ...{ cell, first: false },
+      }));
+    expect(homes).toHaveLength(1);
+    expect(renew(standing, { ...world, homes })).toBeLessThanOrEqual(4);
+    expect(drawn(standing)).toHaveLength(pieces);
+    expect(renew(standing, { ...world, homes })).toBe(0);
+    renew(standing, world);
+    standing.follow(look(0.9));
+    expect(things(standing)).toBe(before);
   });
 
   it('moves waves', () => {

@@ -39,6 +39,25 @@ export const TIER_ICONS = {
   }),
 } satisfies Record<string, Sprite>;
 
+/** A badge with a light edge, for the first home of a people. */
+const stage = (draw: (pen: Pen) => void): Sprite => ({
+  box: [-13, -13, 13, 13],
+  draw(pen) {
+    pen.circle(pen.t.labelHalo, 0, 0, 12.4);
+    pen.circle(pen.t.accent, 0, 0, 11);
+    draw(pen);
+  },
+});
+
+/** How a people is organised, from mockup 0.2. The later stages come with their rules. */
+export const STAGE_ICONS = {
+  band: stage((pen) => {
+    pen.path(WHITE, 'M-4.6 2Q-5.4 -3 0 -8Q5.4 -3 4.6 2Q3 5 0 5Q-3 5 -4.6 2Z');
+    pen.path(pen.t.accent, 'M-1.9 2.4Q-1.9 -0.6 0 -2.6Q1.9 -0.6 1.9 2.4Q0 4.4 -1.9 2.4Z');
+    pen.line(WHITE, 1.7, -5.4, 7.4, 5.4, 7.4);
+  }),
+} satisfies Record<string, Sprite>;
+
 /** A white drawing on a square badge. Each role has its own colour. */
 const role = (ink: (pen: Pen) => string, draw: (pen: Pen) => void): Sprite =>
   icon((pen) => {

@@ -49,6 +49,7 @@ export function wholeLand(
       fog: fogAt(land),
     })),
     coastlines: true,
+    homes: [],
     settlements: [],
     river: [],
     roads: [],

@@ -10,12 +10,28 @@ export interface PlacedPatch {
   edge: number | undefined;
 }
 
+/** What was worked out for a region, and for which ground around it. A changed region is a new one. */
+const made = new WeakMap<SampleRegion, { around: string; patches: readonly PlacedPatch[] }>();
+
 /**
  * Where the smaller patches of a region lie. Ground that the region across an edge is made of grows
  * in from that edge, so a forest reaches a little over its border. Other ground lies inside.
  * `around` has the main ground across each edge, where it is known.
  */
 export function placePatches(
+  region: SampleRegion,
+  around: readonly (Terrain | undefined)[],
+): readonly PlacedPatch[] {
+  const key = around.join();
+  let placed = made.get(region);
+  if (placed?.around !== key) {
+    placed = { around: key, patches: findPlaces(region, around) };
+    made.set(region, placed);
+  }
+  return placed.patches;
+}
+
+function findPlaces(
   { cell, patches = [] }: SampleRegion,
   around: readonly (Terrain | undefined)[],
 ): PlacedPatch[] {

@@ -666,8 +666,8 @@ work on a building, and that five can work on a farm.
 hash on both operating systems.
 
 #### B14 · Rendering from worker changes
-1. [ ] Apply each tick's changes to render objects instead of rebuilding.
-2. [ ] Selection highlight, settlement labels with halo, tier icons at
+1. [x] Apply each tick's changes to render objects instead of rebuilding.
+2. [x] Selection highlight, settlement labels with halo, tier icons at
    Strategic zoom.
 
 **Needs:** A19. **Done when:** a 10-year game at fast speed renders without

@@ -4,17 +4,11 @@ import { dateAfter } from './calendar.ts';
 import { DESIGN } from './design-data.ts';
 import { NAME_IDEAS } from './story.ts';
 import type { GameState, ResearchState, SettlementState } from './session-view.ts';
+import { TIER_NAMES } from './tier-names.ts';
 import type { WorldState } from './worker-session.ts';
 
 /** A quick start asks for no name, so the people gets the first one the opening story suggests. */
 const USUAL_NAME = NAME_IDEAS[0];
-
-const TIERS: Readonly<Record<Tier, string>> = {
-  camp: 'Camp',
-  village: 'Village',
-  town: 'Town',
-  city: 'City',
-};
 
 /** The words of mockup 0.1. Which resource or building it is for comes with the real settlement panel. */
 const JOBS: Readonly<Record<JobKind, string>> = {
@@ -79,7 +73,7 @@ function describeSettlement(home: Settlement, civ: string, first: boolean): Sett
   return {
     id: home.id,
     name: home.name || civ,
-    tier: TIERS[home.tier],
+    tier: TIER_NAMES[home.tier],
     ...(first && { title: 'first home' }),
     people: Math.floor(toNumber(home.people)),
     regions: home.regions,

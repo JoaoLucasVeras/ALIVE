@@ -5,7 +5,7 @@ import type { World } from '@alive/sim';
 import { createWorld, FOG, placeFirstCamps } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
 import { viewWorld } from '../session/player-view.ts';
-import { knownMap } from './known-map.ts';
+import { KnownMap, knownMap } from './known-map.ts';
 import { wholeLand } from './whole-land.ts';
 
 const data = loadGameData(gameData);
@@ -60,18 +60,42 @@ describe('the map of what a people knows', () => {
     expect(wood()).toBeUndefined();
   });
 
-  it('adds land once it is seen, and keeps the objects of land that did not change', () => {
+  it('adds land once it is seen, and keeps the objects of everything that did not change', () => {
     const world = begun();
     const view = viewWorld(world, 0, data);
-    const before = knownMap(view, 'Ashvale').regions;
+    const known = new KnownMap(view, 'Ashvale');
+    const before = known.map;
     const id = world.regions.findIndex(({ fog }) => fog[0] === FOG.unknown);
     const region = world.regions[id];
     if (region) region.fog[0] = FOG.seen;
-    const seen = viewWorld(world, 0, data).regions[id] ?? null;
-    const regions = view.regions.map((old, i) => (i === id ? seen : old));
-    const after = knownMap({ ...view, regions }, 'Ashvale').regions;
-    expect(after[id]).toMatchObject({ fog: 'dimmed' });
-    expect(after[id]?.terrain).toBeDefined();
-    expect(after.filter((next, i) => next.fog !== 'hidden' && next === before[i])).toHaveLength(19);
+    const after = known.update(viewWorld(world, 0, data));
+    expect(after).toBe(known.map);
+    expect(after?.regions[id]).toMatchObject({ fog: 'dimmed' });
+    expect(after?.regions[id]?.terrain).toBeDefined();
+    expect(after?.regions.filter((next, i) => next !== before.regions[i])).toHaveLength(1);
+    expect(after?.homes).toBe(before.homes);
+    expect(after).toEqual(knownMap(viewWorld(world, 0, data), 'Ashvale'));
+  });
+
+  it('gives no new map when nothing on it looks different', () => {
+    const world = begun();
+    const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');
+    const [home] = world.settlements;
+    if (home) home.people = fx(10.4);
+    expect(known.update(viewWorld(world, 0, data))).toBeUndefined();
+  });
+
+  it('shows whole people, the tier and the size of a home as they change, and no new land', () => {
+    const world = begun();
+    const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');
+    const { regions } = known.map;
+    const [home] = world.settlements;
+    if (!home) throw new Error('No camp');
+    home.people = fx(63.9);
+    home.tier = 'village';
+    const map = known.update(viewWorld(world, 0, data));
+    expect(map?.homes).toMatchObject([{ name: 'Ashvale', people: 63, tier: 'village' }]);
+    expect(map?.homes[0]?.first).toBe(true);
+    expect(map?.regions).toBe(regions);
   });
 });

@@ -1,6 +1,8 @@
 import type { Cell } from '@alive/hex';
+import { cellToId } from '@alive/hex';
 import type { Camera } from './camera.ts';
 import { centre, HEX_WIDTH, RADIUS } from './map-units.ts';
+import type { SampleMap, SampleRegion } from './sample-map.ts';
 
 /** How many regions wide and high the pieces of a map are. */
 export interface PieceSize {
@@ -43,6 +45,17 @@ export function cutIntoPieces<Row extends { cell: Cell }>(
     piece.regions.push(region);
   }
   return [...pieces.values()];
+}
+
+/** Gives a piece its regions as they are in a newer map of the same world. */
+export function refill(piece: Piece<SampleRegion>, { size, regions }: SampleMap): void {
+  piece.regions = piece.regions.map((region) => regions[cellToId(size, region.cell)] ?? region);
+}
+
+/** A layer of the map that draws what changed a piece at a time, so that no picture has to wait. */
+export interface RedrawsInPieces {
+  /** Draws one piece again that changed, those on the screen first. False when none is left. */
+  redrawNext(): boolean;
 }
 
 /** Whether any of a box is on the screen. `spare` is how far its drawing may stick out. */

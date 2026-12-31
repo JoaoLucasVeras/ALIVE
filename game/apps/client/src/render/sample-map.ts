@@ -1,5 +1,6 @@
 import type { Cell, GridSize, Point } from '@alive/hex';
 import { distance, idToCell } from '@alive/hex';
+import type { Tier } from '@alive/sim';
 
 /**
  * What the map draws, and the mockup's two maps, for comparing with it. The real world comes from
@@ -25,6 +26,22 @@ export interface SampleRegion {
   fog: 'clear' | 'dimmed' | 'hidden';
 }
 
+/** A settlement as the map shows it. */
+export interface MapHome {
+  id: number;
+  name: string;
+  civ: number;
+  tier: Tier;
+  /** Whole people. */
+  people: number;
+  /** Its centre, and how many regions it covers. */
+  cell: Cell;
+  regions: number;
+  /** The first home of its people, which is always shown. */
+  first: boolean;
+}
+
+/** A place of the mockup's mid game, which is only a picture. */
 export interface SampleSettlement {
   name: string;
   civ: number;
@@ -52,6 +69,9 @@ export interface SampleMap {
    * as lightly from far away as from near.
    */
   bands?: boolean;
+  /** The settlements, the first home first. */
+  homes: readonly MapHome[];
+  /** The mockup's own villages and towns. */
   settlements: SampleSettlement[];
   /** A light band along the coast, seen from far away. From mockup 0.2, as 0.1 has none. */
   coastlines?: boolean;
@@ -61,8 +81,6 @@ export interface SampleMap {
   tin?: Cell;
   /** Where the influence meter is shown. */
   meter?: Cell;
-  /** The first camp, with its ten people. */
-  camp?: { cell: Cell; name: string };
   /** Where the people of the opening will make their camp. Nothing but grass grows there. */
   campToCome?: Cell;
   /** Where smoke from an unknown camp rises out of the fog. */
@@ -153,10 +171,21 @@ export function campMap(): SampleMap {
       };
     }),
     bands: true,
+    homes: [
+      {
+        id: 0,
+        name: 'Ashvale',
+        civ: 0,
+        tier: 'camp',
+        people: 10,
+        cell: HOME,
+        regions: 1,
+        first: true,
+      },
+    ],
     settlements: [],
     river: RIVER,
     roads: [],
-    camp: { cell: HOME, name: 'Ashvale' },
     smoke: { col: 12, row: 6 },
     places: [
       { name: 'Woods', col: 4.5, row: 3 },
@@ -174,6 +203,7 @@ export function openingMap(): SampleMap {
     size,
     start,
     regions: regions.map((region) => ({ ...region, owner: undefined, fog: 'clear' })),
+    homes: [],
     settlements: [],
     campToCome: HOME,
     river,
@@ -199,6 +229,7 @@ export function townsMap(size: GridSize = { cols: COLS, rows: ROWS }): SampleMap
     start: { x: 727, y: 504, zoom: 0.9 },
     regions,
     places: [],
+    homes: [],
     settlements: SETTLEMENTS,
     river: RIVER,
     roads: [

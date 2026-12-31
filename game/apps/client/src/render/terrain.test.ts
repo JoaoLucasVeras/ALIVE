@@ -84,10 +84,16 @@ describe('the drawn land', () => {
     const at = { col: 27, row: 18 }; // the middle of a piece
     const id = cellToId(world.size, at);
     const before = layer(terrain, GROUND).map(({ context }) => context.uid);
-    const ticks = layer(terrain, GROUND).map(({ context }) => context.instructions[0]);
+    const drawnNow = (): unknown[] =>
+      layer(terrain, GROUND).map(({ context }) => context.instructions[0]);
+    const ticks = drawnNow();
     const other = world.regions[id]?.terrain === 'hills' ? 'desert' : 'hills';
     terrain.update(change(world, id, other));
-    const after = layer(terrain, GROUND).map(({ context }) => context.instructions[0]);
+    // Nothing is drawn until the map asks for it.
+    expect(drawnNow()).toEqual(ticks);
+    expect(terrain.redrawNext()).toBe(true);
+    expect(terrain.redrawNext()).toBe(false);
+    const after = drawnNow();
     expect(layer(terrain, GROUND).map(({ context }) => context.uid)).toEqual(before);
     expect(after.filter((first, i) => first !== ticks[i])).toHaveLength(1);
   });
@@ -99,6 +105,7 @@ describe('the drawn land', () => {
       ...world,
       regions: world.regions.map((region) => ({ ...region, owner: 0, fog: 'dimmed' as const })),
     });
+    expect(terrain.redrawNext()).toBe(false);
     expect(layer(terrain, GROUND).map(({ context }) => context.instructions[0])).toEqual(first);
   });
 

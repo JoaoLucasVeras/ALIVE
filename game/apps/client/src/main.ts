@@ -11,7 +11,7 @@ import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
 import { MapView } from './render/map-view.ts';
-import { BELOW_CAMP, knownMap } from './render/known-map.ts';
+import { BELOW_CAMP, KnownMap } from './render/known-map.ts';
 import { centre, RADIUS } from './render/map-units.ts';
 import { connectPointing } from './render/pointing.ts';
 import type { SampleMap } from './render/sample-map.ts';
@@ -34,8 +34,8 @@ interface Game {
   map: SampleMap;
   /** The towns are only a picture for now, so they have no game and no panels. */
   session?: SessionView;
-  /** Calls back when the player's people learns more of the land. */
-  onNewLand?: (show: (map: SampleMap) => void) => void;
+  /** Calls back when something on the map looks different. */
+  onMapChange?: (show: (map: SampleMap) => void) => void;
   /** For the box behind F3. */
   about: string;
   /** The map as the opening story left it on the screen. */
@@ -89,13 +89,14 @@ async function askedGame(): Promise<Game | undefined> {
 async function newWorld(settings: WorldSettings, waits = false): Promise<WorldGame> {
   const world = await WorkerSession.start(settings, { speed: waits ? 0 : 1 });
   const session = new LiveSession(world);
-  const known = (): SampleMap => knownMap(world.getState(), session.getState().civ);
+  const known = new KnownMap(world.getState(), session.getState().civ);
   return {
-    map: known(),
+    map: known.map,
     session,
-    onNewLand: (show) =>
-      void world.subscribe(({ regions }) => {
-        if (regions) show(known());
+    onMapChange: (show) =>
+      void world.subscribe(() => {
+        const next = known.update(world.getState());
+        if (next) show(next);
       }),
     about: `world ${settings.seed}`,
     close: () => world.close(),
@@ -163,7 +164,7 @@ function setUpGame(stage: Stage, place: HTMLElement, panels: HTMLElement): Promi
 const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
 
 function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage): void {
-  const { map, session, onNewLand, about } = game;
+  const { map, session, onMapChange, about } = game;
   const { app, atlas } = stage;
   const view = game.shown?.view ?? new MapView(map, atlas, stage.theme, stage.sharpness);
   app.stage.addChild(view.root);
@@ -243,10 +244,10 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     });
   }
 
-  onNewLand?.((known) => {
-    shown = known;
-    view.update(known);
-    smallMap?.update(known);
+  onMapChange?.((next) => {
+    shown = next;
+    view.update(next);
+    smallMap?.update(next);
   });
 
   stage.onPaint(() => {
@@ -262,7 +263,7 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     const pace = decision ? 0 : speed;
     if (camera.smooth && pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);
     view.follow(camera);
-    smallMap?.follow(camera);
+    smallMap?.follow(camera, view.busy);
   });
   addFrameStats(app, () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}\n${about}`);
 }

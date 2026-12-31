@@ -265,7 +265,9 @@ describe('the map of the land a people knows', () => {
     const { world } = await begin();
     const view = world.getState();
     const map = knownMap(view, 'Ashvale');
-    expect(map.camp).toEqual({ cell: idToCell(view.size, view.start ?? -1), name: 'Ashvale' });
+    const cell = idToCell(view.size, view.start ?? -1);
+    const camp = { id: 0, name: 'Ashvale', civ: 0, tier: 'camp', people: 10, regions: 1 };
+    expect(map.homes).toEqual([{ ...camp, cell, first: true }]);
     const known = map.regions.filter(({ fog }) => fog !== 'hidden');
     expect(known).toHaveLength(19);
     expect(known.filter(({ owner }) => owner === 0)).toHaveLength(1);

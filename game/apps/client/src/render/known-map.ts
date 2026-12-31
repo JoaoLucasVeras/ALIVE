@@ -1,10 +1,14 @@
-import { SCALE } from '@alive/data/fx';
+import { SCALE, toNumber } from '@alive/data/fx';
+import type { GridSize } from '@alive/hex';
 import { idToCell } from '@alive/hex';
 import type { Land, Terrain as Ground } from '@alive/mapgen';
 import type { RegionView } from '@alive/sim';
 import type { PlayerView } from '../session/player-view.ts';
+import { sameData } from '../session/same-data.ts';
+import { looksSame, regionsAround } from './changes.ts';
 import { centre } from './map-units.ts';
-import type { SampleMap, SampleRegion, Terrain } from './sample-map.ts';
+import { keepRivers } from './rivers.ts';
+import type { MapHome, SampleMap, SampleRegion, Terrain } from './sample-map.ts';
 
 const DRAWN: Readonly<Record<Ground, Terrain>> = {
   plains: 'plains',
@@ -21,38 +25,111 @@ const DRAWN: Readonly<Record<Ground, Terrain>> = {
 /** Where the camp stands on the screen: a little above the middle, as in the mockup. */
 export const BELOW_CAMP = 30;
 
-/** The land the player's people knows, ready to draw. */
+/** The land and homes the player's people knows, ready to draw. `name` is what the people is called. */
 export function knownMap(view: PlayerView, name: string): SampleMap {
   const home = view.settlements[0]?.regions[0] ?? view.start ?? 0;
   const { x, y } = centre(idToCell(view.size, home));
-  const settled = view.settlements.length > 0;
   return {
     size: view.size,
     start: { x, y: y + BELOW_CAMP, zoom: 1.45 },
     phoneStart: { x, y: y + BELOW_CAMP, zoom: 1.2 },
-    regions: knownRegions(view),
+    regions: view.regions.map((region, id) => knownRegion(view.size, region, id)),
     coastlines: true,
     // The later stages of a people are not in the world yet.
     bands: true,
+    homes: homesOf(view, name),
     settlements: [],
     river: [],
     roads: [],
-    ...(settled && { camp: { cell: idToCell(view.size, home), name } }),
     places: [],
   };
 }
 
-/** Regions made before. A region that did not change is the same object, so it is found at once. */
-const made = new WeakMap<RegionView, SampleRegion>();
+/**
+ * The map of what a people knows, kept up to date. Whatever looks the same stays the same object, so
+ * that the drawings find what changed at once and draw only that again.
+ */
+export class KnownMap {
+  readonly #name: string;
+  #view: PlayerView;
+  #map: SampleMap;
 
-function knownRegions({ size, regions }: Pick<PlayerView, 'size' | 'regions'>): SampleRegion[] {
-  return regions.map((region, id) => {
-    const cell = idToCell(size, id);
-    if (!region) return { cell, owner: undefined, fog: 'hidden' };
-    let drawn = made.get(region);
-    if (!drawn) made.set(region, (drawn = drawnRegion(region)));
-    return drawn;
+  constructor(view: PlayerView, name: string) {
+    this.#name = name;
+    this.#view = view;
+    this.#map = knownMap(view, name);
+  }
+
+  get map(): SampleMap {
+    return this.#map;
+  }
+
+  /** Takes in the next view. Gives the new map, or undefined when nothing on it looks different. */
+  update(view: PlayerView): SampleMap | undefined {
+    const before = this.#view;
+    const old = this.#map;
+    this.#view = view;
+    const regions = [...old.regions];
+    const changed: number[] = [];
+    if (view.regions !== before.regions) {
+      view.regions.forEach((region, id) => {
+        if (region === before.regions[id]) return;
+        const next = knownRegion(view.size, region, id);
+        if (sameData(next, regions[id])) return;
+        regions[id] = next;
+        changed.push(id);
+      });
+    }
+    const homes =
+      view.settlements === before.settlements
+        ? old.homes
+        : keepSame(old.homes, homesOf(view, this.#name));
+    if (changed.length === 0 && homes === old.homes) return undefined;
+    this.#map = { ...old, regions: changed.length > 0 ? regions : old.regions, homes };
+    if (!changed.some((id) => changesRivers(old, this.#map, id))) keepRivers(old, this.#map);
+    return this.#map;
+  }
+}
+
+/** Whether a region that changed can change how rivers run, in it or beside it. */
+function changesRivers(old: SampleMap, map: SampleMap, id: number): boolean {
+  const region = map.regions[id];
+  if (!region || looksSame(region, old.regions[id])) return false;
+  return [region, old.regions[id], ...regionsAround(map, region.cell)].some(
+    (each) => (each?.rivers ?? []).length > 0,
+  );
+}
+
+function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
+  return settlements.flatMap(({ id, name, civ, tier, people: count, regions }, i) => {
+    const [middle] = regions;
+    if (middle === undefined || civ === null) return [];
+    return {
+      id,
+      name: name || people,
+      civ,
+      tier,
+      people: Math.floor(toNumber(count)),
+      cell: idToCell(size, middle),
+      regions: regions.length,
+      first: i === 0,
+    };
   });
+}
+
+/** The old list when nothing in it changed, and else the new one with the old rows that did not. */
+function keepSame(old: readonly MapHome[], homes: readonly MapHome[]): readonly MapHome[] {
+  if (sameData(old, homes)) return old;
+  const byId = new Map(old.map((home) => [home.id, home]));
+  return homes.map((home) => {
+    const before = byId.get(home.id);
+    return before && sameData(before, home) ? before : home;
+  });
+}
+
+function knownRegion(size: GridSize, region: RegionView | null, id: number): SampleRegion {
+  if (!region) return { cell: idToCell(size, id), owner: undefined, fog: 'hidden' };
+  return drawnRegion(region);
 }
 
 function drawnRegion({ land, now }: RegionView): SampleRegion {
