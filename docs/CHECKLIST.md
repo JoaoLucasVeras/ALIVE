@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-30: 51 done, 1 now, 85 left to do (137 items).
+Count on 2026-12-30: 52 done, 0 now, 85 left to do (137 items).
 
 ## Done
 
@@ -155,11 +155,12 @@ Count on 2026-12-30: 51 done, 1 now, 85 left to do (137 items).
   until its AI makes the plans, item 55. Report 045, approved 2026-12-28. (A13)
 - [x] **44. Gathering and tools.** Wood, food and stone from the land, never more than it has left, hides with game, and tools
   that make work faster and wear out. Flint really saves 9% of all work. Report 046, approved 2026-12-29. (A14)
+- [x] **45. Stores, roads and spoilage.** Places joined by road share one store, a store has only so much room, and food
+  goes bad. No camp in the game has a store until its AI is built, item 55. Report 047, approved 2026-12-30. (A15)
 
 ## Now
 
-- [ ] **45. Stores, roads and spoilage.** Places joined by road share one store, a store has only so much room, and food
-  goes bad. Report 047 waits for Lucas's decision. (A15)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 

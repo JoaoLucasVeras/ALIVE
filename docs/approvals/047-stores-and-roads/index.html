@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 047 · Revision 1</div>
 <h1>Stores, roads and spoiling food</h1>
 <p>Camps of one people that a road joins now share one store. Cut the road, and the store splits again. A store has only so much room, and food in it goes bad day by day. In the game itself you see nothing new yet: no camp has a store until the civilisation’s AI gives people work, later in this version. The page below has two camps and a road that you can build and cut.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>808 of 808</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 30, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 45, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>808 of 808</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 30, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 45, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>64 seconds, without sound</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -93,7 +93,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Left for later steps:</b> what a road costs and who builds it, items 47 and 55. Roads on the map, item 51.</li>
 <li><b>Changed:</b> the design data has the new number and a new version, and the fixed fingerprints of the game changed with it.</li>
 <li><b>New software:</b> none.</li>
-<li><b>Checklist:</b> item 45 moved from Left to do to Now. No items were added. That makes 51 done, 1 now and 85 left, 137 in all. Item 105, the numbers the design does not give yet, got three more: how long a shared road can be before the wheel, how much fire keeping slows spoiling, and how much more foragers carry with baskets.</li></ul>
+<li><b>Checklist:</b> item 45 moved from Left to do to Now. No items were added. That makes 51 done, 1 now and 85 left, 137 in all. Item 105, the numbers the design does not give yet, got three more: how long a shared road can be before the wheel, how much fire keeping slows spoiling, and how much more foragers carry with baskets. With your approval item 45 moved to Done: 52 done, 0 now and 85 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>No camp in the game has a store yet</td><td>Camps look the same as before. With a store and no work they would starve</td><td>The AI opens the stores and gives people work, item 55</td></tr>
@@ -101,10 +101,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Fire keeping has no number</td><td>The design says food spoils more slowly with it, but not how much. Now only smoked food keeps longer</td><td>Decide before item 60, now part of item 105</td></tr>
 <tr><td>Roads ignore borders</td><td>A road through another people’s land still joins your places</td><td>Looked at with borders and war, items 62 and 127</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Decision</h2>
-<p>Answer with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 047</kbd> I record your decision, move item 45 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux. A camp without a storehouse keeps 50, a cut road splits goods by people, and roads have no longest length for now.</li><li><kbd>Approve 047 with changes</kbd> Tell me what to change, for example 100 instead of 50. I change it and test again.</li><li><kbd>Reject 047</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>a784ce6</code></td></tr><tr><th>Next, if approved</th><td>Item 46: crafting</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 30, 2026. A camp without a storehouse keeps 50 of each good, a cut road splits goods by people, and roads can have any length for now</td></tr><tr><th>Your exact words</th><td>“Approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>a784ce6</code> and saved in the commit <code>566e80c</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Item 46: crafting</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

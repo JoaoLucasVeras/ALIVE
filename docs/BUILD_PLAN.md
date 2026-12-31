@@ -623,11 +623,11 @@ village in about 5 years when fed).
 **Needs:** A09, A13. **Done when:** tests match the default yield table and
 tool lifetimes.
 
-#### A15 · Stores, roads and spoilage
-1. [ ] Road graph between regions; settlements connected by roads share one
+#### A15 · Stores, roads and spoilage ✅
+1. [x] Road graph between regions; settlements connected by roads share one
    store (union-find); groups merge and split as roads change.
-2. [ ] Storage capacity (storehouses, pottery, baskets).
-3. [ ] Daily spoilage per food from the defaults.
+2. [x] Storage capacity (storehouses, pottery, baskets).
+3. [x] Daily spoilage per food from the defaults.
 
 **Needs:** A12. **Done when:** connecting two settlements by road merges
 their stores, and cutting the road splits them correctly.

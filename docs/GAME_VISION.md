@@ -810,3 +810,6 @@ To settle in the design document:
 | 2026-12-27 | Each person eats 0.4 food a day | Lucas's choice after report 043, from the three settings of 2026-12-19. May change after playtesting. Varied food does not pay with wild grain yet: looked at again with tools and farms |
 | 2026-12-29 | Flint tools stay at ×1.25 for 30 days for now | Their real gain is 9% of all work, and bronze's 17%. Stronger flint would need stronger bronze, looked at when the numbers are tuned, checklist item 93. Report 046 |
 | 2026-12-29 | Tools in the store count as spare ones | Those in people's hands are not counted, so one new flint tool keeps six workers going for five days. Report 046 |
+| 2026-12-30 | A place without a storehouse keeps 50 of each good | A quarter of a storehouse. With 25, small camps go hungry even with a road, and with 100 a storehouse is hardly worth building. Report 047 |
+| 2026-12-30 | When a road is cut, goods are split by how many people live on each side | What does not fit on one side goes to the other, so nothing is lost. Report 047 |
+| 2026-12-30 | Roads that share a store can have any length for now | The limit before the wheel is decided before checklist item 122. Report 047 |
