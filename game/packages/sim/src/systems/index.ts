@@ -7,6 +7,8 @@ import { runEnvironment } from './environment.ts';
 import { gather } from './gathering.ts';
 import { assignLabour } from './labour.ts';
 import { updatePopulation } from './population.ts';
+import { spoil } from './spoilage.ts';
+import { keepStores } from './stores.ts';
 import { handOutTools } from './tools.ts';
 
 const notBuiltYet = (): void => undefined;
@@ -25,8 +27,9 @@ export const SYSTEMS: readonly System[] = [
   { name: 'tools', every: 'day', run: handOutTools },
   { name: 'gathering', every: 'day', run: gather },
   { name: 'crafting', every: 'day', run: notBuiltYet },
-  { name: 'stores', every: 'day', run: notBuiltYet },
+  { name: 'stores', every: 'day', run: keepStores },
   { name: 'eating', every: 'day', run: eat },
+  { name: 'spoilage', every: 'day', run: spoil },
   { name: 'population', every: 'day', run: updatePopulation },
   { name: 'research', every: 'day', run: notBuiltYet },
   { name: 'territory', every: 'day', run: notBuiltYet },

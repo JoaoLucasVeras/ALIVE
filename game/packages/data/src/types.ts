@@ -225,6 +225,8 @@ export interface Defaults {
   winter: { plantFoodMultiplier: Fx; animalFoodMultiplier: Fx; regrowthMultiplier: Fx };
   storage: {
     storehouseHoldsOfEachGood: Fx;
+    /** What a place without a storehouse can keep. */
+    placeHoldsOfEachGood: Fx;
     potteryFoodMultiplier: Fx;
     basketsFoodMultiplier: Fx;
     potterySpoilageMultiplier: Fx;

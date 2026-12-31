@@ -5,7 +5,7 @@ import type * as T from './types.ts';
 import { BRANCHES, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -240,6 +240,7 @@ function readDefaults(defaults: Reader): T.Defaults {
     },
     storage: {
       storehouseHoldsOfEachGood: storage.amount('storehouseHoldsOfEachGood'),
+      placeHoldsOfEachGood: storage.amount('placeHoldsOfEachGood'),
       potteryFoodMultiplier: storage.amount('potteryFoodMultiplier'),
       basketsFoodMultiplier: storage.amount('basketsFoodMultiplier'),
       potterySpoilageMultiplier: storage.amount('potterySpoilageMultiplier'),
