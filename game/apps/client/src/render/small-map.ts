@@ -1,7 +1,7 @@
 import type { Point } from '@alive/hex';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
-import { looksSame, regionsAround, regionsToRedraw } from './changes.ts';
+import { looksSame, regionsAround, regionsToRedraw, regionsWithOtherHomes } from './changes.ts';
 import { decorate } from './decoration.ts';
 import { centre, corners, HEX_WIDTH, RADIUS } from './map-units.ts';
 import { peopleColour } from './peoples.ts';
@@ -60,8 +60,14 @@ export class SmallMap {
   update(map: SampleMap): void {
     const before = this.#map;
     this.#map = map;
-    if (map.regions === before.regions) return;
-    const land = [...regionsToRedraw(before, map, looksSame)];
+    if (map.regions === before.regions && map.homes === before.homes) return;
+    // Trees make room for what is built, on this map too.
+    const land = [
+      ...new Set([
+        ...regionsToRedraw(before, map, looksSame),
+        ...regionsWithOtherHomes(before, map),
+      ]),
+    ];
     const held = map.regions.filter((region, id) => {
       const old = before.regions[id];
       return region !== old && (region.owner !== old?.owner || region.fog !== old?.fog);
@@ -305,7 +311,8 @@ function fill(
     if (group) group.push(region);
     else groups.set(colour, [region]);
   }
-  for (const [colour, group] of groups) {
+  // Always in the same order, so that a part comes out like the whole.
+  for (const [colour, group] of [...groups].sort(([a], [b]) => (a < b ? -1 : 1))) {
     c.fillStyle = colour;
     c.fill(shapeOf(group, grown));
   }

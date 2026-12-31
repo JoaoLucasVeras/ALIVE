@@ -101,7 +101,7 @@ function changesRivers(old: SampleMap, map: SampleMap, id: number): boolean {
 }
 
 function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
-  return settlements.flatMap(({ id, name, civ, tier, people: count, regions }, i) => {
+  return settlements.flatMap(({ id, name, civ, tier, people: count, regions, buildings }, i) => {
     const [middle] = regions;
     if (middle === undefined || civ === null) return [];
     return {
@@ -113,6 +113,7 @@ function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
       cell: idToCell(size, middle),
       regions: regions.length,
       first: i === 0,
+      buildings,
     };
   });
 }
@@ -123,7 +124,9 @@ function keepSame(old: readonly MapHome[], homes: readonly MapHome[]): readonly 
   const byId = new Map(old.map((home) => [home.id, home]));
   return homes.map((home) => {
     const before = byId.get(home.id);
-    return before && sameData(before, home) ? before : home;
+    if (!before || !sameData(before.buildings, home.buildings)) return home;
+    // The number of people changes nearly every day, and what stands there does not.
+    return sameData(before, home) ? before : { ...home, buildings: before.buildings };
   });
 }
 

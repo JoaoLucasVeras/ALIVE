@@ -151,7 +151,7 @@ describe('the camp', () => {
         .filter((each) => Math.hypot(each.x - x + 82, each.y - 6 - y + 47) < 31).length;
     const first: MapHome = {
       ...{ id: 0, name: 'Ashvale', civ: 0, tier: 'camp', people: 10, regions: 1 },
-      ...{ cell: at, first: true },
+      ...{ cell: at, first: true, buildings: [] },
     };
     expect(nearGrove({ ...world, homes: [first] })).toBe(0);
     expect(nearGrove(world)).toBeGreaterThan(0);

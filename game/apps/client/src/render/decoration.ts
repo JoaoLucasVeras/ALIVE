@@ -10,6 +10,7 @@ import { natureOf } from './nature.ts';
 import { measureRivers } from './near-rivers.ts';
 import { placePatches } from './patches.ts';
 import { riverLines } from './rivers.ts';
+import { layoutOf } from './settlement-layout.ts';
 import type { SampleMap, SampleRegion, SampleSettlement } from './sample-map.ts';
 import { cellKey, cosmeticRandom } from './sample-map.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
@@ -76,7 +77,10 @@ export function decorate(map: SampleMap): Decoration {
   const firstRoom = [...CAMP_ROOM, ...(map.coastlines ? AROUND_CAMP : [])];
   const kept = [
     ...(map.campToCome ? [{ cell: map.campToCome, room: firstRoom }] : []),
-    ...map.homes.map(({ cell, first }) => ({ cell, room: first ? firstRoom : SMALL_CAMP_ROOM })),
+    ...map.homes.map((home) => ({
+      cell: home.cell,
+      room: [...(home.first ? firstRoom : SMALL_CAMP_ROOM), ...layoutOf(home, map).kept],
+    })),
   ].flatMap(({ cell, room }) => {
     const { x, y } = centre(cell);
     return room.map(([dx, dy, wide]) => ({ x: x + dx, y: y + dy, wide }));
@@ -89,6 +93,12 @@ export function decorate(map: SampleMap): Decoration {
       kept.every((spot) => Math.hypot(x - spot.x, y - spot.y) > spot.wide + more)
     );
   };
+  const built = map.homes.flatMap((home) => {
+    const { x, y } = centre(home.cell);
+    return layoutOf(home, map).kept.map(([dx, dy, wide]) => ({ x: x + dx, y: y + dy, wide }));
+  });
+  const clearOfBuildings = ({ x, y, size }: Wild): boolean =>
+    built.every((spot) => Math.hypot(x - spot.x, y - spot.y) > spot.wide + 4 * size);
   // In mockup 0.1 trees may stand in the river, and its maps have to stay as they are.
   const toRiver = map.coastlines ? measureRivers(riverLines(map)) : () => Infinity;
   const groundOf = (region: SampleRegion): Ground => ({
@@ -112,7 +122,8 @@ export function decorate(map: SampleMap): Decoration {
       ];
     },
     // Mockup 0.1 shows nothing from far away, mockup 0.2 does.
-    far: (region) => (map.coastlines ? farNatureOf(region, map, toRiver).map(dress) : []),
+    far: (region) =>
+      map.coastlines ? farNatureOf(region, map, toRiver).filter(clearOfBuildings).map(dress) : [],
   };
 }
 

@@ -1,7 +1,7 @@
 import { cellToId } from '@alive/hex';
 import { Container, Mesh, MeshGeometry, Sprite } from 'pixi.js';
 import type { Camera, ZoomLevel } from './camera.ts';
-import { looksSame, regionsAround, regionsToRedraw } from './changes.ts';
+import { looksSame, regionsAround, regionsToRedraw, regionsWithOtherHomes } from './changes.ts';
 import type { Decoration } from './decoration.ts';
 import { decorate } from './decoration.ts';
 import { centre } from './map-units.ts';
@@ -10,7 +10,7 @@ import { treesLeft } from './nature.ts';
 import type { Piece, RedrawsInPieces } from './pieces.ts';
 import { cutIntoPieces, isOnScreen, refill } from './pieces.ts';
 import { riverLines } from './rivers.ts';
-import type { MapHome, SampleMap, SampleRegion } from './sample-map.ts';
+import type { SampleMap, SampleRegion } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import { PIECE } from './terrain.ts';
@@ -154,20 +154,6 @@ export class Standing implements RedrawsInPieces {
     if (!placed) this.#placed[view].set(id, (placed = this.#decoration[view](region)));
     return placed;
   }
-}
-
-/** The regions where a home came, went, or became the first one, and those around them. */
-function regionsWithOtherHomes(before: SampleMap, map: SampleMap): SampleRegion[] {
-  if (before.homes === map.homes) return [];
-  const placeOf = ({ cell, first }: MapHome): string => `${cellToId(map.size, cell)} ${first}`;
-  const [old, now] = [new Set(before.homes.map(placeOf)), new Set(map.homes.map(placeOf))];
-  const other = [
-    ...before.homes.filter((home) => !now.has(placeOf(home))),
-    ...map.homes.filter((home) => !old.has(placeOf(home))),
-  ];
-  return other
-    .flatMap(({ cell }) => [map.regions[cellToId(map.size, cell)], ...regionsAround(map, cell)])
-    .filter((region) => region !== undefined);
 }
 
 /** Whether the same things stand on two regions. */

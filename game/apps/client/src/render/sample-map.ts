@@ -39,6 +39,8 @@ export interface MapHome {
   regions: number;
   /** The first home of its people, which is always shown. */
   first: boolean;
+  /** What stands there, in the order it was built. Ids from the design data. */
+  buildings: readonly string[];
 }
 
 /** A place of the mockup's mid game, which is only a picture. */
@@ -181,6 +183,7 @@ export function campMap(): SampleMap {
         cell: HOME,
         regions: 1,
         first: true,
+        buildings: [],
       },
     ],
     settlements: [],

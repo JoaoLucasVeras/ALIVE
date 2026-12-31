@@ -24,6 +24,9 @@ Lucas chose this on 2026-12-25: see [report 039](../approvals/039-top-bar/index.
 **Choices that come later** on the setup screens are not in mockup 0.5: they are grey and say "comes later". Lucas chose
 this on 2026-12-25: see [report 040](../approvals/040-new-game/index.html).
 
+**Five Stone era workshops** are in no mockup: the knapper's hut, smokehouse, tannery, weaver hut and charcoal kiln.
+Lucas approved their look on 2026-12-31: see [their page](../approvals/052-settlement-layouts/mockup/workshops.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).
