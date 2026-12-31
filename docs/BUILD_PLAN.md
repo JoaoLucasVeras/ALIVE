@@ -660,6 +660,8 @@ work on a building, and that five can work on a farm.
 2. [ ] `tools/replay.ts`: replays a file and prints the final hash.
 3. [ ] Golden replay tests in CI (two short games).
 
+**Decided with Lucas:** until release, a recording from an older version is refused with a plain message.
+
 **Needs:** A11, A06. **Done when:** a recorded game replays to the same
 hash on both operating systems.
 

@@ -25,6 +25,7 @@ Run these inside `game/`.
 | `npm run format`      | Fixes formatting                                          |
 | `npm run typecheck`   | Checks types in every package                             |
 | `npm run determinism` | Plays a fixed game and checks it ends exactly as expected |
+| `npm run replay`      | Plays recorded games again and compares the results       |
 | `npm run maps`        | Makes 1,200 maps, checks and times them                   |
 | `npm run speed`       | Times the simulation on worlds of different sizes         |
 | `npm run build`       | Builds the client into `apps/client/dist`                 |
@@ -43,7 +44,7 @@ Lint, type check and tests must all pass before a task is done.
 | `packages/net`    | Multiplayer messages                                       |
 | `apps/client`     | The map and interface, in the browser                      |
 | `apps/server`     | The multiplayer server                                     |
-| `tools`           | Headless runner, balance harness, replay checker           |
+| `tools`           | Replay checker, fixed game, map test, speed test           |
 | `test`            | Tests of the workspace itself                              |
 
 Import a package by name, for example `import { ... } from '@alive/hex'`.
@@ -290,6 +291,33 @@ exactly as it was, so a game goes on as if it had never stopped. Both work in br
 
 The version is `GAME_VERSION` in `game-version.ts`. A test keeps it equal to `package.json`, so change both together. Raise
 it for every version that teammates get: a changed rule is not noticed any other way.
+
+### Replays
+
+A recording says how a game was started and every command it was given, with its tick. The rules make the rest again, so a
+whole game is a small file. The code is in `sim/src/replay`.
+
+| Function                              | What it does                                                               |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| `new Recorder(settings)`              | Keeps the recording while a game is played. `GameHost` has one             |
+| `writeRecording(recording, data)`     | Turns it into a file: three lines like those of a save, then plain JSON    |
+| `readRecording(file, data)`           | Reads it, or throws a `RecordingError` for the same reasons as `loadWorld` |
+| `playRecording(recording, data)`      | Plays the whole game again and records it anew. `Replay` does it by ticks  |
+| `replayDifference(recording, replay)` | Says from which day on the two differ, or nothing when they are the same   |
+
+`WorkerSession.recording()` gives the recording of the game that is being played. After a fault in the rules it still does,
+and its replay meets the same fault. No button in the game asks for it yet.
+
+- **Older versions.** A recording from another version is refused, like a save, because other rules would play it out
+  differently.
+- **Speed and pauses** are not in it. They never change the world.
+- **A game that was loaded** has no recording, because a save does not say what came before it.
+- **The day that is named** can be one too late: a fingerprint is read in twenty parts during the day.
+
+`npm run replay` plays the two recorded games in `tools/replays` again. GitHub does it on Windows and Linux with every
+change. `npm run replay -- <file>` checks any other recording. To keep a game as a test, put its file into the folder. If the
+check fails and you meant to change the simulation, run `npm run replay -- --update` and commit the new files with the
+change, as with the same-result test below.
 
 ### The world beside the screen
 

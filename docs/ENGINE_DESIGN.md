@@ -235,7 +235,8 @@ the first release. The host controls speed and pause; decisions do not pause the
 - **Replay:** the seed, the map settings, the opening choices and the list of commands. Because
   the simulation is deterministic, that is enough to replay a whole game, and
   it is only a few kilobytes. The current sandbox's recorded runs and the
-  public replay demo carry over this way.
+  public replay demo carry over this way. Until release only the version that made a recording plays
+  it. The code is in `packages/sim/src/replay`.
 
 ## The map
 

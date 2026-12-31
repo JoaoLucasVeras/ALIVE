@@ -1,6 +1,6 @@
 {
   "name": "@alive/mapgen",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",
@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@alive/data": "0.2.0",
-    "@alive/hex": "0.2.0"
+    "@alive/data": "0.3.0",
+    "@alive/hex": "0.3.0"
   }
 }

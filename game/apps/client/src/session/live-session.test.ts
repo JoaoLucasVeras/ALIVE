@@ -2,7 +2,7 @@ import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { idToCell } from '@alive/hex';
 import type { DummyCommand, Fx, System, World } from '@alive/sim';
-import { add, fx, loadWorld, placeFirstCamps, SYSTEMS } from '@alive/sim';
+import { add, fx, loadWorld, startGame, SYSTEMS } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
 import { knownMap } from '../render/known-map.ts';
 import { dateAfter } from './calendar.ts';
@@ -203,10 +203,7 @@ describe('the panels on a real world', () => {
     };
     const { clock, session } = await begin({
       systems: [faulty],
-      prepare(world) {
-        placeFirstCamps(world, data);
-        world.settlements = [];
-      },
+      start: (chosen) => ({ ...startGame(chosen, data), settlements: [] }),
     });
     expect(session.getState().settlements).toEqual([]);
     clock.pass(1000);

@@ -1,6 +1,6 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
-import type { DummyCommand, PlayerCommand, System, World } from '@alive/sim';
+import type { DummyCommand, PlayerCommand, System, World, WorldSettings } from '@alive/sim';
 import {
   createSettlement,
   createWorld,
@@ -8,6 +8,9 @@ import {
   fx,
   hashWorld,
   loadWorld,
+  playRecording,
+  readRecording,
+  replayDifference,
   SaveError,
   saveWorld,
   step,
@@ -26,23 +29,21 @@ import { WorkerSession } from './worker-session.ts';
 const data = loadGameData(gameData);
 const settings = { seed: 33, civilisations: 3, size: 'small' } as const;
 
-function prepare(world: World): void {
+function start(chosen: WorldSettings): World {
+  const world = createWorld(chosen, data);
   world.starts.forEach((region, civ) => {
     world.settlements.push(createSettlement(civ, civ, region));
     world.movers.push({ id: civ, civ, kind: 'scout', region });
   });
   updateSight(world, data);
-}
-const thread = (options: Partial<HostOptions> = {}) => {
-  const clock = new TestClock();
-  return { clock, thread: testThread({ data, clock, prepare, ...options }) };
-};
-/** The same world, played directly. */
-function direct(): World {
-  const world = createWorld(settings, data);
-  prepare(world);
   return world;
 }
+const thread = (options: { [Key in keyof HostOptions]?: HostOptions[Key] | undefined } = {}) => {
+  const clock = new TestClock();
+  return { clock, thread: testThread({ data, clock, start, ...options }) };
+};
+/** The same world, played directly. */
+const direct = (): World => start(settings);
 const command = (slot: number, amount: number): DummyCommand => ({
   type: 'Dummy',
   slot,
@@ -257,6 +258,78 @@ describe('saving and loading beside the screen', () => {
       } as MessageEvent,
     );
     await expect(answer).rejects.toThrow('older version of the game, 0.1.0');
+  });
+});
+
+describe('the recording of a game', () => {
+  /** As the real game: the first camps, and the usual rules. */
+  const real = () => thread({ start: undefined });
+
+  it('plays out exactly like the game, with commands at any speed and in pauses', async () => {
+    const { clock, thread: beside } = real();
+    const name = 'São João 🏛';
+    const session = await WorkerSession.start(
+      { ...settings, openings: [{ name, focus: { trade: 'high' } }] },
+      { thread: beside },
+    );
+    session.send({ type: 'SetFocus', area: 'expansion', level: 'high' });
+    clock.pass(3300);
+    session.send({ type: 'SetSpeed', speed: 0 });
+    // The third High is refused, and one area is set twice in the same moment.
+    session.send({ type: 'SetFocus', area: 'culture', level: 'high' });
+    session.send({ type: 'SetWayOfLife', area: 'food', choice: 0 });
+    session.send({ type: 'SetWayOfLife', area: 'food', choice: 2 });
+    session.send({ type: 'SetSpeed', speed: 2 });
+    clock.pass(2350);
+    session.send(command(1, 5));
+    const [file, saved] = [await session.recording(), await session.save()];
+
+    const game = readRecording(file, data);
+    expect(game.commands.map(({ tick }) => tick)).toEqual([0, 33, 33, 33, 80]);
+    expect(game).toMatchObject({ ticks: 80, settings: { openings: [{ name }] } });
+    expect(game.days).toHaveLength(4);
+    expect(game.final).toBe(hashWorld(await loadWorld(saved, data)));
+    expect(playRecording(game, data)).toEqual(game);
+
+    // Asking for it does not change the game, which can be recorded again later.
+    clock.pass(1000);
+    const later = readRecording(await session.recording(), data);
+    expect(later.ticks).toBe(100);
+    expect(playRecording(later, data)).toEqual(later);
+  });
+
+  it('is still there after a fault in the rules, and meets it again', async () => {
+    const faulty: System = {
+      name: 'faulty',
+      every: 'tick',
+      run(world) {
+        const high = world.civilisations[0]?.focus.trade === 'high';
+        if (high && world.tick === 47) throw new Error('a broken rule');
+      },
+    };
+    const systems = [...SYSTEMS, faulty];
+    const { clock, thread: beside } = thread({ start: undefined, systems });
+    const session = await WorkerSession.start(settings, { thread: beside });
+    clock.pass(1000);
+    session.send({ type: 'SetFocus', area: 'trade', level: 'high' });
+    clock.pass(9000);
+    expect(session.getState().stopped).toBe('a broken rule');
+    const game = readRecording(await session.recording(), data);
+    expect(game).toMatchObject({ ticks: 47, fault: 'a broken rule' });
+    expect(game).not.toHaveProperty('final');
+    expect(playRecording(game, data, { systems })).toEqual(game);
+    expect(replayDifference(game, playRecording(game, data))).toContain('did not happen again');
+  });
+
+  it('does not exist for a game that was loaded, which goes on all the same', async () => {
+    const first = await WorkerSession.start(settings, real());
+    const two = real();
+    const second = await WorkerSession.load(await first.save(), two);
+    await expect(second.recording()).rejects.toThrow('loaded from a save has no recording');
+    two.clock.pass(500);
+    expect(second.getState().tick).toBe(5);
+    second.close();
+    await expect(second.recording()).rejects.toThrow('closed');
   });
 });
 

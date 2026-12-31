@@ -51,6 +51,8 @@ export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
   readonly #saves = new Map<number, WaitingSave>();
   #nextRequest = 1;
   #ended: string | undefined;
+  /** The recording of a game that ended with a fault. */
+  #lastRecording: Uint8Array | undefined;
 
   /** Makes a new world. Fails with the reason when the settings are not allowed. */
   static start(settings: WorldSettings, options: SessionOptions = {}): Promise<WorkerSession> {
@@ -111,11 +113,23 @@ export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
 
   /** The world as a file, as it is when the request arrives. The game goes on meanwhile. */
   save(): Promise<Uint8Array> {
+    return this.#ask('save');
+  }
+
+  /**
+   * The game up to now as a recording: how it began and every command, for `readRecording`. It can
+   * still be had after a fault in the rules, to look for the fault. A game that was loaded has none.
+   */
+  recording(): Promise<Uint8Array> {
+    return this.#lastRecording ? Promise.resolve(this.#lastRecording) : this.#ask('record');
+  }
+
+  #ask(type: 'save' | 'record'): Promise<Uint8Array> {
     return new Promise((resolve, reject) => {
       if (this.#ended !== undefined) return reject(new Error(this.#ended));
       const request = this.#nextRequest++;
       this.#saves.set(request, { resolve, reject });
-      this.#post({ type: 'save', request });
+      this.#post({ type, request });
     });
   }
 
@@ -151,6 +165,7 @@ export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
         this.#saves.delete(message.request);
         return;
       case 'stopped':
+        this.#lastRecording = message.recording;
         return this.#stop(message.reason.message);
     }
   }
