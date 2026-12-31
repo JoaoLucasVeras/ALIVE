@@ -655,10 +655,10 @@ work on a building, and that five can work on a farm.
 
 **Needs:** A16. **Done when:** a test settlement builds houses as it grows.
 
-#### A18 · Replays and the replay checker
-1. [ ] Record seed, settings, data version and every command with its tick.
-2. [ ] `tools/replay.ts`: replays a file and prints the final hash.
-3. [ ] Golden replay tests in CI (two short games).
+#### A18 · Replays and the replay checker ✅
+1. [x] Record seed, settings, data version and every command with its tick.
+2. [x] `tools/replay.ts`: replays a file and prints the final hash.
+3. [x] Golden replay tests in CI (two short games).
 
 **Decided with Lucas:** until release, a recording from an older version is refused with a plain message.
 

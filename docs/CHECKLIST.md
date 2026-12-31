@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-30: 54 done, 1 now, 82 left to do (137 items).
+Count on 2026-12-30: 55 done, 0 now, 82 left to do (137 items).
 
 ## Done
 
@@ -162,12 +162,13 @@ Count on 2026-12-30: 54 done, 1 now, 82 left to do (137 items).
 - [x] **47. Building.** Each place has a list of what to build. Materials are set aside when a building starts, and up to
   five builders work on it until it stands. Farms, pastures, plantations and coal mines have a price. Nobody builds in
   the game until its AI is built, item 55. Report 049, approved 2026-12-30. (A17)
+- [x] **48. Replays and the replay checker.** The game records how a world was started and every command. A tool plays
+  it again and compares every day, and GitHub does so with two recorded games. Recordings from an older version are
+  refused. Report 050, approved 2026-12-30. (A18)
 
 ## Now
 
-- [ ] **48. Replays and the replay checker.** The game records how a world was started and every command. A tool plays
-  it again and compares every day, and GitHub does so with two recorded games. Recordings from an older version are
-  refused. Report 050 waits for Lucas's decision. (A18)
+Nothing. The next step waits for Lucas's go-ahead.
 
 ## Left to do
 
@@ -184,8 +185,8 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **55. The civilisation's AI, first version.** (C09)
 - [ ] **56. The guidance panel.** (C10)
 - [ ] **57. Advisors, first version.** (C11)
-- [ ] **136. The save and load screen:** buttons to save and load, a list of saves and automatic saving. Needs a
-  mockup. Added 2026-12-22 with the go-ahead for item 32. (C37)
+- [ ] **136. The save and load screen:** buttons to save and load, a list of saves and automatic saving, and a
+  button that saves a recording of the game (report 050). Needs a mockup. Added 2026-12-22 with the go-ahead for item 32. (C37)
 
 ### Version 0.5, The Stone era
 
