@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 051 · Revision 1</div>
 <h1>A map that follows the changing world</h1>
 <p>When a place appears or grows, or land is discovered, the game now draws only that part of the map again. Until now every discovery of land held the game up, for up to half a second in a large world. Names on the map show the real number of people, and from far away every place has a mark, as in mockup 0.2.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>998 of 998</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 30, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 49, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>998 of 998</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>December 30, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 49, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>67 seconds, without sound</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -78,7 +78,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Changed on the way:</b> from farthest away, homes on the land fade out and only their marks stay, as in mockup 0.2.</li>
 <li><b>Left for later steps:</b> houses, item 50. People who walk about in other camps, item 52. The marks of later stages, when a people can become a tribe.</li>
 <li><b>New rules and new software:</b> none.</li>
-<li><b>Checklist:</b> item 49 moved from Left to do to Now. No items were added. That makes 55 done, 1 now and 81 left, 137 in all.</li></ul>
+<li><b>Checklist:</b> item 49 moved from Left to do to Now. No items were added. That makes 55 done, 1 now and 81 left, 137 in all. With your approval item 49 moved to Done: 56 done, 0 now and 81 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Every place still looks like a camp</td><td>A village or city shows three tents, and only its name and mark tell what it is</td><td>Houses and layouts come with item 50</td></tr>
@@ -87,10 +87,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>In the real game you see little of this yet</td><td>Nobody works, grows or founds places until the AI is built</td><td>Item 55</td></tr>
 <tr><td>A few pictures still take longer than a sixtieth of a second</td><td>At most 6 of 2,700 in five years, the longest 0.026 seconds, and only when a lot of land is discovered at once. A slower computer may show more</td><td>Measured on your laptop with item 53</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Answer in the project chat or in the thread:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 051</kbd> I record your decision, move item 49 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 051 with changes</kbd> Tell me what to change, for example names from far away. I change it and test again.</li><li><kbd>Reject 051</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>0ac749c</code></td></tr><tr><th>Next, if approved</th><td>Item 50: settlement layouts, so that places get houses. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 30, 2026. From far away the map keeps showing mostly marks</td></tr><tr><th>Your exact words</th><td>“Approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>0ac749c</code> and saved in the commit <code>f98ec12</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Item 50: settlement layouts, so that places get houses. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

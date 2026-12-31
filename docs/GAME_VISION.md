@@ -822,3 +822,4 @@ To settle in the design document:
 | 2026-12-30 | A building that waits for materials keeps what is there from those behind it on the list | So small houses never hold up a storehouse. Report 049 |
 | 2026-12-30 | Until release, a recording from an older version of the game is refused with a plain message | Other rules would play it out differently. Saved games work the same way. Report 050 |
 | 2026-12-30 | The save and load screen also gets a button that saves a recording of the game | So a teammate who finds a bug can send it. Checklist item 136. Report 050 |
+| 2026-12-30 | From far away the map shows a mark for each place, and names only for cities from farthest away | As in mockup 0.2. Report 051 |

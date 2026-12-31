@@ -665,7 +665,7 @@ work on a building, and that five can work on a farm.
 **Needs:** A11, A06. **Done when:** a recorded game replays to the same
 hash on both operating systems.
 
-#### B14 · Rendering from worker changes
+#### B14 · Rendering from worker changes ✅
 1. [x] Apply each tick's changes to render objects instead of rebuilding.
 2. [x] Selection highlight, settlement labels with halo, tier icons at
    Strategic zoom.
