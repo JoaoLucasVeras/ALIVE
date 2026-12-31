@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 048 · Revision 1</div>
 <h1>Crafting in workshops</h1>
 <p>People can now turn materials into goods: stone and wood into flint tools, clay and charcoal into bricks. Up to five people work in one building, and a building that runs out says what is missing. In the game itself you see nothing new yet: buildings are the next step, and nobody works until the civilisation’s AI is built, later in this version. The page below has a workshop that you can staff, supply and let run short.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>881 of 881</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 30, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 46, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>881 of 881</dd></div><div><dt>Known problems</dt><dd>4, none blocking this step</dd></div><div><dt>Date</dt><dd>December 30, 2026</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 46, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>47 seconds, without sound</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -91,7 +91,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Changed:</b> a plan now names the good to make, not the building, because one smithy makes several goods. The design data has the new number and a new version, and the fixed fingerprints of the game changed with it.</li>
 <li><b>Left for later steps:</b> constructing buildings, item 47. Who crafts what, item 55. Water mills, guilds, steam and factories come with their technologies. Industrial and Modern goods cannot be made yet, because their times are not decided, item 105.</li>
 <li><b>New software:</b> none.</li>
-<li><b>Checklist:</b> item 46 moved from Left to do to Now. No items were added. That makes 52 done, 1 now and 84 left, 137 in all. Item 105, the numbers the design does not give yet, got one more: whether bread should feed more people than its grain. With your approval item 46 moves to Done.</li></ul>
+<li><b>Checklist:</b> item 46 moved from Left to do to Now. No items were added. That makes 52 done, 1 now and 84 left, 137 in all. Item 105, the numbers the design does not give yet, got one more: whether bread should feed more people than its grain. With your approval item 46 moved to Done: 53 done, 0 now and 84 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Nobody crafts in the game yet</td><td>Camps look the same as before</td><td>Buildings come with item 47, and work with the AI, item 55</td></tr>
@@ -99,10 +99,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>The first bricks are slow</td><td>A Bronze era building costs 15 bricks. By hand that is 120 days of one person’s work without tools, or 24 days for five people, plus the clay and charcoal</td><td>It follows from your rule. Looked at when the numbers are tuned, item 93</td></tr>
 <tr><td>Workshops take food before people eat</td><td>A smokehouse or a quern can use up food that was needed the same day</td><td>The AI must keep enough food back when it plans, item 55</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Answer in the chat with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 048</kbd> I record your decision, move item 46 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux. Five people fit in one building, and one person alone in a mill is half as fast.</li><li><kbd>Approve 048 with changes</kbd> Tell me what to change, for example ten people instead of five. I change it and test again.</li><li><kbd>Reject 048</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>Not yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>33586c7</code></td></tr><tr><th>Next, if approved</th><td>Item 47: building. It needs a breakdown and your go-ahead first, and your decision on what farms, pastures, plantations and coal mines cost</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Revision 1</th><td class="ok">Approved, December 30, 2026. Five people fit in one building, one person alone in a mill is half as fast, and bread is decided before farms and milling</td></tr><tr><th>Your exact words</th><td>“Approve”</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>33586c7</code> and saved in the commit <code>a7a90bc</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Item 47: building. It needs a breakdown and your go-ahead first, and your decision on what farms, pastures, plantations and coal mines cost</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

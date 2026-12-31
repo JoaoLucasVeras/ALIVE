@@ -632,14 +632,14 @@ tool lifetimes.
 **Needs:** A12. **Done when:** connecting two settlements by road merges
 their stores, and cutting the road splits them correctly.
 
-#### A16 · Crafting
-1. [ ] Buildings with recipes from the data; batch time by era; inputs taken,
+#### A16 · Crafting ✅
+1. [x] Buildings with recipes from the data; batch time by era; inputs taken,
    outputs added.
-2. [ ] Bricks, planks, cut stone and iron can be made by hand once known, four
+2. [x] Bricks, planks, cut stone and iron can be made by hand once known, four
    times slower.
-3. [ ] A building without inputs idles and reports why (for advisors).
+3. [x] A building without inputs idles and reports why (for advisors).
 
-**Decide with Lucas first:** how many people can work in one building.
+**Decided with Lucas:** five people can work in one building.
 
 **Needs:** A04, A15. **Done when:** every Stone and Bronze recipe runs in a
 test.
