@@ -308,5 +308,5 @@ These are not decided here.
 | **One trade is small.** 10 tin make 10 tools, about 3 days' wear for 140 workers | The mockup's deal cannot supply a town | Item 70 |
 | **Mockup 0.1 says 22 tools last 18 days.** With the game's numbers they last 7 | The mockup is only a sample; this note uses the game's numbers | None needed |
 | **Winter had no numbers.** Decided 2026-12-27: plants bring a quarter, animals and regrowth half | 15 days of food last the winter, 8 are a little short, 4 cost people | Done, item 42 |
-| **How many people can work in one building** is not stated | The smithy's speed depends on it | Item 46 |
+| **How many people can work in one building** was not stated. Now five | The smithy's speed depends on it | Item 46, report 048 |
 | **Food eaten was 1 a day in the data,** while the decision of 2026-12-19 is to start with 0.4 | The data now has 0.4, as this note | Done, item 42 |

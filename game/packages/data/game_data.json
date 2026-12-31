@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "eras": [
     {
       "id": "stone",
@@ -6770,6 +6770,7 @@
       "fertilityRestPercentPerDay": 0.1
     },
     "crafting": {
+      "workersPerBuilding": 5,
       "byHandTimeMultiplier": 4,
       "halvedWorkersMultiplier": 0.5,
       "guildInputsMultiplier": 0.75,

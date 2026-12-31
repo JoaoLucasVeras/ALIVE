@@ -813,3 +813,6 @@ To settle in the design document:
 | 2026-12-30 | A place without a storehouse keeps 50 of each good | A quarter of a storehouse. With 25, small camps go hungry even with a road, and with 100 a storehouse is hardly worth building. Report 047 |
 | 2026-12-30 | When a road is cut, goods are split by how many people live on each side | What does not fit on one side goes to the other, so nothing is lost. Report 047 |
 | 2026-12-30 | Roads that share a store can have any length for now | The limit before the wheel is decided before checklist item 122. Report 047 |
+| 2026-12-30 | Up to five people work in one building | One full hut keeps about 155 people in flint tools, so a village needs one and a larger town a second. Report 048 |
+| 2026-12-30 | One person alone in a mill works half as fast | Mills need two people for the normal speed. A small village can still mill a little. Report 048 |
+| 2026-12-30 | Whether bread should feed more people than its grain is decided before farms and milling | Four grain make one bread now, so baking loses three quarters of the food. Checklist item 105. Report 048 |

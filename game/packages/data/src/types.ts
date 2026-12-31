@@ -234,6 +234,8 @@ export interface Defaults {
   /** Lost on a day of farming, and won back on a day of rest. */
   farmland: { fertilityLossPercentPerDay: Fx; fertilityRestPercentPerDay: Fx };
   crafting: {
+    /** How many people can work in one building at the same time. */
+    workersPerBuilding: number;
     byHandTimeMultiplier: Fx;
     /** Workers in mills on water, and in mines and mills with steam. */
     halvedWorkersMultiplier: Fx;

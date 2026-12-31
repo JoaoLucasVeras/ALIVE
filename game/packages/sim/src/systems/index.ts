@@ -1,6 +1,7 @@
 import type { System } from '../system.ts';
 import { applyCommands } from './apply-commands.ts';
 import { updateSight } from '../sight.ts';
+import { craft } from './crafting.ts';
 import { runDummy } from './dummy.ts';
 import { eat } from './eating.ts';
 import { runEnvironment } from './environment.ts';
@@ -26,7 +27,7 @@ export const SYSTEMS: readonly System[] = [
   { name: 'labour', every: 'day', run: assignLabour },
   { name: 'tools', every: 'day', run: handOutTools },
   { name: 'gathering', every: 'day', run: gather },
-  { name: 'crafting', every: 'day', run: notBuiltYet },
+  { name: 'crafting', every: 'day', run: craft },
   { name: 'stores', every: 'day', run: keepStores },
   { name: 'eating', every: 'day', run: eat },
   { name: 'spoilage', every: 'day', run: spoil },

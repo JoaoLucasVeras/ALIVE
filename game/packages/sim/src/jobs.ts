@@ -4,10 +4,10 @@ import type { Fx } from './fx.ts';
 export const JOB_KINDS = ['gather', 'craft', 'build', 'haul', 'learn'] as const;
 export type JobKind = (typeof JOB_KINDS)[number];
 
-/** Work somebody can do: gathering one resource, crafting in one kind of building, or one of the others. */
+/** Work somebody can do: gathering one resource, crafting one kind of good, or one of the others. */
 export type Job =
   | { kind: 'gather'; resource: string }
-  | { kind: 'craft'; building: string }
+  | { kind: 'craft'; recipe: string }
   | { kind: 'build' | 'haul' | 'learn' };
 
 /**

@@ -60,7 +60,8 @@ export function playFixedGame(
 
 /**
  * Each camp has another plan. The first asks for fish, which it has not, the second hunts in two
- * regions, and the last has too few hunters for the winter. The tools run out along the way.
+ * regions and makes planks by hand, and the last has too few hunters for the winter. It makes tools
+ * until its wood is gone. The other tools run out along the way.
  */
 const CAMPS: readonly { plan: WorkPlan; tools: Fx }[] = [
   {
@@ -74,17 +75,17 @@ const CAMPS: readonly { plan: WorkPlan; tools: Fx }[] = [
   },
   {
     plan: [
-      { kind: 'gather', resource: 'game', share: fx(5) },
+      { kind: 'gather', resource: 'game', share: fx(4) },
       { kind: 'gather', resource: 'wood', share: fx(1) },
-      { kind: 'haul', share: fx(0.5) },
+      { kind: 'craft', recipe: 'planks', share: fx(1.5) },
     ],
     tools: fx(12),
   },
   {
     plan: [
-      { kind: 'gather', resource: 'game', share: fx(5) },
+      { kind: 'gather', resource: 'game', share: fx(4) },
       { kind: 'gather', resource: 'stone', share: fx(1) },
-      { kind: 'craft', building: 'knappers_hut', share: fx(1) },
+      { kind: 'craft', recipe: 'flint_tools', share: fx(1.5) },
     ],
     tools: fx(0),
   },
@@ -97,7 +98,8 @@ function settle(world: World): void {
     const { plan = [], tools = fx(0) } = CAMPS[civ] ?? {};
     putIn(store, 'flint_tools', tools);
     world.stores.push(store);
-    const buildings = ['house', 'house', 'house', ...(civ === 1 ? ['storehouse'] : [])];
+    const extra = ['storehouse', 'knappers_hut'][civ - 1];
+    const buildings = ['house', 'house', 'house', ...(extra ? [extra] : [])];
     const camp = createSettlement(civ, civ, region);
     world.settlements.push({
       ...{ ...camp, people: fx(10), store: civ, buildings },
@@ -112,7 +114,10 @@ function settle(world: World): void {
   const second = createSettlement(world.settlements.length, 0, nextTo(world, home));
   world.settlements.push({ ...second, people: fx(7) });
   putIn(openStore(world, second), 'berries', fx(20));
-  world.civilisations[1]?.technologies.push('pottery');
+  world.civilisations[1]?.technologies.push('pottery', 'sawmills');
+  world.civilisations[2]?.technologies.push('flint_knapping');
+  const [, , last] = world.stores;
+  if (last) putIn(last, 'wood', fx(15));
   // The hills of the second people have no wood, but the forest beside them has.
   world.settlements[1]?.regions.push(68);
   world.civilisations.forEach(({ id, mapsFrom }) => {

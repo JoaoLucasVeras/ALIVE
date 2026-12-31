@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-30: 52 done, 0 now, 85 left to do (137 items).
+Count on 2026-12-30: 53 done, 0 now, 84 left to do (137 items).
 
 ## Done
 
@@ -157,6 +157,8 @@ Count on 2026-12-30: 52 done, 0 now, 85 left to do (137 items).
   that make work faster and wear out. Flint really saves 9% of all work. Report 046, approved 2026-12-29. (A14)
 - [x] **45. Stores, roads and spoilage.** Places joined by road share one store, a store has only so much room, and food
   goes bad. No camp in the game has a store until its AI is built, item 55. Report 047, approved 2026-12-30. (A15)
+- [x] **46. Crafting.** People turn materials into goods in batches, up to five in one building, and a building that runs out
+  says what is missing. Nobody crafts in the game until its AI is built, item 55. Report 048, approved 2026-12-30. (A16)
 
 ## Now
 
@@ -168,7 +170,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **46. Crafting.** (A16)
 - [ ] **47. Building.** (A17)
 - [ ] **48. Replays and the replay checker.** (A18)
 - [ ] **49. Drawing from the simulation's changes.** (B14)
@@ -309,7 +310,8 @@ One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each
 ### Across several versions
 
 - [ ] **105. Numbers the design does not give yet:** what farms, pastures, plantations and coal mines cost
-  (before item 47); how fast coffee, sugar, and potatoes and maize spoil (with the Renaissance); how long a road can be for
+  (before item 47); whether bread should feed more people than the grain in it, because four grain make one bread now
+  (before farms and milling); how fast coffee, sugar, and potatoes and maize spoil (with the Renaissance); how long a road can be for
   places to share a store before the wheel (before item 122); how much slower fire keeping makes food spoil, and how
   much more foragers carry with baskets (before item 60); the food
   group of canned food, how long a batch takes in the Industrial and Modern eras, and how their first

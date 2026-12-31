@@ -5,7 +5,7 @@ import { add, div, fx, min, mul, sub } from '../fx.ts';
 import { yieldOn } from '../gathering.ts';
 import { dayOf } from '../season.ts';
 import type { Settlement } from '../settlement.ts';
-import { homesByStore, roomOf, spaceFor } from '../storage.ts';
+import { spaceFor, storesWithRoom } from '../storage.ts';
 import { putIn } from '../store.ts';
 import type { World } from '../world.ts';
 
@@ -22,13 +22,7 @@ export function gather(
   const resources = new Map(data.resources.map((row) => [row.id, row]));
   const runsDown = kindsByResource(data);
   const alongside = data.resources.filter(({ comesWith }) => comesWith !== null);
-  const homes = homesByStore(world);
-  const stores = new Map(
-    world.stores.map((store) => [
-      store.id,
-      { store, room: roomOf(world, homes.get(store.id) ?? [], data) },
-    ]),
-  );
+  const stores = storesWithRoom(world, data);
   for (const home of world.settlements) {
     const shared = home.store === null ? undefined : stores.get(home.store);
     if (!shared) continue;
