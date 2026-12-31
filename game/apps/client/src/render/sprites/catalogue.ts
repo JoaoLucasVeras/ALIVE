@@ -7,6 +7,7 @@ import { ROLE_ICONS, STAGE_ICONS, TIER_ICONS } from './settlement-icons.ts';
 import type { Sprite } from './sprite.ts';
 import { TOWNS } from './towns.ts';
 import { WILD } from './wild.ts';
+import { WORKSHOPS } from './workshops.ts';
 
 /** Icons get a prefix, so the stone icon can never be mixed up with something on the map. */
 function prefixed<P extends string, K extends string>(
@@ -23,6 +24,7 @@ export const SPRITE_GROUPS = {
   'People, from mockup 0.1': Object.fromEntries(
     LOOKS.map((_, i) => [`person ${i + 1}`, PEOPLE[personAt(i, undefined)]]),
   ),
+  'New: Stone era workshops': WORKSHOPS,
   'New: villages and towns': TOWNS,
   'Trees, hills and mountains': { ...WILD, ...NATURE },
   'New: for later steps': BUILDINGS,
@@ -39,6 +41,7 @@ export const SPRITES = {
   ...NATURE,
   ...WILD,
   ...BUILDINGS,
+  ...WORKSHOPS,
   ...SPRITE_GROUPS.Resources,
   ...SPRITE_GROUPS['Settlement tiers'],
   ...SPRITE_GROUPS['Settlement roles'],

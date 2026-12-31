@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Five Stone era workshops, a mockup for ALIVE</title><meta name="claude:search" content="A mockup of five Stone era workshops for the browser game ALIVE: a knapper's hut, weaver hut, tannery, smokehouse and charcoal kiln. A small village on a hex map that can be dragged and zoomed, with light and dark themes, and a close-up of each building."><style>/*fonts*/
+:root{--bg:#fff;--ink:#1d2622;--soft:#5d6a64;--line:#d5dcd8;--green:#0f6e56;--tag:rgba(255,255,255,.9)}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--ink:#e4ece8;--soft:#a3b1aa;--line:#33403a;--green:#5fd3ac;--tag:rgba(24,30,27,.9)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:21px;margin-top:36px}h3{font-size:17px}p{margin:8px 0 0;max-width:70ch}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#stage{position:relative;height:min(68vh,640px);min-height:380px;border:1px solid var(--line);border-radius:12px;overflow:hidden}#map{position:absolute;inset:0;touch-action:none;cursor:grab}#names{position:absolute;inset:0;pointer-events:none}#names span{position:absolute;left:0;top:0;background:var(--tag);border-radius:6px;padding:1px 7px;font:600 12px/1.5 Inter,sans-serif;white-space:nowrap}[hidden]{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:16px}.cards canvas{width:100%;border-radius:10px;display:block;margin-bottom:10px}.cards p{margin-top:3px;font-size:15px}
+</style></head><body><main>
+<h1>Five Stone era workshops</h1>
+<p>A mockup for your approval, before settlement layouts are built. These five buildings are new. Everything around them is the art you approved earlier. The village is placed by hand for this page.</p>
+<div class="row"><button data-view="Regional">Regional</button><button data-view="Close">Close</button><button data-view="Nearest">Nearest</button><button id="named" aria-pressed="true">Names</button><button id="dark" aria-pressed="false">Dark theme</button></div>
+<div id="stage"><div id="map" role="application" aria-label="Map of a village. Drag to move, and use the wheel or plus and minus to zoom."></div><div id="names"></div></div>
+<h2>Up close</h2>
+<div class="cards">
+<div><canvas data-shop="knappersHut" role="img" aria-label="Knapper's hut"></canvas><h3>Knapper's hut</h3><p class="soft">Makes flint tools from stone and wood. A thatched roof on poles, open at the front, over a working stone. Lumps of flint and white flakes lie around it.</p></div>
+<div><canvas data-shop="weaverHut" role="img" aria-label="Weaver hut"></canvas><h3>Weaver hut</h3><p class="soft">Makes baskets from reeds. Low and wide, with woven walls, a bundle of reeds on one side and finished baskets on the other.</p></div>
+<div><canvas data-shop="tannery" role="img" aria-label="Tannery"></canvas><h3>Tannery</h3><p class="soft">Makes clothing from hides. A hut covered in hides, with one stretched on a frame and a bowl of water for soaking.</p></div>
+<div><canvas data-shop="smokehouse" role="img" aria-label="Smokehouse"></canvas><h3>Smokehouse</h3><p class="soft">Smokes game or fish over a wood fire so that it keeps. Tall and narrow, open at the top, with fish hanging on a rack.</p></div>
+<div><canvas data-shop="charcoalKiln" role="img" aria-label="Charcoal kiln"></canvas><h3>Charcoal kiln</h3><p class="soft">Turns wood into charcoal. A mound of earth and turf over a slow fire, with logs stacked beside it.</p></div>
+</div>
+<p class="soft" style="margin-top:28px">The smoke is shown here as an example. In the game it will rise only while people work, which comes with the living map, item 52 on the checklist.</p>
+</main><script>/*code*/</script></body></html>
