@@ -650,7 +650,8 @@ test.
 2. [ ] What farms, pastures, plantations and coal mines cost goes into the data.
 3. [ ] Houses, storehouse and the first production buildings.
 
-**Decide with Lucas first:** what farms, pastures, plantations and coal mines cost (checklist item 105).
+**Decided with Lucas:** what farms, pastures, plantations and coal mines cost, that up to five people share the
+work on a building, and that five can work on a farm.
 
 **Needs:** A16. **Done when:** a test settlement builds houses as it grows.
 

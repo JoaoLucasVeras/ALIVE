@@ -44,6 +44,24 @@ describe('the real design data', () => {
     ]);
   });
 
+  it('says what farms, pastures, plantations and coal mines cost', () => {
+    const rows = ['farm', 'pasture', 'plantation', 'coal_mine'].map((id) => {
+      const { technology, costs, days, workers } =
+        data.buildings.find((row) => row.id === id) ?? {};
+      const paid = costs?.flatMap(({ materials }) =>
+        materials.map(({ goods, qty }) => `${qty / 1000} ${goods.join(' or ')}`),
+      );
+      return [technology, paid?.join(', '), days, workers];
+    });
+    expect(rows).toEqual([
+      ['agriculture', '20 wood', fx(5), 1],
+      ['animal_domestication', '30 wood', fx(8), 1],
+      ['plantations', '30 planks', fx(12), 1],
+      ['coal_mining', '30 planks, 30 cut_stone', fx(12), 2],
+    ]);
+    expect(data.defaults.construction).toEqual({ buildersPerBuilding: 5 });
+  });
+
   it('lets four goods be made by hand, four times slower', () => {
     const byHand = data.recipes.filter((row) => row.byHand).map(({ id }) => id);
     expect(byHand).toEqual(['bricks', 'cut_stone', 'iron', 'planks']);

@@ -199,7 +199,7 @@ settlement without a `store` alone, which is every camp in the game until its AI
 
 - **Tools.** Everyone with a job wears out a part of a tool, so that it lasts its `lifetimeDays`. The best kind in the store
   goes first. `workRate` of a settlement says how fast it works that day: 1 by hand, 1.25 with flint for everybody, and
-  something between when there are too few. Crafting uses it too, and building will. Tools in the store are new ones: those in
+  something between when there are too few. Crafting and building use it too. Tools in the store are new ones: those in
   people's hands are not counted, so one flint tool keeps six workers going for five days.
 - **Gathering.** Workers times `yieldOn` times `workRate`, from the regions the settlement covers, and never more than the
   store has room for. What runs down never gives more than it has left, and the fullest region is used first. A people needs the resource's `technology` first.
@@ -222,6 +222,23 @@ data, and each belongs to one kind of building. A settlement without a `store` d
   read it. A finished batch waits until the store has room, so nothing is lost.
 - **Not yet.** Industrial and Modern recipes have no batch time in the design, so they cannot be made. Water mills, steam,
   guilds and factories come with their technologies.
+
+### Building
+
+After crafting, `systems/construction.ts` lets everyone with a `build` job work through the list of their settlement, `sites`,
+the most important first. `planBuilding(home, id)` adds one. Nothing is on a list in the game until its AI is built, and a
+settlement without a `store` does not build.
+
+- **Work.** `days` of a building are days of one person's work, before tools. Up to `buildersPerBuilding` people build one
+  together, and the others go on to the next. What is left of a day when a building is done goes into the next one too.
+- **Materials.** All of them are taken when the first work is done, so a building that has begun always gets finished. When
+  some are missing, `stopped` names them. What is there already is then kept from the buildings behind it, also those of
+  places that share the store, so that many small ones never hold up a large one. Crafting may still use it.
+- **Price.** `costOf(building, technologies, data)` is the price of the latest era the people has reached. It stays the
+  earlier one until the people knows how to make the new materials, so nobody needs bricks before `brickmaking`.
+- **Done.** The building moves to `buildings` and helps the same day: a house gives room, a storehouse space.
+- **Not yet.** Nothing checks the land, the settlement's tier or `landmarksPerCity`. Farms, pastures, plantations and coal
+  mines can be built, but nobody works in them before their technologies do something. Roads still cost nothing.
 
 ### Stores, roads and spoiling
 

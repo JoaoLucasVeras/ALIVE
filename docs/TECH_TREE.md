@@ -339,12 +339,17 @@ A building costs what its era of technology can make.
 
 | Building | Default |
 | --- | --- |
-| Workers | Each building needs 1 worker to run (2 for mines and mills), except buildings that run without workers. Up to 5 can work in one |
+| Workers | Each building needs 1 worker to run (2 for mines and mills), except buildings that run without workers. Up to 5 can work in one, farms too |
+| Builders | Days to build are days of one person's work, before tools. Up to 5 people build one building together, so five finish a storehouse in a day. The materials are set aside when the work begins |
 | Upkeep | None in the first four eras; from the Industrial era, factories and power plants use their fuel |
 | Houses | 10 wood (bricks from the Bronze era); 3 days; hold 5 people |
 | Storehouse | 20 wood; 5 days; holds 200 of each good |
 | Market | 30 bricks or planks; 10 days |
 | Landmark | 150 cut stone, 40 glass; 40 days; one per city |
+| Farm | 20 wood; 5 days |
+| Pasture | 30 wood; 8 days |
+| Plantation | 30 planks; 12 days |
+| Coal mine | 30 planks, 30 cut stone; 12 days |
 | Roads | 2 stone per region crossed; paved roads 5 cut stone per region |
 
 ### Spoilage

@@ -13,6 +13,7 @@ import {
   fx,
   hashWorld,
   openStore,
+  planBuilding,
   putIn,
   rng,
   step,
@@ -59,9 +60,9 @@ export function playFixedGame(
 }
 
 /**
- * Each camp has another plan. The first asks for fish, which it has not, the second hunts in two
- * regions and makes planks by hand, and the last has too few hunters for the winter. It makes tools
- * until its wood is gone. The other tools run out along the way.
+ * Each camp has another plan. The first asks for fish, which it has not, and builds. The second hunts
+ * in two regions and makes planks by hand, and the last has too few hunters for the winter. It makes
+ * tools until its wood is gone. The other tools run out along the way.
  */
 const CAMPS: readonly { plan: WorkPlan; tools: Fx }[] = [
   {
@@ -69,7 +70,7 @@ const CAMPS: readonly { plan: WorkPlan; tools: Fx }[] = [
       { kind: 'gather', resource: 'berries', share: fx(4) },
       { kind: 'gather', resource: 'wild_grain', share: fx(2) },
       { kind: 'gather', resource: 'fish', share: fx(0.5) },
-      { kind: 'build', share: fx(0.5) },
+      { kind: 'build', share: fx(1) },
     ],
     tools: fx(6),
   },
@@ -116,7 +117,12 @@ function settle(world: World): void {
   putIn(openStore(world, second), 'berries', fx(20));
   world.civilisations[1]?.technologies.push('pottery', 'sawmills');
   world.civilisations[2]?.technologies.push('flint_knapping');
-  const [, , last] = world.stores;
+  const [first, , last] = world.stores;
+  // The first people builds until its wood is gone. Nobody there knows how to make a knapper's hut.
+  if (first) putIn(first, 'wood', fx(45));
+  for (const building of ['house', 'knappers_hut', 'storehouse', 'house', 'house']) {
+    if (world.settlements[0]) planBuilding(world.settlements[0], building);
+  }
   if (last) putIn(last, 'wood', fx(15));
   // The hills of the second people have no wood, but the forest beside them has.
   world.settlements[1]?.regions.push(68);

@@ -135,7 +135,7 @@ export interface Building {
   technology: string | null;
   /** What it costs. The last entry whose era has been reached counts. */
   costs: { fromEra: string; materials: Ingredient[] }[];
-  /** Days to build. */
+  /** Days of one person's work to build it, before tools. */
   days: Fx;
   /** Workers needed to run it. Null: not decided. */
   workers: number | null;
@@ -242,6 +242,8 @@ export interface Defaults {
     guildInputsMultiplier: Fx;
     factory: { batchDays: Fx; batchesPerMachine: number; coalPerBatch: Fx };
   };
+  /** How many people can build one building at the same time. */
+  construction: { buildersPerBuilding: number };
   research: {
     perPersonPerDay: Fx;
     learningRoleMultiplier: Fx;
