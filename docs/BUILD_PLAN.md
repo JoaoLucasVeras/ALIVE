@@ -644,11 +644,11 @@ their stores, and cutting the road splits them correctly.
 **Needs:** A04, A15. **Done when:** every Stone and Bronze recipe runs in a
 test.
 
-#### A17 · Construction
-1. [ ] Build queue per settlement: materials reserved, days of work by
+#### A17 · Construction ✅
+1. [x] Build queue per settlement: materials reserved, days of work by
    builders.
-2. [ ] What farms, pastures, plantations and coal mines cost goes into the data.
-3. [ ] Houses, storehouse and the first production buildings.
+2. [x] What farms, pastures, plantations and coal mines cost goes into the data.
+3. [x] Houses, storehouse and the first production buildings.
 
 **Decided with Lucas:** what farms, pastures, plantations and coal mines cost, that up to five people share the
 work on a building, and that five can work on a farm.
