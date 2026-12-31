@@ -820,3 +820,5 @@ To settle in the design document:
 | 2026-12-30 | Days to build are days of one person's work, shared by up to five builders | Five people finish a storehouse in a day. Report 049 |
 | 2026-12-30 | A house costs bricks once a people has reached the Bronze era and knows Brickmaking | Until then it costs wood. A brick house takes about 73 days of work against 13. The price stays for now and is looked at when the numbers are tuned, checklist item 93. Report 049 |
 | 2026-12-30 | A building that waits for materials keeps what is there from those behind it on the list | So small houses never hold up a storehouse. Report 049 |
+| 2026-12-30 | Until release, a recording from an older version of the game is refused with a plain message | Other rules would play it out differently. Saved games work the same way. Report 050 |
+| 2026-12-30 | The save and load screen also gets a button that saves a recording of the game | So a teammate who finds a bug can send it. Checklist item 136. Report 050 |

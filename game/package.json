@@ -1,6 +1,6 @@
 {
   "name": "alive-game",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit && npm run typecheck --workspaces",
     "determinism": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/determinism.ts",
     "maps": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/maps.ts",
+    "replay": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/replay.ts",
     "speed": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/speed.ts"
   },
   "devDependencies": {

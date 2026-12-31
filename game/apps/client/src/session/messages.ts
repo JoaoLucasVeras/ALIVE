@@ -13,7 +13,9 @@ export type ToWorker =
   /** Whether the page is out of sight. Meanwhile the world stands still, and keeps its speed. */
   | { type: 'hidden'; hidden: boolean }
   /** `request` comes back with the answer. */
-  | { type: 'save'; request: number };
+  | { type: 'save'; request: number }
+  /** Asks for the recording of the game up to now. It comes back as `saved` too. */
+  | { type: 'record'; request: number };
 
 /** What the thread that runs the world tells the screen. */
 export type FromWorker =
@@ -25,8 +27,11 @@ export type FromWorker =
   | { type: 'changed'; changes: ViewChanges; speed: Speed; dayCode?: DayCode }
   | { type: 'saved'; request: number; file: Uint8Array }
   | { type: 'not saved'; request: number; reason: Reason }
-  /** A fault in the simulation. The world is broken off in the middle of a tick, for good. */
-  | { type: 'stopped'; reason: Reason };
+  /**
+   * A fault in the simulation. The world is broken off in the middle of a tick, for good. The
+   * recording plays the game up to the same fault. A game that was loaded has none.
+   */
+  | { type: 'stopped'; reason: Reason; recording?: Uint8Array };
 
 /** An error as plain data, because an error loses its own fields on the way between threads. */
 export interface Reason {

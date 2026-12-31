@@ -49,6 +49,9 @@ jobs:
       - name: Same result on every computer
         if: steps.game.outputs.changed == 'yes'
         run: npm run determinism
+      - name: Recorded games end the same
+        if: steps.game.outputs.changed == 'yes'
+        run: npm run replay
       - name: Same maps on every computer
         if: steps.game.outputs.changed == 'yes'
         run: npm run maps

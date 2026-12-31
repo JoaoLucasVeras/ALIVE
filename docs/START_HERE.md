@@ -75,6 +75,7 @@ Updated 2026-12-30. If another file disagrees with this page, this page is right
 | [047](approvals/047-stores-and-roads/index.html) | Stores, roads and spoilage | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/YRjFGxwnu5AU9YEPLsAx56)) |
 | [048](approvals/048-crafting/index.html) | Crafting in workshops | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/JWU7uwjvrwQu17amerSSGs)) |
 | [049](approvals/049-building/index.html) | Building houses, storehouses and workshops | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/X7LGss6DGS8JQNcEDqRQiR)) |
+| [050](approvals/050-replays/index.html) | Replays and the replay checker | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/B631TMwr4PXNtNKAh3ZHXP)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
