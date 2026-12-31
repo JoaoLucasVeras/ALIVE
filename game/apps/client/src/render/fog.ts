@@ -3,8 +3,8 @@ import { Container, Graphics } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
 import { centre, corners, RADIUS } from './map-units.ts';
-import type { Piece } from './pieces.ts';
-import { cutIntoPieces, isOnScreen } from './pieces.ts';
+import type { Piece, RedrawsInPieces } from './pieces.ts';
+import { cutIntoPieces, isOnScreen, refill } from './pieces.ts';
 import type { SampleMap, SampleRegion } from './sample-map.ts';
 
 const PIECE = { cols: 8, rows: 8 };
@@ -15,6 +15,8 @@ const DIMMED = 0.62;
 
 interface FogPiece {
   piece: Piece<SampleRegion>;
+  /** Its fog changed since it was drawn. */
+  stale: boolean;
   cover: Graphics;
   clouds: Graphics;
   large: Graphics;
@@ -24,17 +26,20 @@ interface FogPiece {
  * The fog over a map. A real world is almost all fog, thousands of regions of it, so it is drawn in
  * pieces and only the pieces on the screen are shown.
  */
-export class Fog {
+export class Fog implements RedrawsInPieces {
   readonly root = new Container();
   #pieces: FogPiece[];
+  #theme: Theme;
   /** Clouds lie over all covers, as large ones reach into the next piece. */
   #layers = { cover: new Container(), clouds: new Container(), large: new Container() };
 
-  constructor(map: SampleMap) {
+  constructor(map: SampleMap, theme: Theme) {
+    this.#theme = theme;
     const { cover, clouds, large } = this.#layers;
     this.root.addChild(cover, clouds, large);
     this.#pieces = cutIntoPieces(map.regions, PIECE).map((piece) => ({
       piece,
+      stale: false,
       cover: cover.addChild(new Graphics()),
       clouds: clouds.addChild(new Graphics()),
       large: large.addChild(new Graphics()),
@@ -42,18 +47,25 @@ export class Fog {
   }
 
   paint(theme: Theme): void {
+    this.#theme = theme;
     for (const piece of this.#pieces) drawFog(piece, theme);
   }
 
-  /** Takes a map with other fog, and draws the pieces again where it is different. */
-  update(map: SampleMap, theme: Theme): void {
-    cutIntoPieces(map.regions, PIECE).forEach((piece, i) => {
-      const old = this.#pieces[i];
-      if (!old) return;
-      const same = piece.regions.every(({ fog }, k) => fog === old.piece.regions[k]?.fog);
-      old.piece = piece;
-      if (!same) drawFog(old, theme);
-    });
+  /** Takes a map with other fog. The pieces where it is different are drawn by `redrawNext`. */
+  update(map: SampleMap): void {
+    for (const drawn of this.#pieces) {
+      const { regions } = drawn.piece;
+      refill(drawn.piece, map);
+      const same = drawn.piece.regions.every(({ fog }, k) => fog === regions[k]?.fog);
+      if (!same) drawn.stale = true;
+    }
+  }
+
+  redrawNext(): boolean {
+    const stale = this.#pieces.filter((piece) => piece.stale);
+    const next = stale.find(({ cover }) => cover.visible) ?? stale[0];
+    if (next) drawFog(next, this.#theme);
+    return next !== undefined;
   }
 
   /** Shows the pieces that the camera can see. */
@@ -68,7 +80,9 @@ export class Fog {
   }
 }
 
-function drawFog({ piece, cover, clouds, large }: FogPiece, theme: Theme): void {
+function drawFog(drawn: FogPiece, theme: Theme): void {
+  const { piece, cover, clouds, large } = drawn;
+  drawn.stale = false;
   for (const draw of [cover, clouds, large]) draw.clear();
   for (const { cell, fog } of piece.regions) {
     if (fog === 'clear') continue;

@@ -21,6 +21,7 @@ function held(land: readonly Cell[], other: Partial<SampleRegion> = {}): SampleM
       fog: 'clear' as const,
       ...(ids.has(id) ? { owner: 0 } : other),
     })),
+    homes: [],
     settlements: [],
     river: [],
     roads: [],

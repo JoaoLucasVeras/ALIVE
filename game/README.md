@@ -69,7 +69,7 @@ all in both themes. Colours are in `apps/client/src/theme.ts`.
 
 The look comes from the Stone era camp of [mockup 0.1](../docs/mockups/README.md): shapes in
 `sprites/mockup.ts` and `sprites/people.ts`, the living camp in `camp-view.ts`, places on the land
-in `decoration.ts`, contested land in `overlay.ts`, names in `labels.ts`. Homes for villages and
+in `decoration.ts`, contested land in `overlay.ts`, names of land in `labels.ts`. Homes for villages and
 towns, in `sprites/towns.ts`, are new. The mockup's two fonts, Inter and Space Grotesk, are
 files in `apps/client/src/fonts`, so the game needs no internet. A browser reads only the groups of letters it needs, and
 the names on the map are drawn again when more of them arrive.
@@ -81,6 +81,15 @@ people's land ends, `territory.ts` draws it, and `peoples.ts` gives each people 
 the small map. `pointing.ts` tells which region is clicked or under the mouse, and `outline.ts` draws the lines around it.
 `sample-map.ts` holds the
 mockup's two maps.
+
+The map follows the world without drawing everything again. With every change, `KnownMap` in `known-map.ts` gives a new
+map in which whatever looks the same is still the same object. Each layer compares the two, marks its pieces that differ,
+and `map-view.ts` draws those a few milliseconds per picture, those on the screen first. The small map does the same with
+boxes. A new layer should work this way too: `update` only marks, `redrawNext` draws one piece.
+
+`homes-view.ts` draws where people live: the first camp from `camp-view.ts`, and `small-camp.ts` for every other place
+until places have their own layout. `home-labels.ts` writes their names with tier and people, and draws their marks from
+far away, by the rules of [mockup 0.2](../docs/mockups/README.md).
 
 ## Setting up a game
 

@@ -1,5 +1,6 @@
 import type { Cell } from '@alive/hex';
 import { cellToId, isInside, neighbours } from '@alive/hex';
+import { sameData } from '../session/same-data.ts';
 import type { SampleMap, SampleRegion } from './sample-map.ts';
 
 /** The regions across each edge, where they are on the map. */
@@ -9,6 +10,14 @@ export function regionsAround(
 ): (SampleRegion | undefined)[] {
   return neighbours(cell).map((next) =>
     isInside(size, next) ? regions[cellToId(size, next)] : undefined,
+  );
+}
+
+/** Whether two regions have the same land. Who holds it and the fog are drawn elsewhere. */
+export function looksSame(a: SampleRegion, b: SampleRegion | undefined): boolean {
+  if (a === b) return true;
+  return (
+    a.terrain === b?.terrain && sameData(a.patches, b?.patches) && sameData(a.rivers, b?.rivers)
   );
 }
 

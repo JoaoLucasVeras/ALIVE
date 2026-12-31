@@ -1,18 +1,17 @@
 import type { Point } from '@alive/hex';
-import { Container, Sprite, Texture } from 'pixi.js';
+import type { Texture } from 'pixi.js';
+import { Container, Sprite } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
+import type { Frame } from './map-text.ts';
+import { BODY, picture, TITLE, write } from './map-text.ts';
 import { centre, HEX_WIDTH, RADIUS } from './map-units.ts';
 import { peopleColour } from './peoples.ts';
 import type { SampleMap } from './sample-map.ts';
 import { cellKey } from './sample-map.ts';
 
-const WIDTH = 260;
-const HEIGHT = 64;
-/** The label's own zero point, inside its picture. */
 const ORIGIN = { x: 130, y: 20 };
-const TITLE = '"Space Grotesk", "Segoe UI", sans-serif';
-const BODY = 'Inter, "Segoe UI", sans-serif';
+const FRAME: Frame = { width: 260, height: 64, origin: ORIGIN };
 
 interface Label {
   at: Point;
@@ -24,7 +23,7 @@ interface Label {
   halfWidth: number;
 }
 
-/** Names on the map. They keep their size on screen at every zoom. */
+/** Names of places, and the names on the mockup's own maps. They keep their size at every zoom. */
 export class MapLabels {
   readonly root = new Container();
   #map: SampleMap;
@@ -47,7 +46,7 @@ export class MapLabels {
     ): void => {
       let halfWidth = 0;
       const sprite = new Sprite(
-        picture(sharpness, (c) => {
+        picture(FRAME, sharpness, (c) => {
           halfWidth = (draw(c) ?? 0) / 2;
         }),
       );
@@ -75,17 +74,10 @@ export class MapLabels {
         write(c, theme, `${name}  ${people}`, 24, `600 13px ${TITLE}`, 4);
       });
     }
-    const { tin, camp, places } = this.#map;
+    const { tin, places } = this.#map;
     if (tin) {
       add(centre(tin), 'far', [0, 4], (c) => {
         write(c, { ...theme, label: theme.warn }, 'Tin Hills', 0, `500 11px ${BODY}`, 3);
-      });
-    }
-    if (camp) {
-      add(centre(camp.cell), 'anywhere', [84, 8], (c) => {
-        const width = write(c, theme, camp.name, 0, `600 15px ${TITLE}`, 4);
-        write(c, theme, 'Camp · 10 people', 16, `500 12px ${BODY}`, 3);
-        return width;
       });
     }
     for (const { name, col, row } of places) {
@@ -112,42 +104,9 @@ export class MapLabels {
   }
 }
 
-function write(
-  c: CanvasRenderingContext2D,
-  theme: Theme,
-  text: string,
-  y: number,
-  font: string,
-  halo: number,
-  strength = 1,
-): number {
-  c.font = font;
-  c.lineWidth = halo;
-  c.strokeStyle = theme.labelHalo;
-  c.strokeText(text, 0, y);
-  c.globalAlpha = strength;
-  c.fillStyle = theme.label;
-  c.fillText(text, 0, y);
-  c.globalAlpha = 1;
-  return c.measureText(text).width;
-}
-
-function picture(sharpness: number, draw: (c: CanvasRenderingContext2D) => void): Texture {
-  const canvas = document.createElement('canvas');
-  canvas.width = WIDTH * sharpness;
-  canvas.height = HEIGHT * sharpness;
-  const c = canvas.getContext('2d');
-  if (!c) throw new Error('This browser cannot draw the labels');
-  c.setTransform(sharpness, 0, 0, sharpness, ORIGIN.x * sharpness, ORIGIN.y * sharpness);
-  c.textAlign = 'center';
-  c.lineJoin = 'round';
-  draw(c);
-  return Texture.from({ resource: canvas, resolution: sharpness }, true);
-}
-
 /** The deposit mark on the tin hills. It grows with the map, so it is drawn larger than life. */
 export function tinMark(theme: Theme): Texture {
-  return picture(4, (c) => {
+  return picture(FRAME, 4, (c) => {
     c.beginPath();
     c.arc(0, 0, 5, 0, Math.PI * 2);
     c.fillStyle = theme.warn;
@@ -157,4 +116,4 @@ export function tinMark(theme: Theme): Texture {
     c.fillText('Sn', 0, 2.5);
   });
 }
-export const TIN_ORIGIN = { x: ORIGIN.x / WIDTH, y: ORIGIN.y / HEIGHT };
+export const TIN_ORIGIN = { x: ORIGIN.x / FRAME.width, y: ORIGIN.y / FRAME.height };

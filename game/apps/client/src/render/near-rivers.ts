@@ -9,8 +9,16 @@ const PARTS = 5;
 
 type Part = readonly [from: Point, to: Point];
 
+const measures = new WeakMap<readonly RiverLine[], (at: Point) => number>();
+
 /** Measures how far a point is from the middle of the nearest river, up to `REACH`. */
 export function measureRivers(lines: readonly RiverLine[]): (at: Point) => number {
+  let measure = measures.get(lines);
+  if (!measure) measures.set(lines, (measure = measureFrom(lines)));
+  return measure;
+}
+
+function measureFrom(lines: readonly RiverLine[]): (at: Point) => number {
   const squares = new Map<string, Part[]>();
   const square = (value: number): number => Math.floor(value / SQUARE);
   const add = (part: Part): void => {

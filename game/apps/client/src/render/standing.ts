@@ -1,17 +1,19 @@
+import { cellToId } from '@alive/hex';
 import { Container, Mesh, MeshGeometry, Sprite } from 'pixi.js';
 import type { Camera, ZoomLevel } from './camera.ts';
-import { regionsToRedraw } from './changes.ts';
+import { looksSame, regionsAround, regionsToRedraw } from './changes.ts';
 import type { Decoration } from './decoration.ts';
 import { decorate } from './decoration.ts';
 import { centre } from './map-units.ts';
 import type { Placed } from './dress.ts';
 import { treesLeft } from './nature.ts';
-import type { Piece } from './pieces.ts';
-import { cutIntoPieces, isOnScreen } from './pieces.ts';
-import type { SampleMap, SampleRegion } from './sample-map.ts';
+import type { Piece, RedrawsInPieces } from './pieces.ts';
+import { cutIntoPieces, isOnScreen, refill } from './pieces.ts';
+import { riverLines } from './rivers.ts';
+import type { MapHome, SampleMap, SampleRegion } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
-import { looksSame, PIECE } from './terrain.ts';
+import { PIECE } from './terrain.ts';
 
 /** How far a drawing may stick out of its piece. Mountains seen from far away are the largest. */
 const STICKS_OUT = 60;
@@ -28,6 +30,8 @@ interface StandingPiece {
   /** What was drawn so far, for each zoom level. Made when it is first on the screen. */
   drawn: Partial<Record<ZoomLevel, Container>>;
   waves: Wave[];
+  /** Something on it changed since it was drawn. The old drawing shows until the new one is there. */
+  stale: boolean;
 }
 
 /**
@@ -35,11 +39,13 @@ interface StandingPiece {
  * has a hundred thousand of them. So each piece of the map is one drawing in the graphics card's
  * memory for each zoom level, made when it is first seen and again only when its land changes.
  */
-export class Standing {
+export class Standing implements RedrawsInPieces {
   readonly root = new Container();
   #map: SampleMap;
   #atlas: Atlas;
   #decoration: Decoration;
+  /** What was worked out so far, by region id. To work it out takes far longer than to draw it. */
+  #placed = { near: new Map<number, Placed[]>(), far: new Map<number, Placed[]>() };
   #pieces: StandingPiece[];
   #level: ZoomLevel = 'Regional';
 
@@ -52,23 +58,49 @@ export class Standing {
       root: this.root.addChild(new Container()),
       drawn: {},
       waves: [],
+      stale: false,
     }));
   }
 
-  /** Takes a map with more land or other ground. Only the pieces that differ are drawn again. */
+  /**
+   * Takes a map with more land, other ground or other homes, as trees make room for a home. Only the
+   * pieces that differ are drawn again, and in them only what changed is worked out again.
+   */
   update(map: SampleMap): void {
-    const redraw = regionsToRedraw(this.#map, map, standsSame);
+    const before = this.#map;
+    if (map.regions === before.regions && map.homes === before.homes) return;
+    const redraw = new Set(regionsToRedraw(before, map, standsSame));
+    for (const region of regionsWithOtherHomes(before, map)) redraw.add(region);
     this.#map = map;
-    const pieces = cutIntoPieces(map.regions, PIECE);
-    this.#pieces.forEach((here, i) => void (here.piece = pieces[i] ?? here.piece));
+    for (const { piece } of this.#pieces) refill(piece, map);
     if (redraw.size === 0) return;
     this.#decoration = decorate(map);
+    const forget = new Set([...redraw].map(({ cell }) => cellToId(map.size, cell)));
+    // Everything keeps clear of rivers, so it may stand elsewhere where one was found to go on.
+    if (riverLines(map) !== riverLines(before)) {
+      map.regions.forEach((region, id) => {
+        const near = [region, ...regionsAround(map, region.cell)];
+        if (near.some((each) => (each?.rivers ?? []).length > 0)) forget.add(id);
+      });
+    }
+    for (const id of forget) for (const placed of Object.values(this.#placed)) placed.delete(id);
     for (const here of this.#pieces) {
-      if (!here.piece.regions.some((region) => redraw.has(region))) continue;
+      if (here.piece.regions.some((region) => redraw.has(region))) here.stale = true;
+    }
+  }
+
+  redrawNext(): boolean {
+    const stale = this.#pieces.filter((piece) => piece.stale);
+    const next = stale.find(({ root }) => root.visible);
+    // Those that nobody sees are drawn when they come on the screen.
+    for (const here of next ? [next] : stale) {
       for (const old of Object.values(here.drawn)) destroy(old);
       here.drawn = {};
       here.waves = [];
+      here.stale = false;
     }
+    if (next) this.#show(next);
+    return next !== undefined;
   }
 
   showLevel(level: ZoomLevel): void {
@@ -79,12 +111,13 @@ export class Standing {
   follow(camera: Camera): void {
     for (const here of this.#pieces) {
       here.root.visible = isOnScreen(here.piece, camera, STICKS_OUT);
-      if (!here.root.visible) continue;
-      here.drawn[this.#level] ??= here.root.addChild(this.#draw(here));
-      for (const [level, drawn] of Object.entries(here.drawn)) {
-        drawn.visible = level === this.#level;
-      }
+      if (here.root.visible) this.#show(here);
     }
+  }
+
+  #show(here: StandingPiece): void {
+    here.drawn[this.#level] ??= here.root.addChild(this.#draw(here));
+    for (const [level, drawn] of Object.entries(here.drawn)) drawn.visible = level === this.#level;
   }
 
   /** Moves the waves. They are seen only from close by. */
@@ -100,7 +133,7 @@ export class Standing {
     const all = new Container();
     const { regions } = here.piece;
     if (this.#level === 'Strategic') {
-      const far = regions.flatMap(this.#decoration.far);
+      const far = regions.flatMap((region) => this.#placedOn(region, 'far'));
       all.addChild(drawTogether(backToFront(far), this.#atlas));
       return all;
     }
@@ -109,11 +142,32 @@ export class Standing {
       here.waves = regions.flatMap((region) => makeWaves(region, this.#atlas));
       for (const { sprite } of here.waves) all.addChild(sprite);
     }
-    const placed = regions.flatMap(this.#decoration.near);
+    const placed = regions.flatMap((region) => this.#placedOn(region, 'near'));
     const seen = close ? placed : placed.filter((each) => !each.close);
     all.addChild(drawTogether(backToFront(seen), this.#atlas));
     return all;
   }
+
+  #placedOn(region: SampleRegion, view: 'near' | 'far'): Placed[] {
+    const id = cellToId(this.#map.size, region.cell);
+    let placed = this.#placed[view].get(id);
+    if (!placed) this.#placed[view].set(id, (placed = this.#decoration[view](region)));
+    return placed;
+  }
+}
+
+/** The regions where a home came, went, or became the first one, and those around them. */
+function regionsWithOtherHomes(before: SampleMap, map: SampleMap): SampleRegion[] {
+  if (before.homes === map.homes) return [];
+  const placeOf = ({ cell, first }: MapHome): string => `${cellToId(map.size, cell)} ${first}`;
+  const [old, now] = [new Set(before.homes.map(placeOf)), new Set(map.homes.map(placeOf))];
+  const other = [
+    ...before.homes.filter((home) => !now.has(placeOf(home))),
+    ...map.homes.filter((home) => !old.has(placeOf(home))),
+  ];
+  return other
+    .flatMap(({ cell }) => [map.regions[cellToId(map.size, cell)], ...regionsAround(map, cell)])
+    .filter((region) => region !== undefined);
 }
 
 /** Whether the same things stand on two regions. */

@@ -26,7 +26,7 @@ it('puts everything in the same place every time', () => {
 
 it('keeps trees out of the camp and out of homes', () => {
   const camp = campMap();
-  const fire = centre(camp.camp?.cell ?? { col: 0, row: 0 });
+  const fire = centre(camp.homes[0]?.cell ?? { col: 0, row: 0 });
   const near = (map: typeof camp, at: { x: number; y: number }, room: number): number =>
     map.regions
       .flatMap(decorate(map).near)
@@ -36,8 +36,17 @@ it('keeps trees out of the camp and out of homes', () => {
       ).length;
   expect(near(camp, fire, 46)).toBe(0);
   const valley = openingMap();
-  expect(valley.camp).toBeUndefined();
+  expect(valley.homes).toEqual([]);
   expect(near(valley, centre(valley.campToCome ?? { col: 0, row: 0 }), 46)).toBe(0);
+  // Every home has its own room, the first one more.
+  const forest = camp.regions.filter(({ terrain }) => terrain === 'forest');
+  const [home] = camp.homes;
+  if (!home) throw new Error('No camp');
+  const homes = forest.map(({ cell }, id) => ({ ...home, id, cell, first: false }));
+  for (const { cell } of homes) {
+    expect(near(camp, centre(cell), 46)).toBeGreaterThan(0);
+    expect(near({ ...camp, homes }, centre(cell), 46)).toBe(0);
+  }
   for (const house of decorate(townsMap()).houses) expect(near(townsMap(), house, 13)).toBe(0);
 });
 

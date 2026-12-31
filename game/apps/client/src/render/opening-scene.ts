@@ -174,7 +174,7 @@ export class OpeningScene {
   reveal(map: SampleMap): void {
     const { atlas, theme, sharpness } = this.#stage;
     const view = new MapView(map, atlas, theme, sharpness);
-    const home = map.camp ? centre(map.camp.cell) : HOME;
+    const home = map.homes[0] ? centre(map.homes[0].cell) : HOME;
     view.showHuts([0, 0]);
     view.showNames(0);
     view.startAt(this.#seconds);

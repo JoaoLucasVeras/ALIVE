@@ -1,13 +1,12 @@
 import type { Cell, Point } from '@alive/hex';
 import { Color, Container, Graphics } from 'pixi.js';
-import { sameData } from '../session/same-data.ts';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
-import { regionsAround, regionsToRedraw } from './changes.ts';
+import { looksSame, regionsAround, regionsToRedraw } from './changes.ts';
 import { centre, corners, RADIUS } from './map-units.ts';
 import { placePatches } from './patches.ts';
-import type { Piece } from './pieces.ts';
-import { cutIntoPieces, isOnScreen } from './pieces.ts';
+import type { Piece, RedrawsInPieces } from './pieces.ts';
+import { cutIntoPieces, isOnScreen, refill } from './pieces.ts';
 import type { RiverLine } from './rivers.ts';
 import { riverLines } from './rivers.ts';
 import type { SampleMap, SampleRegion, Terrain as Ground } from './sample-map.ts';
@@ -35,6 +34,8 @@ const FULL_PATCHES = 0.7;
 
 interface DrawnPiece {
   piece: Piece<SampleRegion>;
+  /** Its land changed since it was drawn. */
+  stale: boolean;
   water: Graphics;
   bands: Graphics[];
   ground: Graphics;
@@ -53,7 +54,7 @@ interface DrawnRiver extends Pick<Piece<never>, 'left' | 'top' | 'right' | 'bott
  * is drawn in pieces that stay in the graphics card's memory. Only pieces on the screen are shown,
  * and a piece is drawn again only when its land changes.
  */
-export class Terrain {
+export class Terrain implements RedrawsInPieces {
   readonly root = new Container();
   #map: SampleMap;
   #theme: Theme;
@@ -78,6 +79,7 @@ export class Terrain {
     this.root.addChild(water, ...bands, ground, patches, rivers, shine, roads.near, roads.far);
     this.#pieces = cutIntoPieces(map.regions, PIECE).map((piece) => ({
       piece,
+      stale: false,
       water: water.addChild(new Graphics()),
       bands: bands.map((layer) => layer.addChild(new Graphics())),
       ground: ground.addChild(new Graphics()),
@@ -97,17 +99,27 @@ export class Terrain {
     drawRoads(far.clear(), this.#map, theme, 3);
   }
 
-  /** Takes a map with more land or other ground. Only the pieces that differ are drawn again. */
+  /**
+   * Takes a map with more land or other ground. Rivers are drawn at once, and the pieces that differ
+   * by `redrawNext`.
+   */
   update(map: SampleMap): void {
-    const redraw = regionsToRedraw(this.#map, map, looksSame);
+    const before = this.#map;
+    const redraw = regionsToRedraw(before, map, looksSame);
     this.#map = map;
-    const pieces = cutIntoPieces(map.regions, PIECE);
-    this.#pieces.forEach((drawn, i) => void (drawn.piece = pieces[i] ?? drawn.piece));
-    if (redraw.size === 0) return;
     for (const drawn of this.#pieces) {
-      if (drawn.piece.regions.some((region) => redraw.has(region))) this.#drawPiece(drawn);
+      refill(drawn.piece, map);
+      if (redraw.size > 0 && drawn.piece.regions.some((region) => redraw.has(region)))
+        drawn.stale = true;
     }
-    this.#drawRivers();
+    if (riverLines(map) !== riverLines(before)) this.#drawRivers(true);
+  }
+
+  redrawNext(): boolean {
+    const stale = this.#pieces.filter((piece) => piece.stale);
+    const next = stale.find(({ ground }) => ground.visible) ?? stale[0];
+    if (next) this.#drawPiece(next);
+    return next !== undefined;
   }
 
   follow(camera: Camera): void {
@@ -131,7 +143,9 @@ export class Terrain {
     }
   }
 
-  #drawPiece({ piece, water, bands, ground, patches }: DrawnPiece): void {
+  #drawPiece(drawn: DrawnPiece): void {
+    const { piece, water, bands, ground, patches } = drawn;
+    drawn.stale = false;
     for (const draw of [water, ...bands, ground, patches]) draw.clear();
     let coast = false;
     for (const region of piece.regions) {
@@ -164,15 +178,18 @@ export class Terrain {
     });
   }
 
-  #drawRivers(): void {
-    for (const { body, shine } of this.#rivers) {
-      body.destroy();
-      shine.destroy();
-    }
+  /** With `keep`, rivers that run as before stay as they are. */
+  #drawRivers(keep = false): void {
+    const old = new Map(this.#rivers.map((river) => [JSON.stringify(river.line), river]));
     const { rivers, shine } = this.#layers;
     const { water, water2 } = this.#theme;
     this.#rivers = riverLines(this.#map).map((line) => {
       const { points, width } = line;
+      const same = keep && old.get(JSON.stringify(line));
+      if (same) {
+        old.delete(JSON.stringify(line));
+        return same;
+      }
       const xs = points.map(({ x }) => x);
       const ys = points.map(({ y }) => y);
       return {
@@ -185,6 +202,10 @@ export class Terrain {
         bottom: Math.max(...ys),
       };
     });
+    for (const { body, shine: light } of old.values()) {
+      body.destroy();
+      light.destroy();
+    }
   }
 
   /**
@@ -209,14 +230,6 @@ const part = (zoom: number, from: number, to: number): number =>
 function blend(under: string, over: string, alpha: number): string {
   const [a, b] = [new Color(under).toArray(), new Color(over).toArray()];
   return new Color(a.map((value, i) => value + ((b[i] ?? value) - value) * alpha)).toHex();
-}
-
-/** Whether two regions have the same land. Who holds it and the fog are drawn elsewhere. */
-export function looksSame(a: SampleRegion, b: SampleRegion | undefined): boolean {
-  if (a === b) return true;
-  return (
-    a.terrain === b?.terrain && sameData(a.patches, b?.patches) && sameData(a.rivers, b?.rivers)
-  );
 }
 
 /** Three kinds of ground have a second shade, in every third region. */

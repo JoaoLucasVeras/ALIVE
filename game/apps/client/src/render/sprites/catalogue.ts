@@ -3,7 +3,7 @@ import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
 import { LOOKS, PEOPLE, personAt } from './people.ts';
 import { RESOURCE_ICONS } from './resource-icons.ts';
-import { ROLE_ICONS, TIER_ICONS } from './settlement-icons.ts';
+import { ROLE_ICONS, STAGE_ICONS, TIER_ICONS } from './settlement-icons.ts';
 import type { Sprite } from './sprite.ts';
 import { TOWNS } from './towns.ts';
 import { WILD } from './wild.ts';
@@ -28,6 +28,7 @@ export const SPRITE_GROUPS = {
   'New: for later steps': BUILDINGS,
   Resources: prefixed('resource', RESOURCE_ICONS),
   'Settlement tiers': prefixed('tier', TIER_ICONS),
+  'Stages of a people': prefixed('stage', STAGE_ICONS),
   'Settlement roles': prefixed('role', ROLE_ICONS),
 };
 

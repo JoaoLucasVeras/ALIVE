@@ -18,7 +18,7 @@ import type {
   StoreState,
 } from './session-view.ts';
 
-const HOME = cellToId(campMap().size, campMap().camp?.cell ?? { col: 0, row: 0 });
+const HOME = cellToId(campMap().size, campMap().homes[0]?.cell ?? { col: 0, row: 0 });
 const DAY = 2; // seconds at normal speed
 const DONE_SHOWN = 4; // seconds a finished order keeps its slot
 const GAIN_SHOWN = 6;

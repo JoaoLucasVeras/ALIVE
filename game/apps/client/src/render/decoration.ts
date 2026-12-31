@@ -28,6 +28,8 @@ const CAMP_ROOM = [
   [0, 0, 46],
   [62, 8, 26],
 ] as const;
+/** The same around the fire of a camp that is not the first. */
+const SMALL_CAMP_ROOM = [[0, 0, 46]] as const;
 /** The camp's trees, bushes, and huts. */
 const AROUND_CAMP = [
   [-82, -47, 32],
@@ -59,7 +61,9 @@ export interface Decoration {
 /** Decides what stands where on a map. A region is worked out only when it is asked for. */
 export function decorate(map: SampleMap): Decoration {
   const plains = new Set(
-    map.regions.filter((r) => r.terrain === 'plains').map((r) => cellKey(r.cell)),
+    map.settlements.length === 0
+      ? []
+      : map.regions.filter((r) => r.terrain === 'plains').map((r) => cellKey(r.cell)),
   );
   const towns = map.settlements.map((settlement) => townOf(settlement, plains));
   const houses = towns.flatMap((town) => town.houses);
@@ -69,18 +73,20 @@ export function decorate(map: SampleMap): Decoration {
   const fields = towns.flatMap((town) => town.fields).filter(({ field }) => open(field, 20));
   // Trees keep away from homes, and everything but grass from the camp and its baskets. Around a camp
   // on real land there is also room for its own trees, bushes and huts.
-  const campAt = map.camp?.cell ?? map.campToCome;
-  const home = campAt && centre(campAt);
-  const kept = home ? [...CAMP_ROOM, ...(map.coastlines ? AROUND_CAMP : [])] : [];
+  const firstRoom = [...CAMP_ROOM, ...(map.coastlines ? AROUND_CAMP : [])];
+  const kept = [
+    ...(map.campToCome ? [{ cell: map.campToCome, room: firstRoom }] : []),
+    ...map.homes.map(({ cell, first }) => ({ cell, room: first ? firstRoom : SMALL_CAMP_ROOM })),
+  ].flatMap(({ cell, room }) => {
+    const { x, y } = centre(cell);
+    return room.map(([dx, dy, wide]) => ({ x: x + dx, y: y + dy, wide }));
+  });
   const clear = ({ kind, x, y, size }: Wild): boolean => {
     const peak = kind === 'hill' || kind === 'mountain';
     const more = peak ? 14 * size : 0;
     return (
       (peak || open({ x, y }, 13)) &&
-      kept.every(([dx, dy, room]) => {
-        const [fromX, fromY] = [(home?.x ?? 0) + dx, (home?.y ?? 0) + dy];
-        return Math.hypot(x - fromX, y - fromY) > room + more;
-      })
+      kept.every((spot) => Math.hypot(x - spot.x, y - spot.y) > spot.wide + more)
     );
   };
   // In mockup 0.1 trees may stand in the river, and its maps have to stay as they are.

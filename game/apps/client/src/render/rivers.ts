@@ -24,8 +24,21 @@ interface Corner extends Point {
   water?: Point;
 }
 
-/** Every river of a map, larger ones first where two meet. */
-export function riverLines(map: SampleMap): RiverLine[] {
+const made = new WeakMap<SampleMap, readonly RiverLine[]>();
+
+/** Every river of a map, larger ones first where two meet. The same list for the same map. */
+export function riverLines(map: SampleMap): readonly RiverLine[] {
+  let lines = made.get(map);
+  if (!lines) made.set(map, (lines = findLines(map)));
+  return lines;
+}
+
+/** For a map whose rivers are those of an older one, so that nothing about them is done again. */
+export function keepRivers(from: SampleMap, to: SampleMap): void {
+  made.set(to, riverLines(from));
+}
+
+function findLines(map: SampleMap): RiverLine[] {
   const lines: RiverLine[] = [];
   if (map.river.length > 0) {
     const points = map.river.map(centre);

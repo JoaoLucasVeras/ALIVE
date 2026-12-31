@@ -4,11 +4,12 @@ import { Container, Graphics, Sprite } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Bounds, Camera, ZoomLevel } from './camera.ts';
 import type { WayOfLife } from './camp-life.ts';
-import type { HutProgress } from './camp-view.ts';
-import { CampView } from './camp-view.ts';
+import type { CampView, HutProgress } from './camp-view.ts';
 import type { Walker } from './decoration.ts';
 import { decorate, TOWN_SCALE } from './decoration.ts';
 import { FarSmoke } from './far-smoke.ts';
+import { HomeLabels } from './home-labels.ts';
+import { HomesView } from './homes-view.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
 import { Fog } from './fog.ts';
@@ -29,6 +30,8 @@ const CARTS = [
   { road: 1, speed: 0.12, start: 0.6 },
 ];
 const PUFFS = 3;
+/** How long drawing what changed may take in one picture. A picture lasts 16. */
+const REDRAW_MS = 4;
 
 /**
  * The map on screen, drawn as in the mockup. From back to front: land, what stands on it, the
@@ -55,24 +58,31 @@ export class MapView {
   #smoke: { sprite: Sprite; x: number; y: number; start: number }[] = [];
   #carts: { sprite: Sprite; road: Point[]; speed: number; start: number }[] = [];
   #tin = new Sprite();
-  #camp: CampView | undefined;
+  #camps: HomesView;
   #smokeFar: FarSmoke | undefined;
   #atlas: Atlas;
   #labels: MapLabels;
+  #homeLabels: HomeLabels;
+  #names = new Container();
   #seconds = 0;
+  /** Whether something changed that is not drawn yet, and whether it came since the last picture. */
+  #busy = false;
+  #news = false;
 
   constructor(map: SampleMap, atlas: Atlas, theme: Theme, sharpness: number) {
     this.#map = map;
     this.#atlas = atlas;
     this.#labels = new MapLabels(map);
-    this.#fog = new Fog(map);
+    this.#homeLabels = new HomeLabels(map, theme, sharpness);
+    this.#names.addChild(this.#labels.root, this.#homeLabels.root);
+    this.#camps = new HomesView(map, atlas);
+    this.#fog = new Fog(map, theme);
     this.#outline = new Outline(map.size, theme);
     this.#theme = theme;
     this.#land = new Terrain(map, theme);
     this.#territory = new Territory(map, theme);
     const { houses, walkers } = decorate(map);
     this.#standing = new Standing(map, atlas);
-    const campLayer = new Container();
     this.#world.addChild(
       this.#land.root,
       this.#standing.root,
@@ -80,14 +90,14 @@ export class MapView {
       this.#tinLayer,
       this.#streets,
       this.#life,
-      campLayer,
+      this.#camps.root,
       this.#contested.near,
       this.#contested.far,
       this.#territory.lines,
       this.#fog.root,
       this.#outline.root,
     );
-    this.root.addChild(this.#world, this.#labels.root);
+    this.root.addChild(this.#world, this.#names);
 
     const add = (parent: Container, name: SpriteName, at: Point, size = 1, turn = 0): Sprite => {
       // The atlas is drawn larger than life, so sprites stay sharp up close.
@@ -111,10 +121,6 @@ export class MapView {
       this.#tin.position.set(x + 18, y - 14);
       this.#tin.anchor.copyFrom(TIN_ORIGIN);
       this.#tinLayer.addChild(this.#tin);
-    }
-    if (map.camp) {
-      this.#camp = new CampView(map.camp.cell, atlas);
-      campLayer.addChild(this.#camp.root);
     }
     if (map.smoke) {
       this.#smokeFar = new FarSmoke(map.smoke, atlas);
@@ -160,18 +166,52 @@ export class MapView {
     this.#fog.paint(theme);
     this.#outline.paint(theme);
     this.#labels.paint(theme, sharpness);
+    this.#homeLabels.paint(theme, sharpness);
     const old = this.#tin.texture;
     this.#tin.texture = tinMark(theme);
     if (old.source.resource) old.destroy(true);
   }
 
-  /** Shows land that was discovered, changed or has another owner, with what stands on it. */
+  /**
+   * Shows what is different on a newer map: land that was discovered, changed or has another owner,
+   * and homes that appeared, grew or went. Whatever did not change is not drawn again.
+   */
   update(map: SampleMap): void {
+    const sameLand = map.regions === this.#map.regions;
     this.#map = map;
-    this.#land.update(map);
+    // Trees make room for a new home, so this one also looks at those.
     this.#standing.update(map);
-    this.#territory.update(map);
-    this.#fog.update(map, this.#theme);
+    if (!sameLand) {
+      this.#land.update(map);
+      this.#territory.update(map);
+      this.#fog.update(map);
+    }
+    this.#camps.update(map);
+    this.#homeLabels.update(map);
+    this.#busy = this.#news = true;
+  }
+
+  /** Whether a part of the map that changed still has to be drawn. */
+  get busy(): boolean {
+    return this.#busy;
+  }
+
+  /**
+   * Draws what changed for a few milliseconds and goes on in the next picture, so that a large
+   * discovery does not hold up the game. The fog comes last: it lifts from land that is ready.
+   */
+  #redraw(): void {
+    if (!this.#busy) return;
+    if (this.#news) {
+      // Taking in the news was work enough for this picture.
+      this.#news = false;
+      return;
+    }
+    const until = performance.now() + REDRAW_MS;
+    for (const layer of [this.#land, this.#standing, this.#fog]) {
+      while (layer.redrawNext()) if (performance.now() >= until) return;
+    }
+    this.#busy = false;
   }
 
   /** Draws a line around the regions the player picked, and around the one under the mouse. */
@@ -181,21 +221,21 @@ export class MapView {
 
   /** The camp acts out how its people live. */
   showLife(way: WayOfLife): void {
-    this.#camp?.showLife(way);
+    this.#camps.showLife(way);
   }
 
   /** People in the camp go on from where they were in the opening. */
   continueFrom(camp: CampView): void {
-    this.#camp?.continueFrom(camp);
+    this.#camps.continueFrom(camp);
   }
 
   /** For the opening: how strongly the names are written, from 0 to 1. */
   showNames(strength: number): void {
-    this.#labels.root.alpha = strength;
+    this.#names.alpha = strength;
   }
 
   showHuts(progress: HutProgress): void {
-    this.#camp?.showHuts(progress);
+    this.#camps.showHuts(progress);
   }
 
   showLevel(level: ZoomLevel): void {
@@ -219,7 +259,10 @@ export class MapView {
     this.#fog.follow(camera);
     this.#outline.follow(camera.zoom);
     this.#standing.follow(camera);
+    this.#camps.follow(camera);
     this.#labels.follow(camera);
+    this.#homeLabels.follow(camera);
+    this.#redraw();
     this.#smokeFar?.follow(camera);
   }
 
@@ -231,7 +274,7 @@ export class MapView {
   /** Moves people, carts, smoke and waves on. */
   animate(seconds: number): void {
     const time = (this.#seconds += seconds);
-    this.#camp?.animate(time, seconds);
+    this.#camps.animate(time, seconds);
     this.#smokeFar?.animate(time);
     for (const { sprite, road, speed, start } of this.#carts) {
       const along = (time * speed + start) % 2;

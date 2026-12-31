@@ -1,15 +1,15 @@
 import type { Point } from '@alive/hex';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
-import { regionsAround, regionsToRedraw } from './changes.ts';
+import { looksSame, regionsAround, regionsToRedraw } from './changes.ts';
 import { decorate } from './decoration.ts';
-import { corners, HEX_WIDTH, RADIUS } from './map-units.ts';
+import { centre, corners, HEX_WIDTH, RADIUS } from './map-units.ts';
 import { peopleColour } from './peoples.ts';
 import { riverLines } from './rivers.ts';
 import type { SampleMap, SampleRegion } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { SmallSprites } from './sprites/small-sprites.ts';
-import { BANDS, groundColour, looksSame } from './terrain.ts';
+import { BANDS, groundColour } from './terrain.ts';
 
 /** Pixels across: two for each one on the page, as in mockup 0.2. The height follows the world. */
 const WIDTH = 480;
@@ -29,6 +29,8 @@ export class SmallMap {
   /** The land with owners and fog. Only the frame is drawn over it. */
   #world: HTMLCanvasElement;
   #drawn = '';
+  /** The parts that changed since they were drawn. */
+  #stale: { land: Box[]; world: Box[] } = { land: [], world: [] };
 
   constructor(canvas: HTMLCanvasElement, map: SampleMap, atlas: Atlas, theme: Theme) {
     const { width, height } = mapSize(map);
@@ -49,25 +51,33 @@ export class SmallMap {
   paint(theme: Theme): void {
     this.#theme = theme;
     this.#sprites = new SmallSprites(this.#atlas, this.#scale.x);
+    this.#stale = { land: [], world: [] };
     this.#drawLand();
     this.#drawWorld();
   }
 
-  /** Shows land that was discovered, or that has another owner. */
+  /** Takes a map with land that was discovered, or that has another owner. `follow` draws it. */
   update(map: SampleMap): void {
     const before = this.#map;
     this.#map = map;
-    const redraw = regionsToRedraw(before, map, looksSame);
-    if (redraw.size > 0) this.#drawLand(redraw);
-    const same = map.regions.every((region, id) => {
+    if (map.regions === before.regions) return;
+    const land = [...regionsToRedraw(before, map, looksSame)];
+    const held = map.regions.filter((region, id) => {
       const old = before.regions[id];
-      return region === old || (region.owner === old?.owner && region.fog === old?.fog);
+      return region !== old && (region.owner !== old?.owner || region.fog !== old?.fog);
     });
-    if (!same) this.#drawWorld();
+    this.#stale = {
+      land: join(this.#stale.land, this.#partsAround(land)),
+      world: join(this.#stale.world, this.#partsAround([...land, ...held])),
+    };
   }
 
-  /** Call once a frame. It draws only when the view has moved. */
-  follow({ x, y, zoom, width, height }: Camera): void {
+  /**
+   * Call once a frame. It draws only when the view has moved or something changed. While the large
+   * map is `busy` with what changed, this one waits, so that no picture takes long.
+   */
+  follow({ x, y, zoom, width, height }: Camera, busy = false): void {
+    if (!busy) this.#catchUp();
     const view = [x, y, zoom, width, height].join();
     const c = this.#canvas.getContext('2d');
     if (view === this.#drawn || !c) return;
@@ -82,6 +92,15 @@ export class SmallMap {
       (width / zoom) * across,
       (height / zoom) * down,
     );
+  }
+
+  #catchUp(): void {
+    const { land, world } = this.#stale;
+    // One part for each picture on the screen.
+    const next = land.pop();
+    if (next) return this.#drawLand(next);
+    const last = world.pop();
+    if (last) this.#drawWorld(last);
   }
 
   /** Small map pixels for each map unit. */
@@ -106,23 +125,65 @@ export class SmallMap {
     return c;
   }
 
+  /** Boxes of whole pixels around these regions with all that stands on them, one where they touch. */
+  #partsAround(regions: readonly SampleRegion[]): Box[] {
+    return join(
+      regions.map((region) => {
+        const { left, top, right, bottom } = this.#boxOf(region);
+        return {
+          left: Math.floor(left),
+          top: Math.floor(top),
+          right: Math.ceil(right),
+          bottom: Math.ceil(bottom),
+        };
+      }),
+    );
+  }
+
+  /** Where a region and all that stands on it are, in pixels. */
+  #boxOf({ cell }: SampleRegion): Box {
+    const { x, y } = centre(cell);
+    const { x: across, y: down } = this.#scale;
+    return {
+      left: (x - REACHES) * across,
+      top: (y - REACHES) * down,
+      right: (x + HEX_WIDTH + REACHES) * across,
+      bottom: (y + 2 * RADIUS + REACHES) * down,
+    };
+  }
+
+  /** The regions whose drawing can reach into a part of the picture, in the order of the map. */
+  #regionsIn(part: Box | undefined): readonly SampleRegion[] {
+    const { regions } = this.#map;
+    return part ? regions.filter((region) => touch(part, this.#boxOf(region))) : regions;
+  }
+
+  /** From here on only this part of the picture is drawn. Until the next `restore`. */
+  #keepTo(c: CanvasRenderingContext2D, part: Box | undefined): void {
+    if (!part) return;
+    const here = c.getTransform();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.beginPath();
+    c.rect(part.left, part.top, part.right - part.left, part.bottom - part.top);
+    c.clip();
+    c.setTransform(here);
+  }
+
   /**
    * Ground, coasts, rivers, and the groves and mountains that the large map has from far away.
-   * With `only`, just these regions: a whole large world takes a fifth of a second.
+   * With `part`, only there: a whole large world takes a third of a second.
    */
-  #drawLand(only?: ReadonlySet<SampleRegion>): void {
+  #drawLand(part?: Box): void {
     const c = this.#open(this.#land);
     c.save();
-    if (only) c.clip(shapeOf([...only], GROWN));
+    this.#keepTo(c, part);
     const { water, water2 } = this.#theme;
-    const { regions } = this.#map;
-    // What stands on the regions around them can reach in.
-    const near =
-      only && new Set([...only, ...[...only].flatMap((r) => regionsAround(this.#map, r.cell))]);
-    const known = (near ? regions.filter((r) => near.has(r)) : regions).filter((r) => r.terrain);
+    const regions = this.#regionsIn(part);
+    const known = regions.filter((r) => r.terrain);
     const dry = known.filter(({ terrain }) => terrain !== 'water');
     // Shows only at the ends of the rows, as every second one begins half a region later.
-    c.fillStyle = regions.some(({ fog }) => fog === 'hidden') ? this.#theme.fog2 : water;
+    const secret = this.#map.regions.some(({ fog }) => fog === 'hidden');
+    c.fillStyle = secret ? this.#theme.fog2 : water;
     c.fillRect(
       -HEX_WIDTH,
       -RADIUS,
@@ -166,10 +227,13 @@ export class SmallMap {
     c.restore();
   }
 
-  #drawWorld(): void {
+  /** Owners and fog over the land. With `part`, only there. */
+  #drawWorld(part?: Box): void {
     const c = this.#open(this.#world);
-    const { regions } = this.#map;
+    const regions = this.#regionsIn(part);
     const theme = this.#theme;
+    c.save();
+    this.#keepTo(c, part);
     c.save();
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.drawImage(this.#land, 0, 0);
@@ -184,9 +248,44 @@ export class SmallMap {
     c.globalAlpha = DIMMED;
     fill(c, regions, ({ fog }) => (fog === 'dimmed' ? theme.fog : undefined), GROWN);
     c.globalAlpha = 1;
+    c.restore();
     this.#drawn = '';
   }
 }
+
+/** A part of the small map, in its own pixels. */
+interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+const touch = (a: Box, b: Box): boolean =>
+  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const around = (a: Box, b: Box): Box => ({
+  left: Math.min(a.left, b.left),
+  top: Math.min(a.top, b.top),
+  right: Math.max(a.right, b.right),
+  bottom: Math.max(a.bottom, b.bottom),
+});
+/** Fewer boxes that hold all of these. None of them touch. */
+function join(...lists: (readonly Box[])[]): Box[] {
+  const joined: Box[] = [];
+  for (let box of lists.flat()) {
+    for (let i = 0; i < joined.length; i++) {
+      const other = joined[i];
+      if (!other || !touch(box, other)) continue;
+      box = around(box, other);
+      joined.splice(i, 1);
+      // The larger box may touch one that was looked at before.
+      i = -1;
+    }
+    joined.push(box);
+  }
+  return joined;
+}
+/** How far what stands on a region may stick out of it. Mountains are the largest. */
+const REACHES = 60;
 
 /** Fog is drawn slightly too large, as on the large map, so that no land shows between. */
 const GROWN = 0.8;
