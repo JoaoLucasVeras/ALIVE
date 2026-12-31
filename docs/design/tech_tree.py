@@ -270,7 +270,7 @@ DEFAULTS = {
     'storage': {'storehouseHoldsOfEachGood': 200, 'placeHoldsOfEachGood': 50, 'potteryFoodMultiplier': 2, 'basketsFoodMultiplier': 1.5,
                 'potterySpoilageMultiplier': 0.5},
     'farmland': {'fertilityLossPercentPerDay': 0.1, 'fertilityRestPercentPerDay': 0.1},
-    'crafting': {'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
+    'crafting': {'workersPerBuilding': 5, 'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
                  'factory': {'batchDays': 0.5, 'batchesPerMachine': 100, 'coalPerBatch': 1}},
     'research': {'perPersonPerDay': 0.05, 'learningRoleMultiplier': 1.5, 'knowledgeGoodsPerDay': 1,
                  'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
@@ -419,7 +419,7 @@ GENERAL_BUILDINGS = {
 }
 _G = GENERAL_BUILDINGS
 BUILD_RULES = [
-    ('Workers', f'Each building needs {OTHER_WORKERS} worker to run ({MILL_WORKERS} for mines and mills), except buildings that run without workers'),
+    ('Workers', f"Each building needs {OTHER_WORKERS} worker to run ({MILL_WORKERS} for mines and mills), except buildings that run without workers. Up to {DEFAULTS['crafting']['workersPerBuilding']} can work in one"),
     ('Upkeep', 'None in the first four eras; from the Industrial era, factories and power plants use their fuel'),
     ('Houses', f"{_G['House'][2][0][1]} (bricks from the Bronze era); {_G['House'][3]} days; hold {_P['peoplePerHouse']} people"),
     ('Storehouse', f"{_G['Storehouse'][2][0][1]}; {_G['Storehouse'][3]} days; holds {_S['storehouseHoldsOfEachGood']} of each good"),
@@ -516,7 +516,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 7
+SCHEMA_VERSION = 8
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 

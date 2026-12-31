@@ -8,7 +8,7 @@ import { shareWorkers } from './jobs.ts';
 const JOBS: Job[] = [
   { kind: 'gather', resource: 'berries' },
   { kind: 'gather', resource: 'wood' },
-  { kind: 'craft', building: 'knappers_hut' },
+  { kind: 'craft', recipe: 'flint_tools' },
   { kind: 'build' },
   { kind: 'haul' },
   { kind: 'learn' },
@@ -25,7 +25,7 @@ function counts(workers: number, plan: WorkPlan): number[] {
 }
 function nameOf(job: Job): string {
   if (job.kind === 'gather') return `gather ${job.resource}`;
-  return job.kind === 'craft' ? `craft ${job.building}` : job.kind;
+  return job.kind === 'craft' ? `craft ${job.recipe}` : job.kind;
 }
 const sum = (all: readonly number[]): number => all.reduce((a, b) => a + b, 0);
 

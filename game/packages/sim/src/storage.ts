@@ -69,6 +69,22 @@ export function knows(
   return people?.technologies.includes(technology) ?? false;
 }
 
+export interface StoreWithRoom {
+  store: Store;
+  room: Room;
+}
+
+/** Every store with its room, by the store's id. */
+export function storesWithRoom(world: World, data: StorageRules): Map<number, StoreWithRoom> {
+  const homes = homesByStore(world);
+  return new Map(
+    world.stores.map((store) => [
+      store.id,
+      { store, room: roomOf(world, homes.get(store.id) ?? [], data) },
+    ]),
+  );
+}
+
 /** How much more of a good fits. Nothing when the store is full. */
 export function spaceFor(store: Store, good: string, room: Room): Fx {
   return max(fx(0), sub(room(good), amountOf(store, good)));

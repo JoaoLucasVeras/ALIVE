@@ -186,7 +186,7 @@ too little. The numbers are `people`, `foodSettings` and `winter` in `DEFAULTS` 
 Every settlement has a `plan`: what its people want done, with a share for each job, the most important first. The AI fills
 it in once it is built; until then every plan in the game is empty and nobody works. Each morning `systems/labour.ts` turns
 the plan into `jobs`, with whole workers, before anything else of the day happens. There are five kinds of job: `gather` one
-`resource`, `craft` in one kind of `building`, `build`, `haul` and `learn`.
+`resource`, `craft` one `recipe`, `build`, `haul` and `learn`.
 
 `shareWorkers(workers, plan)` in `jobs.ts` does the sharing. All workers get a job, never more than there are. Only the size
 of a share next to the others counts. With too few workers the largest shares come first, and then the earliest in the plan.
@@ -199,12 +199,29 @@ settlement without a `store` alone, which is every camp in the game until its AI
 
 - **Tools.** Everyone with a job wears out a part of a tool, so that it lasts its `lifetimeDays`. The best kind in the store
   goes first. `workRate` of a settlement says how fast it works that day: 1 by hand, 1.25 with flint for everybody, and
-  something between when there are too few. Crafting and building will use it too. Tools in the store are new ones: those in
+  something between when there are too few. Crafting uses it too, and building will. Tools in the store are new ones: those in
   people's hands are not counted, so one flint tool keeps six workers going for five days.
 - **Gathering.** Workers times `yieldOn` times `workRate`, from the regions the settlement covers, and never more than the
   store has room for. What runs down never gives more than it has left, and the fullest region is used first. A people needs the resource's `technology` first.
 - **What comes along.** A resource with `comesWith` comes home with another, in the proportion of the two yields: one of
   `hides` for every four of `game`. It is `COMES_WITH` in `docs/design/tech_tree.py`.
+
+### Crafting
+
+After gathering, `systems/crafting.ts` lets everyone with a `craft` job turn materials into goods. Recipes are in the design
+data, and each belongs to one kind of building. A settlement without a `store` does not craft.
+
+- **Batches.** `workPerBatch(recipe, data)` is the work in one batch: `batchDays` of the era of the recipe's technology, twice
+  that in a mill, which needs two people. All who make the same good work on one batch after another, so five people finish
+  five batches in two days. The materials are taken when a batch begins, and the goods are there when its work is done.
+- **Places.** `workersPerBuilding` people can work in one building. Goods made in the same kind of building share its places,
+  and the first in the plan gets them first.
+- **By hand.** Recipes with `byHand` need no building. Whoever finds no place works `byHandTimeMultiplier` times slower.
+- **Stopping.** `settlement.making` has a row for each good that is made, or that has a batch waiting. `stopped` says why
+  somebody had nothing to do that day: the technology, the building, the `missing` materials, or a full store. Advisors will
+  read it. A finished batch waits until the store has room, so nothing is lost.
+- **Not yet.** Industrial and Modern recipes have no batch time in the design, so they cannot be made. Water mills, steam,
+  guilds and factories come with their technologies.
 
 ### Stores, roads and spoiling
 

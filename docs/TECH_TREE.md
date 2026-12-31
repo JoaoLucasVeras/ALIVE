@@ -339,7 +339,7 @@ A building costs what its era of technology can make.
 
 | Building | Default |
 | --- | --- |
-| Workers | Each building needs 1 worker to run (2 for mines and mills), except buildings that run without workers |
+| Workers | Each building needs 1 worker to run (2 for mines and mills), except buildings that run without workers. Up to 5 can work in one |
 | Upkeep | None in the first four eras; from the Industrial era, factories and power plants use their fuel |
 | Houses | 10 wood (bricks from the Bronze era); 3 days; hold 5 people |
 | Storehouse | 20 wood; 5 days; holds 200 of each good |

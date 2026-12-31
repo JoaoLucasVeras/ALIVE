@@ -1,3 +1,4 @@
+import type { Making } from './crafting.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Workers, WorkPlan } from './jobs.ts';
@@ -24,6 +25,8 @@ export interface Settlement {
   jobs: Workers[];
   /** How fast everybody works today: 1 by hand, and more with tools. */
   workRate: Fx;
+  /** The goods being made here, sorted by recipe. A batch that has begun stays until it is done. */
+  making: Making[];
   /** Days in a row without enough to eat. 0 when fed. */
   hungryDays: number;
   /** How many food groups people ate from today. 0 when nobody was fed. */
@@ -46,6 +49,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     plan: [],
     jobs: [],
     workRate: fx(1),
+    making: [],
     hungryDays: 0,
     foodGroups: 0,
     store: null,
