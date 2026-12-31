@@ -816,3 +816,7 @@ To settle in the design document:
 | 2026-12-30 | Up to five people work in one building | One full hut keeps about 155 people in flint tools, so a village needs one and a larger town a second. Report 048 |
 | 2026-12-30 | One person alone in a mill works half as fast | Mills need two people for the normal speed. A small village can still mill a little. Report 048 |
 | 2026-12-30 | Whether bread should feed more people than its grain is decided before farms and milling | Four grain make one bread now, so baking loses three quarters of the food. Checklist item 105. Report 048 |
+| 2026-12-30 | A farm costs 20 wood and 5 days, a pasture 30 wood and 8 days, a plantation 30 planks and 12 days, a coal mine 30 planks, 30 cut stone and 12 days | Close to other buildings of the same era. Up to five people work in each, as in workshops, so a full farm feeds about 25 people without tools. Report 049 |
+| 2026-12-30 | Days to build are days of one person's work, shared by up to five builders | Five people finish a storehouse in a day. Report 049 |
+| 2026-12-30 | A house costs bricks once a people has reached the Bronze era and knows Brickmaking | Until then it costs wood. A brick house takes about 73 days of work against 13. The price stays for now and is looked at when the numbers are tuned, checklist item 93. Report 049 |
+| 2026-12-30 | A building that waits for materials keeps what is there from those behind it on the list | So small houses never hold up a storehouse. Report 049 |

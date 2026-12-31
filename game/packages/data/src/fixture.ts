@@ -10,7 +10,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 8,
+    schemaVersion: 9,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -126,6 +126,7 @@ export function smallGameData() {
         ...{ halvedWorkersMultiplier: 0.5, guildInputsMultiplier: 0.75 },
         factory: { batchDays: 0.5, batchesPerMachine: 100, coalPerBatch: 1 },
       },
+      construction: { buildersPerBuilding: 5 },
       research: {
         ...{ perPersonPerDay: 0.05, learningRoleMultiplier: 1.5, knowledgeGoodsPerDay: 1 },
         ...{ taughtCostMultiplier: 0.5, signatureAfterTechnologies: 6 },

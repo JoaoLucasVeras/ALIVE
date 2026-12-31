@@ -106,7 +106,7 @@ Plain data, easy to save and compare:
 | Map | Hex regions (axial coordinates): terrain mix, climate, rivers, special sites, owner, claim strengths, fog per civilisation |
 | Deposits | Per region: forests, game, fish, quarries, ore and tin veins, coal and oil, with what is left and the full size. Farmland fertility is kept in the region itself |
 | Civilisations | Guidance (focus, orders, way of life), known technologies, research progress, trust with others, who shares maps with it, advisor messages |
-| Settlements | Region(s), tier, population, role(s), buildings, workers by job, goods being made and why one stopped, stores link |
+| Settlements | Region(s), tier, population, role(s), buildings, workers by job, goods being made and why one stopped, buildings wanted and the work done on them, stores link |
 | Roads | One row for each pair of neighbouring regions with a road between them |
 | Stores | One store per road-connected group of settlements: amounts of every good. Named after the first settlement in it |
 | Movers | Caravans, settlers, scouts: route, cargo, arrival tick |
@@ -126,7 +126,7 @@ without simulating individuals.
 | 3 | Civilisation AI plans (one civilisation per tick, in turn) | Daily per civilisation |
 | 4 | Labour: assign workers to jobs from the AI's plan | Daily |
 | 5 | Tools: the day's wear, and how fast each place works; then gathering from deposits at that rate | Daily |
-| 6 | Crafting in buildings, and by hand where that is possible | Daily |
+| 6 | Crafting in buildings, and by hand where that is possible; then building, the most important first | Daily |
 | 7 | Stores: merge or split road-connected groups; what is over the room is lost | Daily |
 | 8 | Eating and diet groups, then spoilage | Daily |
 | 9 | Population growth, hunger, housing | Daily |

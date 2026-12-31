@@ -272,6 +272,7 @@ DEFAULTS = {
     'farmland': {'fertilityLossPercentPerDay': 0.1, 'fertilityRestPercentPerDay': 0.1},
     'crafting': {'workersPerBuilding': 5, 'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
                  'factory': {'batchDays': 0.5, 'batchesPerMachine': 100, 'coalPerBatch': 1}},
+    'construction': {'buildersPerBuilding': 5},
     'research': {'perPersonPerDay': 0.05, 'learningRoleMultiplier': 1.5, 'knowledgeGoodsPerDay': 1,
                  'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
     'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
@@ -405,26 +406,35 @@ RESEARCH = [
     ('Research boosts', 'Technologies such as Writing (+50%) and Universities (x2) multiply the total'),
     ('Teaching', 'A technology costs half as much research when a neighbour teaches it'),
 ]
-BUILD = [  # era of the building's unlocking technology: materials, days to build
+BUILD = [  # era of the building's unlocking technology: materials, days of one person's work
     ('Stone', '20 wood', 5), ('Bronze', '30 wood, 15 bricks', 8), ('Iron', '20 planks, 20 cut stone', 10),
     ('Medieval', '30 planks, 30 cut stone', 12), ('Renaissance', '30 planks, 30 cut stone, 10 glass', 12),
     ('Industrial', '20 steel beams, 30 cement', 15), ('Modern', '40 concrete, 10 steel beams, 10 electronics', 15),
 ]
-# building: (unlocked by, era it can first be built, [(from era, materials)], days)
+# building: (unlocked by, era it can first be built, [(from era, materials)], days of one person's work)
 GENERAL_BUILDINGS = {
     'House': (None, 0, [(0, '10 wood'), (1, '10 bricks')], 3),
     'Storehouse': (None, 0, [(0, '20 wood')], 5),
     'Market': ('bricks', 1, [(1, '30 bricks or planks')], 10),
     'Landmark': ('glass', 3, [(3, '150 cut stone, 40 glass')], 40),
 }
+# Where food and materials are raised or dug: (unlocked by, materials, days, workers). Decided 2026-12-30.
+LAND_BUILDINGS = {
+    'Farm': ('agri', '20 wood', 5, OTHER_WORKERS),
+    'Pasture': ('domestic', '30 wood', 8, OTHER_WORKERS),
+    'Plantation': ('plantations', '30 planks', 12, OTHER_WORKERS),
+    'Coal mine': ('coal', '30 planks, 30 cut stone', 12, MILL_WORKERS),
+}
 _G = GENERAL_BUILDINGS
 BUILD_RULES = [
-    ('Workers', f"Each building needs {OTHER_WORKERS} worker to run ({MILL_WORKERS} for mines and mills), except buildings that run without workers. Up to {DEFAULTS['crafting']['workersPerBuilding']} can work in one"),
+    ('Workers', f"Each building needs {OTHER_WORKERS} worker to run ({MILL_WORKERS} for mines and mills), except buildings that run without workers. Up to {DEFAULTS['crafting']['workersPerBuilding']} can work in one, farms too"),
+    ('Builders', f"Days to build are days of one person's work, before tools. Up to {DEFAULTS['construction']['buildersPerBuilding']} people build one building together, so five finish a storehouse in a day. The materials are set aside when the work begins"),
     ('Upkeep', 'None in the first four eras; from the Industrial era, factories and power plants use their fuel'),
     ('Houses', f"{_G['House'][2][0][1]} (bricks from the Bronze era); {_G['House'][3]} days; hold {_P['peoplePerHouse']} people"),
     ('Storehouse', f"{_G['Storehouse'][2][0][1]}; {_G['Storehouse'][3]} days; holds {_S['storehouseHoldsOfEachGood']} of each good"),
     ('Market', f"{_G['Market'][2][0][1]}; {_G['Market'][3]} days"),
     ('Landmark', f"{_G['Landmark'][2][0][1]}; {_G['Landmark'][3]} days; one per city"),
+    *[(name, f"{cost}; {days} days") for name, (_, cost, days, _) in LAND_BUILDINGS.items()],
     ('Roads', f"{DEFAULTS['roads']['stonePerRegion']} stone per region crossed; paved roads {DEFAULTS['roads']['pavedCutStonePerRegion']} cut stone per region"),
 ]
 ERA_COST = [30, 80, 160, 300, 500, 800, 1200]   # research for a first-column technology
@@ -516,7 +526,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -594,6 +604,11 @@ def export_buildings(era_ids):
                      'technology': slug(TECH[tech][0]) if tech else None,
                      'costs': [{'fromEra': era_ids[e], 'materials': parse_cost(c)} for e, c in costs], 'days': days,
                      'workers': None, 'recipes': []})
+    for name, (tech, cost_text, days, workers) in LAND_BUILDINGS.items():
+        era = era_ids[TECH[tech][1]]
+        rows.append({'id': building_id(name), 'name': name, 'era': era, 'technology': slug(TECH[tech][0]),
+                     'costs': [{'fromEra': era, 'materials': parse_cost(cost_text)}], 'days': days,
+                     'workers': workers, 'recipes': []})
     return by_id(rows)
 
 

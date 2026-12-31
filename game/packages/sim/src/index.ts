@@ -2,6 +2,7 @@ export { applyCommands } from './systems/apply-commands.ts';
 export * from './check-command.ts';
 export * from './civilisation.ts';
 export * from './commands.ts';
+export * from './construction.ts';
 export * from './crafting.ts';
 export * from './deposit.ts';
 export * from './farmland.ts';

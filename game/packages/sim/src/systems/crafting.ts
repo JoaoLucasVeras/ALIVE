@@ -3,6 +3,7 @@ import type { Making, Stopped } from '../crafting.ts';
 import { dayOfWork, placesIn, workPerBatch } from '../crafting.ts';
 import type { Fx } from '../fx.ts';
 import { add, fx, min, mul, sub } from '../fx.ts';
+import { partsFor } from '../materials.ts';
 import type { StoreWithRoom } from '../storage.ts';
 import { spaceFor, storesWithRoom } from '../storage.ts';
 import type { Store } from '../store.ts';
@@ -86,13 +87,9 @@ function takeMaterials(store: Store, ways: Recipe['ways']): string[][] {
     goods.reduce((sum, good) => add(sum, amountOf(store, good)), fx(0)) < qty;
   const way = ways.find(({ inputs }) => !inputs.some(short));
   if (!way) return (ways[0]?.inputs ?? []).filter(short).map(({ goods }) => [...goods]);
-  for (const { goods, qty } of way.inputs) takeAnyOf(store, goods, qty);
+  for (const input of way.inputs) {
+    const parts = partsFor(input, (good) => amountOf(store, good));
+    for (const { good, amount } of parts) takeOut(store, good, amount);
+  }
   return [];
-}
-
-/** Where any of several goods will do, what there is most of goes first. */
-function takeAnyOf(store: Store, goods: readonly string[], qty: Fx): void {
-  const held = goods.map((good) => ({ good, amount: amountOf(store, good) }));
-  held.sort((a, b) => b.amount - a.amount || (a.good < b.good ? -1 : 1));
-  held.reduce((wanted, { good }) => sub(wanted, takeOut(store, good, wanted)), qty);
 }

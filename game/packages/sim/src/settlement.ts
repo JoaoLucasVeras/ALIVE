@@ -1,3 +1,4 @@
+import type { Site } from './construction.ts';
 import type { Making } from './crafting.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
@@ -19,6 +20,8 @@ export interface Settlement {
   roles: string[];
   /** Ids from the design data. Two of the same building are listed twice. */
   buildings: string[];
+  /** What it wants to build, the most important first. A finished one moves to `buildings`. */
+  sites: Site[];
   /** What its people want done. Their AI fills this in. Without a plan nobody works yet. */
   plan: WorkPlan;
   /** Who does what today, in the order of the plan. */
@@ -46,6 +49,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     people: fx(0),
     roles: [],
     buildings: [],
+    sites: [],
     plan: [],
     jobs: [],
     workRate: fx(1),

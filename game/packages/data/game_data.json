@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "eras": [
     {
       "id": "stone",
@@ -3152,6 +3152,34 @@
       ]
     },
     {
+      "id": "coal_mine",
+      "name": "Coal mine",
+      "era": "renaissance",
+      "technology": "coal_mining",
+      "costs": [
+        {
+          "fromEra": "renaissance",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            },
+            {
+              "goods": [
+                "cut_stone"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 2,
+      "recipes": []
+    },
+    {
       "id": "coke_oven",
       "name": "Coke oven",
       "era": "renaissance",
@@ -3421,6 +3449,28 @@
       "recipes": [
         "consumer_goods"
       ]
+    },
+    {
+      "id": "farm",
+      "name": "Farm",
+      "era": "stone",
+      "technology": "agriculture",
+      "costs": [
+        {
+          "fromEra": "stone",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 20
+            }
+          ]
+        }
+      ],
+      "days": 5,
+      "workers": 1,
+      "recipes": []
     },
     {
       "id": "furnace",
@@ -3871,6 +3921,50 @@
       "recipes": [
         "parchment"
       ]
+    },
+    {
+      "id": "pasture",
+      "name": "Pasture",
+      "era": "bronze",
+      "technology": "animal_domestication",
+      "costs": [
+        {
+          "fromEra": "bronze",
+          "materials": [
+            {
+              "goods": [
+                "wood"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 8,
+      "workers": 1,
+      "recipes": []
+    },
+    {
+      "id": "plantation",
+      "name": "Plantation",
+      "era": "renaissance",
+      "technology": "plantations",
+      "costs": [
+        {
+          "fromEra": "renaissance",
+          "materials": [
+            {
+              "goods": [
+                "planks"
+              ],
+              "qty": 30
+            }
+          ]
+        }
+      ],
+      "days": 12,
+      "workers": 1,
+      "recipes": []
     },
     {
       "id": "power_plant",
@@ -6779,6 +6873,9 @@
         "batchesPerMachine": 100,
         "coalPerBatch": 1
       }
+    },
+    "construction": {
+      "buildersPerBuilding": 5
     },
     "research": {
       "perPersonPerDay": 0.05,
