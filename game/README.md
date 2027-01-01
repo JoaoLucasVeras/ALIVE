@@ -94,6 +94,12 @@ them on the map. It lets a building rise in the steps of `sprites/going-up.ts`, 
 `builders.ts` sends two people there. `building-order.ts` keeps the order in which work was begun. `home-labels.ts` writes their names with tier and people, and draws their marks from
 far away, by the rules of [mockup 0.2](../docs/mockups/README.md).
 
+`roads-view.ts` draws the roads. `road-chains.ts` joins the links between regions into lines from place to place, and
+`road-course.ts` finds each line's way: around buildings, over rivers, never along them (`road-detour.ts`). That takes a few
+milliseconds, so `map-news.ts` works it out over several pictures before it hands a changed map on. `road-look.ts` draws dirt,
+slabs, dashes and bridges, `road-work.ts` lets a road be laid bit by bit, and `road-crew.ts` draws the three who lay it. Which
+roads a player sees is decided by `known-roads.ts` in the simulation package.
+
 ## Setting up a game
 
 `panels/new-game.tsx` shows the two screens of mockup 0.5: `world-form.tsx` for the world and `goal-form.tsx` for how it is

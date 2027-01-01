@@ -7,8 +7,9 @@ import { dress } from './dress.ts';
 import { farNatureOf } from './far-nature.ts';
 import type { Ground, Wild } from './nature.ts';
 import { natureOf } from './nature.ts';
-import { measureRivers } from './near-rivers.ts';
+import { measureLines, measureRivers } from './near-rivers.ts';
 import { placePatches } from './patches.ts';
+import { coursesOf } from './road-course.ts';
 import { riverLines } from './rivers.ts';
 import { layoutOf } from './settlement-layout.ts';
 import type { SampleMap, SampleRegion, SampleSettlement } from './sample-map.ts';
@@ -39,6 +40,8 @@ const AROUND_CAMP = [
   [-34, -50, 24],
   [26, -56, 24],
 ] as const;
+/** How far trees stand from the middle of a road. */
+const TREE_FROM_ROAD = 12;
 /** People and carts fit the homes around them. */
 export const TOWN_SCALE = 0.62;
 
@@ -99,6 +102,10 @@ export function decorate(map: SampleMap): Decoration {
   });
   const clearOfBuildings = ({ x, y, size }: Wild): boolean =>
     built.every((spot) => Math.hypot(x - spot.x, y - spot.y) > spot.wide + 4 * size);
+  // Trees make room for roads. Hills and mountains do not: roads go around them.
+  const roads = measureLines(coursesOf(map).map(({ points }) => points));
+  const offRoads = (wild: Wild, room: number): boolean =>
+    wild.kind === 'hill' || wild.kind === 'mountain' || roads(wild) > room;
   // In mockup 0.1 trees may stand in the river, and its maps have to stay as they are.
   const toRiver = map.coastlines ? measureRivers(riverLines(map)) : () => Infinity;
   const groundOf = (region: SampleRegion): Ground => ({
@@ -118,12 +125,16 @@ export function decorate(map: SampleMap): Decoration {
       return [
         ...grass.map(dress),
         ...here.map(({ field }) => field),
-        ...standing.filter(clear).map(dress),
+        ...standing.filter((wild) => clear(wild) && offRoads(wild, TREE_FROM_ROAD)).map(dress),
       ];
     },
     // Mockup 0.1 shows nothing from far away, mockup 0.2 does.
     far: (region) =>
-      map.coastlines ? farNatureOf(region, map, toRiver).filter(clearOfBuildings).map(dress) : [],
+      map.coastlines
+        ? farNatureOf(region, map, toRiver)
+            .filter((wild) => clearOfBuildings(wild) && offRoads(wild, 8 + 6 * wild.size))
+            .map(dress)
+        : [],
   };
 }
 

@@ -36,6 +36,9 @@ const light = {
   field: '#e7c665',
   field2: '#d4ae4e',
   road: '#d9c69c',
+  // From mockup 0.2: cut stone, and the joints between it.
+  stone: '#b9b3a8',
+  stone2: '#d3cdc1',
   shadow: 'rgba(0,0,0,0.14)',
   // From mockup 0.2, as 0.1 has neither.
   desert: '#ecdcaa',
@@ -88,6 +91,8 @@ const dark: Theme = {
   field: '#a88f45',
   field2: '#8f7638',
   road: '#8d7d5c',
+  stone: '#8a857c',
+  stone2: '#a19b90',
   shadow: 'rgba(0,0,0,0.3)',
   desert: '#857650',
   desert2: '#786a45',

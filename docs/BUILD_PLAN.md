@@ -685,10 +685,10 @@ stutter.
 **Needs:** B08, A17. **Done when:** a settlement grows visibly and stably as
 its buildings change.
 
-#### B13 · Roads
-1. [ ] Draw roads from the road graph as smooth paths; paved roads look
+#### B13 · Roads ✅
+1. [x] Draw roads from the road graph as smooth paths; paved roads look
    different.
-2. [ ] Road under construction shown dashed.
+2. [x] Road under construction shown dashed.
 
 **Needs:** A15. **Done when:** roads match the state at every zoom.
 

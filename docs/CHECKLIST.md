@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-31: 57 done, 0 now, 80 left to do (137 items).
+Count on 2026-12-31: 58 done, 0 now, 79 left to do (137 items).
 
 ## Done
 
@@ -171,6 +171,9 @@ Count on 2026-12-31: 57 done, 0 now, 80 left to do (137 items).
 - [x] **50. Settlement layouts** generated from the simulation, on one region. Every real house is one hut, workshops stand
   on ground that suits them, fields lie next door, and two people build each one step by step. Nothing that stands ever
   moves. Report 052, approved 2026-12-31. Several regions are item 109. (B11)
+- [x] **51. Roads on the map.** Dirt and paved roads from the world's own roads, around houses and over rivers on bridges. A
+  new road is laid bit by bit, and a cut one fades. Report 053, approved 2026-12-31. How many days of work a road takes stays
+  open until before item 63. (B13)
 
 ## Now
 
@@ -182,7 +185,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **51. Roads on the map.** (B13)
 - [ ] **52. A living map:** people, smoke and caravans that show real work. (B12)
 - [ ] **53. First speed check.** (B10)
 - [ ] **54. The settlement panel with real data.** (C07)
