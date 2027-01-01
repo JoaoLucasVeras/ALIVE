@@ -1587,7 +1587,7 @@ Every feature in the concept mockup and the task that delivers it:
 | Settlement panel: tier progress, roles, diet, workers, stores | C07, C15 |
 | Advisors feed | C11 |
 | Decision card with recommendation and timer | C14, C19, A52 |
-| Rival settlements with limited information | C07, A26 |
+| Rival settlements with limited information | C15, A26 |
 | Light and dark themes | B01, C01 |
 | Phone layout | C01 |
 
