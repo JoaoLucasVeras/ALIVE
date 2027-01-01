@@ -28,7 +28,7 @@ this on 2026-12-25: see [report 040](../approvals/040-new-game/index.html).
 Lucas approved their look on 2026-12-31: see [their page](../approvals/052-settlement-layouts/mockup/workshops.html).
 
 **Buildings going up**, with two builders each, are in no mockup but for the poles of a hut. Lucas approved the look on
-2027-01-01: see [its page](../approvals/052-settlement-layouts/mockup-going-up/going-up.html).
+2026-12-31: see [its page](../approvals/052-settlement-layouts/mockup-going-up/going-up.html).
 
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in

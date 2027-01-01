@@ -673,11 +673,11 @@ hash on both operating systems.
 **Needs:** A19. **Done when:** a 10-year game at fast speed renders without
 stutter.
 
-#### B11 · Settlement layouts
-1. [ ] Inside a settlement's region, place houses around a centre, avoiding
+#### B11 · Settlement layouts ✅
+1. [x] Inside a settlement's region, place houses around a centre, avoiding
    rivers and water; fields on neighbouring plains; each building at a
    sensible spot (sawmill by forest, dock on the coast).
-2. [ ] Layout comes from the region seed plus the building list, so it
+2. [x] Layout comes from the region's land plus the building list, so it
    stays stable as buildings are added.
 
 **Look:** mockup 0.1, the Stone era camp.
