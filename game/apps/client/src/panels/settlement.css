@@ -1,5 +1,6 @@
 /* The settlement panel, from the mockup of report 055. Works together with panels.css. */
-#settlement.below {
+#settlement.below,
+#guidance.below {
   mask-image: linear-gradient(#000 calc(100% - 34px), #0005);
 }
 #settlement .under {

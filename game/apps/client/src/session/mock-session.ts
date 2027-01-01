@@ -1,5 +1,5 @@
 import type { FocusArea, Guidance, OrderKind, PlayerCommand, Speed } from '@alive/sim';
-import { checkCommand, FOCUS_AREAS, startingGuidance } from '@alive/sim';
+import { checkCommand, FOCUS_AREAS, LIFE_AREAS, startingGuidance } from '@alive/sim';
 import { cellToId } from '@alive/hex';
 import { campMap } from '../render/sample-map.ts';
 import { FOCUS_NAMES, LEVEL_NAMES, LIFE } from '../panels/words.ts';
@@ -280,6 +280,8 @@ export class MockSession implements SessionView {
       ],
       stores: this.#describeStores(),
       guidance,
+      followed: { focus: FOCUS_AREAS, life: LIFE_AREAS },
+      wayChanges: {},
       orders: this.#orders.map((order) => this.#describeOrder(order)),
       offers,
       ordersFinished: this.#ordersFinished,

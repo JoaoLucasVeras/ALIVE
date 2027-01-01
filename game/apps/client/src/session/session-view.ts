@@ -1,4 +1,4 @@
-import type { Guidance, OrderKind, PlayerCommand, Speed } from '@alive/sim';
+import type { FocusArea, Guidance, LifeArea, OrderKind, PlayerCommand, Speed } from '@alive/sim';
 
 /**
  * The only way the interface reads the game and changes it. The real world stands behind it
@@ -31,6 +31,10 @@ export interface GameState {
   /** Left out while nothing is being learned. */
   research?: ResearchState;
   guidance: Guidance;
+  /** What of the guidance people act on already. The rest can be set, and counts later. */
+  followed: { focus: readonly FocusArea[]; life: readonly LifeArea[] };
+  /** How far changes in the way of life are. An area that is not changing is left out. */
+  wayChanges: Partial<Record<LifeArea, WayChange>>;
   orders: RunningOrder[];
   /** Every order the player could give, best suggestion first. */
   offers: OrderOffer[];
@@ -54,6 +58,15 @@ export interface StoreState {
   foodGroups?: number;
   /** What an order has just added. Shown for a few seconds. */
   gained?: number;
+}
+
+/** A new choice in the way of life, on its way to becoming a habit. */
+export interface WayChange {
+  /** People have not heard it yet, are getting used to it, or have just got used to it. */
+  now: 'waits' | 'settling' | 'settled';
+  daysLeft: number;
+  /** How many days it takes in all. */
+  of: number;
 }
 
 export interface ResearchState {

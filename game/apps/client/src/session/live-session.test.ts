@@ -4,6 +4,7 @@ import { idToCell } from '@alive/hex';
 import type { DummyCommand, Fx, System, World } from '@alive/sim';
 import { add, fx, loadWorld, startGame, SYSTEMS } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
+import { zoomLevel } from '../render/camera.ts';
 import { knownMap } from '../render/known-map.ts';
 import { dateAfter } from './calendar.ts';
 import { describeGame } from './describe-game.ts';
@@ -190,6 +191,23 @@ describe('the panels on a real world', () => {
     expect(saved.civilisations[0]?.wayOfLife.land).toBe(2);
   });
 
+  it('tells how a new way of life settles in, also while paused', async () => {
+    const { clock, session } = await begin();
+    clock.pass(3 * DAY);
+    session.send({ type: 'SetSpeed', speed: 0 });
+    session.send({ type: 'SetWayOfLife', area: 'food', choice: 0 });
+    expect(session.getState().wayChanges).toMatchObject({ food: { now: 'waits' } });
+    session.send({ type: 'SetSpeed', speed: 1 });
+    clock.pass(DAY);
+    expect(session.getState().wayChanges).toMatchObject({
+      food: { now: 'settling', daysLeft: 14 },
+    });
+    clock.pass(14 * DAY);
+    expect(session.getState().wayChanges).toMatchObject({ food: { now: 'settled' } });
+    clock.pass(3 * DAY);
+    expect(session.getState().wayChanges).toEqual({});
+  });
+
   it('does not send a command that breaks a rule', async () => {
     const { session, calls } = await begin();
     session.send({ type: 'SetFocus', area: 'trade', level: 'high' });
@@ -280,6 +298,11 @@ describe('the date', () => {
 });
 
 describe('the map of the land a people knows', () => {
+  it('starts close enough to see people, on every screen', async () => {
+    const { start, phoneStart = start } = knownMap((await begin()).world.getState(), 'Ashvale');
+    expect([start, phoneStart].map(({ zoom }) => zoomLevel(zoom))).toEqual(['Close', 'Close']);
+  });
+
   it('shows the land around the camp, and says nothing about the rest', async () => {
     const { world } = await begin();
     const view = world.getState();

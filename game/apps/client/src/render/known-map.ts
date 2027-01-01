@@ -32,8 +32,8 @@ export function knownMap(view: PlayerView, name: string): SampleMap {
   const { x, y } = centre(idToCell(view.size, home));
   return {
     size: view.size,
+    // Close enough to see people, also on a phone.
     start: { x, y: y + BELOW_CAMP, zoom: 1.45 },
-    phoneStart: { x, y: y + BELOW_CAMP, zoom: 1.2 },
     regions: view.regions.map((region, id) => knownRegion(view.size, region, id)),
     coastlines: true,
     // The later stages of a people are not in the world yet.
