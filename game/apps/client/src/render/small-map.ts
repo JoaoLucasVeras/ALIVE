@@ -1,7 +1,13 @@
 import type { Point } from '@alive/hex';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
-import { looksSame, regionsAround, regionsToRedraw, regionsWithOtherHomes } from './changes.ts';
+import {
+  looksSame,
+  regionsAround,
+  regionsToRedraw,
+  regionsWithOtherHomes,
+  regionsWithOtherRoads,
+} from './changes.ts';
 import { decorate } from './decoration.ts';
 import { centre, corners, HEX_WIDTH, RADIUS } from './map-units.ts';
 import { peopleColour } from './peoples.ts';
@@ -60,12 +66,14 @@ export class SmallMap {
   update(map: SampleMap): void {
     const before = this.#map;
     this.#map = map;
-    if (map.regions === before.regions && map.homes === before.homes) return;
+    const { regions, homes, roadLinks } = before;
+    if (map.regions === regions && map.homes === homes && map.roadLinks === roadLinks) return;
     // Trees make room for what is built, on this map too.
     const land = [
       ...new Set([
         ...regionsToRedraw(before, map, looksSame),
         ...regionsWithOtherHomes(before, map),
+        ...regionsWithOtherRoads(before, map),
       ]),
     ];
     const held = map.regions.filter((region, id) => {

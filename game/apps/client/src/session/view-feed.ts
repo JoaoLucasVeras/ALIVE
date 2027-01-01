@@ -1,6 +1,6 @@
 import type { GameData } from '@alive/data';
 import type { Region, RegionView, World } from '@alive/sim';
-import { canFind, FOG, viewRegion } from '@alive/sim';
+import { canFind, FOG, knownRoads, viewRegion } from '@alive/sim';
 import type { PlayerView, RowChanges, ViewChanges } from './player-view.ts';
 import { applyChanges, viewWorld } from './player-view.ts';
 import { sameData } from './same-data.ts';
@@ -33,18 +33,21 @@ export class ViewFeed {
     const told = this.#told;
     const { people } = told;
     const civilisation = world.civilisations[people];
+    const isOwn = ({ civ }: { civ: number | null }): boolean => civ === people;
     const regions = this.#regions(world);
-    const settlements = rowChanges(told.settlements, world.settlements, people);
-    const movers = rowChanges(told.movers, world.movers, people);
+    const settlements = rowChanges(told.settlements, world.settlements.filter(isOwn));
+    const movers = rowChanges(told.movers, world.movers.filter(isOwn));
+    const roads = rowChanges(told.roads, knownRoads(world, people));
     const itself = !sameData(told.civilisation, civilisation);
-    if (told.tick === world.tick && !regions && !settlements && !movers && !itself)
-      return undefined;
+    const same = !regions && !settlements && !movers && !roads && !itself;
+    if (told.tick === world.tick && same) return undefined;
     const changes: ViewChanges = structuredClone({
       tick: world.tick,
       ...(regions && { regions }),
       ...(itself && { civilisation }),
       ...(settlements && { settlements }),
       ...(movers && { movers }),
+      ...(roads && { roads }),
     });
     this.#told = applyChanges(told, changes);
     return changes;
@@ -100,17 +103,15 @@ export class ViewFeed {
   }
 }
 
-/** Compares a people's own rows of a table with what was told. Both are sorted by id. */
-function rowChanges<T extends { id: number; civ: number | null }>(
+/** Compares the rows a people may know with what was told. Both are sorted by id. */
+function rowChanges<T extends { id: number }>(
   told: readonly T[],
-  table: readonly T[],
-  people: number,
+  rows: readonly T[],
 ): RowChanges<T> | undefined {
   const changed: T[] = [];
   const removed: number[] = [];
   let at = 0;
-  for (const row of table) {
-    if (row.civ !== people) continue;
+  for (const row of rows) {
     for (; (told[at]?.id ?? Infinity) < row.id; at++) removed.push(told[at]?.id ?? 0);
     const before = told[at]?.id === row.id ? told[at++] : undefined;
     if (!sameData(before, row)) changed.push(row);

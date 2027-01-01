@@ -14,11 +14,13 @@ const measures = new WeakMap<readonly RiverLine[], (at: Point) => number>();
 /** Measures how far a point is from the middle of the nearest river, up to `REACH`. */
 export function measureRivers(lines: readonly RiverLine[]): (at: Point) => number {
   let measure = measures.get(lines);
-  if (!measure) measures.set(lines, (measure = measureFrom(lines)));
+  if (!measure)
+    measures.set(lines, (measure = measureLines(lines.map(({ points }) => drawnCurve(points)))));
   return measure;
 }
 
-function measureFrom(lines: readonly RiverLine[]): (at: Point) => number {
+/** The same for any lines, given by their points. */
+export function measureLines(lines: readonly (readonly Point[])[]): (at: Point) => number {
   const squares = new Map<string, Part[]>();
   const square = (value: number): number => Math.floor(value / SQUARE);
   const add = (part: Part): void => {
@@ -31,8 +33,7 @@ function measureFrom(lines: readonly RiverLine[]): (at: Point) => number {
       }
     }
   };
-  for (const { points } of lines) {
-    const curve = drawnCurve(points);
+  for (const curve of lines) {
     for (let i = 1; i < curve.length; i++) add([curve[i - 1] as Point, curve[i] as Point]);
   }
   return ({ x, y }) => {

@@ -174,7 +174,8 @@ Count on 2026-12-31: 57 done, 1 now, 79 left to do (137 items).
 
 ## Now
 
-- [ ] **51. Roads on the map.** The mockup of the look waits for approval. Then roads are built, for report 053.
+- [ ] **51. Roads on the map.** The look was approved on 2026-12-31 (mockup of report 053).
+  The roads are built, and report 053 waits for approval.
   How many days of work a road takes stays open until before item 63. (B13)
 
 ## Left to do

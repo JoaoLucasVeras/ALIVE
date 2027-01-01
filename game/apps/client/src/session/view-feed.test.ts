@@ -1,11 +1,13 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { neighbourIds } from '@alive/hex';
-import { testMap } from '@alive/mapgen';
+import { isWater, testMap } from '@alive/mapgen';
 import type { System, World } from '@alive/sim';
 import {
+  buildRoad,
   createSettlement,
   createWorld,
+  cutRoad,
   depositsIn,
   farm,
   FOG,
@@ -51,7 +53,7 @@ const stir: System = {
     for (const mover of world.movers) {
       if (rng.chance(luck, fx(0.2))) mover.region = any(neighbourIds(world.size, mover.region));
     }
-    switch (rng.int(luck, 12)) {
+    switch (rng.int(luck, 14)) {
       case 0:
         region.owner = rng.chance(luck, fx(0.3)) ? null : people.id;
         break;
@@ -104,6 +106,16 @@ const stir: System = {
           kind: 'scout',
           region: region.id,
         });
+        break;
+      case 12: {
+        const next = world.regions[any(neighbourIds(world.size, region.id))];
+        if (next && !isWater(next) && !isWater(region)) buildRoad(world, region.id, next.id);
+        break;
+      }
+      case 13: {
+        const road = world.roads[0];
+        if (road) cutRoad(world, road.from, road.to);
+      }
     }
   },
 };

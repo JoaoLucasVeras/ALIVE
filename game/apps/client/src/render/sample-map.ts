@@ -51,6 +51,18 @@ export interface Underway {
   done: number;
 }
 
+/** A road between two regions that touch, or one that is being laid there. */
+export interface RoadLink {
+  id: number;
+  /** The region with the lower id first. */
+  from: Cell;
+  to: Cell;
+  /** How much of the work is done, from 0 to 1. Left out when the road is finished. */
+  done?: number;
+  /** How much of it is paved, from 0 to 1. Left out for a dirt road. */
+  paved?: number;
+}
+
 /** A place of the mockup's mid game, which is only a picture. */
 export interface SampleSettlement {
   name: string;
@@ -88,6 +100,8 @@ export interface SampleMap {
   /** Cells the river and the roads pass through. A generated map has `rivers` in its regions. */
   river: Cell[];
   roads: Cell[][];
+  /** The roads of a real world, sorted by id. */
+  roadLinks?: readonly RoadLink[];
   tin?: Cell;
   /** Where the influence meter is shown. */
   meter?: Cell;

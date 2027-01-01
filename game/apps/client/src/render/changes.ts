@@ -1,6 +1,8 @@
 import type { Cell } from '@alive/hex';
 import { cellToId, isInside, neighbours } from '@alive/hex';
 import { sameData } from '../session/same-data.ts';
+import type { Course } from './road-course.ts';
+import { coursesOf } from './road-course.ts';
 import type { MapHome, SampleMap, SampleRegion } from './sample-map.ts';
 
 /** The regions across each edge, where they are on the map. */
@@ -37,6 +39,18 @@ export function regionsToRedraw(
     for (const other of regionsAround(map, region.cell)) if (other) redraw.add(other);
   });
   return redraw;
+}
+
+/** The regions that a road came to, left or runs through another way, and those around them. */
+export function regionsWithOtherRoads(before: SampleMap, map: SampleMap): SampleRegion[] {
+  const [old, now] = [coursesOf(before), coursesOf(map)];
+  if (old === now) return [];
+  const isIn = (all: readonly Course[], { points }: Course): boolean =>
+    all.some((course) => course.points === points);
+  return [...old.filter((road) => !isIn(now, road)), ...now.filter((road) => !isIn(old, road))]
+    .flatMap(({ cells }) => cells)
+    .flatMap((cell) => [map.regions[cellToId(map.size, cell)], ...regionsAround(map, cell)])
+    .filter((region) => region !== undefined);
 }
 
 /** The regions where a home came, went, built or became the first one, and those around them. */

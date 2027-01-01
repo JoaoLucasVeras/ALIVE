@@ -43,10 +43,6 @@ const IN_FIRST_CAMP: readonly Circle[] = [
     [2, -30, 16],
     [36, -12, 15],
   ] as const),
-  ...FIRST_HUTS.flatMap(([x, y]): Circle[] => [
-    [x, y, 19],
-    [x, y - 18, 10],
-  ]),
   // Bushes, trees, baskets, and where people build, learn and trade.
   ...([
     [-73, 32, 22],
@@ -68,6 +64,11 @@ const IN_FIRST_CAMP: readonly Circle[] = [
     [28, 22, 12],
   ] as const),
 ];
+/** Kept free for the first two huts. */
+const FOR_FIRST_HUTS = FIRST_HUTS.flatMap(([x, y]): Circle[] => [
+  [x, y, 19],
+  [x, y - 18, 10],
+]);
 /** Fire, tents and basket of any other camp. */
 const IN_SMALL_CAMP: readonly Circle[] = [
   ...([
@@ -91,6 +92,10 @@ const FIELD = { size: 0.46, wide: 19, high: 14, room: 10, fromRiver: 18 };
 /** The fields of one farm, side by side, and the farms of one region. */
 const FIELDS = [-1, 0, 1] as const;
 const FARMS = [-0.5, 0.5] as const;
+
+/** What stands in a camp besides its buildings. */
+export const roomOfCamp = ({ first }: MapHome): readonly Circle[] =>
+  first ? IN_FIRST_CAMP : IN_SMALL_CAMP;
 
 const NOTHING: Layout = { buildings: [], fields: [], kept: [], bottom: 0 };
 
@@ -116,7 +121,7 @@ export function layoutOf(home: MapHome, map: SampleMap): Layout {
 function plan(home: MapHome, map: SampleMap): Layout {
   const { cell, first, buildings } = home;
   const land = landAround(cell, map);
-  const taken: Circle[] = [...(first ? IN_FIRST_CAMP : IN_SMALL_CAMP)];
+  const taken: Circle[] = [...roomOfCamp(home), ...(first ? FOR_FIRST_HUTS : [])];
   const layout: Layout = { buildings: [], fields: [], kept: [], bottom: 0 };
   const farms = farmland(cell, map);
   const spots = spotsAround(cell);

@@ -15,6 +15,7 @@ import { centre, HEX_UNITS } from './map-units.ts';
 import { Fog } from './fog.ts';
 import { Outline } from './outline.ts';
 import { drawContested } from './overlay.ts';
+import { RoadsView } from './roads-view.ts';
 import type { SampleMap } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
@@ -34,7 +35,7 @@ const PUFFS = 3;
 const REDRAW_MS = 4;
 
 /**
- * The map on screen, drawn as in the mockup. From back to front: land, what stands on it, the
+ * The map on screen, drawn as in the mockup. From back to front: land, roads, what stands on it, the
  * colours of the peoples, homes with people and carts, smoke, borders, fog, what is picked, names.
  */
 export class MapView {
@@ -59,6 +60,7 @@ export class MapView {
   #carts: { sprite: Sprite; road: Point[]; speed: number; start: number }[] = [];
   #tin = new Sprite();
   #camps: HomesView;
+  #roads: RoadsView;
   #smokeFar: FarSmoke | undefined;
   #atlas: Atlas;
   #labels: MapLabels;
@@ -76,6 +78,7 @@ export class MapView {
     this.#homeLabels = new HomeLabels(map, theme, sharpness);
     this.#names.addChild(this.#labels.root, this.#homeLabels.root);
     this.#camps = new HomesView(map, atlas);
+    this.#roads = new RoadsView(map, atlas, theme);
     this.#fog = new Fog(map, theme);
     this.#outline = new Outline(map.size, theme);
     this.#theme = theme;
@@ -85,7 +88,9 @@ export class MapView {
     this.#standing = new Standing(map, atlas);
     this.#world.addChild(
       this.#land.root,
+      this.#roads.ground,
       this.#standing.root,
+      this.#roads.people,
       ...(map.bands ? [] : [this.#territory.tints]),
       this.#tinLayer,
       this.#streets,
@@ -163,6 +168,7 @@ export class MapView {
     this.#territory.paint(theme);
     drawContested(this.#contested.near.clear(), this.#map, theme, false);
     drawContested(this.#contested.far.clear(), this.#map, theme, true);
+    this.#roads.paint(theme);
     this.#fog.paint(theme);
     this.#outline.paint(theme);
     this.#labels.paint(theme, sharpness);
@@ -186,6 +192,7 @@ export class MapView {
       this.#territory.update(map);
       this.#fog.update(map);
     }
+    this.#roads.update(map);
     this.#camps.update(map);
     this.#homeLabels.update(map);
     this.#busy = this.#news = true;
@@ -259,6 +266,7 @@ export class MapView {
     this.#fog.follow(camera);
     this.#outline.follow(camera.zoom);
     this.#standing.follow(camera);
+    this.#roads.follow(camera);
     this.#camps.follow(camera);
     this.#labels.follow(camera);
     this.#homeLabels.follow(camera);
@@ -274,12 +282,14 @@ export class MapView {
   /** For somebody who wants no movement: buildings are shown as far as they really are. */
   keepUp(): void {
     this.#camps.keepUp();
+    this.#roads.keepUp();
   }
 
   /** Moves people, carts, smoke and waves on. */
   animate(seconds: number): void {
     const time = (this.#seconds += seconds);
     this.#camps.animate(time, seconds);
+    this.#roads.animate(time, seconds);
     this.#smokeFar?.animate(time);
     for (const { sprite, road, speed, start } of this.#carts) {
       const along = (time * speed + start) % 2;

@@ -1,7 +1,13 @@
 import { cellToId } from '@alive/hex';
 import { Container, Mesh, MeshGeometry, Sprite } from 'pixi.js';
 import type { Camera, ZoomLevel } from './camera.ts';
-import { looksSame, regionsAround, regionsToRedraw, regionsWithOtherHomes } from './changes.ts';
+import {
+  looksSame,
+  regionsAround,
+  regionsToRedraw,
+  regionsWithOtherHomes,
+  regionsWithOtherRoads,
+} from './changes.ts';
 import type { Decoration } from './decoration.ts';
 import { decorate } from './decoration.ts';
 import { centre } from './map-units.ts';
@@ -68,9 +74,11 @@ export class Standing implements RedrawsInPieces {
    */
   update(map: SampleMap): void {
     const before = this.#map;
-    if (map.regions === before.regions && map.homes === before.homes) return;
+    const { regions, homes, roadLinks } = before;
+    if (map.regions === regions && map.homes === homes && map.roadLinks === roadLinks) return;
     const redraw = new Set(regionsToRedraw(before, map, standsSame));
     for (const region of regionsWithOtherHomes(before, map)) redraw.add(region);
+    for (const region of regionsWithOtherRoads(before, map)) redraw.add(region);
     this.#map = map;
     for (const { piece } of this.#pieces) refill(piece, map);
     if (redraw.size === 0) return;

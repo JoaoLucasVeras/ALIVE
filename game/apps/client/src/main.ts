@@ -10,6 +10,7 @@ import { showStory } from './panels/story.tsx';
 import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
+import { MapNews } from './render/map-news.ts';
 import { MapView } from './render/map-view.ts';
 import { BELOW_CAMP, KnownMap } from './render/known-map.ts';
 import { centre, RADIUS } from './render/map-units.ts';
@@ -244,11 +245,12 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     });
   }
 
-  onMapChange?.((next) => {
+  const news = new MapNews((next) => {
     shown = next;
     view.update(next);
     smallMap?.update(next);
   });
+  onMapChange?.((next) => news.take(next));
 
   stage.onPaint(() => {
     smallMap?.paint(stage.theme);
@@ -263,6 +265,7 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     const pace = decision ? 0 : speed;
     if (!camera.smooth) view.keepUp();
     else if (pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);
+    news.catchUp();
     view.follow(camera);
     smallMap?.follow(camera, view.busy);
   });

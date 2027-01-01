@@ -1,7 +1,7 @@
 import type { GameData } from '@alive/data';
 import type { GridSize } from '@alive/hex';
-import type { Civilisation, Mover, RegionView, Settlement, World } from '@alive/sim';
-import { viewRegion } from '@alive/sim';
+import type { Civilisation, Mover, RegionView, Road, Settlement, World } from '@alive/sim';
+import { knownRoads, viewRegion } from '@alive/sim';
 
 /**
  * Everything the screen gets of the world: what one people knows, and nothing more. Plain data.
@@ -22,6 +22,8 @@ export interface PlayerView {
   settlements: readonly Settlement[];
   /** Sorted by id. */
   movers: readonly Mover[];
+  /** Those it knows of, finished. Sorted by id. */
+  roads: readonly Road[];
 }
 
 /** What is different from the last view. A part that is left out did not change. */
@@ -32,6 +34,7 @@ export interface ViewChanges {
   civilisation?: Civilisation;
   settlements?: RowChanges<Settlement>;
   movers?: RowChanges<Mover>;
+  roads?: RowChanges<Road>;
 }
 
 export interface RowChanges<T> {
@@ -54,12 +57,13 @@ export function viewWorld(world: World, people: number, data: GameData): PlayerV
     civilisation,
     settlements: world.settlements.filter(({ civ }) => civ === people),
     movers: world.movers.filter(({ civ }) => civ === people),
+    roads: knownRoads(world, people),
   });
 }
 
 /** The next view. Parts that did not change are the same objects as before. */
 export function applyChanges(view: PlayerView, changes: ViewChanges): PlayerView {
-  const { tick, regions, civilisation, settlements, movers } = changes;
+  const { tick, regions, civilisation, settlements, movers, roads } = changes;
   const next = { ...view, tick };
   if (regions) {
     const all = [...view.regions];
@@ -69,6 +73,7 @@ export function applyChanges(view: PlayerView, changes: ViewChanges): PlayerView
   if (civilisation) next.civilisation = civilisation;
   if (settlements) next.settlements = mergeRows(view.settlements, settlements);
   if (movers) next.movers = mergeRows(view.movers, movers);
+  if (roads) next.roads = mergeRows(view.roads, roads);
   return next;
 }
 

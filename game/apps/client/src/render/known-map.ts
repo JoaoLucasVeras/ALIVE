@@ -9,7 +9,7 @@ import { beginOrder, carryOn } from './building-order.ts';
 import { looksSame, regionsAround } from './changes.ts';
 import { centre } from './map-units.ts';
 import { keepRivers } from './rivers.ts';
-import type { MapHome, SampleMap, SampleRegion, Terrain } from './sample-map.ts';
+import type { MapHome, RoadLink, SampleMap, SampleRegion, Terrain } from './sample-map.ts';
 
 const DRAWN: Readonly<Record<Ground, Terrain>> = {
   plains: 'plains',
@@ -42,6 +42,7 @@ export function knownMap(view: PlayerView, name: string): SampleMap {
     settlements: [],
     river: [],
     roads: [],
+    roadLinks: linksOf(view),
     places: [],
   };
 }
@@ -85,8 +86,16 @@ export class KnownMap {
       view.settlements === before.settlements
         ? old.homes
         : keepSame(old.homes, homesOf(view, this.#name));
-    if (changed.length === 0 && homes === old.homes) return undefined;
-    this.#map = { ...old, regions: changed.length > 0 ? regions : old.regions, homes };
+    const roadLinks = sameData(view.roads, before.roads) ? old.roadLinks : linksOf(view);
+    if (changed.length === 0 && homes === old.homes && roadLinks === old.roadLinks) {
+      return undefined;
+    }
+    this.#map = {
+      ...old,
+      regions: changed.length > 0 ? regions : old.regions,
+      homes,
+      ...(roadLinks && { roadLinks }),
+    };
     if (!changed.some((id) => changesRivers(old, this.#map, id))) keepRivers(old, this.#map);
     return this.#map;
   }
@@ -100,6 +109,10 @@ function changesRivers(old: SampleMap, map: SampleMap, id: number): boolean {
     (each) => (each?.rivers ?? []).length > 0,
   );
 }
+
+/** The world has only finished dirt roads yet. Work on roads comes with expansion, and paving later. */
+const linksOf = ({ size, roads }: PlayerView): RoadLink[] =>
+  roads.map(({ id, from, to }) => ({ id, from: idToCell(size, from), to: idToCell(size, to) }));
 
 function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
   return settlements.flatMap(

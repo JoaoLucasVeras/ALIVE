@@ -1,8 +1,10 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { fx } from '@alive/data/fx';
+import { idToCell, neighbourIds } from '@alive/hex';
+import { isWater } from '@alive/mapgen';
 import type { World } from '@alive/sim';
-import { createWorld, FOG, placeFirstCamps } from '@alive/sim';
+import { buildRoad, createWorld, cutRoad, FOG, placeFirstCamps } from '@alive/sim';
 import { describe, expect, it } from 'vitest';
 import { viewWorld } from '../session/player-view.ts';
 import { KnownMap, knownMap } from './known-map.ts';
@@ -16,6 +18,27 @@ function begun(): World {
 }
 
 describe('the map of what a people knows', () => {
+  it('has the roads of the world, and keeps them the same until one is built or cut', () => {
+    const world = begun();
+    const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');
+    expect(known.map.roadLinks).toEqual([]);
+    const home = world.settlements[0]?.regions[0] ?? 0;
+    const next = neighbourIds(world.size, home).find((id) => {
+      const region = world.regions[id];
+      return region && !isWater(region);
+    });
+    if (next === undefined) throw new Error('No land beside the camp');
+    buildRoad(world, home, next);
+    const built = known.update(viewWorld(world, 0, data));
+    expect(built?.roadLinks?.map(({ from, to }) => [from, to])).toEqual([
+      [home, next].sort((a, b) => a - b).map((id) => idToCell(world.size, id)),
+    ]);
+    world.tick += 1;
+    expect(known.update(viewWorld(world, 0, data))).toBeUndefined();
+    cutRoad(world, home, next);
+    expect(known.update(viewWorld(world, 0, data))?.roadLinks).toEqual([]);
+  });
+
   it('has nothing of land it has never seen, not even its ground or rivers', () => {
     const world = begun();
     const { regions } = knownMap(viewWorld(world, 0, data), 'Ashvale');

@@ -21,6 +21,7 @@ export * from './region-view.ts';
 export * as rng from '@alive/data/rng';
 export * from './replay/index.ts';
 export * from './save/index.ts';
+export * from './known-roads.ts';
 export * from './roads.ts';
 export * from './season.ts';
 export * from './settlement.ts';
