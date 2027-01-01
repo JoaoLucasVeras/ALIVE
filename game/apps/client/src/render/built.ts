@@ -1,11 +1,13 @@
 import type { Container } from 'pixi.js';
 import { Sprite } from 'pixi.js';
+import type { Climate } from './season-colours.ts';
 import type { Underway } from './sample-map.ts';
 import type { Layout, Part } from './settlement-layout.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
 import { stepsOfRising } from './sprites/going-up.ts';
+import { inClimate } from './sprites/seasonal.ts';
 
 /** From the point where a building is drawn to its foot, at size 1. */
 const FOOT = 10;
@@ -39,18 +41,25 @@ interface Drawing extends Work {
 export class Built {
   #parentOf: (part: Part) => Container;
   #atlas: Atlas;
+  #climate: Climate | undefined;
   #works = new Map<string, Drawing>();
   #fading: { sprite: Sprite; left: number }[] = [];
 
   /** The parents sort what stands on them, if they are crowds that people walk through. */
-  constructor(parentOf: (part: Part) => Container, atlas: Atlas) {
+  constructor(parentOf: (part: Part) => Container, atlas: Atlas, climate?: Climate) {
     this.#parentOf = parentOf;
+    this.#climate = climate;
     this.#atlas = atlas;
   }
 
   /** Those not drawn to the end yet, in the order they were begun. */
   get open(): Work[] {
     return [...this.#works.values()].filter(({ shown }) => shown < 1);
+  }
+
+  /** Their places in the list of buildings. */
+  get rising(): ReadonlySet<number> {
+    return new Set(this.open.flatMap(({ parts: [part] }) => (part ? [part.of] : [])));
   }
 
   /** Takes in what stands there and what goes up. `animate` or `keepUp` draws it. */
@@ -133,7 +142,8 @@ export class Built {
 
   #add(name: SpriteName, part: Part, alpha: number): Sprite {
     const { x, y, size, flat, turn = 0 } = part;
-    const sprite = new Sprite({ texture: this.#atlas.textures[name], x, y, rotation: turn, alpha });
+    const texture = this.#atlas.textures[inClimate(name, this.#climate)];
+    const sprite = new Sprite({ texture, x, y, rotation: turn, alpha });
     sprite.scale.set(size / ATLAS_SCALE);
     sprite.zIndex = flat ? GROUND : y + FOOT * size;
     return this.#parentOf(part).addChild(sprite);

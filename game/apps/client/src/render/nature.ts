@@ -42,7 +42,7 @@ export function natureOf(
   region: SampleRegion,
   ground: Ground,
 ): { grass: Wild[]; standing: Wild[] } {
-  const { cell, terrain, cold } = region;
+  const { cell, terrain, climate } = region;
   if (!terrain || terrain === 'water') return { grass: [], standing: [] };
   const { patches, toRiver } = ground;
   const random = cosmeticRandom(cell.col * 7919 + cell.row * 104729 + 3);
@@ -52,7 +52,7 @@ export function natureOf(
     const away = Math.sqrt(random()) * RADIUS * reach;
     return { x: x + Math.cos(angle) * away, y: y + Math.sin(angle) * away * flat };
   };
-  const usual = cold ? 'snowTree' : 'tree';
+  const usual = climate === 'cold' ? 'snowTree' : 'tree';
   const desertTrees = (region.rivers ?? []).length > 0 ? 0.2 : 0.78;
 
   const trees: Wild[] = [];
@@ -113,7 +113,7 @@ function natureOfPatch(
   { terrain, shape }: PlacedPatch,
   { patches, toRiver, reeds }: Ground,
 ): { grass: Point[]; standing: Wild[] } {
-  const { cell, cold } = region;
+  const { cell, climate } = region;
   const random = cosmeticRandom(
     cell.col * 3571 + cell.row * 9241 + terrain.charCodeAt(0) * 389 + 31,
   );
@@ -140,7 +140,7 @@ function natureOfPatch(
       ...at,
       size: (least + random() * more) / 8,
     }));
-  const usual = cold ? 'snowTree' : 'tree';
+  const usual = climate === 'cold' ? 'snowTree' : 'tree';
   const none = { grass: [], standing: [] };
   switch (terrain) {
     case 'forest': {

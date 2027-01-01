@@ -1,5 +1,6 @@
 import type { Graphics } from 'pixi.js';
 import type { Theme } from '../theme.ts';
+import type { Ink } from './ground-palette.ts';
 import type { Course } from './road-course.ts';
 import { beside, pointAt } from './road-line.ts';
 
@@ -46,22 +47,23 @@ export function drawRoad(
   course: Course,
   { laid, planned, paved, paving }: RoadState,
   theme: Theme,
+  road: Ink,
   { seen, zoom }: { seen: Seen; zoom: number },
 ): void {
   const far = seen === 'far';
   const dirt = far ? Math.max(FAR, THINNEST / zoom) : DIRT;
   const scale = far ? dirt / FAR : 1;
   for (const part of planned) {
-    dashes(draw, course, part, { color: theme.road, width: far ? dirt : 3, scale });
+    dashes(draw, course, part, { ink: road, width: far ? dirt : 3, scale });
   }
   for (const part of laid) {
     trace(draw, course, part);
-    draw.stroke({ color: theme.road, width: dirt, ...ROUND });
+    draw.stroke({ ...road, width: dirt, ...ROUND });
   }
   if (seen === 'close') drawStones(draw, course, laid, paved, theme);
   for (const part of paving) {
     const look = far ? { width: dirt * 0.6, scale } : { width: 1.6, scale: 0.7 };
-    dashes(draw, course, part, { color: theme.stone2, ...look });
+    dashes(draw, course, part, { ink: { color: theme.stone2 }, ...look });
   }
   const wide = far ? dirt * 1.5 : PAVED;
   for (const part of paved) {
@@ -99,7 +101,7 @@ function dashes(
   draw: Graphics,
   course: Course,
   [from, to]: Stretch,
-  { color, width, scale }: { color: string; width: number; scale: number },
+  { ink, width, scale }: { ink: Ink | { color: string }; width: number; scale: number },
 ): void {
   const every = (DASH + GAP) * scale;
   let any = false;
@@ -107,7 +109,7 @@ function dashes(
     trace(draw, course, [along, Math.min(to, along + DASH * scale)]);
     any = true;
   }
-  if (any) draw.stroke({ color, width, ...FLAT });
+  if (any) draw.stroke({ ...ink, width, ...FLAT });
 }
 
 const isIn = (parts: readonly Stretch[], along: number, spare = 0): boolean =>

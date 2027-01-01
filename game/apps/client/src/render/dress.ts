@@ -1,6 +1,8 @@
 import type { Point } from '@alive/hex';
 import type { Wild } from './nature.ts';
+import type { Climate } from './season-colours.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
+import { inClimate } from './sprites/seasonal.ts';
 
 /** A drawing on the map. */
 export interface Placed extends Point {
@@ -23,7 +25,12 @@ const FIR_SHARE = 0.2;
 const FOOT = 6;
 
 /** Gives something wild its drawing. The same place always gets the same one. */
-export function dress({ kind, x, y, size }: Wild): Placed {
+export function dress(wild: Wild, climate?: Climate): Placed {
+  const placed = drawingOf(wild);
+  return { ...placed, name: inClimate(placed.name, climate) };
+}
+
+function drawingOf({ kind, x, y, size }: Wild): Placed {
   const luck = luckAt(x, y);
   const pick = <T>(list: readonly [T, ...T[]]): T =>
     list[Math.floor(luck * 997) % list.length] ?? list[0];

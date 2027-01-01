@@ -6,9 +6,14 @@ import type { HutProgress } from './camp-view.ts';
 import { CampView } from './camp-view.ts';
 import { centre, RADIUS } from './map-units.ts';
 import type { MapHome, SampleMap } from './sample-map.ts';
+import { hasJobs, HomeLife } from './home-life.ts';
+import type { Climate } from './season-colours.ts';
+import type { SeasonMoment } from './season.ts';
+import { ALWAYS_SUMMER } from './season.ts';
 import { layoutOf } from './settlement-layout.ts';
 import { SmallCamp } from './small-camp.ts';
 import type { Atlas } from './sprites/atlas.ts';
+import type { StandingOn } from './work-spots.ts';
 
 /** Homes fade out between these two zooms, as in mockup 0.2. */
 const NO_HOMES = 0.27;
@@ -19,26 +24,37 @@ interface Drawn {
   what: string;
   home: MapHome;
   view: CampView | SmallCamp;
+  /** Its people and smoke. Made when it is first seen from close by. */
+  life?: HomeLife;
 }
 
 /**
- * Where people live: the first home with its ten people, tents around a fire for every other, and
- * what was built around them.
+ * Where people live: tents around a fire, what was built around them, and people at their jobs.
  * A place that appears, goes or moves is drawn without touching the others.
  */
 export class HomesView {
   readonly root = new Container();
   #atlas: Atlas;
+  #on: StandingOn;
+  #map: SampleMap;
+  #season = ALWAYS_SUMMER;
+  #time = 0;
+  /** Whether people are seen: from close by only. */
+  #close = false;
   #homes = new Map<number, Drawn>();
   #way: WayOfLife | undefined;
   #huts: HutProgress | undefined;
 
-  constructor(map: SampleMap, atlas: Atlas) {
+  /** `on` tells what stands on a region. */
+  constructor(map: SampleMap, atlas: Atlas, on: StandingOn) {
+    this.#map = map;
     this.#atlas = atlas;
+    this.#on = on;
     this.update(map);
   }
 
   update(map: SampleMap): void {
+    this.#map = map;
     const { size, homes } = map;
     const gone = new Set(this.#homes.keys());
     for (const home of homes) {
@@ -50,6 +66,7 @@ export class HomesView {
           old.view.build(layoutOf(home, map), home.underway);
         }
         old.home = home;
+        if (old.view instanceof CampView) old.view.showTen(!hasJobs(home));
         gone.delete(home.id);
         continue;
       }
@@ -84,6 +101,11 @@ export class HomesView {
     this.#first?.continueFrom(camp);
   }
 
+  /** In the cold more homes keep their fire going. */
+  showSeason(season: SeasonMoment): void {
+    this.#season = season;
+  }
+
   /** Shows the homes that the camera can see. */
   follow(camera: Camera): void {
     const { x, y, zoom, width, height } = camera;
@@ -94,19 +116,48 @@ export class HomesView {
       const at = centre(home.cell);
       view.root.visible = Math.abs(at.x - x) < across && Math.abs(at.y - y) < down;
     }
+    this.#close = camera.level === 'Close';
+    for (const { view, life } of this.#homes.values()) {
+      if (!this.#close || !view.root.visible) life?.hide();
+    }
+  }
+
+  /** Finds ways for the people on the screen while `goOn` says so. Tells whether all are there. */
+  prepare(goOn: () => boolean): boolean {
+    if (!this.#close) return true;
+    for (const drawn of this.#homes.values()) {
+      const { home, view } = drawn;
+      if (!view.root.visible) continue;
+      if (!goOn()) return false;
+      const fresh = !drawn.life;
+      drawn.life ??= new HomeLife(home, this.#map, this.#on, view.crowd, this.#atlas);
+      drawn.life.update(home, this.#map);
+      const ready = drawn.life.prepare(this.#time, goOn);
+      // While the game is paused nothing else puts them in their place.
+      if (fresh || !ready) drawn.life.animate(this.#time, 0, this.#season, view.rising);
+      if (!ready) return false;
+    }
+    return true;
   }
 
   animate(time: number, seconds: number): void {
-    for (const { view } of this.#homes.values()) {
+    this.#time = time;
+    for (const { view, life } of this.#homes.values()) {
       // People who are not on the screen walk on when it shows them again. Their buildings go on.
-      if (view.root.visible) view.animate(time, seconds);
-      else view.keepUp();
+      if (!view.root.visible) view.keepUp();
+      else {
+        view.animate(time, seconds);
+        if (this.#close) life?.animate(time, seconds, this.#season, view.rising);
+      }
     }
   }
 
   /** Shows every building as far as it really is, for somebody who wants no movement. */
   keepUp(): void {
-    for (const { view } of this.#homes.values()) view.keepUp();
+    for (const { view, life } of this.#homes.values()) {
+      view.keepUp();
+      if (this.#close && view.root.visible) life?.stand(this.#season);
+    }
   }
 
   get #first(): CampView | undefined {
@@ -114,14 +165,19 @@ export class HomesView {
     return undefined;
   }
 
-  #firstCamp({ cell }: MapHome): CampView {
-    const camp = new CampView(cell, this.#atlas);
+  #firstCamp(home: MapHome): CampView {
+    const camp = new CampView(home.cell, this.#atlas, this.#climateOf(home));
+    camp.showTen(!hasJobs(home));
     if (this.#way) camp.showLife(this.#way);
     if (this.#huts) camp.showHuts(this.#huts);
     return camp;
   }
 
-  #smallCamp({ id, cell }: MapHome): SmallCamp {
-    return new SmallCamp(id, cell, this.#atlas);
+  #smallCamp(home: MapHome): SmallCamp {
+    return new SmallCamp(home.id, home.cell, this.#atlas, this.#climateOf(home));
+  }
+
+  #climateOf({ cell }: MapHome): Climate | undefined {
+    return this.#map.regions[cellToId(this.#map.size, cell)]?.climate;
   }
 }

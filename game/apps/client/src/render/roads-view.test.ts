@@ -1,8 +1,8 @@
 import { cellToId } from '@alive/hex';
 import type { Graphics } from 'pixi.js';
-import { Texture } from 'pixi.js';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { THEMES } from '../theme.ts';
+import { GroundPalette } from './ground-palette.ts';
 import { Camera } from './camera.ts';
 import { decorate } from './decoration.ts';
 import { centre } from './map-units.ts';
@@ -11,14 +11,9 @@ import { PER_REGION, RoadWork } from './road-work.ts';
 import { RoadsView } from './roads-view.ts';
 import type { RoadLink, SampleMap } from './sample-map.ts';
 import { campMap } from './sample-map.ts';
-import type { Atlas } from './sprites/atlas.ts';
-import { SPRITE_NAMES } from './sprites/catalogue.ts';
+import { BLANK_ATLAS } from './sprites/blank-atlas.ts';
 
-const atlas = {
-  textures: Object.fromEntries(SPRITE_NAMES.map((name) => [name, Texture.WHITE])),
-  whole: Texture.WHITE,
-  paint: () => undefined,
-} as unknown as Atlas;
+const atlas = BLANK_ATLAS;
 const valley = campMap();
 /** From the camp in the valley over the river, to a place three regions east. */
 const CELLS = [5, 6, 7, 8].map((col) => ({ col, row: 6 }));
@@ -108,13 +103,18 @@ describe('roads on the map', () => {
   const draws = (view: RoadsView): Graphics[] => view.ground.children as Graphics[];
 
   it('shows those that are there at once, and lays new ones bit by bit', () => {
-    const there = new RoadsView(withRoads(...links()), atlas, THEMES.light);
+    const there = new RoadsView(
+      withRoads(...links()),
+      atlas,
+      THEMES.light,
+      new GroundPalette(THEMES.light),
+    );
     there.follow(camera(1.5));
     there.animate(0, 1);
     expect(draws(there)).toHaveLength(1);
     expect(there.people.children).toHaveLength(0);
 
-    const view = new RoadsView(withRoads(), atlas, THEMES.light);
+    const view = new RoadsView(withRoads(), atlas, THEMES.light, new GroundPalette(THEMES.light));
     view.follow(camera(1.5));
     view.update(withRoads(...links()));
     view.animate(1, 1);
@@ -125,7 +125,7 @@ describe('roads on the map', () => {
   });
 
   it('does not make anybody wait for a road that is not on the screen', () => {
-    const view = new RoadsView(withRoads(), atlas, THEMES.light);
+    const view = new RoadsView(withRoads(), atlas, THEMES.light, new GroundPalette(THEMES.light));
     view.follow(camera(1.5, 60));
     view.update(withRoads(...links()));
     view.animate(1, 0.01);
@@ -135,7 +135,12 @@ describe('roads on the map', () => {
   });
 
   it('lets a road that was cut fade from the map', () => {
-    const view = new RoadsView(withRoads(...links()), atlas, THEMES.light);
+    const view = new RoadsView(
+      withRoads(...links()),
+      atlas,
+      THEMES.light,
+      new GroundPalette(THEMES.light),
+    );
     view.follow(camera(0.9));
     view.update(withRoads());
     view.animate(0, 0.6);
@@ -145,7 +150,12 @@ describe('roads on the map', () => {
   });
 
   it('keeps what is left when one part of a road is cut', () => {
-    const view = new RoadsView(withRoads(...links()), atlas, THEMES.light);
+    const view = new RoadsView(
+      withRoads(...links()),
+      atlas,
+      THEMES.light,
+      new GroundPalette(THEMES.light),
+    );
     view.follow(camera(0.9));
     view.update(withRoads(...links().slice(0, 1)));
     view.animate(0, 2);
@@ -155,7 +165,7 @@ describe('roads on the map', () => {
   });
 
   it('draws roads at every zoom, and people only from near', () => {
-    const view = new RoadsView(withRoads(), atlas, THEMES.dark);
+    const view = new RoadsView(withRoads(), atlas, THEMES.dark, new GroundPalette(THEMES.dark));
     view.follow(camera(1.5));
     view.update(withRoads(...links()));
     view.animate(1, 1);

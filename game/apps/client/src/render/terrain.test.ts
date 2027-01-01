@@ -3,6 +3,7 @@ import type { Graphics } from 'pixi.js';
 import { Container } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
 import { THEMES } from '../theme.ts';
+import { GroundPalette } from './ground-palette.ts';
 import { Camera } from './camera.ts';
 import { centre, HEX_WIDTH, RADIUS } from './map-units.ts';
 import { cutIntoPieces, isOnScreen } from './pieces.ts';
@@ -57,7 +58,7 @@ describe('pieces of a map', () => {
 
 describe('the drawn land', () => {
   it('shows only the pieces and rivers on the screen', () => {
-    const terrain = new Terrain(world, THEMES.light);
+    const terrain = new Terrain(world, THEMES.light, new GroundPalette(THEMES.light));
     for (const zoom of [0.6, 1, 2.6]) {
       terrain.follow(camera(zoom));
       const shown = layer(terrain, GROUND).filter(({ visible }) => visible).length;
@@ -68,7 +69,7 @@ describe('the drawn land', () => {
   });
 
   it('shows coast bands from far away, and patches from nearer', () => {
-    const terrain = new Terrain(world, THEMES.light);
+    const terrain = new Terrain(world, THEMES.light, new GroundPalette(THEMES.light));
     const { children } = terrain.root;
     const seen = (zoom: number): unknown[] => {
       terrain.follow(camera(zoom));
@@ -80,7 +81,7 @@ describe('the drawn land', () => {
   });
 
   it('draws only the pieces that changed again', () => {
-    const terrain = new Terrain(world, THEMES.light);
+    const terrain = new Terrain(world, THEMES.light, new GroundPalette(THEMES.light));
     const at = { col: 27, row: 18 }; // the middle of a piece
     const id = cellToId(world.size, at);
     const before = layer(terrain, GROUND).map(({ context }) => context.uid);
@@ -99,7 +100,7 @@ describe('the drawn land', () => {
   });
 
   it('draws nothing again when only the fog or the owner changed', () => {
-    const terrain = new Terrain(world, THEMES.light);
+    const terrain = new Terrain(world, THEMES.light, new GroundPalette(THEMES.light));
     const first = layer(terrain, GROUND).map(({ context }) => context.instructions[0]);
     terrain.update({
       ...world,
@@ -110,7 +111,7 @@ describe('the drawn land', () => {
   });
 
   it('draws no coast bands on the map of mockup 0.1, which has none', () => {
-    const terrain = new Terrain(campMap(), THEMES.light);
+    const terrain = new Terrain(campMap(), THEMES.light, new GroundPalette(THEMES.light));
     expect(layer(terrain, WATER)[0]?.context.instructions).toEqual([]);
     expect(layer(terrain, WIDE_BAND)[0]?.context.instructions).toEqual([]);
     expect(terrain.root).toBeInstanceOf(Container);

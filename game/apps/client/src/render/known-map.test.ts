@@ -39,6 +39,19 @@ describe('the map of what a people knows', () => {
     expect(known.update(viewWorld(world, 0, data))?.roadLinks).toEqual([]);
   });
 
+  it('has the jobs of today, how warm the land is, and the wheel once it is known', () => {
+    const world = begun();
+    const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');
+    expect([known.map.homes[0]?.jobs, known.map.wheel]).toEqual([[], false]);
+    const id = world.settlements[0]?.regions[0] ?? 0;
+    expect(known.map.regions[id]?.climate).toBe(world.regions[id]?.temperature);
+    const jobs = [{ kind: 'gather', resource: 'wood', workers: 4 } as const];
+    if (world.settlements[0]) world.settlements[0].jobs = jobs;
+    expect(known.update(viewWorld(world, 0, data))?.homes[0]?.jobs).toEqual(jobs);
+    world.civilisations[0]?.technologies.push('the_wheel');
+    expect(known.update(viewWorld(world, 0, data))?.wheel).toBe(true);
+  });
+
   it('has nothing of land it has never seen, not even its ground or rivers', () => {
     const world = begun();
     const { regions } = knownMap(viewWorld(world, 0, data), 'Ashvale');

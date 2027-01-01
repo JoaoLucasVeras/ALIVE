@@ -6,7 +6,7 @@ import { ATLAS_SCALE } from './sprites/atlas.ts';
 import { LOOKS, personAt, VISITOR } from './sprites/people.ts';
 
 /** At most this many buildings of a place have people beside them. Others rise by themselves. */
-const TEAMS = 4;
+export const TEAMS = 4;
 const WALKING = 34; // map units a second
 const FADE = 0.5;
 /** Where they come from, in front of the fire. */

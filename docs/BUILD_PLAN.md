@@ -692,12 +692,12 @@ its buildings change.
 
 **Needs:** A15. **Done when:** roads match the state at every zoom.
 
-#### B12 · A living map
-1. [ ] Villagers: count proportional to workers by job; they walk between
+#### B12 · A living map ✅
+1. [x] Villagers: count proportional to workers by job; they walk between
    homes and job sites.
-2. [ ] Carts on roads between store groups; smoke from homes and kilns.
-3. [ ] Seasonal tint; movement interpolated between ticks.
-4. [ ] Only at Close zoom for villagers; carts from Regional.
+2. [x] Carts on roads between store groups; smoke from homes and kilns.
+3. [x] Seasonal tint; movement interpolated between ticks.
+4. [x] Only at Close zoom for villagers; carts from Regional.
 
 **Needs:** B11, A19. **Done when:** the Close view looks like the concept's
 Close view.
