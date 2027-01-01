@@ -4,6 +4,8 @@ import type { NewGame, OpenChoices } from '../session/new-game.ts';
 import { randomWorld, usualGame } from '../session/new-game.ts';
 import { ADVISOR_COLOURS } from './advisor-colours.ts';
 import { goalAdvice, GoalChoices } from './goal-form.tsx';
+import type { SavesProps } from './saves-screen.tsx';
+import { SavesScreen } from './saves-screen.tsx';
 import { WorldChoices } from './world-form.tsx';
 
 interface Props {
@@ -12,6 +14,8 @@ interface Props {
   open: OpenChoices;
   /** Whether a world with these settings could not be made, and the player should try another. */
   failed?: boolean;
+  /** The saves in this browser, and how to go on with one. */
+  saves?: Omit<SavesProps, 'onClose'>;
   /**
    * Makes the world, or tells the story first. The screens stay until something else is shown in
    * their place, and show the reason when it fails, so the player can try again.
@@ -22,7 +26,8 @@ interface Props {
 const FAILED = 'This world could not be made. Try another world number.';
 
 /** The two screens before a game: what kind of world, and how it is won. */
-function NewGameScreens({ first, open, failed, onStart }: Props) {
+function NewGameScreens({ first, open, failed, saves, onStart }: Props) {
+  const [showsSaves, setShowsSaves] = useState(false);
   const [game, setGame] = useState(first);
   const [screen, setScreen] = useState<'world' | 'goals'>('world');
   const [refused, setRefused] = useState(false);
@@ -51,10 +56,15 @@ function NewGameScreens({ first, open, failed, onStart }: Props) {
     });
   };
   const onWorld = screen === 'world';
-  return (
+  const screens = (
     <div class="story side">
       <div class="head">
         <b>ALIVE</b>
+        {saves && (
+          <button class="btn" disabled={making} onClick={() => setShowsSaves(true)}>
+            Saved games
+          </button>
+        )}
       </div>
       <div class="words">
         <form
@@ -136,6 +146,12 @@ function NewGameScreens({ first, open, failed, onStart }: Props) {
         </form>
       </div>
     </div>
+  );
+  return (
+    <>
+      {screens}
+      {saves && showsSaves && <SavesScreen {...saves} onClose={() => setShowsSaves(false)} />}
+    </>
   );
 }
 

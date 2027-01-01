@@ -232,7 +232,10 @@ the first release. The host controls speed and pause; decisions do not pause the
 
 - **Save:** a compressed snapshot of the state plus the data and engine
   version. Until release only the version that made a save can load it. The layout of the file is in
-  `packages/sim/src/save/save-file.ts`.
+  `packages/sim/src/save/save-file.ts`. Beside the world it holds the recording so far and what the
+  screen wants back: the advisors' messages, the trends, the speed and the view of the map.
+- **Where saves are kept:** in the browser's database (IndexedDB), and as a file when the player downloads one. A game
+  saves by itself after every five minutes of play and when it is left.
 - **Replay:** the seed, the map settings, the opening choices and the list of commands. Because
   the simulation is deterministic, that is enough to replay a whole game, and
   it is only a few kilobytes. The current sandbox's recorded runs and the

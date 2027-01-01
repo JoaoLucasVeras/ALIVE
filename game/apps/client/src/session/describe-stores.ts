@@ -22,7 +22,17 @@ const TREND_DAYS = 5;
 
 /** What the boxes held on the last few days, to tell which way they go. */
 export class StoreHistory {
-  #days: { day: number; held: readonly Fx[] }[] = [];
+  #days: readonly { day: number; held: readonly Fx[] }[];
+
+  /** For a game that was saved, give what `kept` was then. */
+  constructor(kept: StoreHistory['kept'] = []) {
+    this.#days = kept;
+  }
+
+  /** Everything it knows, as plain data for a save. */
+  get kept(): readonly { day: number; held: readonly Fx[] }[] {
+    return this.#days;
+  }
 
   /** Call it with the stores of a day. Only the first call on each day counts. */
   note(day: number, stores: readonly Store[]): void {

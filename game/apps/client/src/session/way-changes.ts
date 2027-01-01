@@ -8,11 +8,27 @@ const SAID_DAYS = 3;
 /** How long a change takes. */
 const SEASON = DESIGN.defaults.time.daysPerSeason;
 
+export interface KeptWays {
+  before?: Habits;
+  settled: (readonly [LifeArea, number])[];
+}
+
 /** Watches the habits of a people day by day, to tell when a new way of life has settled in. */
 export class WayHistory {
   #before: Habits | undefined;
   /** The day on which an area settled in. */
-  readonly #settled = new Map<LifeArea, number>();
+  readonly #settled: Map<LifeArea, number>;
+
+  /** For a game that was saved, give what `kept` was then. */
+  constructor(kept?: KeptWays) {
+    this.#before = kept?.before;
+    this.#settled = new Map(kept?.settled);
+  }
+
+  /** Everything it knows, as plain data for a save. */
+  get kept(): KeptWays {
+    return { ...(this.#before && { before: this.#before }), settled: [...this.#settled] };
+  }
 
   note(day: number, habits: Habits): void {
     for (const area of LIFE_AREAS) {

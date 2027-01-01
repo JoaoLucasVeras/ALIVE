@@ -26,14 +26,29 @@ export interface Recording {
   fault?: string;
 }
 
+/** The part of a recording that only the recorder knows. The rest is in the world. */
+export type RecordedSoFar = Pick<Recording, 'settings' | 'commands' | 'days'>;
+const NOTHING = { commands: [], days: [] };
+
 /** Keeps the recording of a game while it is played. */
 export class Recorder {
   readonly #settings: WorldSettings;
-  readonly #commands: RecordedCommand[] = [];
-  readonly #days: string[] = [];
+  readonly #commands: RecordedCommand[];
+  readonly #days: string[];
 
-  constructor(settings: WorldSettings) {
+  /** For a game that was saved, give what `sofar` was then, and the recording goes on. */
+  constructor(
+    settings: WorldSettings,
+    { commands, days }: Omit<RecordedSoFar, 'settings'> = NOTHING,
+  ) {
     this.#settings = settings;
+    this.#commands = [...commands];
+    this.#days = [...days];
+  }
+
+  /** What a save keeps, so that the recording of a loaded game still begins on its first day. */
+  get sofar(): RecordedSoFar {
+    return { settings: this.#settings, commands: [...this.#commands], days: [...this.#days] };
   }
 
   /** Call it before the world is given the command, so that a command that breaks the game is in it. */

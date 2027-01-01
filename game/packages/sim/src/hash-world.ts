@@ -1,4 +1,5 @@
 import { canonical } from './canonical.ts';
+import type { Halves } from './mixer.ts';
 import { Mixer } from './mixer.ts';
 import { TICKS_PER_DAY } from './step.ts';
 import type { World } from './world.ts';
@@ -12,6 +13,12 @@ export function hashWorld(world: World): string {
   const mixer = new Mixer();
   for (let part = 0; part < TICKS_PER_DAY; part++) addPart(mixer, world, part);
   return mixer.code;
+}
+
+/** The code of a day that is not over yet. */
+export interface PrintSoFar {
+  halves: Halves;
+  nextTick: number;
 }
 
 /**
@@ -28,15 +35,24 @@ export class DailyFingerprint {
 
   /**
    * Make it while a world is started or loaded. It reads the whole world once, because code runs
-   * slowly the first time, and that would show in the first tick of the game.
+   * slowly the first time, and that would show in the first tick of the game. With `sofar` from the
+   * save, it goes on in the middle of the day.
    */
-  constructor(world: World) {
+  constructor(world: World, sofar?: PrintSoFar) {
     hashWorld(world);
+    if (sofar?.nextTick !== world.tick + 1) return;
+    this.#mixer = new Mixer(sofar.halves);
+    this.#nextTick = sofar.nextTick;
+  }
+
+  /** What another one needs to go on in the middle of this day, for a save. */
+  get sofar(): PrintSoFar | undefined {
+    return this.#mixer && { halves: this.#mixer.halves, nextTick: this.#nextTick };
   }
 
   /**
    * Call it after every `step`. After the last tick of a day it returns the code of that day. A day
-   * that it did not follow from its first tick, as after loading a save, has no code.
+   * that it did not follow from its first tick, as after loading a save without `sofar`, has no code.
    */
   afterStep(world: World): string | undefined {
     const part = (world.tick - 1) % TICKS_PER_DAY;

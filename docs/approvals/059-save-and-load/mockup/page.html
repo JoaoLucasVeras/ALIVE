@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Save and load, a mockup for ALIVE</title><meta name="claude:search" content="A mockup of the save and load screen for the browser game ALIVE. A list of saved games with automatic and named saves, buttons to load, download and delete, a button that saves a recording, and the welcome screen for somebody who comes back."><style>/*fonts*/
+/*css*/
+:root{--bg:#fff;--fg:#1d2622;--soft:#5d6a64;--rule:#d5dcd8;--green:#0f6e56}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--fg:#e4ece8;--soft:#a3b1aa;--rule:#33403a;--green:#5fd3ac}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}html{overflow:auto}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow:visible;height:auto}main{max-width:1220px;margin:0 auto;padding:28px 20px 48px}
+main>h1,main>h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0}main>h1{font-size:30px}main>h2{font-size:21px;margin-top:36px}main>p{margin:8px 0 0;max-width:72ch}#words{min-height:3em}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.row button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}.row button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}.row button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}#dark{margin-left:auto}
+#stage{position:relative;height:760px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:12px}#map{position:absolute;inset:0;background-size:1900px 1240px;background-position:50% 46%}#map.first{background-size:cover;background-position:center}
+#stage #panels{position:absolute}#live,#layer{position:absolute;inset:0;pointer-events:none}#live[hidden]{display:none}#panels :is(#live,#layer)>*{pointer-events:auto}#panels #layer>.story{pointer-events:none}
+#layer>.veil{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:16px;background:rgba(12,18,15,.42)}
+main table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);font-weight:400}main tbody th{font-weight:600;width:13em}
+@media(max-width:860px){#dark{margin-left:0}main table,main tbody,main tr,main th,main td{display:block}main tbody th{border:0;padding-bottom:0;width:auto}}
+@media(max-width:580px){main{padding:20px 10px 40px}#layer>.veil{padding:0;place-items:end stretch}}
+</style></head><body><main>
+<h1>Save and load</h1>
+<p>A mockup for your approval. You can save, pick a save from a list and go on where you were, and the game saves by itself.</p>
+<div class="row"><button data-view="game">While you play</button><button data-view="saves">Saved games</button><button data-view="back">Coming back</button><button data-view="refused">Cannot be loaded</button><button data-view="full">Could not save</button><button data-view="broke">The game broke</button><button id="dark">Dark theme</button></div>
+<p id="words" aria-live="polite"></p>
+<div id="stage"><div id="map" role="img" aria-label="The game's map"></div><div id="panels"><div id="live"></div><div id="layer"></div></div></div>
+<p class="soft">The map is a picture, so it and its label stay the same. The people, dates and file sizes are from two real worlds of the game. When they were saved is made up.</p>
+<h2>How it works</h2>
+<table><tbody>
+<tr><th scope="row">Saving by itself</th><td>After every 5 minutes of play, and when you leave the page or switch to another tab. The last 3 are kept for each game. A save from leaving replaces the one before it if that is less than 5 minutes old, so switching tabs a few times doesn't push out the older ones.</td></tr>
+<tr><th scope="row">Your own saves</th><td>Stay until you delete them. The game suggests a name, and you can write your own.</td></tr>
+<tr><th scope="row">Exactly where you were</th><td>The advisors' messages are saved with the game, which they are not today. So they are still there when you load, and the game goes on at the speed it had.</td></tr>
+<tr><th scope="row">Recordings</th><td>A save also keeps its recording. So “Save a recording” works in a loaded game too, and holds everything since the first day. Today a loaded game has none. It adds about 3 KB for each 150 days of the small camp I measured.</td></tr>
+<tr><th scope="row">Loading another game</th><td>The game you leave is saved by itself first, so a wrong click costs nothing.</td></tr>
+<tr><th scope="row">Older versions</th><td>As you decided, a save only loads in the version that made it, until release. The list says so in plain words.</td></tr>
+</tbody></table>
+</main><script>/*code*/</script></body></html>

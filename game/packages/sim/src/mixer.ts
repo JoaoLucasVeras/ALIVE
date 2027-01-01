@@ -23,6 +23,8 @@ class Shape {
   }
 }
 
+export type Halves = readonly [a: number, b: number];
+
 /**
  * Turns plain data into a short code, one value at a time. It reads the numbers themselves, which
  * is much faster than writing them down as text first.
@@ -38,6 +40,15 @@ export class Mixer {
   #a = 0x9e3779b9;
   #b = 0x243f6a88;
   readonly #shapes = new Shape();
+
+  /** With the `halves` of another one it goes on where that one was. */
+  constructor(halves?: Halves) {
+    if (halves) [this.#a, this.#b] = halves;
+  }
+
+  get halves(): Halves {
+    return [this.#a, this.#b];
+  }
 
   /** The code so far, as 16 hexadecimal digits. */
   get code(): string {

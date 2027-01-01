@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 059</title>
+<meta name="claude:search" content="Approval report for the save and load screen of the ALIVE browser game: a playable page with the real game that can be closed and opened again, a clip, a comparison with the approved mockup, test results, known problems and a decision to make. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+.shots .ph{max-width:300px}@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 059 · Revision 1</div>
+<h1>Close the game, and go on where you were</h1>
+<p>The game now saves itself every five minutes and when you leave, and you can save it under a name of your own. Whoever comes back is welcomed with their newest game. A loaded game has the same world, the same messages and the same recording as before, as if it had never stopped.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,197 of 1,197</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 136, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>About a minute, without sound. The real game, partly sped up</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Play, save and come back</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. This is the real game, and its saves stay in your browser. The row at the top belongs to the report: “Close the page and come back” ends the game as closing its tab does, and “Pretend the browser is full” shows what happens when nothing can be saved. On this page only, a downloaded file ends in “.txt”, because claude.ai does not allow other endings. “Load a file…” takes it all the same.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody>
+<tr><td>Saves button</td><td>Opens the saved games from the top bar. The game waits while they are open</td><td>You do not lose time while you choose</td></tr>
+<tr><td>Automatic saves</td><td>One after every five minutes of play, which is 2½ years in the game at normal speed. The last three of each game stay</td><td>A crash or an empty battery costs you little</td></tr>
+<tr><td>Saving when you leave</td><td>When you switch to another tab, close the page, or load another game. If the newest automatic save is under five minutes old, it is replaced</td><td>Nobody has to remember to save</td></tr>
+<tr><td>Your own saves</td><td>You give them a name, and they stay until you delete them</td><td>You can go back to a moment you chose</td></tr>
+<tr><td>Going back</td><td>What you do after loading an older save never replaces the saves that came after it</td><td>You can change your mind twice</td></tr>
+<tr><td>Welcome back</td><td>Shows your newest game with “Go on”, “Saved games” and “New game”</td><td>One click and you play</td></tr>
+<tr><td>What a save holds</td><td>The world, the messages of the advisors, the trends, the speed, the view of the map, and the recording since the first day</td><td>A loaded game is the same game</td></tr>
+<tr><td>Files</td><td>Each save can be downloaded, and a file can be loaded in any browser with the same version</td><td>You can move a game to another computer, or send it</td></tr>
+<tr><td>Save a recording</td><td>Gives a small file that plays the whole game again. It is also on the card of a game that has stopped</td><td>A teammate who finds a bug can send it to you</td></tr>
+</tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Is the screen easy to use?</b> Save, close the page, come back, and go back to an older save.</li>
+<li><b>Is losing up to five seconds fine?</b> A page that closes has no time to save, so the game keeps a save ready that is at most about five seconds old. I suggest keeping it.</li>
+<li><b>Is a new “Saved games” button on the New game screen fine?</b> The mockup did not have it there. Without it, nobody could load a file on a computer that has no saves yet.</li></ol>
+<h2>How it looks</h2>
+<p>You approved the look on January 1, 2027: <a href="https://claude.ai/artifact/7ntFjiAZXNnm24Kvw3CqMV">the mockup</a>. Here are both screens with the same saves.</p>
+<div class="shots"><figure><img src="screen-mockup.png" alt="The approved mockup of the saved games"><figcaption>The approved mockup</figcaption></figure><figure><img src="screen-game.png" alt="The same screen in the game"><figcaption>The real game</figcaption></figure></div>
+<div class="shots" style="margin-top:14px"><figure><img src="light.jpg" alt="The saved games over the game"><figcaption>Saved games</figcaption></figure><figure><img src="dark.jpg" alt="The same in the dark theme"><figcaption>Dark theme</figcaption></figure><figure><img src="back-light.jpg" alt="The welcome back card on the first screen"><figcaption>Coming back</figcaption></figure><figure><img src="full.jpg" alt="A card says that the game could not save by itself"><figcaption>When the browser has no room left</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="The saved games on a phone"><figcaption>On a phone</figcaption></figure><figure class="ph"><img src="back-phone.jpg" alt="The welcome back card on a phone"><figcaption>Coming back on a phone</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody>
+<tr><td>All tests of the game</td><td>1,197 tests, 24 more than in report 058, all pass. Style and types pass, and the game builds</td><td class=ok>Passed</td></tr>
+<tr><td>The test the plan asks for</td><td>A game that was saved and loaded was played on beside one that never stopped. After 70 more seconds of play the world, messages, trends and recording were the same</td><td class=ok>Passed</td></tr>
+<tr><td>The recording of a loaded game</td><td>A game was closed, opened again and recorded. The replay checker plays it from the first day: “The replay is the same as the game.”</td><td class=ok>Passed</td></tr>
+<tr><td>Closing for real</td><td>In Chromium, a tab was closed without a warning. The next one welcomed me back, went on at the same speed, and kept one save instead of two</td><td class=ok>Passed</td></tr>
+<tr><td>Automatic saves</td><td>After five minutes of play one more, never more than three, and none while the game is paused</td><td class=ok>Passed</td></tr>
+<tr><td>Going back and changing games</td><td>The older save came back, and the newer moment stayed in the list. A second game was saved before the first one took its place</td><td class=ok>Passed</td></tr>
+<tr><td>Files</td><td>A downloaded save opened in another browser without saves. A file that is no save is refused with a reason, and the game stays as it was</td><td class=ok>Passed</td></tr>
+<tr><td>When saving fails</td><td>With a full browser the game says so and offers the file instead. With all storage blocked you can still play and download</td><td class=ok>Passed</td></tr>
+<tr><td>A game that has stopped</td><td>It offers the recording and the saves, and a save goes on. The fault was made up</td><td class=ok>Passed</td></tr>
+<tr><td>Same as the mockup</td><td>Six states, in light, dark and phone width, pixel by pixel. At most 455 pixels differ, nearly all in the thin line at the edge where the map shines through. One heading grows with the window, so I compared it at the same width</td><td class=ok>Passed</td></tr>
+<tr><td>Keyboard and sizes</td><td>Tab stays inside the screen, Esc closes it, and the map behind does not move. 320, 390, 900, 1280 and 1920 points wide, and a low screen: nothing sticks out</td><td class=ok>Passed</td></tr>
+<tr><td>Size and speed</td><td>On the cloud computer a save of a medium world has about 70 KB and takes about 50 ms, a large one 118 KB and 90 ms. That happens beside the drawing</td><td class=ok>Passed</td></tr>
+<tr><td>The same world everywhere</td><td>The fingerprint and both recorded games are unchanged on Linux. Windows is checked on GitHub after your approval</td><td class=ok>Passed</td></tr>
+</tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: your laptop, a real phone, Windows, Firefox and Safari, a screen reader, and the download buttons of this online page. The five minutes were run with a clock in a test, not waited for.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> buttons to save and load, the list, automatic saving, and a reason for every save that cannot be loaded. Also everything you said yes to: five minutes, three automatic saves, files, and the recording.</li>
+<li><b>Different from the mockup:</b> the “Saved games” button on the New game screen, and two offers when saving fails: “Download it instead” and “Load it anyway”. The speed and the view of the map are kept too.</li>
+<li><b>A loaded file</b> does not appear in the list at once. The game it opens saves itself from then on.</li>
+<li><b>New rules for the world and new software:</b> none.</li>
+<li><b>Checklist:</b> item 136 moved from Left to do to Now. No items were added. With your approval it moved to Done. That makes 64 done, 0 now and 73 left, 137 in all.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>Only the same version</td><td>A save from version 0.3 will not load in 0.4, and the list says so. You decided this on December 22</td><td>Item 98, before the release, makes old saves load</td></tr>
+<tr><td>Saves live in one browser</td><td>Clearing the browser’s data deletes them. Safari may also delete them after seven days without a visit</td><td>The screen says to download the ones you want to be sure of</td></tr>
+<tr><td>Up to five seconds lost</td><td>Only when the page is closed at once. At 10 times speed on this report’s page that is up to 25 days</td><td>It is the price of a page that closes at once</td></tr>
+<tr><td>The same game in two tabs</td><td>Both save on their own, so each can push out an automatic save of the other. Your own saves are safe</td><td>Play a game in one tab. Tell me if you want it blocked</td></tr>
+<tr><td>Loading stays on the same screen</td><td>It took 1.3 seconds here, with the buttons greyed out. A slower computer needs longer</td><td>The speed check you postponed can measure it</td></tr>
+</tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 059</kbd> I record your decision, move item 136 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 059 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 059</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, and “Approve the look” on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 1, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 059”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>9fc425f</code> and saved in the commit <code>5a9ee1d</code>. Afterwards only the records were added</td></tr><tr><th>Next if approved</th><td>Version 0.4 is then complete, besides the postponed speed check. I suggest sharing it with your teammates, which would be a new item on the checklist. Otherwise item 60 comes next: research, and what the Stone technologies do. Either one begins with a breakdown and your go-ahead</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','play.html','saved games');
+</script></body></html>
