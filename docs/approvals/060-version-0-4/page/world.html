@@ -1,0 +1,3806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALIVE larger world mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* The panels keep the look of mockup 0.1. The colours come from the game's theme.ts. */
+:root { color-scheme: light dark; --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --l: max(10px, env(safe-area-inset-left, 0px)); --r: max(10px, env(safe-area-inset-right, 0px)); --b: calc(10px + env(safe-area-inset-bottom, 0px)); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--fog); color: var(--ink); font: 13px/1.45 var(--body); overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.game { position: relative; height: 100%; overflow: hidden; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
+#map.drag { cursor: grabbing; }
+#map:focus-visible { outline-offset: -3px; }
+.panel { position: absolute; background: var(--ui); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(8px); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.top { top: calc(10px + env(safe-area-inset-top, 0px)); left: var(--l); right: var(--r); display: flex; align-items: center; gap: 14px; padding: 8px 12px; }
+.civ { display: flex; align-items: center; gap: 9px; }
+.emblem { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; color: #fff; font: 600 15px var(--display); }
+.civ b { font: 600 15px/1.25 var(--display); display: block; } .civ span { display: block; color: var(--muted); font-size: 12px; }
+.era { padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; font-size: 12px; }
+.res { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
+.res div { white-space: nowrap; display: flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--ui-solid); }
+.res i { width: 9px; height: 9px; border-radius: 3px; }
+.end { margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.btn { border: 1px solid var(--line); background: var(--ui-solid); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn.main { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--ui-solid); min-width: 104px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--ui-solid); }
+.seg button { border: 0; background: transparent; padding: 4px 9px; font-size: 12px; white-space: nowrap; }
+.seg button.on { background: var(--accent-ink); color: var(--ui-solid); }
+.seg button:focus-visible { outline-offset: -3px; }
+#about { top: 74px; left: var(--l); width: 250px; padding: 12px 14px; max-height: calc(100% - 190px); overflow-y: auto; }
+h2 { font: 600 20px/1.1 var(--display); margin: 0 0 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+h3 { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 12px 0 3px; }
+#about p { margin: 0; } #about p.note { margin-top: 12px; }
+.note { color: var(--muted); font: 400 11.5px/1.45 var(--body); }
+#place { top: 74px; right: var(--r); width: 260px; padding: 12px 14px; max-height: calc(100% - 330px); overflow-y: auto; }
+#place[hidden] { display: none; }
+.title { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .title b { font: 600 20px/1.1 var(--display); }
+.x { border: 0; background: transparent; color: var(--muted); width: 30px; height: 30px; margin: -5px -8px -5px 0; border-radius: 8px; font-size: 18px; line-height: 1; } .x:hover { background: var(--line); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+.stores { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-variant-numeric: tabular-nums; }
+.stores div { border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; background: var(--ui-solid); } .stores small { display: block; color: var(--muted); font-size: 10.5px; }
+.prog { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 6px 0 3px; } .prog div { height: 100%; background: var(--accent); }
+.parts { margin: 4px 0 0; padding-left: 20px; } .parts li::marker { color: var(--muted); }
+#strip { left: 50%; transform: translateX(-50%); bottom: var(--b); padding: 10px 12px; display: grid; gap: 9px; }
+#stages { display: grid; grid-template-columns: repeat(5, 92px); position: relative; }
+#stages::before { content: ""; position: absolute; left: 46px; right: 46px; top: 20px; height: 3px; border-radius: 2px; background: var(--line); }
+#stages button { position: relative; border: 0; background: transparent; border-radius: 9px; padding: 4px 4px 5px; display: grid; justify-items: center; gap: 3px; font-weight: 500; }
+#stages img { opacity: .38; filter: grayscale(1); background: var(--ui-solid); border-radius: 50%; transition: transform .25s; }
+#stages .past img { opacity: 1; filter: none; } #stages .on img { opacity: 1; filter: none; transform: scale(1.18); }
+#stages .on { color: var(--accent-ink); font-weight: 600; } #stages button:hover { background: var(--accent-soft); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.row label { color: var(--muted); font-size: 12px; } .row .pair { display: flex; align-items: center; gap: 8px; }
+.mini { right: var(--r); bottom: var(--b); padding: 8px; }
+#small { display: block; width: 240px; height: 143px; border-radius: 7px; cursor: pointer; }
+.mini .seg { margin-top: 6px; width: 100%; } .mini .seg button { flex: 1; padding: 3px 4px; font-size: 11.5px; }
+@media (max-width: 1180px) { #strip { left: var(--l); transform: none; } #stages { grid-template-columns: repeat(5, 80px); } #stages::before { left: 40px; right: 40px; } .end #size { display: none; } }
+@media (max-width: 860px) {
+  .top { flex-wrap: wrap; row-gap: 7px; } .res { order: 3; flex: 1 0 100%; } .civ span { font-size: 11px; }
+  #strip { left: var(--l); right: var(--r); padding: 8px; } #stages { grid-template-columns: repeat(5, 1fr); } #stages::before { left: 10%; right: 10%; } #stages button { font-size: 11.5px; padding-inline: 0; min-height: 52px; }
+  .mini { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); left: var(--l); right: var(--r); padding: 0; } #small { display: none; } .mini .seg { margin: 0; border: 0; border-radius: 11px; } .mini .seg button { min-height: 34px; font-size: 12px; }
+  #about { top: 108px; right: var(--r); width: auto; padding: 8px 12px; } #about .more { display: none; } h2 { font-size: 16px; margin-bottom: 1px; }
+  .picking #about { display: none; } #place { top: 108px; left: var(--l); width: auto; max-height: 46%; }
+  .row { gap: 6px; } .row label { display: none; } .btn, .row .seg button { min-height: 34px; }
+}
+@media (max-height: 700px) and (min-width: 861px) { #about .more h3:nth-of-type(3), #about .more h3:nth-of-type(3) + p { display: none; } }
+@media (prefers-reduced-motion: reduce) { #stages img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="game">
+  <canvas id="map" tabindex="0" role="application" aria-label="Map of the world. Drag or use the arrow keys to move, and the wheel or plus and minus to zoom."></canvas>
+  <div class="panel top">
+    <div class="civ"><div class="emblem">A</div><div><b>Ashvale</b><span>Mockup · larger world</span></div></div>
+    <span class="era" id="stage"></span>
+    <div class="res" id="numbers" aria-live="polite"></div>
+    <div class="end"><span id="size"></span><button class="btn" id="fog" aria-pressed="false">Lift the fog</button></div>
+  </div>
+  <div class="panel" id="about" aria-live="polite"></div>
+  <div class="panel" id="place" role="region" aria-label="The place you picked" hidden></div>
+  <div class="panel" id="strip">
+    <div id="stages" role="group" aria-label="Stage of your people"></div>
+    <div class="row"><button class="btn main" id="play">Play the story</button>
+      <div class="pair"><label id="followLabel">Follow</label><div class="seg" role="group" aria-labelledby="followLabel"><button data-follow="people" class="on" aria-pressed="true">The people</button><button data-follow="town" aria-pressed="false">The first home</button></div></div></div>
+  </div>
+  <div class="panel mini"><canvas id="small" width="480" height="286" aria-label="Small map. Click to move there."></canvas>
+    <div class="seg" role="group" aria-label="Zoom"><button data-zoom="World">World</button><button data-zoom="Strategic">Strategic</button><button data-zoom="Regional">Regional</button><button data-zoom="Close">Close</button></div></div>
+</div>
+<script>"use strict";
+(() => {
+  // game/apps/client/src/theme.ts
+  var light = {
+    ui: "rgba(255,255,255,0.92)",
+    uiSolid: "#ffffff",
+    ink: "#1d2622",
+    muted: "#5d6a64",
+    line: "rgba(29,38,34,0.14)",
+    accent: "#1d9e75",
+    accentInk: "#0f6e56",
+    accentSoft: "#dff3eb",
+    warn: "#b7791f",
+    warnSoft: "#fbefd9",
+    danger: "#c2412d",
+    rival: "#d85a30",
+    rival2: "#7f77dd",
+    plains: "#cfdfa6",
+    plains2: "#c3d697",
+    forest: "#9cc27a",
+    tree: "#5e9145",
+    tree2: "#79ad58",
+    hills: "#dccb98",
+    hills2: "#c9b37b",
+    mountain: "#b4aea2",
+    snow: "#f4f2ec",
+    water: "#93bfe0",
+    water2: "#b5d6ec",
+    wetland: "#b9d3a8",
+    wall: "#efe3cd",
+    roof: "#b5653f",
+    roof2: "#8f4d2f",
+    field: "#e7c665",
+    field2: "#d4ae4e",
+    road: "#d9c69c",
+    shadow: "rgba(0,0,0,0.14)",
+    fog: "#e8ebe8",
+    fog2: "#dfe3df",
+    label: "#1d2622",
+    labelHalo: "rgba(255,255,255,0.85)"
+  };
+  var dark = {
+    ui: "rgba(24,30,27,0.92)",
+    uiSolid: "#18201c",
+    ink: "#e4ece8",
+    muted: "#9eaca5",
+    line: "rgba(228,236,232,0.14)",
+    accent: "#3cc497",
+    accentInk: "#7fe0bd",
+    accentSoft: "#163a2e",
+    warn: "#e3a645",
+    warnSoft: "#3a2c14",
+    danger: "#f07a63",
+    // The mockup keeps its light rival colours in the dark theme.
+    rival: light.rival,
+    rival2: light.rival2,
+    plains: "#5f7246",
+    plains2: "#56683f",
+    forest: "#4d6a3a",
+    tree: "#2f4f26",
+    tree2: "#42683a",
+    hills: "#7a6c4c",
+    hills2: "#6a5c3e",
+    mountain: "#6c6860",
+    snow: "#c9c6bd",
+    water: "#2f5878",
+    water2: "#44729a",
+    wetland: "#4f6847",
+    wall: "#cfc2a9",
+    roof: "#9b5435",
+    roof2: "#7a4027",
+    field: "#a88f45",
+    field2: "#8f7638",
+    road: "#8d7d5c",
+    shadow: "rgba(0,0,0,0.3)",
+    fog: "#1e2421",
+    fog2: "#232a26",
+    label: "#eef4f0",
+    labelHalo: "rgba(0,0,0,0.6)"
+  };
+  var THEMES = { light, dark };
+  var systemIsDark = () => matchMedia("(prefers-color-scheme: dark)");
+  function currentThemeName() {
+    return systemIsDark().matches ? "dark" : "light";
+  }
+  function shareWithStyles(theme2) {
+    for (const [name, colour] of Object.entries(theme2)) {
+      const property = `--${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
+      document.documentElement.style.setProperty(property, colour);
+    }
+  }
+  function onThemeChange(callback) {
+    const query = systemIsDark();
+    const changed = () => callback(query.matches ? "dark" : "light");
+    query.addEventListener("change", changed);
+    return () => query.removeEventListener("change", changed);
+  }
+
+  // game/apps/client/src/render/sprites/buildings.ts
+  var DOOR = "#5b3d29";
+  var STONE = "#a9a49a";
+  var FIRE = "#f2a33c";
+  function house(pen, x, y, width, height, roof2) {
+    const left = x - width / 2;
+    const top = y - height / 2;
+    pen.ellipse(pen.t.shadow, x + 2, y + height / 2, width * 0.62, 3);
+    pen.rect(pen.t.wall, left, top, width, height);
+    pen.rect(pen.t.shadow, x + width * 0.15, top, width * 0.35, height);
+    pen.shape(pen.t.roof, left - 2, top + 1, x, top - roof2, left + width + 2, top + 1);
+    pen.shape(pen.t.shadow, x, top - roof2, left + width + 2, top + 1, x + width * 0.2, top + 1);
+  }
+  var BUILDINGS = {
+    storehouse: {
+      box: [-14, -15, 16, 10],
+      draw(pen) {
+        house(pen, 0, 0, 22, 10, 8);
+        pen.rect(pen.t.field2, -3.6, -2.6, 7.2, 7.6);
+        pen.line(DOOR, 0.9, -3.6, -2.6, 3.6, 5);
+        pen.line(DOOR, 0.9, 3.6, -2.6, -3.6, 5);
+      }
+    },
+    market: {
+      box: [-15, -12, 17, 9],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 2, 5, 14, 3);
+        for (const x of [-11, 11]) pen.line(pen.t.roof2, 1.4, x, 5, x, -5);
+        pen.rect(pen.t.wall, -11, 0, 22, 4.6);
+        const goods = [pen.t.field, pen.t.rival, pen.t.tree2, pen.t.roof];
+        goods.forEach((ink, i) => pen.circle(ink, -8 + i * 5.3, -0.4, 2));
+        for (let i = 0; i < 6; i++) {
+          const left = -13 + i * 4.33;
+          const top = -11 + i * 3.67;
+          const ink = i % 2 ? pen.t.snow : pen.t.rival;
+          pen.shape(ink, left, -4, top, -9, top + 3.67, -9, left + 4.33, -4);
+        }
+      }
+    },
+    kiln: {
+      box: [-9, -13, 12, 9],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 2, 4.6, 8.4, 2.8);
+        pen.shape(pen.t.roof, -7, 5, -6, -2, -2.6, -7, -2.6, -11, 2.6, -11, 2.6, -7, 6, -2, 7, 5);
+        pen.shape(pen.t.roof2, 1, -11, 2.6, -11, 2.6, -7, 6, -2, 7, 5, 3.4, 5);
+        pen.rect(DOOR, -3, 0, 6, 5, 2.6);
+        pen.ellipse(FIRE, 0, 3.6, 2, 1.4);
+      }
+    },
+    smithy: {
+      box: [-13, -18, 13, 10],
+      draw(pen) {
+        house(pen, -2, 0, 16, 10, 7);
+        pen.rect(STONE, 4.4, -16, 4.6, 21);
+        pen.rect(pen.t.shadow, 7, -16, 2, 21);
+        pen.rect(DOOR, -7, -2, 8, 7, 1);
+        pen.circle(FIRE, -3, 2.4, 2);
+      }
+    },
+    mill: {
+      box: [-12, -21, 13, 9],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 2, 5, 8, 2.8);
+        pen.shape(pen.t.wall, -6.4, 5, -4.2, -9, 4.2, -9, 6.4, 5);
+        pen.shape(pen.t.shadow, 1, -9, 4.2, -9, 6.4, 5, 2.4, 5);
+        pen.shape(pen.t.roof, -5.6, -8.6, 0, -15, 5.6, -8.6);
+        pen.rect(DOOR, -2.1, 0.6, 3, 4.4);
+        const sails = [
+          [8, 8],
+          [-8, 8],
+          [8, -8],
+          [-8, -8]
+        ];
+        for (const [x, y] of sails) {
+          pen.line(pen.t.roof2, 1.2, 0, -9, x, y - 9);
+          pen.line(pen.t.snow, 2.8, x * 0.45, y * 0.45 - 9, x, y - 9);
+        }
+        pen.circle(pen.t.roof2, 0, -9, 1.4);
+      }
+    },
+    dock: {
+      box: [-15, -8, 17, 8],
+      draw(pen) {
+        pen.ellipse(pen.t.water, 2, 2, 14, 5);
+        pen.rect(pen.t.road, -13, -3, 22, 4);
+        for (let x = -10; x < 9; x += 3.6) pen.line(pen.t.roof2, 0.6, x, -2.6, x, 0.6);
+        for (const x of [-11, -2, 7]) pen.line(pen.t.roof2, 1.6, x, -5, x, 4);
+      }
+    },
+    landmark: {
+      box: [-18, -24, 21, 12],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 3, 7, 17, 3.4);
+        pen.rect(STONE, -16, 4, 32, 3.4);
+        pen.rect(pen.t.wall, -14, 1, 28, 3.4);
+        for (const x of [-11, -4.4, 2.2, 8.8]) {
+          pen.rect(pen.t.snow, x, -10, 3, 11);
+          pen.rect(pen.t.shadow, x + 1.9, -10, 1.1, 11);
+        }
+        pen.rect(pen.t.wall, -14, -13, 28, 3.4);
+        pen.shape(pen.t.roof, -16, -13, 0, -22, 16, -13);
+        pen.shape(pen.t.roof2, 0, -22, 16, -13, 3, -13);
+        pen.circle(pen.t.field, 0, -16, 2);
+      }
+    },
+    boat: {
+      box: [-11, -16, 12, 8],
+      draw(pen) {
+        pen.curve(pen.t.water2, 1.4, -9, 4.4, 0, 8, 10, 4.4);
+        pen.line(pen.t.roof2, 1.2, 0, 1, 0, -14);
+        pen.shape(pen.t.snow, 1, -13, 1, -2, 8.4, -2);
+        pen.shape(pen.t.wall, -1, -11, -1, -2, -6, -2);
+        pen.shape(pen.t.roof2, -9, 0, 9.6, 0, 6, 4.8, -6, 4.8);
+      }
+    }
+  };
+
+  // game/apps/client/src/render/sprites/mockup.ts
+  var BERRY = "#b8433a";
+  var DOOR2 = "#3d2a1c";
+  function tree(pen) {
+    pen.ellipse(pen.t.shadow, 3.2, 5.6, 8, 4);
+    pen.circle(pen.t.tree, 0, 0, 8);
+    pen.circle(pen.t.tree2, -2.4, -2.4, 4.4);
+  }
+  var poles = (top, beam = false) => ({
+    box: [-23, -29, 28, 20],
+    draw(pen) {
+      pen.ellipse(pen.t.shadow, 4, 11, 21, 6);
+      for (const x of [-15, -5, 5, 15]) pen.line(pen.t.roof2, 2, x, 10, x * 0.25, top);
+      if (beam) pen.line(pen.t.roof2, 2, -12, 0, 12, 0);
+    }
+  });
+  var FROM_MOCKUP = {
+    /** Drawn with a radius of 8, and shrunk on the map. */
+    tree: { box: [-9, -9, 13, 11], draw: tree },
+    berryBush: {
+      box: [-9, -9, 13, 11],
+      draw(pen) {
+        pen.c.save();
+        pen.c.scale(7 / 8, 7 / 8);
+        tree(pen);
+        pen.c.restore();
+        const berries = [
+          [-3, -1],
+          [2, 2],
+          [3, -3],
+          [-1, 3]
+        ];
+        for (const [x, y] of berries) pen.circle(BERRY, x, y, 1.1);
+      }
+    },
+    stump: {
+      box: [-5, -5, 5, 5],
+      draw(pen) {
+        pen.rect(pen.t.roof2, -3, -2, 6, 5);
+        pen.ellipse(pen.t.wall, 0, -2, 3.2, 1.7);
+      }
+    },
+    /** Hills and mountains are drawn with a size of 20. */
+    hill: {
+      box: [-22, -13, 22, 12],
+      draw(pen) {
+        pen.shape(pen.t.hills2, -20, 10, 0, -11, 20, 10);
+        pen.shape(pen.t.shadow, 0, -11, 20, 10, 4, 10);
+      }
+    },
+    mountain: {
+      box: [-22, -22, 22, 12],
+      draw(pen) {
+        pen.shape(pen.t.mountain, -20, 10, 0, -20, 20, 10);
+        pen.shape(pen.t.shadow, 0, -20, 20, 10, 4, 10);
+        pen.shape(pen.t.snow, -5.6, -9, 0, -20, 5.6, -9);
+      }
+    },
+    wave: {
+      box: [-2, -4, 12, 2],
+      draw(pen) {
+        pen.curve(pen.t.water2, 1.2, 0, 0, 5, -3, 10, 0);
+      }
+    },
+    grass: {
+      box: [-4, -6, 4, 2],
+      draw(pen) {
+        pen.line(pen.t.plains2, 1, -1.5, -4, 0, 0, 1.5, -4);
+      }
+    },
+    tent: {
+      box: [-16, -27, 23, 9],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 4, 2, 15, 4.5);
+        pen.shape(pen.t.wall, -13, 0, 0, -19, 13, 0);
+        pen.shape(pen.t.shadow, 0, -19, 13, 0, 4, 0);
+        pen.shape(pen.t.roof2, -4, 0, 0, -10, 4, 0);
+        pen.line(pen.t.roof2, 1.2, -2, -23, 0, -19, 2, -23);
+      }
+    },
+    hut: {
+      box: [-23, -29, 28, 20],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 4, 11, 21, 6);
+        pen.rect(pen.t.roof2, -14, -2, 28, 12);
+        pen.rect(DOOR2, -4, 1, 8, 9);
+        pen.path(pen.t.field2, "M-20 1Q-9 -12 0 -26Q9 -12 20 1Z");
+        for (const x of [-11, -4, 4, 11]) pen.line(pen.t.shadow, 1.2, x * 0.25, -20, x, 0);
+      }
+    },
+    /** A hut going up, in three steps. */
+    hutPoles1: poles(-0.9),
+    hutPoles2: poles(-14.5),
+    hutPoles3: poles(-24, true),
+    houseFrame: {
+      box: [-13, -23, 13, 3],
+      draw(pen) {
+        pen.line(pen.t.roof2, 1.8, -10, 0, -10, -11, 0, -20, 10, -11, 10, 0);
+        pen.line(pen.t.roof2, 1.8, -10, -11, 10, -11);
+      }
+    },
+    basket: {
+      box: [-7, -7, 9, 7],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 1.5, 3, 5.5, 2);
+        pen.shape(pen.t.field2, -5, -2, 5, -2, 3.6, 3.4, -3.6, 3.4);
+        pen.ellipse(BERRY, 0, -2.4, 4.6, 2.1);
+      }
+    },
+    firewood: {
+      box: [-8, 1, 8, 10],
+      draw(pen) {
+        pen.line("#4d3524", 2.4, -5, 7, 5, 4);
+        pen.line("#4d3524", 2.4, 5, 7, -5, 4);
+      }
+    },
+    /** 0,0 is the foot of the flame, so it can stretch upward as it flickers. */
+    flame: {
+      box: [-6, -15, 6, 2],
+      draw(pen) {
+        pen.path("#f08a32", "M-4 0Q-4 -7 0 -13Q4 -7 4 0Z");
+        pen.ellipse("#ffd873", 0, -3, 1.9, 3.6);
+      }
+    },
+    fireGlow: {
+      box: [-47, -47, 47, 47],
+      draw(pen) {
+        pen.glow("255,170,70", 0.55, 46, 1);
+      }
+    },
+    /** One puff of the smoke seen far off. The map grows it and makes it see-through. */
+    haze: {
+      box: [-11, -11, 11, 11],
+      draw(pen) {
+        pen.glow("112,120,117", 1, 10);
+      }
+    }
+  };
+
+  // game/apps/client/src/render/sprites/nature.ts
+  function tree2(...crowns) {
+    return {
+      box: [-12, -14, 14, 12],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 3.2, 5.6, 8, 4);
+        for (const [x, y, radius] of crowns) pen.circle(pen.t.tree, x, y, radius);
+        for (const [x, y, radius] of crowns) {
+          pen.circle(pen.t.tree2, x - radius * 0.3, y - radius * 0.3, radius * 0.55);
+        }
+      }
+    };
+  }
+  var NATURE = {
+    treeTall: tree2([0, 2, 7], [0, -5, 5.4]),
+    treeWide: tree2([-3.6, 1, 6], [4, 1.4, 5.4]),
+    treeFull: tree2([-3.6, 2, 5.6], [3.8, 2, 5.4], [0, -3.6, 5.8]),
+    reeds: {
+      box: [-9, -15, 9, 5],
+      draw(pen) {
+        pen.ellipse(pen.t.water, 0, 1, 8, 2.6);
+        const stems = [
+          [-4, -2, 9],
+          [-1, 0, 12],
+          [2, 1, 10],
+          [5, 2.6, 8]
+        ];
+        for (const [x, lean, height] of stems) {
+          pen.line(pen.t.tree, 1.1, x, 1, x + lean, -height);
+          pen.line(pen.t.roof2, 2, x + lean, -height, x + lean * 0.8, -height + 3);
+        }
+      }
+    }
+  };
+
+  // game/apps/client/src/render/sprites/pen.ts
+  var Pen = class {
+    c;
+    t;
+    constructor(context, theme2) {
+      this.c = context;
+      this.t = theme2;
+      context.lineCap = "round";
+      context.lineJoin = "round";
+    }
+    circle(ink, x, y, radius) {
+      this.ellipse(ink, x, y, radius, radius);
+    }
+    ellipse(ink, x, y, rx, ry, turn = 0) {
+      this.c.beginPath();
+      this.c.ellipse(x, y, rx, ry, turn, 0, Math.PI * 2);
+      this.#fill(ink);
+    }
+    rect(ink, x, y, width, height, corner2 = 0) {
+      this.c.beginPath();
+      this.c.roundRect(x, y, width, height, corner2);
+      this.#fill(ink);
+    }
+    /** A filled shape from x, y, x, y, ... */
+    shape(ink, ...points) {
+      this.#path(points);
+      this.c.closePath();
+      this.#fill(ink);
+    }
+    line(ink, width, ...points) {
+      this.#path(points);
+      this.#stroke(ink, width);
+    }
+    /** A curve from the first point to the last, pulled toward the middle one. */
+    curve(ink, width, ...p) {
+      this.c.beginPath();
+      this.c.moveTo(p[0], p[1]);
+      this.c.quadraticCurveTo(p[2], p[3], p[4], p[5]);
+      this.#stroke(ink, width);
+    }
+    ring(ink, width, x, y, radius) {
+      this.c.beginPath();
+      this.c.arc(x, y, radius, 0, Math.PI * 2);
+      this.#stroke(ink, width);
+    }
+    /** A filled shape with curves, written as SVG path data. */
+    path(ink, data) {
+      this.c.fillStyle = ink;
+      this.c.fill(new Path2D(data));
+    }
+    /** Light that fades out from 0,0. The colour is three numbers, as in `255,170,70`. */
+    glow(colour, strength, radius, inner = 0) {
+      const light2 = this.c.createRadialGradient(0, 0, inner, 0, 0, radius);
+      light2.addColorStop(0, `rgba(${colour},${strength})`);
+      light2.addColorStop(1, `rgba(${colour},0)`);
+      this.c.fillStyle = light2;
+      this.c.beginPath();
+      this.c.arc(0, 0, radius, 0, Math.PI * 2);
+      this.c.fill();
+    }
+    #path(points) {
+      this.c.beginPath();
+      for (let i = 0; i + 1 < points.length; i += 2) {
+        this.c.lineTo(points[i], points[i + 1]);
+      }
+    }
+    #fill(ink) {
+      this.c.fillStyle = ink;
+      this.c.fill();
+    }
+    #stroke(ink, width) {
+      this.c.strokeStyle = ink;
+      this.c.lineWidth = width;
+      this.c.stroke();
+    }
+  };
+
+  // game/apps/client/src/render/sprites/people.ts
+  var CLOAKS = ["#8a5a3c", "#6b4a3a", "#a06a45", "#5c5a4a", "#7a4f52"];
+  var LOOKS = [
+    ...Array.from({ length: 10 }, (_, i) => ({
+      cloak: CLOAKS[i % 5] ?? "",
+      pack: i % 3 === 0,
+      small: i === 4 || i === 7
+    })),
+    { cloak: "#4f6b78", pack: true, small: false }
+  ];
+  var VISITOR = 10;
+  var STRIDES = 6;
+  function person({ cloak, pack, small: small2 }, swing) {
+    return {
+      box: [-6, -12, 8, 9],
+      draw(pen) {
+        const k = small2 ? 0.72 : 1;
+        const up = -swing * 1.1;
+        const step = swing * 1.6;
+        const skin = "#d9a57f";
+        const dark2 = "#3d2f22";
+        pen.ellipse(pen.t.shadow, 2, 5 * k, 4.2 * k, 1.8 * k);
+        pen.line(dark2, 1.4 * k, -1, up + 2, -1 + step, 5 * k);
+        pen.line(dark2, 1.4 * k, 1, up + 2, 1 - step, 5 * k);
+        if (pack) pen.circle(pen.t.field2, 3 * k, up - 2 * k, 2.6 * k);
+        const at2 = (x, y) => `${x * k} ${up + y * k}`;
+        pen.path(
+          cloak,
+          `M${at2(-3.2, 3)}Q${at2(-2.6, -4.5)} ${at2(0, -5)}Q${at2(2.6, -4.5)} ${at2(3.2, 3)}Z`
+        );
+        pen.circle(skin, 0, up - 6.4 * k, 2.1 * k);
+        pen.c.beginPath();
+        pen.c.arc(0, up - 7 * k, 2.1 * k, 3.1, 6.33);
+        pen.c.fillStyle = dark2;
+        pen.c.fill();
+      }
+    };
+  }
+  var PEOPLE = Object.fromEntries(
+    LOOKS.flatMap(
+      (look, i) => Array.from({ length: STRIDES }, (_, stride) => [
+        `person:${i}:${stride}`,
+        person(look, stride / (STRIDES - 1))
+      ])
+    )
+  );
+  function personAt(look, phase) {
+    const stride = phase === void 0 ? 0 : Math.round(Math.abs(Math.sin(phase)) * (STRIDES - 1));
+    return `person:${look}:${stride}`;
+  }
+
+  // game/apps/client/src/render/sprites/resource-icons.ts
+  var icon = (draw) => ({ box: [-11, -11, 11, 11], draw });
+  var DARK = "#3d2f22";
+  var WOOD = "#7a5638";
+  var ore = (vein, rock = "#8f8a82") => icon((pen) => {
+    pen.shape(rock, -9, 6, -7, -3, -1, -8, 6, -5, 9, 3, 6, 8, -5, 8);
+    pen.shape(pen.t.shadow, 6, -5, 9, 3, 6, 8, 0, 8, 3, 1);
+    const veins = [
+      [-3.6, -1.6, 2.8],
+      [3.4, -1.4, 2.2],
+      [0, 4.2, 2.6]
+    ];
+    for (const [x, y, size] of veins) {
+      pen.shape(vein, x - size, y, x, y - size, x + size, y, x, y + size);
+    }
+  });
+  var bunch = (ink, shine) => icon((pen) => {
+    pen.curve(pen.t.tree, 1.6, 0, -9, 1, -6, 0, -4);
+    pen.ellipse(pen.t.tree2, 4, -7, 4, 2, -0.4);
+    const fruit = [
+      [-5, -2],
+      [0, -3],
+      [5, -2],
+      [-2.6, 2],
+      [2.6, 2],
+      [0, 6.2]
+    ];
+    for (const [x, y] of fruit) {
+      pen.circle(ink, x, y, 3);
+      pen.circle(shine, x - 0.9, y - 1, 0.9);
+    }
+  });
+  var ears = (ink, ...stalks) => icon((pen) => {
+    for (const x of stalks) {
+      pen.line(pen.t.field2, 1.2, x * 0.5, 9, x, -4);
+      for (let y = -6; y <= 3; y += 3) {
+        pen.ellipse(ink, x - 1.7, y, 1.3, 2.1, -0.5);
+        pen.ellipse(ink, x + 1.7, y, 1.3, 2.1, 0.5);
+      }
+      pen.ellipse(ink, x, -8, 1.2, 2);
+    }
+  });
+  var RESOURCE_ICONS = {
+    wood: icon((pen) => {
+      const logs = [
+        [-4.4, 4],
+        [4.4, 4],
+        [0, -3.6]
+      ];
+      for (const [x, y] of logs) {
+        pen.circle("#8a5f3c", x, y, 4.6);
+        pen.circle("#dcb685", x, y, 3.2);
+        pen.ring("#b98c5c", 0.8, x, y, 1.6);
+      }
+    }),
+    stone: icon((pen) => {
+      pen.shape("#a09b92", -9, 7, -8, 0, -3, -4, 2, -1, 3, 7);
+      pen.shape("#b9b4aa", -1, 7, 0, -4, 5, -7, 9, -1, 9, 7);
+      pen.shape(pen.t.shadow, 5, -7, 9, -1, 9, 7, 6, 7);
+    }),
+    clay: icon((pen) => {
+      pen.ellipse("#b4704b", 0, 5, 9, 4);
+      pen.ellipse("#c98560", 0, 1.6, 7, 4);
+      pen.ellipse("#d99b76", 0, -2, 4.6, 3);
+    }),
+    reeds: icon((pen) => {
+      for (const x of [-5, -1.7, 1.7, 5]) {
+        pen.line(pen.t.tree2, 1.6, x * 0.7, 9, x, -5);
+        pen.line(pen.t.roof2, 2.8, x, -5, x * 1.06, -8.6);
+      }
+      pen.line(pen.t.field2, 1.8, -4.4, 3, 4.4, 3);
+    }),
+    hides: icon((pen) => {
+      const hide = [-8, -8, -3, -6, 3, -6, 8, -8, 6, 0, 8, 8, 2, 6, 0, 9, -2, 6, -8, 8, -6, 0];
+      pen.shape("#b07d52", ...hide);
+      pen.ellipse("#c99a6e", 0, 0, 3.4, 5);
+    }),
+    sand: icon((pen) => {
+      pen.shape("#e2cb8e", -10, 7, -2, -5, 2, -5, 10, 7);
+      pen.shape("#cdb274", 2, -5, 10, 7, 3, 7);
+      pen.circle("#b79b5e", -4, 4, 0.8);
+      pen.circle("#b79b5e", 0, 1, 0.8);
+      pen.circle("#b79b5e", -1, 5, 0.8);
+    }),
+    dyePlants: icon((pen) => {
+      pen.line(pen.t.tree, 1.5, 0, 9, 0, -2);
+      pen.ellipse(pen.t.tree2, -3.4, 5, 3.4, 1.7, 0.5);
+      for (let i = 0; i < 5; i++) {
+        const angle = i * Math.PI * 2 / 5 - Math.PI / 2;
+        pen.circle(pen.t.rival2, Math.cos(angle) * 4, -4 + Math.sin(angle) * 4, 2.8);
+      }
+      pen.circle(pen.t.field, 0, -4, 2.2);
+    }),
+    berries: bunch("#b8324a", "#e5798a"),
+    game: icon((pen) => {
+      for (const side of [-1, 1]) {
+        pen.line(WOOD, 1.5, side * 2, -3, side * 5, -6, side * 5, -9.6);
+        pen.line(WOOD, 1.5, side * 5, -6, side * 8.6, -8);
+        pen.ellipse("#a8744a", side * 5.4, -1.6, 3, 1.4, side * 0.3);
+      }
+      pen.shape("#a8744a", -4, -3, 4, -3, 2.4, 7, -2.4, 7);
+      pen.ellipse("#d4a77c", 0, 7, 2.6, 2);
+      pen.circle(DARK, 0, 6.6, 1);
+      pen.circle(DARK, -2, 0.6, 0.7);
+      pen.circle(DARK, 2, 0.6, 0.7);
+    }),
+    wildGrain: ears("#b9a24a", 0),
+    olives: icon((pen) => {
+      pen.curve(pen.t.tree, 1.4, -8, -8, 0, -6, 7, 2);
+      pen.ellipse(pen.t.tree2, -3, -8.6, 3.4, 1.3, 0.2);
+      pen.ellipse(pen.t.tree2, 3, -6, 3.4, 1.3, 0.6);
+      pen.ellipse(pen.t.tree2, 7.4, -2, 3, 1.3, 1);
+      pen.ellipse("#74803a", -4, 1, 3, 4);
+      pen.ellipse("#5d6a2c", 2.6, 4.4, 3, 4);
+    }),
+    grapes: bunch("#75478f", "#a982c0"),
+    fish: icon((pen) => {
+      pen.shape("#5f8fae", 4, 0, 10, -5, 10, 5);
+      pen.ellipse("#7fb0cd", -2, 0, 8, 4.8);
+      pen.curve("#5f8fae", 1, -4.4, -3.6, -2.4, 0, -4.4, 3.6);
+      pen.circle(DARK, -6.4, -1, 0.9);
+    }),
+    grain: ears("#e0b23f", -5, 0, 5),
+    copperOre: ore("#d9894a"),
+    tinOre: ore("#dfe7ea", "#8a9499"),
+    gold: ore("#f0c63e"),
+    ironOre: ore("#c9795f", "#7d5a50"),
+    meat: icon((pen) => {
+      pen.line("#efe6d6", 2.6, 3, 3, 8, 8);
+      pen.circle("#efe6d6", 8.4, 6.4, 1.6);
+      pen.circle("#efe6d6", 6.6, 8.4, 1.6);
+      pen.ellipse("#a8443a", -2, -2, 7.4, 6, 0.7);
+      pen.ellipse("#cf7064", -3.4, -3.4, 3.8, 2.8, 0.7);
+    }),
+    milk: icon((pen) => {
+      pen.ring("#b08f62", 1.4, 6, 1, 3);
+      pen.rect("#c9a06c", -5.6, -4, 11.2, 13, 3);
+      pen.rect("#c9a06c", -3.4, -9, 6.8, 6, 1.4);
+      pen.ellipse("#fbf7ec", 0, -8.4, 3.2, 1.4);
+      pen.rect("#fbf7ec", -5.6, 1, 11.2, 3);
+    }),
+    wool: icon((pen) => {
+      const curls = [
+        [-4.6, -2],
+        [0, -4.4],
+        [4.6, -2],
+        [-3.6, 3],
+        [3.6, 3],
+        [0, 0]
+      ];
+      for (const [x, y] of curls) {
+        pen.circle("#c9c2b2", x, y + 0.7, 4);
+        pen.circle("#f3efe5", x, y, 3.6);
+      }
+    }),
+    salt: icon((pen) => {
+      pen.shape("#cfd9dd", -8, -3, 0, -8, 8, -3, 8, 5, 0, 9, -8, 5);
+      pen.shape("#f7fafb", -8, -3, 0, -8, 8, -3, 0, 1);
+      pen.shape("#a9bac1", 0, 1, 8, -3, 8, 5, 0, 9);
+    }),
+    coal: ore("#77777e", "#3a3a3d"),
+    potatoesAndMaize: icon((pen) => {
+      pen.ellipse("#e5bd45", 3.4, -2, 3.2, 7, 0.3);
+      for (let i = 0; i < 3; i++) {
+        pen.line("#c69a2c", 0.9, 2.6 - i, -6 + i * 3, 6.6 - i, -5.4 + i * 3);
+      }
+      pen.shape(pen.t.tree2, 0, 8, -1.4, -1, 2.6, 4, 7, 0, 3.4, 8);
+      pen.ellipse("#b08a58", -4.4, 5, 5, 3.6, -0.2);
+      pen.circle("#8d6b40", -6, 4.4, 0.8);
+      pen.circle("#8d6b40", -3, 6, 0.7);
+    }),
+    sugar: icon((pen) => {
+      for (const x of [-4.4, 0, 4.4]) {
+        pen.line("#93b35a", 2.8, x, 9, x, -6);
+        pen.line("#6f8f3e", 1, x - 1.3, -2, x + 1.3, -2);
+        pen.line("#6f8f3e", 1, x - 1.3, 3, x + 1.3, 3);
+        pen.curve(pen.t.tree2, 1.5, x, -6, x + 2, -10, x + 4.4, -8);
+      }
+    }),
+    cotton: icon((pen) => {
+      pen.line(WOOD, 1.5, 0, 9, 0, 3);
+      const puffs = [
+        [-3.6, 0],
+        [3.6, 0],
+        [0, -4.6],
+        [0, -0.6]
+      ];
+      for (const [x, y] of puffs) {
+        pen.circle("#c7cdca", x, y + 0.8, 4);
+        pen.circle("#f7f8f5", x, y, 3.8);
+      }
+      pen.shape("#8a6a45", -7, 1, 0, 7, 7, 1, 0, 4);
+    }),
+    coffee: icon((pen) => {
+      pen.ellipse("#6b432a", -4, -3, 4.2, 5.8, 0.5);
+      pen.curve("#3f2616", 1.2, -2, -7.4, -4.6, -3, -6, 1.4);
+      pen.ellipse("#6b432a", 4, 3, 4.2, 5.8, 0.5);
+      pen.curve("#3f2616", 1.2, 6, -1.4, 3.4, 3, 2, 7.4);
+    }),
+    oil: icon((pen) => {
+      pen.shape("#2f2d33", 0, -10, 5.4, 0.4, -5.4, 0.4);
+      pen.circle("#2f2d33", 0, 3, 6.1);
+      pen.ellipse("rgba(255,255,255,0.4)", -2.4, 3, 1.2, 2.6, 0.2);
+    })
+  };
+
+  // game/apps/client/src/render/sprites/settlement-icons.ts
+  var WHITE = "#ffffff";
+  var tier = (draw) => icon((pen) => {
+    pen.circle(pen.t.accent, 0, 0, 10);
+    draw(pen);
+  });
+  function roof(pen, x, size) {
+    const floor = 5;
+    pen.rect(WHITE, x - size * 0.7, floor - size, size * 1.4, size);
+    pen.shape(WHITE, x - size, floor - size, x, floor - size * 2, x + size, floor - size);
+  }
+  var TIER_ICONS = {
+    camp: tier((pen) => {
+      pen.shape(WHITE, -5.4, 4.6, 0, -5.6, 5.4, 4.6);
+      pen.shape(pen.t.accent, -1.6, 4.6, 0, 0.6, 1.6, 4.6);
+    }),
+    village: tier((pen) => {
+      roof(pen, -3, 3.4);
+      roof(pen, 3.8, 2.6);
+    }),
+    town: tier((pen) => {
+      roof(pen, -5.2, 2.2);
+      roof(pen, 0, 4.2);
+      roof(pen, 5.2, 2.2);
+    }),
+    city: tier((pen) => {
+      pen.rect(WHITE, -7, -0.6, 3, 5.6);
+      pen.rect(WHITE, -3.2, -6, 3.2, 11);
+      pen.rect(WHITE, 0.8, -3.4, 3, 8.4);
+      pen.rect(WHITE, 4.6, 0.6, 2.6, 4.4);
+    })
+  };
+  var role = (ink, draw) => icon((pen) => {
+    pen.rect(ink(pen), -10, -10, 20, 20, 5);
+    draw(pen);
+  });
+  var ROLE_ICONS = {
+    farming: role(
+      () => "#b8922f",
+      (pen) => {
+        pen.line(WHITE, 1.5, 0, 7, 0, -6);
+        for (const y of [-3.4, 0, 3.4]) pen.line(WHITE, 1.7, -3.6, y - 2.6, 0, y, 3.6, y - 2.6);
+      }
+    ),
+    timber: role(
+      () => "#4f7d39",
+      (pen) => {
+        pen.line(WHITE, 1.9, -4, 7, 2.4, -5);
+        pen.shape(WHITE, -0.4, -7, 5.4, -4, 6.8, 2.2, 1.2, -0.8);
+      }
+    ),
+    mining: role(
+      () => "#857561",
+      (pen) => {
+        pen.line(WHITE, 1.9, -5, 7, 2.4, -3);
+        pen.curve(WHITE, 2.2, -4, -5.6, 4, -6, 6.4, 2.6);
+      }
+    ),
+    tradePort: role(
+      () => "#3f8fc4",
+      (pen) => {
+        pen.line(WHITE, 1.6, 0, -3.6, 0, 6);
+        pen.ring(WHITE, 1.5, 0, -5.4, 1.6);
+        pen.line(WHITE, 1.6, -3.4, -1.2, 3.4, -1.2);
+        pen.curve(WHITE, 1.8, -5.6, 1.6, 0, 10.6, 5.6, 1.6);
+      }
+    ),
+    learning: role(
+      () => "#5f6fae",
+      (pen) => {
+        pen.shape(WHITE, -0.7, -3.6, -7, -5.4, -7, 3.8, -0.7, 5.8);
+        pen.shape(WHITE, 0.7, -3.6, 7, -5.4, 7, 3.8, 0.7, 5.8);
+      }
+    ),
+    culture: role(
+      (pen) => pen.t.rival2,
+      (pen) => {
+        pen.shape(WHITE, -6, -5, 6, -5, 5, 2.6, 0, 7, -5, 2.6);
+        pen.circle(pen.t.rival2, -2.6, -1.4, 1.1);
+        pen.circle(pen.t.rival2, 2.6, -1.4, 1.1);
+        pen.curve(pen.t.rival2, 1.3, -2.6, 2, 0, 4.8, 2.6, 2);
+      }
+    )
+  };
+
+  // game/apps/client/src/render/sprites/towns.ts
+  var DOOR3 = "#3d2a1c";
+  var STONE2 = "#a9a49a";
+  var LIGHT = "#f6cf7d";
+  function walls(pen, width, top) {
+    const half = width / 2;
+    pen.ellipse(pen.t.shadow, 4, 11, half + 6, 6);
+    pen.rect(pen.t.wall, -half, top, width, 10 - top);
+    pen.rect(STONE2, -half, 7, width, 3);
+    pen.rect(pen.t.shadow, width * 0.15, top, half - width * 0.15, 10 - top);
+  }
+  function beams(pen, width, top, floors) {
+    const half = width / 2 - 0.7;
+    pen.line(pen.t.roof2, 1.5, -half, 7, -half, top);
+    pen.line(pen.t.roof2, 1.5, half, 7, half, top);
+    for (const y of floors) pen.line(pen.t.roof2, 1.5, -half, y, half, y);
+  }
+  function windows(pen, ...places) {
+    for (const [x, y] of places) {
+      pen.rect(DOOR3, x - 2.4, y - 2.6, 4.8, 5.2, 0.6);
+      pen.rect(LIGHT, x - 1.6, y - 1.8, 3.2, 3.6);
+      pen.line(DOOR3, 0.7, x, y - 1.8, x, y + 1.8);
+    }
+  }
+  function longRoof(pen, half, eaves, ridge) {
+    const inset = half - 5;
+    pen.shape(pen.t.roof, -half, eaves, -inset, ridge, inset, ridge, half, eaves);
+    pen.shape(pen.t.shadow, half * 0.3, eaves, half * 0.3, ridge, inset, ridge, half, eaves);
+    for (const part of [0.36, 0.7]) {
+      const y = ridge + (eaves - ridge) * part;
+      const x = inset + 5 * part;
+      pen.line(pen.t.shadow, 1.1, -x, y, x, y);
+    }
+    pen.line(pen.t.roof2, 1.6, -inset, ridge, inset, ridge);
+  }
+  function steepRoof(pen, half, eaves, ridge) {
+    const bend = `${half * 0.46} ${eaves + (ridge - eaves) * 0.46}`;
+    pen.path(pen.t.roof, `M${-half} ${eaves}Q-${bend} 0 ${ridge}Q${bend} ${half} ${eaves}Z`);
+    pen.path(pen.t.shadow, `M0 ${ridge}Q${bend} ${half} ${eaves}L${half * 0.2} ${eaves}Z`);
+    for (const x of [-0.55, -0.2, 0.2, 0.55]) {
+      pen.line(pen.t.shadow, 1.1, x * half * 0.3, ridge + 6, x * half, eaves - 1);
+    }
+  }
+  function chimney(pen, x, top, height) {
+    pen.rect(STONE2, x - 2, top, 4, height);
+    pen.rect(pen.t.shadow, x, top, 2, height);
+  }
+  var TOWNS = {
+    villageHouse: {
+      box: [-22, -30, 28, 20],
+      draw(pen) {
+        chimney(pen, 9, -27, 10);
+        walls(pen, 30, -8);
+        beams(pen, 30, -8, []);
+        pen.rect(DOOR3, -4, 0, 8, 10);
+        windows(pen, [-9.5, 1], [9.5, 1]);
+        longRoof(pen, 20, -6, -23);
+      }
+    },
+    villageCottage: {
+      box: [-20, -32, 26, 20],
+      draw(pen) {
+        walls(pen, 24, -6);
+        beams(pen, 24, -6, []);
+        pen.rect(DOOR3, -8, 1, 7, 9);
+        windows(pen, [5.6, 2]);
+        steepRoof(pen, 17, -4, -28);
+      }
+    },
+    townHouse: {
+      box: [-21, -50, 27, 20],
+      draw(pen) {
+        walls(pen, 26, -22);
+        beams(pen, 26, -22, [-7]);
+        pen.rect(DOOR3, -4, -1, 8, 11);
+        windows(pen, [-7.6, -14], [0, -14], [7.6, -14], [9, 0], [-9, 0]);
+        steepRoof(pen, 18, -20, -46);
+      }
+    },
+    townRow: {
+      box: [-25, -42, 31, 20],
+      draw(pen) {
+        chimney(pen, -12, -39, 12);
+        walls(pen, 36, -20);
+        beams(pen, 36, -20, [-6]);
+        pen.rect(DOOR3, -13, 0, 8, 10);
+        windows(pen, [-11, -13], [0, -13], [11, -13], [2, 1], [11, 1]);
+        longRoof(pen, 23, -18, -35);
+      }
+    },
+    townHall: {
+      box: [-33, -68, 39, 20],
+      draw(pen) {
+        walls(pen, 50, -20);
+        beams(pen, 50, -20, [-6]);
+        windows(pen, [-19, -13], [19, -13], [-19, 1], [19, 1]);
+        longRoof(pen, 30, -18, -36);
+        pen.rect(pen.t.wall, -9, -42, 18, 52);
+        pen.rect(pen.t.shadow, 3, -42, 6, 52);
+        pen.rect(STONE2, -9, 7, 18, 3);
+        pen.path(DOOR3, "M-5 10L-5 1Q0 -5 5 1L5 10Z");
+        windows(pen, [0, -14], [0, -33]);
+        pen.rect(pen.t.accent, -3.4, -28, 6.8, 9);
+        steepRoof(pen, 13, -40, -62);
+        pen.line(pen.t.roof2, 1.2, 0, -62, 0, -67);
+      }
+    },
+    cart: {
+      box: [-12, -13, 15, 9],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 2, 5, 11, 2.6);
+        pen.line(pen.t.roof2, 1.4, 7, 0, 13, 2);
+        pen.ellipse(pen.t.field, -3.4, -5, 4, 3.4);
+        pen.ellipse(pen.t.field, 3, -5, 4, 3.4);
+        pen.ellipse(pen.t.field2, 0, -7, 3.6, 3);
+        pen.rect(pen.t.roof2, -8, -4.4, 16, 5.4);
+        pen.line(pen.t.shadow, 0.9, -8, -1.7, 8, -1.7);
+        for (const x of [-4.6, 4.6]) {
+          pen.circle(DOOR3, x, 2.4, 3);
+          pen.circle(pen.t.field2, x, 2.4, 2);
+          pen.circle(DOOR3, x, 2.4, 0.8);
+        }
+      }
+    },
+    field: {
+      box: [-21, -15, 21, 15],
+      draw(pen) {
+        pen.rect(pen.t.field, -19, -13, 38, 26, 2);
+        for (let y = -9; y < 12; y += 4.5) {
+          pen.line(pen.t.field2, 1.6, -17, y, 17, y);
+          for (let x = -15; x < 17; x += 5) pen.line(pen.t.field2, 0.9, x, y, x + 1, y - 2.6);
+        }
+      }
+    }
+  };
+
+  // docs/approvals/011-larger-world/source/art.ts
+  var MORE = {
+    light: { desert: "#ecdcaa", desert2: "#e2cf98", tundra: "#e3eae0", tundra2: "#d6dfd4", gold: "#d9a52b", stone: "#b9b3a8", stone2: "#d3cdc1", civs: ["#3f74c4", "#b8477d", "#9a7416", "#5f6673"] },
+    dark: { desert: "#857650", desert2: "#786a45", tundra: "#87928b", tundra2: "#7a857e", gold: "#d9ac45", stone: "#8a857c", stone2: "#a19b90", civs: ["#5b8edb", "#cf6595", "#b8923a", "#8f96a3"] }
+  };
+  var civColours = (name) => {
+    const t = THEMES[name];
+    return [t.accent, t.rival, t.rival2, ...MORE[name].civs];
+  };
+  var DOOR4 = "#3d2a1c";
+  var LIGHT2 = "#f6cf7d";
+  var GOLD = "#e0b03c";
+  var W = "#ffffff";
+  var more = (pen) => pen.t.fog === THEMES.dark.fog ? MORE.dark : MORE.light;
+  var stone = (pen) => more(pen).stone;
+  var stone2 = (pen) => more(pen).stone2;
+  function thatch(pen, half, eaves, ridge) {
+    const inset = half * 0.72;
+    pen.path(pen.t.field2, `M${-half} ${eaves}Q${-half + 5} ${ridge + 6} ${-inset} ${ridge}L${inset} ${ridge}Q${half - 5} ${ridge + 6} ${half} ${eaves}Z`);
+    pen.path(pen.t.shadow, `M${half * 0.35} ${ridge}L${inset} ${ridge}Q${half - 5} ${ridge + 6} ${half} ${eaves}L${half * 0.45} ${eaves}Z`);
+    for (let x = -0.8; x < 0.85; x += 0.2) pen.line(pen.t.shadow, 1.1, x * inset, ridge + 4, x * half * 0.95, eaves - 1);
+    pen.line(pen.t.roof2, 2, -inset, ridge, inset, ridge);
+  }
+  function flag(pen, x, foot, top, size = 1) {
+    pen.line(pen.t.roof2, 1.3, x, foot, x, top);
+    pen.path(pen.t.accent, `M${x + 0.6} ${top}Q${x + 5 * size} ${top - 1.6} ${x + 10 * size} ${top + 1}L${x + 8 * size} ${top + 3.4}L${x + 10 * size} ${top + 6}Q${x + 5 * size} ${top + 4} ${x + 0.6} ${top + 6.4}Z`);
+  }
+  function block(pen, x, y, w, h) {
+    pen.rect(stone2(pen), x, y, w, h);
+    pen.rect(pen.t.shadow, x + w * 0.62, y, w * 0.38, h);
+  }
+  function teeth(pen, x, y, w, n) {
+    const step = w / (n * 2 - 1);
+    for (let i = 0; i < n; i++) pen.rect(i < n * 0.62 ? stone2(pen) : stone(pen), x + i * step * 2, y - 3.2, step, 3.6);
+  }
+  function cone(pen, x, half, eaves, top) {
+    pen.shape(pen.t.roof, x - half, eaves, x, top, x + half, eaves);
+    pen.shape(pen.t.shadow, x, top, x + half, eaves, x + half * 0.2, eaves);
+  }
+  function lit(pen, x, y) {
+    pen.rect(DOOR4, x - 1.7, y - 2.6, 3.4, 5.2, 1.6);
+    pen.rect(LIGHT2, x - 0.9, y - 1.7, 1.8, 3.6, 0.9);
+  }
+  function roundTower(pen, x, top, foot, roof2) {
+    block(pen, x - 9, top, 18, foot - top);
+    pen.rect(stone(pen), x - 10.6, top - 3, 21.2, 4.6);
+    cone(pen, x, 13, top - 2.6, top - roof2);
+  }
+  var FRESH = {
+    longhouse: {
+      box: [-36, -34, 42, 20],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 4, 11, 36, 7);
+        pen.rect(pen.t.roof2, -25, -3, 50, 13);
+        pen.rect(pen.t.shadow, 8, -3, 17, 13);
+        pen.rect(DOOR4, -5, -1, 10, 11, 1);
+        for (const x of [-17, 14]) pen.rect(DOOR4, x, 1, 5, 4, 0.6);
+        thatch(pen, 32, 0, -25);
+        for (const s of [-1, 1]) pen.line(pen.t.roof2, 2, s * 20, -21, s * 25, -30);
+      }
+    },
+    chiefHall: {
+      box: [-50, -52, 56, 30],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 5, 18, 47, 10);
+        pen.ellipse(pen.t.plains2, 0, 14, 45, 13);
+        pen.ellipse(pen.t.tree2, 0, 11, 43, 11);
+        pen.ellipse(pen.t.plains2, 0, 9, 40, 9.5);
+        pen.path(pen.t.road, "M-6 10L6 10L10 25L-10 25Z");
+        pen.rect(pen.t.roof2, -30, -9, 60, 17);
+        pen.rect(pen.t.shadow, 9, -9, 21, 17);
+        for (const x of [-29, -18, 15.6, 26.6]) pen.rect(pen.t.wall, x, -8, 2.4, 16);
+        pen.rect(DOOR4, -6, -6, 12, 14, 1);
+        pen.rect(GOLD, -7.4, -7.4, 14.8, 2);
+        thatch(pen, 38, -6, -34);
+        for (const s of [-1, 1]) {
+          pen.line(pen.t.roof2, 2.4, s * 25, -30, s * 31, -41);
+          pen.circle(GOLD, s * 31, -41, 1.8);
+        }
+        flag(pen, 0, -33, -50, 1.1);
+      }
+    },
+    well: {
+      box: [-9, -16, 11, 8],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 2, 4, 8, 3);
+        pen.rect(stone(pen), -6, -2, 12, 6, 1.5);
+        pen.ellipse(stone2(pen), 0, -2, 6, 2.6);
+        pen.ellipse(pen.t.water, 0, -2, 4, 1.6);
+        for (const x of [-5, 5]) pen.line(pen.t.roof2, 1.3, x, -1, x, -10);
+        cone(pen, 0, 8, -9, -15);
+      }
+    },
+    totem: {
+      box: [-7, -26, 9, 6],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 2, 3, 6, 2);
+        pen.rect(pen.t.roof2, -2.6, -20, 5.2, 23, 1);
+        pen.rect(pen.t.accent, -2.6, -18, 5.2, 4);
+        pen.rect(pen.t.field, -2.6, -11, 5.2, 2.6);
+        pen.rect(pen.t.accent, -2.6, -5, 5.2, 2.4);
+        pen.shape(pen.t.roof2, -6.4, -21, 0, -18.4, 6.4, -21, 3, -24, 0, -21.6, -3, -24);
+        pen.rect(pen.t.shadow, 0.6, -20, 2, 23);
+      }
+    },
+    post: {
+      box: [-5, -17, 7, 5],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 1.5, 2, 4, 1.4);
+        pen.line(pen.t.roof2, 2.2, 0, 2, 0, -13);
+        pen.rect(pen.t.accent, -1.6, -13, 3.2, 4.4);
+        pen.shape(pen.t.wall, -4, -11, 0, -16, 4, -11, 0, -13);
+      }
+    },
+    stones: {
+      box: [-34, -26, 36, 18],
+      draw(pen) {
+        pen.ellipse(pen.t.plains2, 0, 3, 31, 12);
+        const ring = [[-15, -5, 13], [0, -8, 15], [15, -5, 12], [-26, 3, 12], [26, 3, 13], [-16, 11, 11], [16, 11, 12]];
+        for (const [x, y, h] of ring) {
+          pen.ellipse(pen.t.shadow, x + 2, y + 1, 5, 2);
+          pen.path(stone(pen), `M${x - 3.6} ${y}L${x - 2.8} ${y - h + 2}Q${x} ${y - h - 2} ${x + 2.8} ${y - h + 2}L${x + 3.6} ${y}Z`);
+          pen.path(pen.t.shadow, `M${x + 0.6} ${y}L${x + 0.8} ${y - h}Q${x + 2.4} ${y - h} ${x + 2.8} ${y - h + 2}L${x + 3.6} ${y}Z`);
+        }
+      }
+    },
+    sheep: {
+      box: [-6, -6, 6, 4],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 1, 2, 4.4, 1.4);
+        pen.line(DOOR4, 0.9, -1.8, 0, -1.8, 2.4);
+        pen.line(DOOR4, 0.9, 1.6, 0, 1.6, 2.4);
+        pen.ellipse(pen.t.snow, 0, -1.2, 3.8, 2.6);
+        pen.ellipse(DOOR4, -3.6, -2, 1.5, 1.2);
+      }
+    },
+    fold: {
+      box: [-24, -16, 24, 16],
+      draw(pen) {
+        pen.ellipse(pen.t.plains2, 0, 2, 20, 10);
+        for (let i = 0; i < 20; i++) {
+          if (i === 4 || i === 5) continue;
+          const a = i / 20 * 6.283;
+          const x = Math.cos(a) * 21;
+          const y = 2 + Math.sin(a) * 10.5;
+          pen.line(pen.t.roof2, 1.4, x, y, x, y - 6);
+        }
+      }
+    },
+    tower: {
+      box: [-10, -34, 12, 9],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 3, 5, 8, 3);
+        block(pen, -6, -18, 12, 23);
+        pen.rect(stone(pen), -7.4, -21, 14.8, 4);
+        cone(pen, 0, 9, -20.6, -32);
+        lit(pen, 0, -11);
+      }
+    },
+    woodTower: {
+      box: [-10, -37, 13, 9],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 3, 5, 9, 3);
+        for (const s of [-1, 1]) pen.line(pen.t.roof2, 2, s * 6, 5, s * 4, -16);
+        pen.line(pen.t.roof2, 1.2, -6, 3, 4.6, -10);
+        pen.line(pen.t.roof2, 1.2, 6, 3, -4.6, -10);
+        pen.rect(pen.t.wall, -7, -21, 14, 7);
+        pen.rect(pen.t.shadow, 2, -21, 5, 7);
+        pen.rect(pen.t.roof2, -8, -15, 16, 2);
+        cone(pen, 0, 10, -20, -29);
+        flag(pen, 0, -28, -35, 0.7);
+      }
+    },
+    gate: {
+      box: [-20, -37, 24, 10],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 3, 5, 18, 3.6);
+        block(pen, -8, -15, 16, 20);
+        pen.path(DOOR4, "M-5 5L-5 -4Q0 -10 5 -4L5 5Z");
+        teeth(pen, -8, -15, 16, 4);
+        for (const x of [-12, 12]) {
+          block(pen, x - 5, -20, 10, 25);
+          teeth(pen, x - 5, -20, 10, 3);
+          lit(pen, x, -12);
+          flag(pen, x, -20, -34, 0.9);
+        }
+      }
+    },
+    fort: {
+      box: [-24, -42, 28, 14],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 4, 9, 23, 5);
+        block(pen, -6, -24, 12, 16);
+        teeth(pen, -6, -24, 12, 3);
+        lit(pen, 0, -16);
+        flag(pen, 0, -26, -40, 1.1);
+        block(pen, -18, -9, 36, 18);
+        teeth(pen, -18, -9, 36, 7);
+        pen.path(DOOR4, "M-4 9L-4 2Q0 -3 4 2L4 9Z");
+        for (const x of [-17, 17]) {
+          block(pen, x - 5, -17, 10, 26);
+          teeth(pen, x - 5, -17, 10, 3);
+        }
+      }
+    },
+    castle: {
+      box: [-60, -108, 68, 28],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 6, 19, 58, 9);
+        for (const x of [-26, 26]) {
+          roundTower(pen, x, -48, 2, 24);
+          lit(pen, x, -38);
+          lit(pen, x, -22);
+        }
+        block(pen, -7, -78, 14, 22);
+        pen.rect(stone(pen), -8.6, -81, 17.2, 4.6);
+        cone(pen, 0, 11, -80.6, -96);
+        lit(pen, 0, -69);
+        block(pen, -19, -58, 38, 62);
+        teeth(pen, -19, -58, 38, 7);
+        for (const y of [-46, -31]) for (const x of [-11, 0, 11]) lit(pen, x, y);
+        pen.shape(pen.t.accent, -4.6, -25, 4.6, -25, 4.6, -12, 0, -8, -4.6, -12);
+        pen.circle(GOLD, 0, -18, 2.6);
+        block(pen, -48, -6, 96, 24);
+        teeth(pen, -48, -6, 96, 17);
+        pen.path(DOOR4, "M-9 18L-9 6Q0 -4 9 6L9 18Z");
+        for (const x of [-5, 0, 5]) pen.line(pen.t.roof2, 1, x, 18, x, 4);
+        pen.line(pen.t.roof2, 1, -8, 11, 8, 11);
+        for (const x of [-46, 46]) {
+          roundTower(pen, x, -26, 19, 20);
+          lit(pen, x, -14);
+          lit(pen, x, 2);
+          flag(pen, x, -45, -57, 1);
+        }
+        flag(pen, 0, -95, -106, 1.2);
+      }
+    },
+    dome: {
+      box: [-40, -80, 46, 22],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 5, 14, 38, 7);
+        pen.rect(stone(pen), -36, 9, 72, 5);
+        pen.rect(stone2(pen), -33, 5, 66, 5);
+        pen.rect(pen.t.wall, -30, -17, 60, 23);
+        pen.rect(pen.t.shadow, 9, -17, 21, 23);
+        for (const x of [-27, -19, -11, 8, 16, 24]) {
+          pen.rect(pen.t.snow, x, -14, 3.6, 19);
+          pen.rect(pen.t.shadow, x + 2.2, -14, 1.4, 19);
+        }
+        pen.path(DOOR4, "M-5 5L-5 -5Q0 -12 5 -5L5 5Z");
+        pen.rect(pen.t.snow, -32, -20, 64, 4.4);
+        pen.rect(pen.t.wall, -19, -36, 38, 16);
+        pen.rect(pen.t.shadow, 5, -36, 14, 16);
+        for (const x of [-14, -7, 0, 7, 14]) lit(pen, x, -31);
+        pen.shape(pen.t.snow, -15, -19, 0, -27, 15, -19);
+        pen.circle(GOLD, 0, -21.8, 1.9);
+        pen.path(GOLD, "M-21 -36Q-20 -62 0 -64Q20 -62 21 -36Z");
+        pen.path(pen.t.shadow, "M4 -36Q9 -56 0 -64Q20 -62 21 -36Z");
+        for (const x of [-12, -4]) pen.curve("rgba(255,255,255,.35)", 1.4, x, -38, x * 0.9, -56, -1, -63);
+        pen.rect(pen.t.wall, -3, -70, 6, 7);
+        cone(pen, 0, 4.4, -69.6, -78);
+      }
+    },
+    school: {
+      box: [-26, -36, 32, 20],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 4, 11, 26, 5.6);
+        pen.rect(pen.t.wall, -21, -8, 42, 18);
+        pen.rect(pen.t.shadow, 6, -8, 15, 18);
+        pen.rect(stone(pen), -21, 7, 42, 3);
+        for (const x of [-15, -8, 8, 15]) {
+          pen.path(DOOR4, `M${x - 2.4} 5L${x - 2.4} -1Q${x} -5 ${x + 2.4} -1L${x + 2.4} 5Z`);
+          pen.path(LIGHT2, `M${x - 1.4} 4L${x - 1.4} -0.4Q${x} -3.2 ${x + 1.4} -0.4L${x + 1.4} 4Z`);
+        }
+        pen.path(DOOR4, "M-4 10L-4 1Q0 -4 4 1L4 10Z");
+        pen.shape(pen.t.roof, -25, -6, -20, -19, 20, -19, 25, -6);
+        pen.shape(pen.t.shadow, 7, -6, 7, -19, 20, -19, 25, -6);
+        pen.rect(pen.t.wall, -5, -27, 10, 9);
+        cone(pen, 0, 7.4, -26, -34);
+        pen.circle(GOLD, 0, -22.4, 2);
+      }
+    },
+    statue: {
+      box: [-9, -28, 11, 8],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 2, 4, 9, 3);
+        block(pen, -6, -6, 12, 10);
+        pen.rect(stone2(pen), -7.4, -8, 14.8, 2.6);
+        pen.path(GOLD, "M-3.4 -8Q-3 -17 0 -18Q3 -17 3.4 -8Z");
+        pen.circle(GOLD, 0, -20, 2.4);
+        pen.line(GOLD, 1.6, 2, -15, 6, -23);
+      }
+    },
+    ship: {
+      box: [-20, -34, 24, 14],
+      draw(pen) {
+        pen.curve(pen.t.water2, 1.8, -17, 7, 0, 13, 19, 7);
+        pen.line(pen.t.roof2, 1.5, -6, 2, -6, -26);
+        pen.line(pen.t.roof2, 1.5, 6, 2, 6, -32);
+        pen.path(pen.t.snow, "M-15 -5Q-5 -8 -7 -24Q-14 -22 -15 -5Z");
+        pen.path(pen.t.snow, "M-2 -4Q9 -8 6 -30Q17 -22 16 -4Z");
+        pen.path(pen.t.accent, "M3 -14Q12 -16 14.4 -14L15.6 -9.6Q9 -11 2 -9Z");
+        pen.shape(pen.t.roof2, -16, 0, 17, -2, 12, 8, -11, 8);
+        pen.line(pen.t.field2, 1.2, -14, 2.4, 14.6, 1);
+      }
+    },
+    snowTree: {
+      box: [-9, -10, 13, 11],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 3.2, 5.6, 8, 4);
+        pen.circle(pen.t.tree, 0, 0, 8);
+        pen.circle(pen.t.tree2, -2.4, -2.4, 4.4);
+        pen.path(pen.t.snow, "M-7.4 -3Q-5 -9 0 -8.6Q6 -8 7.4 -2Q3 -4.6 1 -2Q-2 -5 -7.4 -3Z");
+      }
+    },
+    palm: {
+      box: [-10, -22, 13, 5],
+      draw(pen) {
+        pen.ellipse(pen.t.shadow, 3, 2, 7, 2.4);
+        pen.curve(pen.t.roof2, 1.9, 0, 2, -1, -6, 2, -13);
+        const leaves = [[-8, -11], [-6, -17], [1, -20], [9, -16], [10, -10]];
+        for (const [x, y] of leaves) pen.curve(pen.t.tree2, 2.2, 2, -13, (x + 2) / 2, y - 3, x, y);
+      }
+    }
+  };
+  var badge = (draw) => ({
+    box: [-13, -13, 13, 13],
+    draw(pen) {
+      pen.circle(pen.t.labelHalo, 0, 0, 12.4);
+      pen.circle(pen.t.accent, 0, 0, 11);
+      draw(pen);
+    }
+  });
+  var STAGE_ICONS = {
+    stage0: badge((pen) => {
+      pen.path(W, "M-4.6 2Q-5.4 -3 0 -8Q5.4 -3 4.6 2Q3 5 0 5Q-3 5 -4.6 2Z");
+      pen.path(pen.t.accent, "M-1.9 2.4Q-1.9 -0.6 0 -2.6Q1.9 -0.6 1.9 2.4Q0 4.4 -1.9 2.4Z");
+      pen.line(W, 1.7, -5.4, 7.4, 5.4, 7.4);
+    }),
+    stage1: badge((pen) => {
+      pen.rect(W, -2, -6, 4, 13, 0.8);
+      pen.shape(W, -7, -7, 0, -3.4, 7, -7, 3.4, -8.4, 0, -6.4, -3.4, -8.4);
+      pen.rect(pen.t.accent, -2, -1.4, 4, 1.8);
+      pen.rect(pen.t.accent, -2, 2.6, 4, 1.8);
+    }),
+    stage2: badge((pen) => {
+      pen.shape(W, -8, 0.4, -4.6, -6, 4.6, -6, 8, 0.4);
+      pen.rect(W, -6, 1, 12, 5);
+      pen.rect(pen.t.accent, -1.6, 1.8, 3.2, 4.2);
+      pen.line(W, 1.3, -4.6, -6, -6.6, -8.6);
+      pen.line(W, 1.3, 4.6, -6, 6.6, -8.6);
+    }),
+    stage3: badge((pen) => {
+      pen.shape(W, -7, 4, -7.6, -4.6, -3.4, -1, 0, -7, 3.4, -1, 7.6, -4.6, 7, 4);
+      pen.rect(W, -7, 5, 14, 2, 0.6);
+    }),
+    stage4: badge((pen) => {
+      pen.shape(W, -4.8, 1.2, -5.2, -4.4, -2.4, -2, 0, -6.4, 2.4, -2, 5.2, -4.4, 4.8, 1.2);
+      pen.rect(W, -4.8, 2, 9.6, 1.6);
+      pen.curve(W, 1.7, -8.4, -2, -8.6, 6, -1, 8);
+      pen.curve(W, 1.7, 8.4, -2, 8.6, 6, 1, 8);
+    })
+  };
+  var ALL = { ...NATURE, ...BUILDINGS, ...TOWNS, ...FRESH, ...FROM_MOCKUP, ...PEOPLE, ...STAGE_ICONS };
+  for (const [name, sprite] of Object.entries(TIER_ICONS)) ALL[`tier:${name}`] = sprite;
+  var theme = "light";
+  var made = /* @__PURE__ */ new Map();
+  function useTheme(name) {
+    theme = name;
+    made = /* @__PURE__ */ new Map();
+  }
+  var SHARP = [5, 1.7, 0.6];
+  function picture(name) {
+    const old = made.get(name);
+    if (old) return old;
+    const [base = "", who] = name.split("@");
+    const sprite = ALL[base];
+    if (!sprite) throw new Error(`No drawing called ${base}`);
+    const colours = who === void 0 ? THEMES[theme] : { ...THEMES[theme], accent: civColours(theme)[+who] };
+    const [l, t, r, b] = sprite.box;
+    const levels = SHARP.map((s) => {
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = Math.ceil((r - l) * s);
+      canvas2.height = Math.ceil((b - t) * s);
+      const c = canvas2.getContext("2d");
+      c.setTransform(s, 0, 0, s, -l * s, -t * s);
+      sprite.draw(new Pen(c, colours));
+      return canvas2;
+    });
+    const fresh = { box: sprite.box, levels };
+    made.set(name, fresh);
+    return fresh;
+  }
+  function put(c, name, x, y, size, zoom, tall = 1) {
+    const { box, levels } = picture(name);
+    const [l, t, r, b] = box;
+    const need = zoom * size;
+    const level = levels[need > 1.7 ? 0 : need > 0.6 ? 1 : 2];
+    c.drawImage(level, x + l * size, y + t * size * tall, (r - l) * size, (b - t) * size * tall);
+  }
+
+  // game/packages/hex/src/coordinates.ts
+  var odd = (row) => row & 1;
+  function cellToAxial({ col, row }) {
+    return { q: col - (row - odd(row)) / 2, r: row };
+  }
+  function axialToCube({ q, r }) {
+    return { q, r, s: 0 - q - r };
+  }
+  function cellToCube(cell) {
+    return axialToCube(cellToAxial(cell));
+  }
+
+  // game/packages/hex/src/grid.ts
+  function idToCell(size, id) {
+    if (!Number.isInteger(id) || id < 0 || id >= size.cols * size.rows) {
+      throw new RangeError(`No region has the id ${id}`);
+    }
+    const col = id % size.cols;
+    return { col, row: (id - col) / size.cols };
+  }
+
+  // game/packages/hex/src/area.ts
+  function distance(a, b) {
+    const from = cellToCube(a);
+    const to = cellToCube(b);
+    return Math.max(Math.abs(from.q - to.q), Math.abs(from.r - to.r), Math.abs(from.s - to.s));
+  }
+
+  // game/packages/hex/src/layout.ts
+  var HEX_HALF_WIDTH = 97;
+  var HEX_RADIUS = 112;
+  var CORNERS = [
+    { x: HEX_HALF_WIDTH, y: -HEX_RADIUS / 2 },
+    { x: HEX_HALF_WIDTH, y: HEX_RADIUS / 2 },
+    { x: 0, y: HEX_RADIUS },
+    { x: -HEX_HALF_WIDTH, y: HEX_RADIUS / 2 },
+    { x: -HEX_HALF_WIDTH, y: -HEX_RADIUS / 2 },
+    { x: 0, y: -HEX_RADIUS }
+  ];
+
+  // game/apps/client/src/render/sample-map.ts
+  var COLS = 18;
+  var ROWS = 12;
+  var cellKey = ({ col, row }) => `${col},${row}`;
+  var set = (text) => new Set(text.split(" "));
+  var MOUNTAINS = set("9,0 10,0 10,1 11,1 9,1 12,2 15,3 16,4");
+  var HILLS = set("8,1 11,2 7,2 12,3 8,0 13,2 14,4 16,5 9,3 10,3");
+  var FORESTS = set("5,2 6,2 4,3 5,3 3,4 13,6 14,7 12,8 13,8");
+  var CONTESTED = set("8,5 8,6 9,6 8,7 9,7");
+  function cosmeticRandom(seed) {
+    let state = seed % 2147483647;
+    if (state <= 0) state += 2147483646;
+    return () => (state = state * 16807 % 2147483647) / 2147483647;
+  }
+  function terrainAt(col, row) {
+    const key = cellKey({ col, row });
+    if (FORESTS.has(key)) return "forest";
+    if (HILLS.has(key)) return "hills";
+    if (col === 0 || row >= 9 && col <= 3 || row === 8 && col <= 1) return "water";
+    if (col >= 16 && row <= 1 || row === 11 && col <= 6) return "water";
+    if (MOUNTAINS.has(key)) return "mountain";
+    const chance = cosmeticRandom(col * 131 + row * 977 + 7)();
+    if (Math.sin(col * 0.9) + Math.cos(row * 1.3) + chance > 1.35) return "forest";
+    if (col >= 13 && row <= 1) return "forest";
+    return key === "3,7" || key === "4,8" ? "wetland" : "plains";
+  }
+  var cells = (...pairs) => pairs.map(([col, row]) => ({ col, row }));
+  var town = { tier: "Town", houses: 18 };
+  var village = { tier: "Village", houses: 10 };
+  var SETTLEMENTS = [
+    {
+      ...town,
+      name: "Riverbend",
+      civ: 0,
+      cell: { col: 5, row: 6 },
+      people: 162,
+      span: { col: 6, row: 6 },
+      capital: true
+    },
+    { ...village, name: "Oakridge", civ: 0, cell: { col: 4, row: 4 }, people: 58 },
+    { name: "Stonegate", civ: 0, cell: { col: 7, row: 3 }, tier: "Camp", people: 14, houses: 4 },
+    { ...town, name: "Korr Hold", civ: 1, cell: { col: 12, row: 6 }, people: 171 },
+    { ...village, name: "Embervale", civ: 1, cell: { col: 11, row: 9 }, people: 63 },
+    { ...village, name: "Sunhold", civ: 2, cell: { col: 16, row: 9 }, people: 70 }
+  ];
+  var RIVER = cells([10, 1], [9, 2], [8, 3], [7, 4], [6, 5], [5, 7], [4, 8], [3, 9], [2, 10]);
+  var HOME = { col: 5, row: 6 };
+  function campMap() {
+    const size = { cols: COLS, rows: ROWS };
+    return {
+      size,
+      start: { x: 515, y: 534, zoom: 1.45 },
+      phoneStart: { x: 485, y: 544, zoom: 1.2 },
+      regions: Array.from({ length: COLS * ROWS }, (_, id) => {
+        const cell = idToCell(size, id);
+        const away = distance(cell, HOME);
+        return {
+          cell,
+          terrain: terrainAt(cell.col, cell.row),
+          owner: away === 0 ? 0 : void 0,
+          fog: away > 4 ? "hidden" : away === 4 ? "dimmed" : "clear"
+        };
+      }),
+      settlements: [],
+      river: RIVER,
+      roads: [],
+      camp: { cell: HOME, name: "Ashvale" },
+      smoke: { col: 12, row: 6 },
+      places: [
+        { name: "Woods", col: 4.5, row: 3 },
+        { name: "River", col: 6.35, row: 4.6 },
+        { name: "Marsh", col: 3, row: 7 },
+        { name: "Lake", col: 2.6, row: 8.9 }
+      ]
+    };
+  }
+
+  // docs/approvals/011-larger-world/source/land.ts
+  var WEST = -28;
+  var NORTH = -26;
+  var COLS2 = 100;
+  var ROWS2 = 68;
+  var R = 56;
+  var S3 = Math.sqrt(3);
+  var WIDE = S3 * R;
+  var random = cosmeticRandom;
+  var centre = (c, r) => [WIDE * (c + 0.5 * (r & 1)), 1.5 * R * r];
+  var corner = (x, y, i, rr = R) => {
+    const a = Math.PI / 180 * (60 * i - 30);
+    return [x + rr * Math.cos(a), y + rr * Math.sin(a)];
+  };
+  var NEXT = [
+    [[1, 0], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1]],
+    [[1, 0], [1, 1], [0, 1], [-1, 0], [0, -1], [1, -1]]
+  ];
+  var idAt = (c, r) => c < WEST || r < NORTH || c >= WEST + COLS2 || r >= NORTH + ROWS2 ? -1 : (r - NORTH) * COLS2 + c - WEST;
+  var cube = (c, r) => [c - (r - (r & 1)) / 2, r];
+  function steps(a, b) {
+    const [q, r] = cube(a.c, a.r);
+    const [s, t] = cube(b.c, b.r);
+    return Math.max(Math.abs(q - s), Math.abs(r - t), Math.abs(q + r - s - t));
+  }
+  function hash(x, y, seed) {
+    let h = x * 374761393 + y * 668265263 + seed * 1442695041 | 0;
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  }
+  function noise(x, y, seed) {
+    const ix = Math.floor(x), iy = Math.floor(y), u = x - ix, v = y - iy;
+    const a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+    const top = hash(ix, iy, seed) * (1 - a) + hash(ix + 1, iy, seed) * a;
+    const low = hash(ix, iy + 1, seed) * (1 - a) + hash(ix + 1, iy + 1, seed) * a;
+    return top * (1 - b) + low * b;
+  }
+  var rough = (x, y, seed) => noise(x, y, seed) * 0.55 + noise(x * 2.1, y * 2.1, seed + 1) * 0.3 + noise(x * 4.3, y * 4.3, seed + 2) * 0.15;
+  var LANDS = [
+    [21, 5, 23.5, 27],
+    [57, -7, 13, 16],
+    [51, 27, 18, 11],
+    [-15, 24, 9, 8],
+    [-15, -13, 9, 9],
+    [66, 11, 5, 5],
+    [-20, 6, 3, 3]
+  ];
+  var CHAINS = [
+    [[10, 0], [11, -4], [15, -8], [21, -11], [27, -16]],
+    [[15, 3], [19, 5], [23, 4], [27, 8], [29, 14]],
+    [[8, 21], [14, 23], [20, 27]],
+    [[52, -17], [55, -10], [60, -5], [60, 1]],
+    [[40, 26], [47, 24], [53, 28], [60, 27]],
+    [[-18, -16], [-14, -12]],
+    [[-18, 25], [-14, 22]]
+  ];
+  function toChain(c, r) {
+    let best = 99;
+    for (const chain of CHAINS) for (let i = 1; i < chain.length; i++) {
+      const [ax, ay] = chain[i - 1], [bx, by] = chain[i];
+      const u = Math.max(0, Math.min(1, ((c - ax) * (bx - ax) + (r - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)));
+      best = Math.min(best, Math.hypot(c - ax - (bx - ax) * u, r - ay - (by - ay) * u));
+    }
+    return best;
+  }
+  var valley = new Map(campMap().regions.map((g) => [`${g.cell.col},${g.cell.row}`, g.terrain]));
+  var inValley = (c, r) => c >= 0 && c < 18 && r >= 0 && r < 12;
+  function terrainAt2(c, r) {
+    const known = valley.get(`${c},${r}`);
+    if (known) return known;
+    if (r > -3 && r < 15 && c < 0 && c > -5) return "water";
+    if (r >= 12 && r < 14 && c <= 6 && c >= 0) return "water";
+    if (c >= 15 && c <= 18 && r >= -2 && r < 0) return "water";
+    let height = -9;
+    for (const [x, y, w, h] of LANDS) height = Math.max(height, 1 - ((c - x) / w) ** 2 - ((r - y) / h) ** 2);
+    const edge = Math.min(c - WEST, WEST + COLS2 - 1 - c, r - NORTH, NORTH + ROWS2 - 1 - r);
+    height += (rough(c * 0.13, r * 0.13, 5) - 0.5) * 1.5 - (edge < 3 ? (3 - edge) * 0.4 : 0);
+    if (height < 0.12) return "water";
+    const chain = toChain(c, r) + (noise(c * 0.5, r * 0.5, 9) - 0.5) * 1.6;
+    if (chain < 0.95) return "mountain";
+    if (chain < 1.9) return "hills";
+    const warm = (r - NORTH) / ROWS2 + (rough(c * 0.1, r * 0.1, 21) - 0.5) * 0.2;
+    const wet = rough(c * 0.15, r * 0.15, 33);
+    if (warm < 0.2) return wet > 0.55 && warm > 0.13 ? "forest" : "tundra";
+    if (warm > 0.68 && wet < 0.5) return "desert";
+    if (wet > 0.56) return "forest";
+    if (wet > 0.525 && height < 0.4) return "wetland";
+    if (noise(c * 0.6, r * 0.6, 40) > 0.86) return "hills";
+    return "plains";
+  }
+  var CELLS = [];
+  for (let r = NORTH; r < NORTH + ROWS2; r++) for (let c = WEST; c < WEST + COLS2; c++) {
+    const [x, y] = centre(c, r);
+    CELLS.push({ i: CELLS.length, c, r, x, y, t: terrainAt2(c, r), nb: [], coast: false });
+  }
+  for (const h of CELLS) h.nb = NEXT[h.r & 1].map(([dc, dr]) => idAt(h.c + dc, h.r + dr));
+  for (const h of CELLS) {
+    if (inValley(h.c, h.r)) continue;
+    const same = h.nb.filter((n) => n >= 0 && CELLS[n].t === "water" === (h.t === "water")).length;
+    if (same === 0) h.t = h.t === "water" ? "plains" : "water";
+  }
+  for (const h of CELLS) h.coast = h.t !== "water" && h.nb.some((n) => n >= 0 && CELLS[n].t === "water");
+  var at = (c, r) => CELLS[idAt(c, r)];
+  var LAND_COUNT = CELLS.filter((h) => h.t !== "water").length;
+  function spread(from, cost, limit = 1e9, goal2 = -1) {
+    const far = new Float64Array(CELLS.length).fill(Infinity), back = new Int32Array(CELLS.length).fill(-1), first = new Int32Array(CELLS.length).fill(-1);
+    const line = [];
+    const add = (i, d) => void (line[Math.max(0, Math.round(d * 10))] ??= []).push(i);
+    from.forEach(([i, d], k) => {
+      if (d < far[i]) {
+        far[i] = d;
+        first[i] = k;
+        add(i, d);
+      }
+    });
+    for (let b = 0; b < line.length; b++) for (const i of line[b] ?? []) {
+      if (Math.max(0, Math.round(far[i] * 10)) !== b) continue;
+      if (i === goal2) return { far, back, first };
+      for (const n of CELLS[i].nb) {
+        if (n < 0) continue;
+        const d = far[i] + Math.max(0.11, cost(CELLS[n], CELLS[i]));
+        if (d < far[n] - 1e-9 && d <= limit) {
+          far[n] = d;
+          back[n] = i;
+          first[n] = first[i];
+          add(n, d);
+        }
+      }
+    }
+    return { far, back, first };
+  }
+  var RIVERS = [];
+  var curve = (p) => {
+    const out = [p[0]];
+    for (let i = 1; i < p.length; i++) {
+      const [px, py] = p[i - 1], [x, y] = p[i], from = out[out.length - 1], to = [(px + x) / 2, (py + y) / 2];
+      for (let k = 1; k <= 5; k++) {
+        const u = k / 5, v = 1 - u;
+        out.push([v * v * from[0] + 2 * u * v * px + u * u * to[0], v * v * from[1] + 2 * u * v * py + u * u * to[1]]);
+      }
+    }
+    return [...out, p[p.length - 1]];
+  };
+  var home = campMap().river.map(({ col, row }) => centre(col, row));
+  home[4] = [home[4][0] - 18, home[4][1] + 10];
+  RIVERS.push({ points: home, line: curve(home), width: 12 });
+  {
+    const sea = spread(CELLS.filter((h) => h.t === "water").map((h) => [h.i, 0]), (h) => 1 + noise(h.c * 0.7, h.r * 0.7, 71) * 1.6 + (h.t === "mountain" ? 5 : h.t === "hills" ? 1.5 : 0));
+    const used = /* @__PURE__ */ new Set(), springs = [];
+    const high = CELLS.filter((h) => (h.t === "mountain" || h.t === "hills") && sea.far[h.i] > 5 && !inValley(h.c, h.r)).sort((a, b) => sea.far[b.i] - sea.far[a.i] || a.i - b.i);
+    for (const h of high) {
+      if (springs.some((s) => steps(s, h) < 6)) continue;
+      const way = [h.i];
+      while (sea.back[way[way.length - 1]] >= 0) {
+        way.push(sea.back[way[way.length - 1]]);
+        if (used.has(way[way.length - 1])) break;
+      }
+      if (way.length < 5 || way.some((i) => inValley(CELLS[i].c, CELLS[i].r))) continue;
+      springs.push(h);
+      way.forEach((i) => used.add(i));
+      const points = way.map((i, k) => {
+        const g = CELLS[i], rd = random(i * 13 + 5), j = k === way.length - 1 || k === 0 ? 0 : 26;
+        return [g.x + (rd() - 0.5) * j, g.y + (rd() - 0.5) * j];
+      });
+      const joined = RIVERS.flatMap((v) => v.line), last2 = points[points.length - 1];
+      if (CELLS[way[way.length - 1]].t !== "water" && joined.length) points[points.length - 1] = joined.reduce((a, b) => Math.hypot(b[0] - last2[0], b[1] - last2[1]) < Math.hypot(a[0] - last2[0], a[1] - last2[1]) ? b : a);
+      RIVERS.push({ points, line: curve(points), width: Math.min(12, 6 + way.length * 0.5) });
+    }
+  }
+  var nearRiver = /* @__PURE__ */ new Map();
+  var spotCell = (x, y) => {
+    const r = Math.round(y / (1.5 * R));
+    return idAt(Math.round(x / WIDE - 0.5 * (r & 1)), r);
+  };
+  RIVERS.forEach(({ line }) => {
+    for (let i = 1; i < line.length; i++) for (let k = 0; k < 4; k++) {
+      const p = [line[i - 1][0] + (line[i][0] - line[i - 1][0]) * k / 4, line[i - 1][1] + (line[i][1] - line[i - 1][1]) * k / 4], id = spotCell(...p);
+      if (id >= 0) nearRiver.set(id, [...nearRiver.get(id) ?? [], p]);
+    }
+  });
+  var hasRiver = (i) => nearRiver.has(i);
+  function toRiver(x, y) {
+    const id = spotCell(x, y);
+    if (id < 0) return 99;
+    let best = 99;
+    for (const n of [id, ...CELLS[id].nb]) for (const [a, b] of nearRiver.get(n) ?? []) best = Math.min(best, Math.hypot(a - x, b - y));
+    return best;
+  }
+  function riverPoint(x, y) {
+    const id = spotCell(x, y);
+    let best = 1e9, out;
+    for (const n of id < 0 ? [] : [id, ...CELLS[id].nb]) for (const p of nearRiver.get(n) ?? []) {
+      const d = Math.hypot(p[0] - x, p[1] - y);
+      if (d < best) {
+        best = d;
+        out = p;
+      }
+    }
+    return out;
+  }
+
+  // docs/approvals/011-larger-world/source/camp.ts
+  var TENTS = [[-34, -10, 1], [2, -26, 1.1], [36, -8, 1]];
+  var BUSHES = [[-72, 30], [-86, 18], [-60, 46]];
+  var GROVE = [[-66, -46], [-84, -34], [-96, -50], [-78, -62]];
+  var BASKETS = [[58, 8], [69, 10], [63, 16]];
+  var SITE = [-14, 62];
+  var WORKERS = [0, 1, 3, 5, 6, 8];
+  var TRADER = 9;
+  function sway(a, b, time2, person2, speed) {
+    const u = (1 - Math.cos(time2 * speed + person2 * 1.7)) / 2;
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+  }
+  function goal(person2, time2) {
+    const worker = WORKERS.indexOf(person2);
+    const bush = BUSHES[worker];
+    if (bush) return sway([bush[0] + 9, bush[1] + 5 + worker], [44 - worker * 2, 16], time2, person2, 0.42);
+    if (worker >= 0) return [SITE[0] + Math.cos(worker * 1.3) * 19, SITE[1] + 3 + Math.sin(worker * 1.3) * 6];
+    if (person2 === 4 || person2 === 7) return sway([-48, 50], [-24, 26], time2, person2, 0.5);
+    if (person2 === TRADER) return sway([50, -2], [74, -12], time2, person2, 0.35);
+    const angle = person2 / 10 * 6.283;
+    return [Math.cos(angle) * 25, 6 + Math.sin(angle) * 13];
+  }
+  var people = Array.from({ length: 10 }, (_, i) => {
+    const rd = random(i * 77 + 5);
+    rd();
+    const [x, y] = goal(i, 0);
+    return { x, y, phase: rd() * 6.28, i };
+  });
+  var clearOfCamp = (x, y, cx, cy) => Math.hypot(x - cx, y - cy) > 46 && Math.hypot(x - cx - 62, y - cy - 8) > 26;
+  function drawCamp(c, cx, cy, zoom, time2, seconds) {
+    const add = (name, x, y, size = 1, tall = 1) => put(c, name, cx + x, cy + y, size, zoom, tall);
+    for (const [x, y, size] of TENTS) add("tent", x, y, size);
+    const flicker = 1 + Math.sin(time2 * 9) * 0.12;
+    add("fireGlow", 0, 4, flicker);
+    add("firewood", 0, 0);
+    add("flame", 0, 5, 1, (5 + 8 * flicker) / 13);
+    for (const [x, y] of BUSHES) add("berryBush", x, y);
+    for (const [x, y] of GROVE) add("tree", x, y, 9 / 8);
+    add("stump", -104, -32);
+    for (const [x, y] of BASKETS) add("basket", x, y);
+    add("houseFrame", SITE[0], SITE[1]);
+    const along2 = seconds === 0 && time2 === 0 ? 0.6 : Math.min(1, time2 * 0.11 % 1.4);
+    const arriving = along2 > 0 && along2 < 1 && seconds > 0;
+    add(personAt(VISITOR, arriving ? time2 * 6 : void 0), 46 - 30 * along2, -92 + 46 * along2);
+    const drawn = people.map((p) => {
+      const [x, y] = goal(p.i, time2);
+      const away = Math.hypot(x - p.x, y - p.y);
+      const share = seconds === 0 ? 1 : Math.min(1, seconds * 34 / (away || 1));
+      p.x += (x - p.x) * share;
+      p.y += (y - p.y) * share;
+      const walking = seconds > 0 && away * share / seconds > 4;
+      return { ...p, name: personAt(p.i, walking ? time2 * 6 + p.phase : void 0) };
+    });
+    const trader = drawn[TRADER];
+    add("basket", trader.x + 8, trader.y + 2);
+    drawn.sort((a, b) => a.y - b.y).forEach((p) => add(p.name, p.x, p.y));
+  }
+
+  // docs/approvals/011-larger-world/source/peoples.ts
+  var STAGES = ["Band", "Tribe", "Chiefdom", "Kingdom", "Empire"];
+  var TIERS = ["Camp", "Village", "Town", "City"];
+  var CIVS = [
+    { name: "Ashvale", home: [5, 6], stages: [0, 1, 2, 3, 4], fixed: ["Ashvale", "Oakridge", "Stonegate", "Riverbend", "Embervale"], heads: ["Fen", "Hearth", "Dawn", "Willow", "Fox", "Wind", "Amber", "Elder", "Alder", "Reed"], tails: ["wood", "mere", "watch", "ford", "stead", "field"] },
+    { name: "Korran", home: [12, 6], stages: [0, 1, 2, 2, 2], fixed: ["Korr Hold"], heads: ["Korr", "Dur", "Garr", "Brak", "Thar", "Morr"], tails: ["ak", "grund", "hold", "en", "mark"] },
+    { name: "Sunhold", home: [29, 21], stages: [0, 1, 2, 3, 3], fixed: ["Sunhold"], heads: ["Sol", "Mira", "Tala", "Cas", "Ora", "Leth"], tails: ["ra", "mar", "dune", "sa", "vel", "nor"] },
+    { name: "Veyra", home: [31, -4], stages: [0, 1, 1, 2, 3], fixed: ["Veyra"], heads: ["Vey", "Ils", "Nor", "Sil", "Eir", "Fjal"], tails: ["ra", "holm", "vik", "na", "dal", "eth"] },
+    { name: "Ostrin", home: [56, -8], stages: [0, 1, 2, 3, 4], fixed: ["Ostrin"], heads: ["Ost", "Var", "Zel", "Pav", "Rusk", "Tir"], tails: ["rin", "ova", "grad", "ek", "ny", "an"] },
+    { name: "Halmar", home: [50, 30], stages: [0, 0, 1, 2, 2], fixed: ["Halmar"], heads: ["Hal", "Bel", "Rom", "Nav", "Quen", "Ist"], tails: ["mar", "ona", "esh", "ir", "oth", "une"] },
+    { name: "Reed People", home: [-15, 25], stages: [0, 0, 1, 1, 1], fixed: ["Reedmoor"], heads: ["Reed", "Marsh", "Heron", "Mist"], tails: ["moor", "nest", "pool", "lea"] }
+  ];
+  var OWN = { Oakridge: [3, 3], Stonegate: [8, 3], Riverbend: [8, 9] };
+  var OWNED = Object.values(OWN).map(([c, r]) => at(c, r));
+  var COUNT = [1, 3, 6, 14, 34];
+  function tierOf(stage2, rank) {
+    if (stage2 === 0) return 0;
+    if (stage2 === 1) return rank === 0 ? 1 : 0;
+    if (stage2 === 2) return rank === 0 ? 2 : rank < 3 ? 1 : 0;
+    if (stage2 === 3) return rank === 0 ? 3 : rank < 4 ? 2 : rank < 9 ? 1 : 0;
+    return rank < 4 ? 3 : rank < 11 ? 2 : rank < 23 ? 1 : 0;
+  }
+  var SPAN = { small: [1, 2, 3, 5], capital: [1, 2, 3, 5, 7] };
+  var rough2 = { plains: 1, forest: 1.3, hills: 1.5, mountain: 3.2, water: 2, wetland: 1.3, desert: 1.25, tundra: 1.5 };
+  var PLACES = [];
+  {
+    const travel = CIVS.map((v) => spread([[at(...v.home).i, 0]], (h) => h.t === "water" ? 1.5 : rough2[h.t]).far);
+    const same = CIVS.map((v) => spread([[at(...v.home).i, 0]], (h) => h.t === "water" ? 1e6 : 1, 1e5).far);
+    const good = (h) => (h.t === "plains" ? 0 : h.t === "wetland" || h.t === "desert" ? 1.2 : h.t === "forest" ? 1.6 : h.t === "hills" ? 2 : 3) - (hasRiver(h.i) ? 2 : 0) - (h.coast ? 1 : 0) + noise(h.c * 1.3, h.r * 1.3, 77) * 2;
+    const free = CELLS.filter((h) => h.t !== "water" && h.t !== "mountain");
+    const most = CIVS.map((v) => COUNT[Math.max(...v.stages)]);
+    const names = CIVS.map((v, k) => {
+      const all = v.heads.flatMap((a) => v.tails.map((b) => a + b)).filter((n) => !v.fixed.includes(n)), rd = random(k * 97 + 11);
+      return [...v.fixed, ...all.map((n) => [rd(), n]).sort((a, b) => a[0] - b[0]).map(([, n]) => n)];
+    });
+    for (let rank = 0; rank < 34; rank++) for (let k = 0; k < CIVS.length; k++) {
+      if (rank >= most[k]) continue;
+      const name = names[k][rank], fixed = rank === 0 ? CIVS[k].home : k === 0 ? OWN[name] : void 0;
+      let cell = fixed && at(...fixed), best = 1e9;
+      if (!cell) for (const h of free) {
+        const away = travel[k][h.i];
+        if (rank < 14 && same[k][h.i] > 1e4) continue;
+        const score = away + good(h) * 1.5;
+        if (score >= best || PLACES.some((p) => steps(p.cell, h) < (p.rank === 0 ? 5 : 4)) || rank < 3 && OWNED.some((o) => steps(o, h) < 5) || CIVS.some((v, o) => o !== k && travel[o][h.i] < away * 0.9)) continue;
+        best = score;
+        cell = h;
+      }
+      if (cell) PLACES.push({ id: PLACES.length, civ: k, rank, name, cell, grow: [cell.i] });
+    }
+    const taken = new Set(PLACES.map((p) => p.cell.i));
+    const ours = [[5, 6], [5, 5], [6, 6], [4, 6], [5, 7], [6, 7], [4, 5]];
+    for (const p of PLACES) {
+      if (p.civ === 0 && p.rank === 0) {
+        p.grow = ours.map(([c, r]) => at(c, r).i);
+        p.grow.forEach((i) => taken.add(i));
+        continue;
+      }
+      while (p.grow.length < (p.rank === 0 ? 7 : 5)) {
+        let next = -1, best = 1e9;
+        for (const n of new Set(p.grow.flatMap((i) => CELLS[i].nb))) {
+          const h = CELLS[n];
+          if (!h || taken.has(n) || h.t === "water" || h.t === "mountain") continue;
+          const touch = h.nb.filter((m) => p.grow.includes(m)).length;
+          const score = good(h) + steps(h, p.cell) * 2.5 - touch * 1.5;
+          if (score < best) {
+            best = score;
+            next = n;
+          }
+        }
+        if (next < 0) break;
+        p.grow.push(next);
+        taken.add(next);
+      }
+    }
+    for (const p of PLACES) {
+      const older = PLACES.filter((o) => o.civ === p.civ && o.rank < p.rank).sort((a, b) => steps(a.cell, p.cell) - steps(b.cell, p.cell) || a.id - b.id)[0];
+      if (!older) continue;
+      const way = spread([[p.cell.i, 0]], (h, b) => h.t === "water" ? b.t === "water" ? 0.8 : 6 : rough2[h.t] * (hasRiver(h.i) ? 1.2 : 1), 1e9, older.cell.i);
+      const link = [];
+      for (let i = older.cell.i; i >= 0; i = way.back[i]) link.push(i);
+      p.link = link;
+    }
+  }
+  var REACH = [1.3, 2.5, 3.9, 5.4];
+  var FOLK = [[8, 20], [48, 110], [150, 330], [410, 720]];
+  var HOME_FOLK = [10, 62, 174, 465, 930];
+  function worldAt(stage2) {
+    const stageOf = CIVS.map((v) => v.stages[stage2]);
+    const towns = PLACES.filter((p) => p.rank < COUNT[stageOf[p.civ]]).map((place) => {
+      const own = stageOf[place.civ], tier2 = tierOf(own, place.rank), capital = place.rank === 0;
+      const size = capital ? SPAN.capital[own] : tier2 === 1 && place.id % 3 ? 1 : SPAN.small[tier2];
+      const [low, high] = FOLK[tier2], people3 = place.civ === 0 && capital ? HOME_FOLK[stage2] : Math.round(low + noise(place.id * 3.7, own * 5.3, 61) * (high - low));
+      return { place, tier: tier2, capital, people: people3, stage: own, span: place.grow.slice(0, size) };
+    });
+    const owner = new Int16Array(CELLS.length).fill(-1), province = new Int16Array(CELLS.length).fill(-1), contested = /* @__PURE__ */ new Set();
+    const near = CIVS.map((_, k) => {
+      const from = towns.filter((t) => t.place.civ === k && t.stage > 0).flatMap((t) => t.span.map((i) => [i, 8 - REACH[t.tier] * (t.stage > 3 ? 1.5 : t.stage > 2 || stage2 === 4 && k === 1 ? 1.25 : 1) - (stage2 === 4 && k === 1 ? 1.6 : 0)]));
+      return from.length ? spread(from, (h) => h.t === "water" ? 1e6 : rough2[h.t], 8).far : new Float64Array(CELLS.length).fill(Infinity);
+    });
+    for (const h of CELLS) {
+      if (h.t === "water") continue;
+      let best = Infinity, second = Infinity, who = -1, then = -1;
+      near.forEach((far, k) => {
+        const d = far[h.i];
+        if (d < best) {
+          second = best;
+          then = who;
+          best = d;
+          who = k;
+        } else if (d < second) {
+          second = d;
+          then = k;
+        }
+      });
+      owner[h.i] = who;
+      if (stage2 >= 2 && stage2 < 4 && second < 8 && Math.min(who, then) === 0 && Math.max(who, then) === 1 && second - best < 0.7) contested.add(h.i);
+    }
+    for (const t of towns) for (const i of t.span) {
+      owner[i] = t.place.civ;
+      contested.delete(i);
+    }
+    const reached = /* @__PURE__ */ new Set();
+    const line = towns.flatMap((t) => t.span);
+    line.forEach((i) => reached.add(i));
+    for (const i of line) for (const n of CELLS[i].nb) if (n >= 0 && owner[n] >= 0 && owner[n] === owner[i] && !reached.has(n)) {
+      reached.add(n);
+      line.push(n);
+    }
+    for (const h of CELLS) if (owner[h.i] >= 0 && !reached.has(h.i)) {
+      owner[h.i] = -1;
+      contested.delete(h.i);
+    }
+    for (let k = 0; k < 3; k++) for (const h of CELLS) if (h.t !== "water" && owner[h.i] < 0) {
+      const count = /* @__PURE__ */ new Map();
+      for (const n of h.nb) if (n >= 0 && owner[n] >= 0) count.set(owner[n], (count.get(owner[n]) ?? 0) + 1);
+      for (const [who, n] of count) if (n >= 4 && stageOf[who] >= 2) owner[h.i] = who;
+    }
+    CIVS.forEach((_, k) => {
+      if (stageOf[k] !== 4) return;
+      const seats = towns.filter((t) => t.place.civ === k && t.tier === 3), far = spread(seats.flatMap((t) => t.span.map((i) => [i, 0])), (h) => h.t === "water" ? 1.5 : rough2[h.t]);
+      const seatOf = seats.flatMap((t) => t.span.map(() => t.place.id));
+      for (const h of CELLS) if (owner[h.i] === k) province[h.i] = seatOf[far.first[h.i]];
+    });
+    const mine = CELLS.filter((h) => owner[h.i] === 0 || stage2 === 4 && owner[h.i] === 1), clear = [3, 5, 9, 16, 34][stage2];
+    const seen = spread(mine.map((h) => [h.i, 0]), () => 1).far, fog = new Uint8Array(CELLS.length);
+    for (const h of CELLS) fog[h.i] = seen[h.i] > clear + 1.01 + (stage2 > 0 ? noise(h.c * 0.4, h.r * 0.4, 55) * 3 : 0) ? 2 : seen[h.i] > clear + 0.01 ? 1 : 0;
+    const held = CIVS.map((_, k) => owner.reduce((n, o) => n + (o === k ? 1 : 0), 0));
+    const people2 = CIVS.map((_, k) => towns.reduce((n, t) => n + (t.place.civ === k ? t.people : 0), 0));
+    return { towns, owner, province, contested, fog, held, people: people2, stageOf };
+  }
+
+  // docs/approvals/011-larger-world/source/town.ts
+  function outline(cells2, inset, round = 2) {
+    const next = /* @__PURE__ */ new Map();
+    const key = (p) => `${Math.round(p[0])},${Math.round(p[1])}`;
+    const own = new Set(cells2);
+    for (const i of cells2) {
+      const h = CELLS[i];
+      h.nb.forEach((n, e) => {
+        if (own.has(n)) return;
+        const a = corner(h.x, h.y, e);
+        next.set(key(a), [...next.get(key(a)) ?? [], a, corner(h.x, h.y, (e + 1) % 6)]);
+      });
+    }
+    const loops = [];
+    while (next.size) {
+      const [start] = next.keys();
+      let at2 = start;
+      const loop = [];
+      while (next.has(at2)) {
+        const found = next.get(at2);
+        const a = found.shift();
+        const b = found.shift();
+        if (!found.length) next.delete(at2);
+        loop.push(a);
+        at2 = key(b);
+      }
+      let line = loop.map((p, i) => {
+        const a = loop[(i + loop.length - 1) % loop.length];
+        const b = loop[(i + 1) % loop.length];
+        const nx = b[1] - a[1];
+        const ny = a[0] - b[0];
+        const n = Math.hypot(nx, ny) || 1;
+        return [p[0] - nx / n * inset, p[1] - ny / n * inset];
+      });
+      for (let k = 0; k < round; k++) {
+        line = line.flatMap((p, i) => {
+          const q = line[(i + 1) % line.length];
+          return [
+            [p[0] * 0.75 + q[0] * 0.25, p[1] * 0.75 + q[1] * 0.25],
+            [p[0] * 0.25 + q[0] * 0.75, p[1] * 0.25 + q[1] * 0.75]
+          ];
+        });
+      }
+      loops.push(line);
+    }
+    return loops;
+  }
+  function trace(loops) {
+    const path = new Path2D();
+    for (const loop of loops) {
+      loop.forEach(([x, y], i) => i ? path.lineTo(x, y) : path.moveTo(x, y));
+      path.closePath();
+    }
+    return path;
+  }
+  function rope(points) {
+    const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const half = (list) => {
+      const out = [];
+      for (const p of list) {
+        while (out.length > 1) {
+          const a = out[out.length - 2];
+          const b = out[out.length - 1];
+          if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break;
+          out.pop();
+        }
+        out.push(p);
+      }
+      out.pop();
+      return out;
+    };
+    return [...half(sorted), ...half(sorted.reverse())];
+  }
+  function evenly(loop, step) {
+    const out = [];
+    let left = 0;
+    loop.forEach((a, i) => {
+      const b = loop[(i + 1) % loop.length];
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (; left < length; left += step) out.push([a[0] + (b[0] - a[0]) * left / length, a[1] + (b[1] - a[1]) * left / length]);
+      left -= length;
+    });
+    return out;
+  }
+  function toLine(x, y, a, b) {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(x - a[0] - dx * u, y - a[1] - dy * u);
+  }
+  function depthIn(loops, x, y) {
+    let odd2 = false;
+    let best = 1e9;
+    for (const loop of loops) {
+      for (let i = 0; i < loop.length; i++) {
+        const a = loop[i];
+        const b = loop[(i + 1) % loop.length];
+        best = Math.min(best, toLine(x, y, a, b));
+        if (a[1] > y !== b[1] > y && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) odd2 = !odd2;
+      }
+    }
+    return odd2 ? best : -best;
+  }
+  var HOMES = [
+    { names: ["hut", "tent"], size: 0.7, x: 40, y: 34, fill: 0 },
+    { names: ["hut", "hut", "villageHouse"], size: 0.62, x: 24, y: 20, fill: 1.3 },
+    { names: ["villageHouse", "villageCottage", "townHouse", "townRow"], size: 0.5, x: 20, y: 16.5, fill: 1 },
+    { names: ["townHouse", "townRow", "townHouse", "villageHouse"], size: 0.46, x: 16.5, y: 13.5, fill: 1.15 }
+  ];
+  function planTown(town2, held) {
+    const { place, tier: tier2, span, capital, stage: stage2 } = town2;
+    const rd = random(place.id * 911 + tier2 * 53 + 17);
+    const walled = tier2 === 3 ? span.slice(0, Math.max(3, span.length - 3)) : tier2 === 2 && stage2 < 4 ? span : [];
+    const ring = walled.length ? [evenly(rope(outline(walled, tier2 === 3 ? 14 : 12).flat()), 11)] : [];
+    const outside = outline(span, tier2 === 3 ? 7 : 10);
+    const loops = [...outside, ...ring];
+    const deep = (x, y) => Math.max(depthIn(outside, x, y), ring.length ? depthIn(ring, x, y) : -1e9);
+    const things = [];
+    const blocked = [];
+    const streets = [];
+    const bridges = [];
+    const squares = [];
+    const smoke = [];
+    const own = (name) => `${name}@${place.civ}`;
+    const add = (name, x, y, size, clear = 0) => {
+      things.push({ name, x, y, size, born: rd() });
+      if (clear) blocked.push([x, y, clear]);
+    };
+    const toStreet = (x, y) => {
+      let best = 1e9;
+      for (const [a, b] of streets) best = Math.min(best, toLine(x, y, a, b));
+      return best;
+    };
+    const middles = span.map((i) => {
+      const { x, y } = CELLS[i];
+      const water = riverPoint(x, y);
+      if (!water) return [x, y];
+      const away = Math.hypot(x - water[0], y - water[1]);
+      if (away > 34) return [x, y];
+      if (away < 1) return [x + 34, y];
+      const push = (34 - away) / away;
+      return [x + (x - water[0]) * push, y + (y - water[1]) * push];
+    });
+    const middle = (k) => middles[Math.min(k, middles.length - 1)];
+    const [cx, cy] = middle(0);
+    const build = (name, near2, size, room, margin = 12) => {
+      for (let k = 0; k < 160; k++) {
+        const away = Math.sqrt(k) * 6;
+        const x = near2[0] + Math.cos(k * 2.39996) * away;
+        const y = near2[1] + Math.sin(k * 2.39996) * away * 0.85;
+        if (deep(x, y) < margin || toRiver(x, y) < room + 7 || toStreet(x, y) < room * 0.55 + 2) continue;
+        if (blocked.some(([bx, by, br]) => Math.hypot((x - bx) * 0.95, (y - by) * 1.25) < br + room)) continue;
+        add(name, x, y, size, room);
+        return [x, y];
+      }
+      return void 0;
+    };
+    if (tier2 > 0) {
+      for (let k = 1; k < span.length; k++) {
+        const b = middle(k);
+        let a = middle(0);
+        let best = 1e9;
+        for (let j = 0; j < k; j++) {
+          const m = middle(j);
+          const d = Math.hypot(m[0] - b[0], m[1] - b[1]);
+          if (CELLS[span[k]].nb.includes(span[j]) && d < best) {
+            best = d;
+            a = m;
+          }
+        }
+        streets.push([a, b]);
+        for (let u = 0; u <= 1; u += 0.02) {
+          const x = a[0] + (b[0] - a[0]) * u;
+          const y = a[1] + (b[1] - a[1]) * u;
+          if (toRiver(x, y) > 1.8) continue;
+          bridges.push({ x, y, turn: Math.atan2(b[1] - a[1], b[0] - a[0]) });
+          break;
+        }
+      }
+    }
+    if (tier2 === 0) {
+      const young = stage2 === 0;
+      for (const [x, y] of [[-24, -8], [4, -20], [30, -6]]) {
+        add(young || rd() < 0.45 ? "tent" : "hut", cx + x, cy + y, young ? 0.9 : 0.72);
+      }
+      if (!young) add("hut", cx - 8, cy + 26, 0.7);
+      add("basket", cx + 24, cy + 14, 0.9);
+      smoke.push([cx, cy]);
+    } else if (tier2 === 1) {
+      squares.push([cx, cy + 6, 19]);
+      blocked.push([cx, cy + 6, 15]);
+      build("longhouse", [cx, cy - 26], 0.78, 16, 4);
+      build(own("totem"), [cx + 25, cy + 14], 0.85, 5);
+      build("well", [cx - 26, cy + 14], 0.8, 7);
+      const second = middles[1] ?? [cx + 26, cy + 34];
+      build("storehouse", second, 0.95, 13);
+      const fold = build("fold", [second[0] - 26, second[1] + 18], 0.8, 14, 14);
+      if (fold) for (let i = 0; i < 4; i++) add("sheep", fold[0] - 9 + i * 5.6, fold[1] + i % 2 * 3.4, 0.8);
+      smoke.push([cx, cy]);
+    } else {
+      const city = tier2 === 3;
+      const plaza = city && capital ? 30 : 23;
+      squares.push([cx, cy + 10, plaza]);
+      if (capital && stage2 >= 3) {
+        add(own("castle"), cx, cy - 26, city ? 0.8 : 0.7, 36);
+        smoke.push([cx + 24, cy - 60]);
+      } else if (capital) add(own("chiefHall"), cx, cy - 26, 0.86, 32);
+      else add(own("townHall"), cx, cy - 22, 0.66, 19);
+      blocked.push([cx, cy + 10, plaza - 2]);
+      add("well", cx, cy + 14, 0.75);
+      const stalls = city ? [[-18, 6], [18, 6], [-12, 22], [13, 22]] : [[-14, 8], [14, 10]];
+      for (const [x, y] of stalls) add("market", cx + x, cy + y, 0.62);
+      if (city) {
+        const great = capital && stage2 === 4;
+        build(great ? "dome" : "landmark", middle(1), great ? 1 : 1.25, great ? 34 : 23);
+        build("school", middle(3), 0.85, 20);
+        const statue = build("statue", middle(2), 0.95, 13);
+        if (statue) {
+          squares.push([statue[0], statue[1] + 2, 15]);
+          for (const [x, y] of [[-12, 4], [12, 4], [0, 12]]) add("tree", statue[0] + x, statue[1] + y, 0.55);
+        }
+        if (span.length > 5) {
+          build("landmark", middle(5), 1.1, 21);
+          build("market", middle(6), 0.7, 11);
+        }
+        build("kiln", [middle(4)[0] + 20, middle(4)[1] - 10], 0.8, 9);
+        build("smithy", [middle(4)[0] - 20, middle(4)[1] + 10], 0.8, 11);
+      }
+      build("smithy", [middle(2)[0] + 22, middle(2)[1] + 20], 0.85, 11);
+      build("kiln", [middle(1)[0] - 28, middle(1)[1] + 18], 0.8, 9);
+      build("storehouse", [middle(2)[0] - 24, middle(2)[1] - 18], 0.85, 13);
+      const last2 = middle(span.length - 1);
+      build("mill", [last2[0] + 26, last2[1] - 26], 0.9, 11, 8);
+    }
+    if (tier2 > 0) {
+      for (const i of span) {
+        const { x, y } = CELLS[i];
+        const water = riverPoint(x, y);
+        if (!water || Math.hypot(water[0] - x, water[1] - y) > 52) continue;
+        add("dock", water[0] - 9, water[1], 0.62, 10);
+        add("boat", water[0] + 3, water[1] + 9, 0.6);
+        break;
+      }
+      const shore = span.map((i) => CELLS[i]).find((h) => h.coast);
+      if (shore) {
+        const sea = CELLS[shore.nb.find((n) => n >= 0 && CELLS[n].t === "water")];
+        const out = (u) => [shore.x + (sea.x - shore.x) * u, shore.y + (sea.y - shore.y) * u];
+        add("dock", ...out(0.52), 0.95, 14);
+        add("boat", out(0.7)[0], out(0.7)[1] + 8, 0.8);
+        if (tier2 === 3) add(own("ship"), out(0.95)[0] + 10, out(0.95)[1] - 8, 0.8);
+      }
+    }
+    const kind = tier2 === 3 ? "stone" : "wood";
+    for (const loop of ring) {
+      loop.forEach((a, i) => {
+        const b = loop[(i + 1) % loop.length];
+        const x = (a[0] + b[0]) / 2;
+        const y = (a[1] + b[1]) / 2;
+        if (toRiver(x, y) < 11) return;
+        things.push({ name: "wall", x, y, size: 1, born: rd(), wall: [a, b, kind] });
+        if (kind === "stone" && i % 6 === 0 && toRiver(a[0], a[1]) > 14) things.push({ name: "tower", x: a[0], y: a[1] + 1, size: 0.72, born: rd() });
+        if (kind === "wood" && i % 12 === 5) things.push({ name: own("woodTower"), x: a[0], y: a[1], size: 0.62, born: rd() });
+      });
+    }
+    if (tier2 === 3 && ring[0]) {
+      const lowest = (p) => p[1] - Math.abs(p[0] - cx) * 0.6 - (toRiver(p[0], p[1]) < 22 ? 500 : 0);
+      const [x, y] = ring[0].reduce((a, b) => lowest(b) > lowest(a) ? b : a);
+      things.push({ name: own("gate"), x, y: y + 2, size: 0.95, born: rd() });
+      blocked.push([x, y + 12, 16], [x, y + 32, 12]);
+    }
+    const edge = loops.flat();
+    const xs = edge.map((p) => p[0]);
+    const ys = edge.map((p) => p[1]);
+    const box = [Math.min(...xs), Math.min(...ys) - 40, Math.max(...xs), Math.max(...ys) + 20];
+    const homes = HOMES[tier2];
+    if (tier2 > 0) {
+      for (let y = box[1], row = 0; y < box[3]; y += homes.y, row++) {
+        for (let x = box[0] + row % 2 * homes.x * 0.5; x < box[2]; x += homes.x) {
+          const px = x + (rd() - 0.5) * homes.x * 0.3;
+          const py = y + (rd() - 0.5) * homes.y * 0.3;
+          const pick = rd();
+          const keep = rd();
+          const depth = deep(px, py);
+          if (depth < (tier2 === 1 ? 3 : 9) || toRiver(px, py) < 15 || toStreet(px, py) < [0, 7, 8, 8.5][tier2]) continue;
+          if (blocked.some(([bx, by, br]) => Math.hypot((px - bx) * 0.95, (py - by) * 1.2) < br + (tier2 === 1 ? 5 : 3))) continue;
+          if (ring.some((loop) => loop.some((a, i) => toLine(px, py, a, loop[(i + 1) % loop.length]) < 9))) continue;
+          if (keep > homes.fill * Math.min(1, 0.45 + depth / 40)) {
+            if (keep > 0.7) add("tree", px, py, 0.5);
+            continue;
+          }
+          let name = homes.names[Math.floor(pick * homes.names.length)];
+          if (tier2 === 3 && Math.hypot(px - cx, py - cy) > R * 1.5 && pick > 0.5) name = pick > 0.75 ? "villageCottage" : "villageHouse";
+          if (tier2 === 1 && stage2 < 2) name = "hut";
+          things.push({ name, x: px, y: py, size: homes.size * (0.94 + rd() * 0.12), born: rd() });
+          if (rd() > 0.86) smoke.push([px + 4, py - 14]);
+        }
+      }
+    }
+    things.sort((a, b) => a.y - b.y);
+    const fields = [];
+    const near = [...new Set(span.flatMap((i) => CELLS[i].nb))].filter(
+      (n) => n >= 0 && !span.includes(n) && ["plains", "wetland"].includes(CELLS[n].t) && held(n)
+    );
+    near.forEach((n, k) => {
+      if (tier2 === 0 || k % 2 && tier2 < 3) return;
+      const h = CELLS[n];
+      const turn = rd() * 0.5 - 0.25;
+      for (let i = 0; i < (tier2 === 1 ? 4 : 6); i++) {
+        const u = i % 3 * 19 - 19;
+        const v = Math.floor(i / 3) * 14 - 7;
+        const x = h.x + u * Math.cos(turn) - v * Math.sin(turn);
+        const y = h.y + u * Math.sin(turn) + v * Math.cos(turn);
+        if (rd() > 0.12 && toRiver(x, y) > 18) fields.push({ x, y, turn });
+      }
+    });
+    if (capital && stage2 === 1) {
+      const meeting = near.find((n, k) => k % 2 && toRiver(CELLS[n].x, CELLS[n].y) > 40);
+      if (meeting !== void 0) things.push({ name: "stones", x: CELLS[meeting].x, y: CELLS[meeting].y, size: 1, born: 0.5 });
+      things.sort((a, b) => a.y - b.y);
+    }
+    const ends = [[cx, cy + 12], ...middles.slice(1), ...near.slice(0, 5).map((n) => [CELLS[n].x, CELLS[n].y])];
+    const walks = Array.from({ length: [4, 9, 16, 34][tier2] }, (_, i) => {
+      const a = ends[Math.floor(rd() * middles.length)];
+      const b = ends[i % ends.length];
+      return {
+        from: [a[0] + (rd() - 0.5) * 26, a[1] + (rd() - 0.5) * 16],
+        to: [b[0] + (rd() - 0.5) * 34, b[1] + (rd() - 0.5) * 22],
+        start: rd() * 6.28,
+        speed: 0.1 + rd() * 0.12,
+        look: i % 10
+      };
+    });
+    return { rim: trace(outline(span, 4)), town: town2, things, fields, streets, bridges, squares, ground: trace([...outline(span, tier2 === 1 ? 14 : 4), ...ring.map((loop) => [...loop])]), walks, smoke, box };
+  }
+
+  // docs/approvals/011-larger-world/source/scene.ts
+  var hexes = (cells2, rr) => {
+    const path = new Path2D();
+    for (const i of cells2) {
+      const { x, y } = CELLS[i];
+      for (let k = 0; k < 6; k++) {
+        const p = corner(x, y, k, rr);
+        if (k) path.lineTo(...p);
+        else path.moveTo(...p);
+      }
+      path.closePath();
+    }
+    return path;
+  };
+  var wild = /* @__PURE__ */ new Map();
+  function landscape(i) {
+    const old = wild.get(i);
+    if (old) return old;
+    const { c, r, x, y, t } = CELLS[i];
+    const rd = random(c * 7919 + r * 104729 + 3);
+    const scatter = (reach, flat = 1) => {
+      const angle = rd() * 6.283;
+      const away = Math.sqrt(rd()) * R * reach;
+      return [x + Math.cos(angle) * away, y + Math.sin(angle) * away * flat];
+    };
+    const cold = r < -14 + c * 7 % 3;
+    const trees = [];
+    const tree3 = ([tx, ty], radius, name = cold ? "snowTree" : "tree") => void trees.push({ name, x: tx, y: ty, size: radius / 8 });
+    if (t === "forest") for (let k = 0; k < 22; k++) tree3(scatter(0.78, 0.9), 5 + rd() * 3);
+    if (t === "plains" || t === "wetland") {
+      for (let k = 0; k < 3; k++) if (rd() > 0.4) tree3(scatter(0.7), 4 + rd() * 2);
+    }
+    if (t === "tundra") {
+      for (let k = 0; k < 3; k++) if (rd() > 0.55) tree3(scatter(0.7), 4 + rd() * 2, "snowTree");
+    }
+    if (t === "desert") {
+      for (let k = 0; k < 3; k++) if (rd() > (hasRiver(i) ? 0.2 : 0.78)) tree3(scatter(0.7), 6 + rd() * 2, "palm");
+    }
+    if (t === "wetland" && (c < 0 || c > 17 || r < 0 || r > 11)) for (let k = 0; k < 3; k++) tree3(scatter(0.7), 5, "reeds");
+    const tufts = Array.from({ length: 10 }, () => scatter(0.8));
+    const peaks = [];
+    for (let k = 0; k < 3; k++) {
+      if (t === "mountain") peaks.push({ name: "mountain", x: x - 20 + k * 18 + rd() * 6, y: y + 8 - rd() * 10, size: (16 + rd() * 8) / 20 });
+      if (t === "hills") peaks.push({ name: "hill", x: x - 22 + k * 20 + rd() * 6, y: y + 6 + rd() * 8, size: (12 + rd() * 5) / 20 });
+    }
+    trees.sort((a, b) => a.y - b.y);
+    const river = hasRiver(i) && (c < 0 || c > 17 || r < 0 || r > 11);
+    const fresh = { all: [...peaks, ...river ? trees.filter((g) => toRiver(g.x, g.y) > 13) : trees], tufts };
+    wild.set(i, fresh);
+    return fresh;
+  }
+  var farWild = /* @__PURE__ */ new Map();
+  function farLandscape(i) {
+    const old = farWild.get(i);
+    if (old) return old;
+    const { c, r, x, y, t } = CELLS[i];
+    const rd = random(c * 4021 + r * 7907 + 11);
+    const out = [];
+    const cold = r < -14 + c * 7 % 3;
+    if (t === "mountain") out.push({ name: "mountain", x: x - 20 + rd() * 8, y: y - 2, size: 1.5 + rd() * 0.5 }, { name: "mountain", x: x + 20 + rd() * 8, y: y + 20, size: 1.3 + rd() * 0.4 });
+    if (t === "hills") out.push({ name: "hill", x: x - 12, y: y - 4, size: 1.2 }, { name: "hill", x: x + 18, y: y + 20, size: 1 });
+    if (t === "forest") for (let k = 0; k < 6; k++) out.push({ name: cold ? "snowTree" : "tree", x: x - 30 + k % 3 * 30 + (rd() - 0.5) * 18, y: y - 18 + Math.floor(k / 3) * 36 + (rd() - 0.5) * 18, size: 1.35 + rd() * 0.5 });
+    if ((t === "plains" || t === "tundra") && rd() > 0.72) out.push({ name: cold ? "snowTree" : "tree", x: x + (rd() - 0.5) * 50, y: y + (rd() - 0.5) * 40, size: 1.1 });
+    if (t === "desert" && rd() > 0.86) out.push({ name: "palm", x, y, size: 1.8 });
+    out.sort((a, b) => a.y - b.y);
+    farWild.set(i, out);
+    return out;
+  }
+  var cellPaths = (cells2) => hexes(cells2, R + 0.6);
+  function titleOf(cells2, capital, owner, civ) {
+    const seat = CELLS[capital];
+    const rows = /* @__PURE__ */ new Map();
+    for (const i of cells2) rows.set(CELLS[i].r, [...rows.get(CELLS[i].r) ?? [], i]);
+    const found = [];
+    for (const [, row] of rows) {
+      row.sort((a, b) => a - b);
+      let run = [];
+      const close = () => {
+        if (run.length < 2) return;
+        const a = CELLS[run[0]];
+        const b = CELLS[run[run.length - 1]];
+        const middle = CELLS[run[run.length >> 1]];
+        let up = 0;
+        let down = 0;
+        while (up < 6 && owner[middle.i - COLS2 * (up + 1)] === civ) up++;
+        while (down < 6 && owner[middle.i + COLS2 * (down + 1)] === civ) down++;
+        const tall = Math.min(up, down) * 2 + 1;
+        const crowded = Math.abs(seat.r - middle.r) < 3 && Math.abs(seat.c - middle.c) < run.length / 2 + 2 ? 0.45 : 1;
+        const score = run.length * Math.min(1, tall / 5) * crowded;
+        found.push({ x: (a.x + b.x) / 2, y: a.y, width: b.x - a.x + WIDE, tall: tall * 1.5 * R, score });
+      };
+      for (const i of row) {
+        if (run.length && i !== run[run.length - 1] + 1) {
+          close();
+          run = [];
+        }
+        run.push(i);
+      }
+      close();
+    }
+    return found.sort((a, b) => b.score - a.score).slice(0, 14);
+  }
+  function roadOf(cells2) {
+    const out = { land: [], sea: [], bridges: [] };
+    let line = [];
+    let wet = false;
+    const end = () => {
+      if (line.length > 1) (wet ? out.sea : out.land).push(line);
+    };
+    cells2.forEach((i, k) => {
+      const h = CELLS[i];
+      const sea = h.t === "water";
+      const at2 = [h.x, h.y];
+      if (k && sea !== wet) {
+        const last2 = line[line.length - 1];
+        const shore = [(last2[0] + at2[0]) / 2, (last2[1] + at2[1]) / 2];
+        line.push(shore);
+        end();
+        line = [shore];
+      }
+      wet = sea;
+      line.push(at2);
+    });
+    end();
+    for (const road of out.land) {
+      let away = true;
+      for (let k = 1; k < road.length; k++) {
+        const [ax, ay] = road[k - 1];
+        const [bx, by] = road[k];
+        for (let u = 0; u < 1; u += 0.03) {
+          const x = ax + (bx - ax) * u;
+          const y = ay + (by - ay) * u;
+          const d = toRiver(x, y);
+          if (d < 3 && away) {
+            out.bridges.push({ x, y, turn: Math.atan2(by - ay, bx - ax) });
+            away = false;
+          } else if (d > 20) away = true;
+        }
+      }
+    }
+    return out;
+  }
+  function countryOf(civ, world) {
+    const stage2 = world.stageOf[civ];
+    const cells2 = CELLS.filter((h) => world.owner[h.i] === civ).map((h) => h.i);
+    const towns = world.towns.filter((t) => t.place.civ === civ);
+    const edge = trace(outline(cells2, 2, 0));
+    const provinces = new Path2D();
+    if (stage2 === 4) {
+      for (const i of cells2) {
+        const h = CELLS[i];
+        h.nb.forEach((n, e) => {
+          if (n < i || world.owner[n] !== civ || world.province[n] === world.province[i]) return;
+          provinces.moveTo(...corner(h.x, h.y, e));
+          provinces.lineTo(...corner(h.x, h.y, (e + 1) % 6));
+        });
+      }
+    }
+    const marks = [];
+    const spacing = [0, 5, 17, 19, 23][stage2];
+    const kind = ["", "post", "woodTower", "fort", "fort"][stage2];
+    if (stage2) {
+      for (const loop of outline(cells2, stage2 === 1 ? 4 : 20, 0)) {
+        loop.forEach(([x, y], k) => {
+          if (k % spacing !== 2 || toRiver(x, y) < 20) return;
+          if (towns.some((t) => t.span.some((i) => Math.hypot(CELLS[i].x - x, CELLS[i].y - y) < R * 1.3))) return;
+          const near = CELLS.filter((h) => Math.abs(h.x - x) < 70 && Math.abs(h.y - y) < 70);
+          if (stage2 > 1 && near.some((h) => h.t === "water" || h.t === "mountain")) return;
+          if (near.some((h) => h.t === "water" && Math.hypot(h.x - x, h.y - y) < 50)) return;
+          marks.push({ name: `${kind}@${civ}`, x, y, size: stage2 === 1 ? 1 : stage2 === 2 ? 0.75 : 0.72 });
+        });
+      }
+    }
+    const linked = stage2 ? towns.filter((t) => t.place.link) : [];
+    return {
+      civ,
+      stage: stage2,
+      fill: hexes(cells2, R),
+      edge,
+      band: trace(outline(cells2, 9, 0)),
+      provinces,
+      roads: linked.map((t) => roadOf(t.place.link)),
+      marks: marks.sort((a, b) => a.y - b.y),
+      titles: stage2 ? titleOf(cells2, towns[0].place.cell.i, world.owner, civ) : []
+    };
+  }
+  var scenes = /* @__PURE__ */ new Map();
+  function sceneAt(stage2) {
+    const old = scenes.get(stage2);
+    if (old) return old;
+    const world = worldAt(stage2);
+    const plans = world.towns.map((t) => planTown(t, (i) => world.owner[i] === t.place.civ));
+    plans.sort((a, b) => a.town.place.cell.y - b.town.place.cell.y);
+    const countries = CIVS.map((_, civ) => countryOf(civ, world));
+    const ways = countries.flatMap((k) => k.roads.flatMap((road) => road.land)).flatMap((line) => line.slice(1).map((b, i) => [line[i], b]));
+    const farmed = /* @__PURE__ */ new Map();
+    for (const plan of plans) {
+      plan.fields = plan.fields.filter((f) => {
+        const r = Math.round(f.y / (1.5 * R));
+        const cell = idAt(Math.round(f.x / WIDE - 0.5 * (r & 1)), r);
+        const first = farmed.get(cell);
+        if (first !== void 0 && first !== plan.town.place.id) return false;
+        farmed.set(cell, plan.town.place.id);
+        return ways.every(([a, b]) => Math.abs(a[0] - f.x) > 200 || Math.abs(a[1] - f.y) > 200 || toLine(f.x, f.y, a, b) > 14);
+      });
+    }
+    const hidden = CELLS.filter((h) => world.fog[h.i] === 2);
+    const clouds = new Path2D();
+    const bigClouds = new Path2D();
+    const cloud = (path, x, y, k) => {
+      path.moveTo(x - 14 * k + 14 * k * Math.cos(3.4), y + 6 * k + 14 * k * Math.sin(3.4));
+      path.arc(x - 14 * k, y + 6 * k, 14 * k, 3.4, 5.6);
+      path.arc(x + 10 * k, y, 16 * k, 3.6, 6);
+    };
+    for (const h of hidden) {
+      cloud(clouds, h.x, h.y, 1);
+      if ((h.c + (h.r >> 2)) % 5 === 0 && (h.r % 4 + 4) % 4 === 0) cloud(bigClouds, h.x, h.y, 4);
+    }
+    const busy = /* @__PURE__ */ new Map();
+    const claim = (x, y, room) => {
+      const r = Math.round(y / (1.5 * R));
+      const c = Math.round(x / WIDE - 0.5 * (r & 1));
+      const cell = CELLS[idAt(c, r)];
+      if (!cell) return;
+      for (const n of [cell.i, ...cell.nb]) if (n >= 0) busy.set(n, [...busy.get(n) ?? [], { x, y, room }]);
+    };
+    for (const { things, fields, streets } of plans) {
+      for (const t of things) claim(t.x, t.y, t.name === "wall" ? 9 : 15 * Math.max(0.8, t.size));
+      for (const f of fields) claim(f.x, f.y, 14);
+      for (const [a, b] of streets) for (let u = 0; u <= 1; u += 0.1) claim(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, 12);
+    }
+    for (const country of countries) {
+      for (const road of country.roads) {
+        for (const line of road.land) {
+          for (let k = 1; k < line.length; k++) {
+            for (let u = 0; u < 1; u += 0.15) claim(line[k - 1][0] + (line[k][0] - line[k - 1][0]) * u, line[k - 1][1] + (line[k][1] - line[k - 1][1]) * u, 9);
+          }
+        }
+      }
+      for (const m of country.marks) claim(m.x, m.y, 13);
+    }
+    const homeCamp = stage2 === 0 ? world.towns[0].place.cell : void 0;
+    const kept = /* @__PURE__ */ new Map();
+    const nature = (i) => {
+      const ready = kept.get(i);
+      if (ready) return ready;
+      const taken = busy.get(i) ?? [];
+      const list = landscape(i).all.filter((g) => {
+        if (homeCamp && steps(CELLS[i], homeCamp) < 3 && g.name === "tree" && !clearOfCamp(g.x, g.y, homeCamp.x, homeCamp.y)) return false;
+        return taken.every((b) => Math.hypot(b.x - g.x, b.y - g.y) > b.room);
+      });
+      kept.set(i, list);
+      return list;
+    };
+    const grass = /* @__PURE__ */ new Map();
+    const tufts = (i) => {
+      let list = grass.get(i);
+      if (!list) {
+        const taken = busy.get(i) ?? [];
+        const built = plans.some((p) => p.town.tier > 0 && p.town.span.includes(i));
+        list = built ? [] : landscape(i).tufts.filter(([x, y]) => taken.every((b) => Math.hypot(b.x - x, b.y - y) > b.room));
+        grass.set(i, list);
+      }
+      return list;
+    };
+    const scene = {
+      tufts,
+      world,
+      plans,
+      countries,
+      fog: hexes(hidden.map((h) => h.i), R + 0.8),
+      haze: hexes(CELLS.filter((h) => world.fog[h.i] === 1).map((h) => h.i), R + 0.8),
+      clouds,
+      bigClouds,
+      nature,
+      seats: new Map(world.towns.map((t) => [t.place.id, t]))
+    };
+    scenes.set(stage2, scene);
+    return scene;
+  }
+
+  // docs/approvals/011-larger-world/source/draw.ts
+  var LEFT = WEST * WIDE - WIDE / 2;
+  var TOP = NORTH * 1.5 * R - R;
+  var WORLD_W = (COLS2 + 0.5) * WIDE;
+  var WORLD_H = (ROWS2 - 1) * 1.5 * R + 2 * R;
+  var BAKE = 0.36;
+  var SPARE = 1.4;
+  var clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  var mix = (a, b, u) => a + (b - a) * u;
+  var smooth = (u) => u * u * (3 - 2 * u);
+  function pop(u) {
+    const k = clamp(u) - 1;
+    return 1 + 2.2 * k * k * k + 1.2 * k * k;
+  }
+  var Painter = class {
+    canvas;
+    c;
+    width = 0;
+    height = 0;
+    #sharp = 1;
+    #theme = "light";
+    #bake;
+    #stills = /* @__PURE__ */ new Map();
+    #lastZoom = 0;
+    #steady = 0;
+    #land = /* @__PURE__ */ new Map();
+    #coast = new Path2D();
+    constructor(canvas2) {
+      this.canvas = canvas2;
+      this.c = canvas2.getContext("2d");
+      for (const h of CELLS) {
+        if (h.t === "water") continue;
+        h.nb.forEach((n, e) => {
+          if (n < 0 || CELLS[n].t !== "water") return;
+          this.#coast.moveTo(...corner(h.x, h.y, e));
+          this.#coast.lineTo(...corner(h.x, h.y, (e + 1) % 6));
+        });
+      }
+    }
+    resize() {
+      this.#sharp = Math.min(2, devicePixelRatio || 1);
+      const box = this.canvas.getBoundingClientRect();
+      this.width = box.width;
+      this.height = box.height;
+      this.canvas.width = Math.round(box.width * this.#sharp);
+      this.canvas.height = Math.round(box.height * this.#sharp);
+    }
+    setTheme(name) {
+      this.#theme = name;
+      useTheme(name);
+      this.#bake = void 0;
+      this.#stills.clear();
+      this.#land.clear();
+    }
+    #ink(h) {
+      const t = THEMES[this.#theme];
+      const m = MORE[this.#theme];
+      const second = (h.c + h.r) % 3 === 0;
+      if (h.t === "water") return t.water;
+      if (h.t === "forest") return t.forest;
+      if (h.t === "hills") return t.hills;
+      if (h.t === "mountain") return t.mountain;
+      if (h.t === "wetland") return t.wetland;
+      if (h.t === "desert") return second ? m.desert2 : m.desert;
+      if (h.t === "tundra") return second ? m.tundra2 : m.tundra;
+      return second ? t.plains2 : t.plains;
+    }
+    /** The land as a map maker would draw it. */
+    #ground(c, cells2, whole) {
+      const groups = /* @__PURE__ */ new Map();
+      for (const h of cells2) {
+        const ink = this.#ink(h);
+        const list = groups.get(ink);
+        if (list) list.push(h.i);
+        else groups.set(ink, [h.i]);
+      }
+      for (const [ink, list] of groups) {
+        let path = whole ? this.#land.get(ink) : void 0;
+        if (!path) {
+          path = cellPaths(list);
+          if (whole) this.#land.set(ink, path);
+        }
+        c.fillStyle = ink;
+        c.fill(path);
+      }
+    }
+    #shore(c, strength) {
+      const t = THEMES[this.#theme];
+      c.lineCap = "round";
+      c.strokeStyle = t.water2;
+      for (const [width, alpha] of [[44, 0.35], [20, 0.55]]) {
+        c.globalAlpha = alpha * strength;
+        c.lineWidth = width;
+        c.stroke(this.#coast);
+      }
+      c.globalAlpha = 1;
+    }
+    #rivers(c, detail, view) {
+      const t = THEMES[this.#theme];
+      c.lineCap = "round";
+      c.lineJoin = "round";
+      for (const { points, line, width } of RIVERS) {
+        if (view && !line.some(([x, y]) => x > view[0] - 80 && x < view[2] + 80 && y > view[1] - 80 && y < view[3] + 80)) continue;
+        c.beginPath();
+        points.forEach(([x, y], i) => {
+          const p = points[i - 1];
+          if (p) c.quadraticCurveTo(p[0], p[1], (p[0] + x) / 2, (p[1] + y) / 2);
+          else c.moveTo(x, y);
+        });
+        c.lineTo(...points[points.length - 1]);
+        c.strokeStyle = t.water;
+        c.lineWidth = width;
+        c.stroke();
+        if (!detail) continue;
+        c.strokeStyle = t.water2;
+        c.lineWidth = width / 4;
+        c.stroke();
+      }
+    }
+    #far(c, cells2, zoom) {
+      for (const h of cells2) for (const g of farLandscape(h.i)) put(c, g.name, g.x, g.y, g.size, zoom);
+    }
+    /** The whole world's land in one picture, for views from far away and the small map. */
+    bake() {
+      if (this.#bake) return this.#bake;
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = Math.ceil(WORLD_W * BAKE);
+      canvas2.height = Math.ceil(WORLD_H * BAKE);
+      const c = canvas2.getContext("2d");
+      c.fillStyle = THEMES[this.#theme].water;
+      c.fillRect(0, 0, canvas2.width, canvas2.height);
+      c.setTransform(BAKE, 0, 0, BAKE, -LEFT * BAKE, -TOP * BAKE);
+      const water = CELLS.filter((h) => h.t === "water");
+      this.#ground(c, water, false);
+      this.#shore(c, 1);
+      this.#ground(c, CELLS.filter((h) => h.t !== "water"), false);
+      this.#rivers(c, false);
+      this.#far(c, CELLS, BAKE);
+      this.#bake = canvas2;
+      return canvas2;
+    }
+    toScreen(x, y, { x: cx, y: cy, z }) {
+      return [(x - cx) * z + this.width / 2, (y - cy) * z + this.height / 2];
+    }
+    /** Draws a ready-made picture, and makes it again only when the view has moved too far. */
+    #still(name, key, cam2, paint) {
+      const s = this.#sharp;
+      const width = Math.ceil(this.width * SPARE * s);
+      const height = Math.ceil(this.height * SPARE * s);
+      let still = this.#stills.get(name);
+      const covers = (l) => {
+        const spareX = (l.canvas.width / s / l.z - this.width / cam2.z) / 2;
+        const spareY = (l.canvas.height / s / l.z - this.height / cam2.z) / 2;
+        return Math.abs(l.x - cam2.x) <= spareX && Math.abs(l.y - cam2.y) <= spareY;
+      };
+      const ratio = still ? cam2.z / still.z : 0;
+      const good = still && still.key === key && still.canvas.width === width && still.canvas.height === height && ratio > 0.8 && ratio < 1.25 && covers(still) && (ratio === 1 || this.#steady < 6);
+      if (!good) {
+        if (!still) {
+          still = { canvas: document.createElement("canvas"), key, x: 0, y: 0, z: 1 };
+          this.#stills.set(name, still);
+        }
+        still.canvas.width = width;
+        still.canvas.height = height;
+        Object.assign(still, { key, x: cam2.x, y: cam2.y, z: cam2.z });
+        const main = this.c;
+        this.c = still.canvas.getContext("2d");
+        const px = cam2.z * s;
+        this.c.setTransform(px, 0, 0, px, width / 2 - cam2.x * px, height / 2 - cam2.y * px);
+        const w = width / 2 / px;
+        const h = height / 2 / px;
+        paint([cam2.x - w, cam2.y - h, cam2.x + w, cam2.y + h], px);
+        this.c = main;
+      }
+      const { canvas: canvas2, x, y, z } = still;
+      const part = cam2.z / z;
+      const left = this.width * s / 2 + (x - cam2.x) * cam2.z * s - canvas2.width * part / 2;
+      const top = this.height * s / 2 + (y - cam2.y) * cam2.z * s - canvas2.height * part / 2;
+      this.c.setTransform(1, 0, 0, 1, 0, 0);
+      if (part === 1) this.c.drawImage(canvas2, Math.round(left), Math.round(top));
+      else this.c.drawImage(canvas2, left, top, canvas2.width * part, canvas2.height * part);
+      this.#camera(cam2);
+    }
+    #camera({ x, y, z }) {
+      const s = this.#sharp;
+      this.c.setTransform(s * z, 0, 0, s * z, s * (this.width / 2 - x * z), s * (this.height / 2 - y * z));
+    }
+    /** The regions inside a view that are not hidden. */
+    #inside(view, f, scene) {
+      const cells2 = [];
+      const from = Math.max(NORTH, Math.floor(view[1] / (1.5 * R)) - 1);
+      const to = Math.min(NORTH + ROWS2 - 1, Math.ceil(view[3] / (1.5 * R)) + 1);
+      const a = Math.max(WEST, Math.floor(view[0] / WIDE) - 1);
+      const b = Math.min(WEST + COLS2 - 1, Math.ceil(view[2] / WIDE) + 1);
+      for (let r = from; r <= to; r++) {
+        for (let k = a; k <= b; k++) {
+          const h = CELLS[(r - NORTH) * COLS2 + k - WEST];
+          if (f.lifted || scene.world.fog[h.i] !== 2) cells2.push(h);
+        }
+      }
+      return cells2;
+    }
+    #plansIn(view, f, scene) {
+      return scene.plans.filter(({ box, town: town2 }) => box[2] + 70 > view[0] && box[0] - 70 < view[2] && box[3] + 70 > view[1] && box[1] - 70 < view[3] && (f.lifted || scene.world.fog[town2.place.cell.i] !== 2));
+    }
+    draw(f) {
+      const { c } = this;
+      const { cam: cam2, time: time2 } = f;
+      const { x, y, z } = cam2;
+      const t = THEMES[this.#theme];
+      const scene = sceneAt(f.stage);
+      const older = f.before === void 0 ? void 0 : sceneAt(f.before);
+      const s = this.#sharp;
+      this.#steady = z === this.#lastZoom ? this.#steady + 1 : 0;
+      this.#lastZoom = z;
+      c.setTransform(s, 0, 0, s, 0, 0);
+      c.globalAlpha = 1;
+      c.fillStyle = f.lifted ? t.water : t.fog;
+      c.fillRect(0, 0, this.width, this.height);
+      this.#camera(cam2);
+      const halfW = this.width / 2 / z;
+      const halfH = this.height / 2 / z;
+      const box = [x - halfW, y - halfH, x + halfW, y + halfH];
+      const px = z * s;
+      const strategic = z < 0.6;
+      const close = z > 1.35;
+      const grow = older ? smooth(clamp(f.grown * 1.3)) : 1;
+      const level = z < 0.33 ? "world" : strategic ? "far" : close ? "close" : "near";
+      const key = `${f.stage} ${f.lifted} ${level}`;
+      if (z < 0.27) c.drawImage(this.bake(), LEFT, TOP, WORLD_W, WORLD_H);
+      else {
+        this.#still("land", key, cam2, (view, sharp) => {
+          const cells2 = level === "world" ? [] : this.#inside(view, f, scene);
+          if (level === "world") this.c.drawImage(this.bake(), LEFT, TOP, WORLD_W, WORLD_H);
+          else {
+            this.#ground(this.c, cells2, false);
+            const shore = clamp((0.75 - z) / 0.15);
+            if (shore > 0) {
+              this.#shore(this.c, shore);
+              this.#ground(this.c, cells2.filter((h) => h.t !== "water"), false);
+            }
+            this.#rivers(this.c, !strategic, view);
+            if (strategic) this.#far(this.c, cells2, sharp);
+          }
+          for (const country of scene.countries) this.#roads(country, z);
+          for (const plan of this.#plansIn(view, f, scene)) this.#floor(plan, z);
+          if (strategic) return;
+          for (const h of cells2) {
+            if (close && h.t === "plains") for (const [gx, gy] of scene.tufts(h.i)) put(this.c, "grass", gx, gy, 1, sharp);
+            for (const g of scene.nature(h.i)) put(this.c, g.name, g.x, g.y, g.size, sharp);
+          }
+        });
+      }
+      if (close) {
+        for (const h of this.#inside(box, f, scene)) {
+          if (h.t === "water") for (let i = 0; i < 3; i++) put(c, "wave", h.x - 20 + i * 16, h.y - 14 + i * 12 + Math.sin(time2 * 1.5 + i + h.c) * 2, 1, px);
+        }
+      }
+      this.#tints(scene, older, z, grow);
+      const homes = clamp((z - 0.27) / 0.07);
+      if (homes > 0) {
+        c.globalAlpha = homes;
+        if (strategic && !older) this.#still("homes", key, cam2, (view, sharp) => {
+          for (const plan of this.#plansIn(view, f, scene)) this.#town(plan, void 0, f, sharp, false);
+        });
+        else for (const plan of this.#plansIn(box, f, scene)) this.#town(plan, older, f, px, close);
+        c.globalAlpha = 1;
+        if (z > 0.4) this.#ships(scene, time2, px);
+      }
+      this.#countries(scene, older, z, grow, box);
+      if (z > 0.42) {
+        for (const country of scene.countries) {
+          for (const m of country.marks) {
+            if (m.x > box[0] - 40 && m.x < box[2] + 40 && m.y > box[1] - 20 && m.y < box[3] + 50) put(c, m.name, m.x, m.y, m.size * pop(clamp(f.grown * 2 - 0.8)), px);
+          }
+        }
+      }
+      if (!f.lifted) this.#fog(scene, older, z, grow);
+      if (f.picked !== void 0) {
+        const plan = scene.plans.find((p) => p.town.place.id === f.picked);
+        if (plan && z > 0.27) {
+          c.strokeStyle = t.label;
+          c.lineWidth = 2 / z;
+          c.setLineDash([6 / z, 4 / z]);
+          c.stroke(plan.rim);
+          c.setLineDash([]);
+        }
+      }
+      c.setTransform(s, 0, 0, s, 0, 0);
+      this.#labels(scene, f);
+    }
+    #fog(scene, older, z, grow) {
+      const { c } = this;
+      const t = THEMES[this.#theme];
+      const one = (from, alpha) => {
+        if (alpha <= 0) return;
+        c.fillStyle = t.fog;
+        c.globalAlpha = 0.62 * alpha;
+        c.fill(from.haze);
+        c.globalAlpha = alpha;
+        c.fill(from.fog);
+        c.strokeStyle = t.fog2;
+        c.lineCap = "round";
+        c.lineWidth = z < 0.33 ? 8 : 2;
+        c.stroke(z < 0.33 ? from.bigClouds : from.clouds);
+        c.globalAlpha = 1;
+      };
+      one(scene, 1);
+      if (older) one(older, 1 - grow);
+    }
+    /** A country's colour lies on the land, under its towns. */
+    #tints(scene, older, z, grow) {
+      const inks = civColours(this.#theme);
+      const { c } = this;
+      const tint = z > 0.9 ? 0.1 : z > 0.55 ? mix(0.38, 0.1, (z - 0.55) / 0.35) : mix(0.5, 0.38, clamp((z - 0.2) / 0.35));
+      for (const [from, alpha] of [[scene, older ? grow : 1], [older, 1 - grow]]) {
+        if (!from || alpha <= 0.01) continue;
+        for (const { stage: stage2, civ, fill } of from.countries) {
+          if (stage2 === 0) continue;
+          c.fillStyle = inks[civ];
+          c.globalAlpha = tint * alpha * (stage2 === 1 ? 0.75 : 1);
+          c.fill(fill);
+        }
+      }
+      c.globalAlpha = 1;
+    }
+    /** Who holds what. Each stage of a people has its own kind of border. */
+    #countries(scene, older, z, grow, box) {
+      const inks = civColours(this.#theme);
+      const { c } = this;
+      const m = MORE[this.#theme];
+      const t = THEMES[this.#theme];
+      const seen = (h) => h.x > box[0] - 60 && h.x < box[2] + 60 && h.y > box[1] - 60 && h.y < box[3] + 60;
+      const paint = (from, alpha) => {
+        if (alpha <= 0.01) return;
+        for (const country of from.countries) {
+          const ink = inks[country.civ];
+          const { stage: stage2 } = country;
+          if (stage2 === 0 && (country.civ !== 0 || from.world.stageOf[0] !== 0)) continue;
+          if (stage2 === 0) {
+            c.fillStyle = ink;
+            c.globalAlpha = 0.1 * alpha;
+            c.fill(country.fill);
+          }
+          c.globalAlpha = alpha;
+          c.lineJoin = "round";
+          c.lineCap = "round";
+          const wide = (units, least) => Math.max(units, least / z);
+          if (stage2 >= 3) {
+            c.strokeStyle = ink;
+            c.globalAlpha = 0.3 * alpha;
+            c.lineWidth = wide(9, 3);
+            c.stroke(country.band);
+            c.globalAlpha = alpha;
+          }
+          c.strokeStyle = ink;
+          c.lineWidth = stage2 === 4 ? wide(5, 2.4) : stage2 === 3 ? wide(4, 2) : wide(z < 0.6 ? 5 : 3, 1.6);
+          if (stage2 === 1) c.setLineDash([Math.max(13, 5 / z), Math.max(12, 5 / z)]);
+          c.stroke(country.edge);
+          c.setLineDash([]);
+          if (stage2 === 4) {
+            c.strokeStyle = m.gold;
+            c.lineWidth = wide(2, 1);
+            c.stroke(country.band);
+            c.strokeStyle = t.labelHalo;
+            c.lineWidth = wide(2.6, 1.3);
+            c.setLineDash([Math.max(2, 1 / z), Math.max(9, 4 / z)]);
+            c.stroke(country.provinces);
+            c.setLineDash([]);
+          }
+          c.globalAlpha = 1;
+        }
+        for (const i of from.world.contested) if (seen(CELLS[i])) this.#stripes(CELLS[i], inks[0], inks[1], alpha * (z < 0.6 ? 0.45 : 0.22));
+        if (from.world.stageOf[0] === 4) {
+          for (const h of CELLS) if (from.world.owner[h.i] === 1 && seen(h)) this.#stripes(h, inks[0], void 0, alpha * (z < 0.6 ? 0.6 : 0.24));
+        }
+        const [first] = [...from.world.contested];
+        if (first !== void 0 && z > 0.42) {
+          const h = CELLS[first];
+          c.globalAlpha = alpha;
+          c.fillStyle = t.labelHalo;
+          c.fillRect(h.x - 26, h.y + 26, 52, 8);
+          c.fillStyle = inks[0];
+          c.fillRect(h.x - 25, h.y + 27, 29, 6);
+          c.fillStyle = inks[1];
+          c.fillRect(h.x + 4, h.y + 27, 21, 6);
+          c.globalAlpha = 1;
+        }
+      };
+      paint(scene, older ? grow : 1);
+      if (older) paint(older, 1 - grow);
+    }
+    #stripes(h, odd2, even, alpha) {
+      const { c } = this;
+      c.save();
+      c.beginPath();
+      for (let i = 0; i < 6; i++) c.lineTo(...corner(h.x, h.y, i));
+      c.closePath();
+      c.clip();
+      c.lineWidth = 6;
+      c.lineCap = "butt";
+      c.globalAlpha = alpha;
+      const offset = even ? 0 : ((h.x - h.y) % 28 + 28) % 28;
+      for (let k = -R * 2; k < R * 2 + 28; k += even ? 14 : 28) {
+        c.strokeStyle = even && k / 14 % 2 === 0 ? even : odd2;
+        c.beginPath();
+        c.moveTo(h.x + k - offset, h.y - R);
+        c.lineTo(h.x + k - offset + R * 2, h.y + R);
+        c.stroke();
+      }
+      c.restore();
+      c.globalAlpha = 1;
+    }
+    #line(line) {
+      const { c } = this;
+      c.beginPath();
+      line.forEach(([x, y], i) => {
+        const p = line[i - 1];
+        if (p) c.quadraticCurveTo(p[0], p[1], (p[0] + x) / 2, (p[1] + y) / 2);
+        else c.moveTo(x, y);
+      });
+      c.lineTo(...line[line.length - 1]);
+    }
+    #bridge(x, y, turn, wide) {
+      const { c } = this;
+      const t = THEMES[this.#theme];
+      c.save();
+      c.translate(x, y);
+      c.rotate(turn);
+      c.fillStyle = t.shadow;
+      c.fillRect(-12, -wide / 2 + 2, 24, wide + 1);
+      c.fillStyle = t.wall;
+      c.fillRect(-12, -wide / 2, 24, wide);
+      c.strokeStyle = t.roof2;
+      c.lineWidth = 0.8;
+      for (let k = -9; k < 12; k += 4) {
+        c.beginPath();
+        c.moveTo(k, -wide / 2);
+        c.lineTo(k, wide / 2);
+        c.stroke();
+      }
+      c.lineWidth = 1.8;
+      for (const e of [-1, 1]) {
+        c.beginPath();
+        c.moveTo(-12, e * wide / 2);
+        c.lineTo(12, e * wide / 2);
+        c.stroke();
+      }
+      c.restore();
+    }
+    #ships(scene, time2, px) {
+      for (const { roads, civ, stage: stage2 } of scene.countries) {
+        if (!stage2) continue;
+        roads.forEach((road, k) => {
+          for (const line of road.sea) if (line.length > 2) put(this.c, `ship@${civ}`, ...along(line, (time2 * 0.02 + k * 0.37) % 1), 0.95, px);
+        });
+      }
+    }
+    #roads(country, z) {
+      if (!country.stage) return;
+      const { c } = this;
+      const t = THEMES[this.#theme];
+      const width = [0, 3, 4, 5.5, 7][country.stage];
+      c.lineCap = "round";
+      c.lineJoin = "round";
+      for (const road of country.roads) {
+        for (const line of road.land) {
+          this.#line(line);
+          c.strokeStyle = t.road;
+          c.lineWidth = Math.max(width, 1.4 / z);
+          if (country.stage === 1) c.setLineDash([9, 8]);
+          c.stroke();
+          c.setLineDash([]);
+          if (country.stage === 4 && z > 0.45) {
+            c.strokeStyle = t.wall;
+            c.lineWidth = 1.6;
+            c.stroke();
+          }
+        }
+        if (country.stage > 1 && z > 0.45) for (const b of road.bridges) this.#bridge(b.x, b.y, b.turn, width + 4);
+        for (const line of road.sea) {
+          this.#line(line);
+          c.strokeStyle = t.water2;
+          c.lineWidth = Math.max(3, 1.4 / z);
+          c.setLineDash([Math.max(8, 4 / z), Math.max(10, 5 / z)]);
+          c.stroke();
+          c.setLineDash([]);
+        }
+      }
+    }
+    #floor(plan, z) {
+      const { c } = this;
+      const t = THEMES[this.#theme];
+      const { tier: tier2 } = plan.town;
+      c.globalAlpha = [0, 0.32, 0.6, 0.85][tier2];
+      c.fillStyle = t.road;
+      if (tier2) c.fill(plan.ground);
+      c.globalAlpha = 1;
+      if (tier2 > 1) {
+        c.save();
+        c.clip(plan.ground);
+        this.#rivers(c, z > 0.6, plan.box);
+        c.restore();
+      }
+      c.strokeStyle = tier2 === 3 ? MORE[this.#theme].stone2 : t.road;
+      c.lineCap = "round";
+      c.lineWidth = [0, 6, 9, 10][tier2];
+      for (const [a, b] of plan.streets) {
+        c.beginPath();
+        c.moveTo(...a);
+        c.lineTo(...b);
+        c.stroke();
+      }
+      for (const [x, y, r] of plan.squares) {
+        c.fillStyle = tier2 === 3 ? MORE[this.#theme].stone2 : t.road;
+        c.beginPath();
+        c.ellipse(x, y, r, r * 0.72, 0, 0, 6.283);
+        c.fill();
+      }
+      if (z > 0.45) for (const b of plan.bridges) this.#bridge(b.x, b.y, b.turn, 12);
+      for (const { x, y, turn } of plan.fields) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(turn);
+        put(c, "field", 0, 0, 0.46, z * this.#sharp);
+        c.restore();
+      }
+      c.globalAlpha = 1;
+    }
+    #wall([a, b, kind], rise) {
+      const { c } = this;
+      const t = THEMES[this.#theme];
+      const m = MORE[this.#theme];
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const h = (kind === "stone" ? 11 : 9) * rise;
+      const face = (from, to) => {
+        c.beginPath();
+        c.moveTo(a[0], a[1] + 4 - from);
+        c.lineTo(b[0], b[1] + 4 - from);
+        c.lineTo(b[0], b[1] + 4 - to);
+        c.lineTo(a[0], a[1] + 4 - to);
+        c.closePath();
+        c.fill();
+      };
+      if (kind === "stone") {
+        c.fillStyle = t.shadow;
+        face(-3, 0);
+        c.fillStyle = m.stone;
+        face(-0.3, h);
+        c.fillStyle = m.stone2;
+        face(h - 3, h);
+        const n2 = Math.max(1, Math.round(length / 4.4));
+        for (let k = 0; k < n2; k++) c.fillRect(a[0] + (b[0] - a[0]) * (k + 0.25) / n2 - 1, a[1] + (b[1] - a[1]) * (k + 0.25) / n2 + 4 - h - 2.2, 2.2, 2.6);
+        return;
+      }
+      const n = Math.max(1, Math.round(length / 3.2));
+      c.lineCap = "butt";
+      for (const [ink, from, to] of [[t.roof2, 0, h], [t.wall, h - 2, h]]) {
+        c.strokeStyle = ink;
+        c.lineWidth = 2.3;
+        c.beginPath();
+        for (let k = 0; k < n; k++) {
+          const x = a[0] + (b[0] - a[0]) * k / n;
+          const y = a[1] + (b[1] - a[1]) * k / n + 4;
+          c.moveTo(x, y - from);
+          c.lineTo(x, y - to);
+        }
+        c.stroke();
+      }
+    }
+    #town(plan, older, f, px, close) {
+      const { c } = this;
+      const { town: town2, things } = plan;
+      const { cell } = town2.place;
+      if (f.stage === 0 && town2.place.id === 0) {
+        drawCamp(c, cell.x, cell.y, px, f.time, f.seconds);
+        return;
+      }
+      const was = older?.seats.get(town2.place.id);
+      const fresh = older && (!was || was.tier !== town2.tier || was.stage !== town2.stage || was.span.length !== town2.span.length);
+      const folk = px > 1.1 ? plan.walks.map((w) => {
+        const u = (Math.sin(f.time * w.speed + w.start) + 1) / 2;
+        return { name: personAt(w.look, f.seconds > 0 ? f.time * 6 + w.start : void 0), x: mix(w.from[0], w.to[0], u), y: mix(w.from[1], w.to[1], u), size: 0.62 };
+      }).sort((a, b) => a.y - b.y) : [];
+      let k = 0;
+      for (const thing of things) {
+        while (folk[k] && folk[k].y < thing.y) put(c, folk[k].name, folk[k].x, folk[k].y, 0.62, px), k++;
+        const rise = fresh ? pop((f.grown * 1.7 - thing.born * 0.7 - 0.15) / 0.5) : 1;
+        if (rise <= 0.02) continue;
+        if (thing.wall) this.#wall(thing.wall, rise);
+        else if (thing.name === "flame") {
+          const flicker = 1 + Math.sin(f.time * 9) * 0.12;
+          put(c, "fireGlow", thing.x, thing.y, flicker * 0.8, px);
+          put(c, "flame", thing.x, thing.y, thing.size * rise, px, (5 + 8 * flicker) / 13);
+        } else put(c, thing.name, thing.x, thing.y, thing.size * rise, px);
+      }
+      while (folk[k]) put(c, folk[k].name, folk[k].x, folk[k].y, 0.62, px), k++;
+      if (town2.tier === 0) {
+        const flicker = 1 + Math.sin(f.time * 9 + town2.place.id) * 0.12;
+        put(c, "fireGlow", cell.x, cell.y + 6, 0.8, px);
+        put(c, "firewood", cell.x, cell.y + 2, 1, px);
+        put(c, "flame", cell.x, cell.y + 7, 1, px, (5 + 8 * flicker) / 13);
+      }
+      if (close && (!fresh || f.grown > 0.9)) {
+        plan.smoke.forEach(([x, y], n) => {
+          for (let i = 0; i < 3; i++) {
+            const u = (f.time * 0.3 + i / 3 + n * 0.19) % 1;
+            c.fillStyle = `rgba(160,160,160,${0.35 * (1 - u)})`;
+            c.beginPath();
+            c.arc(x + u * 6, y - 6 - u * 22, 2 + u * 4, 0, 6.283);
+            c.fill();
+          }
+        });
+      }
+    }
+    #write(text, x, y, font, halo, ink, alpha = 1, spacing = 0) {
+      const { c } = this;
+      c.font = font;
+      c.lineWidth = halo;
+      c.lineJoin = "round";
+      c.strokeStyle = THEMES[this.#theme].labelHalo;
+      c.fillStyle = ink;
+      if (!spacing) {
+        c.textAlign = "center";
+        c.globalAlpha = alpha;
+        c.strokeText(text, x, y);
+        c.fillText(text, x, y);
+        c.globalAlpha = 1;
+        return;
+      }
+      c.textAlign = "left";
+      const letters = [...text];
+      const widths = letters.map((l) => c.measureText(l).width);
+      const start = x - (widths.reduce((a, b) => a + b, 0) + spacing * (letters.length - 1)) / 2;
+      for (const stroke of [true, false]) {
+        let at2 = start;
+        c.globalAlpha = stroke ? alpha * 0.8 : alpha;
+        letters.forEach((l, i) => {
+          if (stroke) c.strokeText(l, at2, y);
+          else c.fillText(l, at2, y);
+          at2 += widths[i] + spacing;
+        });
+      }
+      c.globalAlpha = 1;
+      c.textAlign = "center";
+    }
+    #labels(scene, f) {
+      const { c } = this;
+      const { cam: cam2 } = f;
+      const { z } = cam2;
+      const t = THEMES[this.#theme];
+      const inks = civColours(this.#theme);
+      const used = [];
+      const room = (l, tp, r, b) => {
+        if (used.some((u) => l < u[2] && r > u[0] && tp < u[3] && b > u[1])) return false;
+        used.push([l, tp, r, b]);
+        return true;
+      };
+      const title = '"Space Grotesk", "Segoe UI", sans-serif';
+      const body = 'Inter, "Segoe UI", sans-serif';
+      const fogged = (i) => !f.lifted && scene.world.fog[i] === 2;
+      const appear = f.before === void 0 ? 1 : clamp(f.grown * 2 - 1);
+      if (f.stage === 0 && z >= 0.6) {
+        this.#firstNames(f);
+        return;
+      }
+      const order = [...scene.world.towns].sort((a, b) => Number(b.capital) - Number(a.capital) || b.tier - a.tier || b.people - a.people);
+      const badge2 = (town2) => (town2.capital ? 1.15 : [0.62, 0.7, 0.8, 0.95][town2.tier]) * clamp(z / 0.3, 0.72, 1);
+      const shown = order.filter((town2) => {
+        const { cell } = town2.place;
+        if (fogged(cell.i)) return false;
+        if (!town2.capital && z < 0.24 && town2.tier < 3) return false;
+        if (!town2.capital && z < 0.36 && town2.tier < 2) return false;
+        const [x, y] = this.toScreen(cell.x, cell.y, cam2);
+        return x > -120 && x < this.width + 120 && y > -90 && y < this.height + 90;
+      });
+      if (z < 0.6) {
+        for (const town2 of shown) {
+          const [x, y] = this.toScreen(town2.place.cell.x, town2.place.cell.y, cam2);
+          const size = badge2(town2) * pop(appear);
+          const name = town2.capital ? `stage${town2.stage}@${town2.place.civ}` : `tier:${TIERS[town2.tier].toLowerCase()}@${town2.place.civ}`;
+          put(c, name, x, y - (z > 0.33 ? 26 : 0) * z, size, this.#sharp);
+          used.push([x - 12 * size, y - 12 * size - (z > 0.33 ? 26 * z : 0), x + 12 * size, y + 12 * size]);
+        }
+        for (const { titles, civ, stage: stage2 } of scene.countries) {
+          const text = CIVS[civ].name.toUpperCase();
+          c.font = `600 100px ${title}`;
+          const unit = c.measureText(text).width / 100;
+          let done = false;
+          for (const part of [1, 0.75, 0.55]) {
+            for (const place of titles) {
+              const wide = place.width * z * 0.82;
+              const size = Math.min(z < 0.3 ? 30 : 38, place.tall * z * 0.42, wide / (unit + (text.length - 1) * 0.28)) * part;
+              if (size < 9.5) continue;
+              const spacing = Math.min(size * 1.1, (wide * part - unit * size) / Math.max(1, text.length - 1));
+              const [x, y] = this.toScreen(place.x, place.y, cam2);
+              const half = (unit * size + spacing * (text.length - 1)) / 2;
+              const row = CELLS.filter((h) => h.y === place.y && Math.abs(h.x - place.x) < place.width / 2);
+              if (row.filter((h) => fogged(h.i)).length > row.length * 0.2 || !room(x - half, y - size * 0.8, x + half, y + size * 0.55 + 12)) continue;
+              this.#write(text, x, y, `600 ${size}px ${title}`, size * 0.14 + 2, darker(inks[civ], this.#theme), appear, spacing);
+              const kind = civ === 1 && scene.world.stageOf[0] === 4 ? "Loyal to Ashvale" : STAGES[stage2];
+              this.#write(kind, x, y + size * 0.45 + 11, `500 ${clamp(size * 0.45, 10.5, 15)}px ${body}`, 3, t.label, appear * 0.85);
+              done = true;
+              break;
+            }
+            if (done) break;
+          }
+        }
+      }
+      for (const town2 of shown) {
+        const { cell, name } = town2.place;
+        const plan = scene.plans.find((p) => p.town === town2);
+        const least = z < 0.6 && !town2.capital && town2.tier < (z < 0.42 ? 3 : z < 0.5 ? 2 : 1);
+        if (least) continue;
+        const near = z >= 0.6;
+        const middle = town2.tier ? (plan.box[0] + plan.box[2]) / 2 : cell.x;
+        const [x, base] = this.toScreen(near ? middle : cell.x, near ? town2.tier ? plan.box[3] - 24 : cell.y + 44 : cell.y, cam2);
+        const y = near ? base + 18 : base + 12 * badge2(town2) + 13 - (z > 0.33 ? 26 * z : 0);
+        const size = near ? [13, 13.5, 15, 17][town2.tier] : town2.capital ? 13.5 : 12;
+        c.font = `600 ${size}px ${title}`;
+        const half = c.measureText(name).width / 2;
+        if (!room(x - half - 2, y - size, x + half + 2, y + (near ? 18 : 3))) continue;
+        this.#write(name, x, y, `600 ${size}px ${title}`, 4, t.label, appear);
+        const regions = town2.span.length > 1 ? ` \xB7 ${town2.span.length} regions` : "";
+        if (near) this.#write(`${TIERS[town2.tier]} \xB7 ${town2.people} people${regions}`, x, y + 15, `500 ${town2.tier > 1 ? 12 : 11}px ${body}`, 3, t.label, appear * 0.85);
+      }
+    }
+    /** The names in the first valley, as in mockup 0.1. */
+    #firstNames(f) {
+      const { c } = this;
+      const { cam: cam2 } = f;
+      const t = THEMES[this.#theme];
+      const write = (text, sub, col, row, dy) => {
+        const [x, y] = this.toScreen(WIDE * (col + 0.5 * (Math.floor(row) & 1)), 1.5 * R * row, cam2);
+        c.font = `600 ${sub ? 15 : 13}px "Space Grotesk", sans-serif`;
+        if (x - c.measureText(text).width / 2 < 10) return;
+        this.#write(text, x, y + dy, c.font, 4, t.label);
+        if (sub) this.#write(sub, x, y + dy + 16, "500 12px Inter, sans-serif", 3, t.label);
+      };
+      write("Ashvale", "Camp \xB7 10 people", 5, 6, 84 * cam2.z + 8);
+      for (const [name, col, row] of [["Woods", 4.5, 3], ["River", 6.35, 4.6], ["Marsh", 3, 7], ["Lake", 2.6, 8.9]]) write(name, "", col, row, 4);
+      const [sx, sy] = this.toScreen(...centre(12, 6), cam2);
+      for (let i = 0; i < 16; i++) {
+        const u = (i / 16 + f.time * 0.05) % 1;
+        const x = sx + Math.sin(u * 6 + f.time * 0.4) * 12 * u + u * 34;
+        const y = sy - 10 * cam2.z - u * 130;
+        const r = 9 + u * 30;
+        const g = c.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(112,120,117,${0.55 * 0.9 * Math.min(1, u * 8) * (1 - u)})`);
+        g.addColorStop(1, "rgba(112,120,117,0)");
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(x, y, r, 0, 6.283);
+        c.fill();
+      }
+    }
+    /** The small map: land, countries, fog and the view. */
+    small(canvas2, f) {
+      const c = canvas2.getContext("2d");
+      const t = THEMES[this.#theme];
+      const inks = civColours(this.#theme);
+      const scene = sceneAt(f.stage);
+      const k = canvas2.width / WORLD_W;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.imageSmoothingQuality = "high";
+      c.drawImage(this.bake(), 0, 0, canvas2.width, canvas2.height);
+      c.setTransform(k, 0, 0, canvas2.height / WORLD_H, -LEFT * k, -TOP * canvas2.height / WORLD_H);
+      for (const country of scene.countries) {
+        c.fillStyle = inks[country.civ];
+        c.globalAlpha = 0.75;
+        c.fill(country.fill);
+      }
+      c.globalAlpha = 1;
+      if (!f.lifted) {
+        c.fillStyle = t.fog2;
+        c.fill(scene.fog);
+        c.fillStyle = t.fog;
+        c.globalAlpha = 0.5;
+        c.fill(scene.haze);
+        c.globalAlpha = 1;
+      }
+      const { x, y, z } = f.cam;
+      c.strokeStyle = t.label;
+      c.lineWidth = 3 / k;
+      c.strokeRect(x - this.width / 2 / z, y - this.height / 2 / z, this.width / z, this.height / z);
+    }
+    /** A badge as a picture for the buttons. */
+    icon(name) {
+      return picture(name).levels[0].toDataURL();
+    }
+  };
+  function along(line, u) {
+    const at2 = u * (line.length - 1);
+    const i = Math.min(line.length - 2, Math.floor(at2));
+    const a = line[i];
+    const b = line[i + 1];
+    return [mix(a[0], b[0], at2 - i), mix(a[1], b[1], at2 - i)];
+  }
+  function darker(ink, theme2) {
+    const n = parseInt(ink.slice(1), 16);
+    const part = (shift) => Math.round(mix(n >> shift & 255, theme2 === "light" ? 0 : 255, 0.42));
+    return `rgb(${part(16)},${part(8)},${part(0)})`;
+  }
+
+  // docs/approvals/011-larger-world/source/main.ts
+  var ABOUT = [
+    { text: "A few families around one fire.", leads: "The elders, by talking", border: "Only the camp\u2019s own region is marked. There is no border yet, and fog hides the rest.", seat: "A campfire", home: "Camp" },
+    { text: "A village and its camps share one name.", leads: "A council that meets at the standing stones", border: "A broken line with painted posts. It shows where your people roam.", seat: "A painted pole", home: "Village" },
+    { text: "One family leads, and smaller places send it food.", leads: "A chief, from a great hall", border: "A solid line with wooden watchtowers. Striped land is claimed by two peoples.", seat: "A great hall", home: "Town" },
+    { text: "One ruler, one law and many towns.", leads: "A king or queen, from a castle", border: "A double line with stone forts. Roads and bridges join the towns.", seat: "A crown", home: "City" },
+    { text: "Many lands under one crown.", leads: "An emperor or empress, with a governor in each province", border: "A gold line. Dotted lines divide provinces. Striped lands have sworn loyalty.", seat: "A crown with laurels", home: "City" }
+  ];
+  var $ = (id) => document.getElementById(id);
+  var painter = new Painter($("map"));
+  var { canvas } = painter;
+  var small = $("small");
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  var phone = () => painter.width <= 860;
+  var cam = { x: 515, y: 534, z: 1.45 };
+  var stage = 0;
+  var before;
+  var grown = 1;
+  var lifted = false;
+  var picked;
+  var follow = "people";
+  var time = 0;
+  var playing = 0;
+  var flight;
+  var smallDirty = true;
+  function applyTheme() {
+    const name = currentThemeName();
+    shareWithStyles(THEMES[name]);
+    painter.setTheme(name);
+    document.querySelectorAll("[data-icon]").forEach((img) => img.src = painter.icon(`stage${img.dataset.icon}@0`));
+    if (picked !== void 0) showPlace();
+    smallDirty = true;
+  }
+  var leastZoom = () => Math.max(painter.width / (WORLD_W - WIDE), painter.height / (WORLD_H - R));
+  function clampCam(at2) {
+    const z = Math.min(2.6, Math.max(leastZoom(), at2.z));
+    const w = painter.width / 2 / z;
+    const h = painter.height / 2 / z;
+    return {
+      z,
+      x: Math.min(LEFT + WORLD_W - WIDE / 2 - w, Math.max(LEFT + WIDE / 2 + w, at2.x)),
+      y: Math.min(TOP + WORLD_H - R / 2 - h, Math.max(TOP + R / 2 + h, at2.y))
+    };
+  }
+  function moveTo(at2) {
+    Object.assign(cam, clampCam(at2));
+    smallDirty = true;
+  }
+  function fly(to, length = 1700) {
+    const target = clampCam(to);
+    if (calm.matches) {
+      flight = void 0;
+      moveTo(target);
+      showZoom();
+      return;
+    }
+    flight = { from: { ...cam }, to: target, start: performance.now(), length };
+  }
+  function stepFlight(now) {
+    if (!flight) return;
+    const { from, to, start, length } = flight;
+    const t = Math.min(1, (now - start) / length);
+    const u = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+    const z = Math.exp(Math.log(from.z) + (Math.log(to.z) - Math.log(from.z)) * u);
+    const w = Math.abs(1 / to.z - 1 / from.z) < 1e-4 ? u : (1 / z - 1 / from.z) / (1 / to.z - 1 / from.z);
+    moveTo({ x: from.x + (to.x - from.x) * w, y: from.y + (to.y - from.y) * w, z });
+    showZoom();
+    if (t === 1) flight = void 0;
+  }
+  function clearArea() {
+    const strip = $("strip").getBoundingClientRect();
+    if (phone()) return { x: 0, y: 118, w: painter.width, h: Math.max(160, strip.top - 128) };
+    const left = $("about").getBoundingClientRect().right + 14;
+    return { x: left, y: 78, w: painter.width - left - 14, h: strip.top - 92 };
+  }
+  function fit(l, t, r, b, most) {
+    const area = clearArea();
+    const z = Math.min(most, Math.max(leastZoom(), Math.min(area.w / (r - l), area.h / (b - t))));
+    return {
+      z,
+      x: (l + r) / 2 - (area.x + area.w / 2 - painter.width / 2) / z,
+      y: (t + b) / 2 - (area.y + area.h / 2 - painter.height / 2) / z
+    };
+  }
+  function viewOf(at2) {
+    if (at2 === 0) return phone() ? { x: 485, y: 544, z: 1.2 } : { x: 515, y: 534, z: 1.45 };
+    const { world, plans } = sceneAt(at2);
+    if (follow === "town") {
+      const [l, t, r, b] = plans.find((p) => p.town.place.id === 0).box;
+      return fit(l - 90, t - 60, r + 90, b + 70, 1.5);
+    }
+    const mine = CELLS.filter((h) => world.owner[h.i] === 0);
+    const xs = mine.map((h) => h.x);
+    const ys = mine.map((h) => h.y);
+    return fit(Math.min(...xs) - 110, Math.min(...ys) - 110, Math.max(...xs) + 110, Math.max(...ys) + 110, 1.2);
+  }
+  var number = (n) => n.toLocaleString("en-US");
+  function setStage(next, move2 = true) {
+    if (next !== stage) {
+      before = calm.matches ? void 0 : stage;
+      grown = calm.matches ? 1 : 0;
+      stage = next;
+      if (picked !== void 0 && !sceneAt(stage).seats.has(picked)) picked = void 0;
+    }
+    if (move2) fly(viewOf(stage), 2200);
+    showStage();
+    showPlace();
+    smallDirty = true;
+  }
+  function showStage() {
+    const { world } = sceneAt(stage);
+    const about = ABOUT[stage];
+    const home2 = world.towns[0];
+    const places = world.towns.filter((t) => t.place.civ === 0);
+    $("stage").textContent = STAGES[stage];
+    $("numbers").innerHTML = `<div><i style="background:var(--accent)"></i>People ${number(world.people[0])}</div><div><i style="background:var(--tree)"></i>Regions ${number(world.held[0])}</div><div><i style="background:var(--roof)"></i>Places ${places.length}</div>`;
+    $("about").innerHTML = `<h2>${STAGES[stage]} <span class="note">stage ${stage + 1} of 5</span></h2><p>${about.text}</p>
+    <div class="more"><h3>Who leads</h3><p>${about.leads}</p><h3>On the map</h3><p>${about.border}</p>
+    <h3>The first home</h3><p>Ashvale is a ${about.home.toLowerCase()} on ${home2.span.length} region${home2.span.length > 1 ? "s" : ""}, with ${number(home2.people)} people.</p>
+    <p class="note">All numbers and rules here are examples.</p></div>`;
+    document.querySelectorAll("[data-stage]").forEach((b) => {
+      const on = +b.dataset.stage === stage;
+      b.classList.toggle("on", on);
+      b.classList.toggle("past", +b.dataset.stage < stage);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  var KNOWN = {
+    castle: "castle",
+    chiefHall: "great hall",
+    townHall: "town hall",
+    longhouse: "longhouse",
+    market: "market",
+    dome: "temple with a golden dome",
+    landmark: "temple",
+    school: "school",
+    statue: "statue",
+    storehouse: "storehouse",
+    smithy: "smithy",
+    kiln: "kiln",
+    mill: "windmill",
+    fold: "sheep",
+    dock: "dock",
+    ship: "ship",
+    totem: "painted pole",
+    well: "well"
+  };
+  function partsOf(plan) {
+    const found = plan.town.span.map(() => /* @__PURE__ */ new Set());
+    for (const { name, x, y } of plan.things) {
+      const word = KNOWN[name.split("@")[0]];
+      if (!word) continue;
+      const far = plan.town.span.map((i) => Math.hypot(CELLS[i].x - x, CELLS[i].y - y));
+      found[far.indexOf(Math.min(...far))].add(word);
+    }
+    const order = Object.values(KNOWN);
+    return found.map((words) => {
+      const list = [...words].sort((a, b) => order.indexOf(a) - order.indexOf(b)).slice(0, 3);
+      const text = plan.town.tier === 0 ? "fire and tents" : list.length ? list.join(", ") : "homes";
+      return text[0].toUpperCase() + text.slice(1);
+    });
+  }
+  function showPlace() {
+    const card = $("place");
+    const { world, seats, plans } = sceneAt(stage);
+    const town2 = picked === void 0 ? void 0 : seats.get(picked);
+    card.hidden = !town2;
+    document.querySelector(".game").classList.toggle("picking", !!town2);
+    if (!town2) return;
+    const { place, tier: tier2, span, people: people2, capital } = town2;
+    const civ = CIVS[place.civ];
+    const ink = civColours(currentThemeName())[place.civ];
+    const next = [50, 150, 400][tier2];
+    const parts = partsOf(plans.find((p) => p.town === town2));
+    card.innerHTML = `<div class="title"><b>${place.name}</b><button class="x" id="closePlace" aria-label="Close">\xD7</button></div>
+    <div class="note"><i class="dot" style="background:${ink}"></i>${civ.name} \xB7 ${STAGES[world.stageOf[place.civ]]}${capital ? " \xB7 first home" : ""}</div>
+    <h3>${TIERS[tier2]}</h3><div class="stores"><div><small>People</small>${number(people2)}</div><div><small>Regions</small>${span.length}</div></div>
+    ${next ? `<h3>Next: ${TIERS[tier2 + 1]}</h3><div class="prog"><div style="width:${Math.min(100, Math.round(people2 / next * 100))}%"></div></div><div class="note">${number(people2)} of ${next} people</div>` : ""}
+    <h3>${span.length > 1 ? "What stands in each region" : "What stands here"}</h3><ol class="parts">${parts.map((p) => `<li>${p}</li>`).join("")}</ol>`;
+    $("closePlace").onclick = () => {
+      picked = void 0;
+      showPlace();
+      canvas.focus();
+    };
+  }
+  function showZoom() {
+    const { z } = cam;
+    const name = z < Math.max(0.27, leastZoom() * 1.15) ? "World" : z < 0.6 ? "Strategic" : z > 1.35 ? "Close" : "Regional";
+    document.querySelectorAll("[data-zoom]").forEach((b) => {
+      const on = b.dataset.zoom === name;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function zoomTo(z, px = painter.width / 2, py = painter.height / 2) {
+    const next = Math.min(2.6, Math.max(leastZoom(), z));
+    const wx = (px - painter.width / 2) / cam.z + cam.x;
+    const wy = (py - painter.height / 2) / cam.z + cam.y;
+    moveTo({ z: next, x: wx - (px - painter.width / 2) / next, y: wy - (py - painter.height / 2) / next });
+    showZoom();
+  }
+  function stopPlaying() {
+    clearTimeout(playing);
+    playing = 0;
+    $("play").textContent = "Play the story";
+  }
+  function playOn() {
+    if (stage === 4) {
+      stopPlaying();
+      return;
+    }
+    setStage(stage + 1);
+    playing = window.setTimeout(playOn, 6500);
+  }
+  $("stages").innerHTML = STAGES.map((name, i) => `<button data-stage="${i}"><img data-icon="${i}" alt="" width="30" height="30"><span>${name}</span></button>`).join("");
+  $("stages").onclick = (e) => {
+    const b = e.target.closest("[data-stage]");
+    if (!b) return;
+    stopPlaying();
+    setStage(+b.dataset.stage);
+  };
+  $("play").onclick = () => {
+    if (playing) {
+      stopPlaying();
+      return;
+    }
+    $("play").textContent = "Stop";
+    setStage(0);
+    playing = window.setTimeout(playOn, 3e3);
+  };
+  document.querySelectorAll("[data-follow]").forEach((b) => {
+    b.onclick = () => {
+      follow = b.dataset.follow;
+      document.querySelectorAll("[data-follow]").forEach((o) => {
+        o.classList.toggle("on", o === b);
+        o.setAttribute("aria-pressed", String(o === b));
+      });
+      fly(viewOf(stage));
+    };
+  });
+  $("fog").onclick = () => {
+    lifted = !lifted;
+    $("fog").textContent = lifted ? "Bring back the fog" : "Lift the fog";
+    $("fog").setAttribute("aria-pressed", String(lifted));
+    smallDirty = true;
+  };
+  document.querySelectorAll("[data-zoom]").forEach((b) => {
+    b.onclick = () => {
+      stopPlaying();
+      const z = { World: 0, Strategic: 0.42, Regional: 0.9, Close: 1.8 }[b.dataset.zoom];
+      if (!z) fly({ x: LEFT + WORLD_W / 2, y: TOP + WORLD_H / 2, z: 0 });
+      else if (cam.z < 0.3) {
+        const [x, y] = centre(5, 6);
+        fly({ x, y, z });
+      } else fly({ ...cam, z }, 900);
+    };
+  });
+  var touches = /* @__PURE__ */ new Map();
+  var moved = 0;
+  var pinch = 0;
+  var local = (e) => {
+    const box = canvas.getBoundingClientRect();
+    return [e.clientX - box.left, e.clientY - box.top];
+  };
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    flight = void 0;
+    stopPlaying();
+    zoomTo(cam.z * Math.exp(-e.deltaY * 15e-4), ...local(e));
+  }, { passive: false });
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId, local(e));
+    if (touches.size === 1) moved = 0;
+    flight = void 0;
+    canvas.classList.add("drag");
+    const [a, b] = [...touches.values()];
+    pinch = a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    const old = touches.get(e.pointerId);
+    if (!old) return;
+    const now = local(e);
+    touches.set(e.pointerId, now);
+    const [a, b] = [...touches.values()];
+    if (a && b) {
+      const gap = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch) zoomTo(cam.z * gap / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      pinch = gap;
+      moved += 10;
+      return;
+    }
+    moved += Math.abs(now[0] - old[0]) + Math.abs(now[1] - old[1]);
+    if (moved > 4) stopPlaying();
+    moveTo({ ...cam, x: cam.x - (now[0] - old[0]) / cam.z, y: cam.y - (now[1] - old[1]) / cam.z });
+  });
+  function lift(e) {
+    if (!touches.delete(e.pointerId)) return;
+    pinch = 0;
+    if (!touches.size) canvas.classList.remove("drag");
+    if (e.type === "pointercancel" || moved > 5) return;
+    const [px, py] = local(e);
+    const wx = (px - painter.width / 2) / cam.z + cam.x;
+    const wy = (py - painter.height / 2) / cam.z + cam.y;
+    const { world } = sceneAt(stage);
+    let best;
+    let gap = Math.max(R, 26 / cam.z);
+    for (const t of world.towns) {
+      if (!lifted && world.fog[t.place.cell.i] === 2) continue;
+      if (cam.z < 0.25 && !t.capital && t.tier < 3) continue;
+      for (const i of t.span) {
+        const d = Math.hypot(CELLS[i].x - wx, CELLS[i].y - wy);
+        if (d < gap) {
+          gap = d;
+          best = t.place.id;
+        }
+      }
+    }
+    picked = best;
+    showPlace();
+  }
+  canvas.addEventListener("pointerup", lift);
+  canvas.addEventListener("pointercancel", lift);
+  canvas.addEventListener("keydown", (e) => {
+    const step = 60 / cam.z;
+    const go = {
+      ArrowLeft: () => moveTo({ ...cam, x: cam.x - step }),
+      ArrowRight: () => moveTo({ ...cam, x: cam.x + step }),
+      ArrowUp: () => moveTo({ ...cam, y: cam.y - step }),
+      ArrowDown: () => moveTo({ ...cam, y: cam.y + step }),
+      "+": () => zoomTo(cam.z * 1.2),
+      "=": () => zoomTo(cam.z * 1.2),
+      "-": () => zoomTo(cam.z / 1.2)
+    };
+    if (!go[e.key]) return;
+    e.preventDefault();
+    flight = void 0;
+    stopPlaying();
+    go[e.key]();
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || picked === void 0) return;
+    picked = void 0;
+    showPlace();
+  });
+  small.addEventListener("click", (e) => {
+    const box = small.getBoundingClientRect();
+    stopPlaying();
+    fly({ ...cam, x: LEFT + (e.clientX - box.left) / box.width * WORLD_W, y: TOP + (e.clientY - box.top) / box.height * WORLD_H }, 700);
+  });
+  var frame = (seconds) => ({ stage, before, grown, cam, time, seconds, lifted, picked });
+  var last = performance.now();
+  var frozen = false;
+  function tick(now) {
+    const seconds = Math.max(0, Math.min(0.05, (now - last) / 1e3));
+    last = now;
+    requestAnimationFrame(tick);
+    if (frozen) return;
+    const moving = calm.matches ? 0 : seconds;
+    time += moving;
+    if (before !== void 0) {
+      grown = Math.min(1, grown + seconds / 2.4);
+      if (grown === 1) before = void 0;
+    }
+    stepFlight(now);
+    painter.draw(frame(moving));
+    if (smallDirty) {
+      painter.small(small, frame(0));
+      smallDirty = false;
+    }
+  }
+  function resized() {
+    painter.resize();
+    moveTo(cam);
+    showZoom();
+  }
+  addEventListener("resize", resized);
+  new ResizeObserver(resized).observe(canvas);
+  onThemeChange(applyTheme);
+  painter.resize();
+  applyTheme();
+  moveTo(viewOf(0));
+  showStage();
+  showZoom();
+  $("size").textContent = `${number(LAND_COUNT)} land regions`;
+  document.fonts?.ready.then(() => smallDirty = true);
+  requestAnimationFrame(tick);
+  [1, 2, 3, 4].forEach((s, i) => setTimeout(() => sceneAt(s), 400 + i * 250));
+  Object.assign(window, {
+    alive: {
+      cam,
+      painter,
+      sceneAt,
+      WIDE,
+      show(options) {
+        frozen = true;
+        flight = void 0;
+        before = void 0;
+        grown = 1;
+        if (options.stage !== void 0) stage = options.stage;
+        if (options.lifted !== void 0) lifted = options.lifted;
+        if (options.cam) Object.assign(cam, clampCam(options.cam));
+        picked = options.picked;
+        time = options.time ?? 0;
+        showStage();
+        showPlace();
+        showZoom();
+        painter.draw(frame(0));
+        painter.small(small, frame(0));
+      },
+      viewOf,
+      state: () => ({ stage, picked, lifted, follow, playing: !!playing, flying: !!flight, changing: before !== void 0, cam: { ...cam } })
+    }
+  });
+})();
+</script>
+</body>
+</html>

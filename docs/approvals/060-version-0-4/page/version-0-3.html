@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE game versions</title>
+<meta name="claude:search" content="Version page for the ALIVE browser game: version 0.3 to open in the page, with a new world for each game, the opening story and a Stone era camp to look around. Lists what is new, what to try, what is not playable yet, known problems and how to send feedback, and keeps versions 0.1 and 0.2. White memo with green accents; also called release notes or changelog.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+h3{font:600 17px/1.3 Inter,"Segoe UI",system-ui,sans-serif;margin:22px 0 6px}a{color:var(--green)}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{position:relative}.hero button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;min-height:54px;padding:0 28px;box-shadow:0 4px 24px #0006;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.three h3{margin:10px 0 4px}.three p{font-size:15px}.three img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%;background:var(--bg)}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{color:#12221c;background:#fff;border-radius:8px;padding:0 14px;flex:none}.full button:focus-visible{outline-color:#5fd3ac}
+@media(max-width:700px){.three{grid-template-columns:1fr}.scroll thead{display:none}.scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}.scroll tr{border-bottom:1px solid var(--line);padding:10px 0}.scroll td{border:0;padding:2px 0}.scroll td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}.scroll td:first-child{font-weight:600}}
+</style></head><body><main>
+<div class="soft">ALIVE · Game versions</div>
+<h1>Version 0.3: the opening on a real map</h1>
+<p>Every game now starts in a new world. You choose what kind, watch your people walk to their valley, name them, decide how they live and what comes first, and then look around the land they found. <b>After that there is little to do yet</b>: your people cannot take orders, and your choices change how the camp looks, not how it does. The living camp is version 0.4.</p>
+<dl class="facts"><div><dt>Version</dt><dd>0.3, early build</dd></div><div><dt>Date</dt><dd>December 27, 2026</dd></div><div><dt>Runs in</dt><dd>A browser, nothing to install</dd></div><div><dt>Time needed</dt><dd>About 10 minutes</dd></div></dl>
+<h2 style="margin-top:28px">Open the game</h2>
+<div class="hero"><img src="v03-game.jpg" alt="A Stone era camp among hills, forest and mountains, with the panels around the map"><button type="button" data-open="v03.html" data-name="ALIVE 0.3">Open version 0.3</button></div>
+<p class="soft" style="margin-top:8px">It fills this window, and a bar at the top closes it. Closing it ends that game, because there is no save button yet. Best on a computer; it also fits a phone.</p>
+<h3>What to try</h3>
+<ol><li>Choose a world, press <b>Continue</b>, then <b>Start the story</b>. Let it play once without skipping: Skip story also skips the choices about how your people live.</li><li>Change how they live, and watch the camp beside the choices change with you.</li><li>In the game, point at land for a short note and click it for more. Press Tab to go to your camp.</li><li>Zoom out, and drag on the small map to move. The fog hides the rest of the world.</li><li>Close the game, open it again, and type a friend’s <b>world number</b>. With the same size you both get the same land.</li></ol>
+<h3>Or watch it</h3>
+<figure><video src="v03-clip.mp4" poster="v03-life.jpg" controls muted playsinline preload="metadata"></video><figcaption>52 seconds, without sound. The captions were added for the clip, and the story is shown a little faster or slower than in the game.</figcaption></figure>
+<h2>The new opening</h2>
+<div class="three">
+<section><img src="v03-setup.jpg" alt="The screen that sets up a world"><h3>Your world</h3><p>Small, medium or large, on one continent. What cannot be played yet is grey and says “comes later”.</p></section>
+<section><img src="v03-name.jpg" alt="Ten people around a fire, and a box for their name"><h3>Your people</h3><p>Ten people cross the mountains and settle by a river. Give them a name in any language, or let the game suggest one.</p></section>
+<section><img src="v03-life.jpg" alt="Choosing how the people live, with the camp beside it"><h3>Their way of life</h3><p>Six choices about daily life, then up to two things that come first. You can change both during the game.</p></section>
+</div>
+<h2>What is new since 0.2</h2>
+<p>Version 0.2 had one hand-drawn map and a small example game behind the panels. In 0.3 both are replaced by the real thing.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>What changed</th></tr></thead><tbody><tr><td data-l="Part"><b>A new world each game</b></td><td data-l="What changed">A map generator makes mountains, forests, rivers, coasts and resources, and checks that the start is a fair one.</td></tr><tr><td data-l="Part"><b>Setting up a game</b></td><td data-l="What changed">Two screens before the game: one for the world, one that shows how a game will be won later.</td></tr><tr><td data-l="Part"><b>The opening story</b></td><td data-l="What changed">The walk to the valley, naming your people, their way of life and their priorities. It was only in version 0.1 before.</td></tr><tr><td data-l="Part"><b>The land</b></td><td data-l="What changed">New drawings for forests, hills, mountains and rivers at every zoom.</td></tr><tr><td data-l="Part"><b>Fog and the small map</b></td><td data-l="What changed">You see only the land around your camp. The small map shows where you are in the world and moves the view.</td></tr><tr><td data-l="Part"><b>Clicking the map</b></td><td data-l="What changed">Land and your camp can be pointed at and clicked. You read what the ground is, what lies there and who holds it.</td></tr><tr><td data-l="Part"><b>The top bar</b></td><td data-l="What changed">Your people, the era, the date and the speed, from the real world. More boxes appear once there is something to count.</td></tr><tr><td data-l="Part"><b>Works without internet</b></td><td data-l="What changed">The game brings its own lettering, so once it is open it needs nothing from outside.</td></tr></tbody></table></div>
+<h2>What is not playable yet</h2>
+<div class="scroll"><table><thead><tr><th>Not yet</th><th>What you will see instead</th></tr></thead><tbody><tr><td data-l="Not yet"><b>Orders and decisions</b></td><td data-l="What you will see instead">The example orders of 0.2 are gone, because they were not real. The panel says that orders come later. You can still try the example in version 0.2, below.</td></tr><tr><td data-l="Not yet"><b>A living camp</b></td><td data-l="What you will see instead">People walk about for show. The camp stays at ten people, nobody eats, and nothing is built. That is version 0.4.</td></tr><tr><td data-l="Not yet"><b>Choices that matter</b></td><td data-l="What you will see instead">The way of life changes how the camp looks. Priorities are kept, but nothing follows from them yet.</td></tr><tr><td data-l="Not yet"><b>Seeing more of the world</b></td><td data-l="What you will see instead">Nobody scouts, so the fog stays where it is.</td></tr><tr><td data-l="Not yet"><b>Rivals and winning</b></td><td data-l="What you will see instead">You are alone in the world, and it goes on for as long as you like.</td></tr><tr><td data-l="Not yet"><b>Saving</b></td><td data-l="What you will see instead">A game is gone when you close it. Your last choices for the world are remembered where the browser allows it.</td></tr></tbody></table></div>
+<h2>Known problems</h2>
+<ul><li>The valley in the story is a picture. When the world begins, the land around your camp changes and may have no river.</li><li>The advisors have nothing to report, and the camp’s goal of becoming a village cannot be reached.</li><li>A name in Greek or Cyrillic letters is shown in another lettering than the rest.</li><li>On a slow computer the story takes longer than it should.</li><li>The game needs a browser with WebGL 2. If the map cannot start, it says so.</li><li>Tested only in Chromium, the base of Chrome and Edge, at computer and phone sizes. Firefox, Safari and real phones are not tested, so tell us if you use one.</li></ul>
+<h2>What we would like to know</h2>
+<ol><li>Did you watch the story to the end? Was it too long, too short or right?</li><li>Were the choices about daily life clear? Which one made you stop and think, and which did not interest you?</li><li>Does the land look like a place you want to explore? What would you change first?</li><li>Did the game run smoothly? Tell us which computer or phone you used.</li></ol>
+<p>When you report a problem, say <b>version 0.3</b>, the <b>world number</b> if you know it (it is on the first screen), what you did, what happened, and your browser. A screenshot helps. Send it to the person who shared this page with you.</p>
+<h2>What comes next</h2>
+<p>Version 0.4 brings the camp to life: people eat, work, gather, build and grow, winter bites, and games can be saved.</p>
+<h3>A look ahead</h3>
+<p>The mockup of the larger world, with cities and empires, is still where the game is going. It is not part of the game yet.</p>
+<p><button type="button" data-open="world.html" data-name="The larger world, a mockup">Open the larger world</button></p>
+<h2>All versions</h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>What it added</th></tr></thead><tbody><tr><td data-l="Version"><b>0.3</b></td><td data-l="Date">December 27, 2026</td><td data-l="What it added">A new world each game, the setup screens, the opening story, fog, and land you can click</td></tr><tr><td data-l="Version"><b>0.2</b></td><td data-l="Date">December 21, 2026</td><td data-l="What it added">The real game’s map and panels, the larger world mockup, the design data, and how a civilization thinks</td></tr><tr><td data-l="Version"><b>0.1</b></td><td data-l="Date">December 19, 2026</td><td data-l="What it added">Story, naming, way of life, priorities, first orders, short tour, mid game preview</td></tr></tbody></table></div>
+<p style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px"><button type="button" data-open="version-0-2.html" data-name="Version 0.2">Open version 0.2</button><button type="button" data-open="version-0-1.html" data-name="Version 0.1">Open version 0.1</button></p>
+</main><script>
+for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>{
+const box=document.createElement('div'),bar=document.createElement('div'),name=document.createElement('b'),shut=document.createElement('button'),f=document.createElement('iframe');
+box.className='full';box.setAttribute('role','dialog');box.setAttribute('aria-label',b.dataset.name);name.textContent=b.dataset.name;shut.type='button';shut.textContent='Close';f.src=b.dataset.open;f.title=b.dataset.name;f.allow='fullscreen';f.onload=()=>f.focus();
+bar.append(name,shut);box.append(bar,f);
+shut.onclick=()=>{box.remove();document.body.style.overflow='';b.focus()};
+document.body.append(box);document.body.style.overflow='hidden';f.focus()};
+</script></body></html>

@@ -52,7 +52,7 @@ export function TopBar({ session, held, onSaves }: Props) {
         </div>
         <div>
           <b title={civ}>{civ}</b>
-          <span>Version 0.3 · prototype</span>
+          <span>Version 0.4 · prototype</span>
         </div>
       </div>
       <span class="era">{era}</span>

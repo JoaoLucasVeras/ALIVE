@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>How Ashvale thinks</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--red:light-dark(#b0392a,#ff9a86)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:18px 24px}body.clip main{padding-top:112px;zoom:.86}#cap{position:fixed;inset:0 0 auto;background:#12221c;color:#fff;font:600 24px/1.3 "Space Grotesk",sans-serif;padding:16px 28px;min-height:84px;display:flex;align-items:center}#cap[hidden]{display:none}
+h2{font:600 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}small,.soft{color:var(--soft);font-size:14px}p{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;align-items:start}
+.area{display:grid;grid-template-columns:104px 1fr;align-items:center;margin-bottom:6px}.area div{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+button{font:600 14.5px Inter,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer;padding:6px 12px}.area button{border:0;border-radius:0;padding:0;font-weight:500}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg);font-weight:600}button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#events{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}#note{margin:4px 0 14px}
+ol{list-style:none;margin:6px 0 14px;padding:0}li{display:grid;grid-template-columns:190px 1fr 132px;gap:12px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}li small{display:block;font-size:13px;line-height:1.2}li i{height:14px;background:var(--tint);border-radius:4px;overflow:hidden}li u{display:block;height:100%;background:var(--green)}li b{font-weight:600;font-size:14.5px}.off{color:var(--soft)}.danger u{background:var(--red)}.danger b{color:var(--red)}
+#says p{padding:4px 0}#says b{margin-right:4px;color:var(--green)}
+@media(max-width:700px){main{padding:14px}.two{grid-template-columns:1fr;gap:20px}li{grid-template-columns:1fr 104px}li i{grid-column:1/-1;order:3;height:8px}}
+</style></head><body><div id="cap" hidden></div><main><div class="two">
+<section><h2>What you decide</h2><div id="areas"></div><p id="note" class="soft" role="status">Up to two areas can be High.</p>
+<h2>What happens</h2><div id="events"><button type="button" data-on="ordered">Order: claim the Tin Hills</button><button type="button" data-on="failed">The harvest fails</button><button type="button" data-on="full">Korran’s stores are full</button><button type="button">Start again</button></div></section>
+<section><h2>What 90 free workers do</h2><p id="food" class="soft"></p><ol id="goals"></ol><h2>What your advisors say</h2><div id="says" aria-live="polite"></div></section></div></main>
+<script>(() => {
+  // ../../../../game/packages/data/src/fx.ts
+  var SCALE = 1e3;
+  function checked(value) {
+    if (!Number.isSafeInteger(value)) {
+      throw new RangeError(`Fixed-point result out of range: ${value}`);
+    }
+    return value + 0;
+  }
+  function wholeDivide(a, b) {
+    return (a - a % b) / b;
+  }
+  function fx(value) {
+    const scaled = Math.round(value * SCALE);
+    if (scaled / SCALE !== value) {
+      throw new RangeError(`Fixed-point numbers have at most three decimals: ${value}`);
+    }
+    return checked(scaled);
+  }
+  function add(a, b) {
+    return checked(a + b);
+  }
+  function sub(a, b) {
+    return checked(a - b);
+  }
+  function mul(a, b) {
+    const [large, small] = Math.abs(a) >= Math.abs(b) ? [a, b] : [b, a];
+    const rest = large % SCALE;
+    const whole = (large - rest) / SCALE;
+    return checked(checked(whole * small) + wholeDivide(checked(rest * small), SCALE));
+  }
+  function div(a, b) {
+    if (b === 0) throw new RangeError("Fixed-point division by zero");
+    const rest = a % b;
+    const whole = (a - rest) / b;
+    return checked(checked(whole * SCALE) + wholeDivide(checked(rest * SCALE), b));
+  }
+  function min(a, b) {
+    return a <= b ? a : b;
+  }
+
+  // model.ts
+  var AREAS = ["expansion", "exploration", "trade", "diplomacy", "technology", "culture"];
+  var RULES = {
+    weight: { low: fx(0.5), normal: fx(1), high: fx(2) },
+    basics: fx(2),
+    order: fx(4),
+    favourite: fx(1.25),
+    keepGoing: fx(1.25),
+    dangerDays: fx(5),
+    lookAhead: fx(15),
+    need: { some: fx(0.3), clear: fx(0.6), strong: fx(1) },
+    close: fx(0.1),
+    wantLeast: fx(0.25),
+    wantMost: fx(2),
+    margin: { strangers: fx(1.25), contacts: fx(1.1), partners: fx(1), allies: fx(0.9) }
+  };
+  var shortage = (days2, target) => sub(fx(1), min(fx(1), div(days2, target)));
+  function score(goal, focus2, level) {
+    if (goal.ordered) return RULES.order;
+    const weight = goal.area === "basics" ? RULES.basics : RULES.weight[level ?? focus2[goal.area]];
+    let result = mul(goal.need, weight);
+    if (goal.favourite) result = mul(result, RULES.favourite);
+    if (goal.running) result = mul(result, RULES.keepGoing);
+    return result;
+  }
+  var rank = (g) => g.danger ? 0 : g.ordered ? 1 : 2;
+  var goalsAtOnce = (workers2) => 1 + Math.trunc(workers2 / 10);
+  function sorted(goals2, focus2) {
+    return [...goals2].sort(
+      (a, b) => rank(a) - rank(b) || score(b, focus2) - score(a, focus2) || (a.id < b.id ? -1 : 1)
+    );
+  }
+  function pick(goals2, focus2, workers2) {
+    const danger = goals2.some((g) => g.danger);
+    const out = /* @__PURE__ */ new Map();
+    const taken = [];
+    let shared = 0;
+    for (const goal of sorted(goals2, focus2)) {
+      const allowed = !goal.big || goal.ordered || goal.area !== "basics" && focus2[goal.area] === "high";
+      if (goal.waitsFor || danger && !goal.danger && (goal.ordered || goal.big)) out.set(goal.id, "waits");
+      else if (!allowed) out.set(goal.id, "suggested");
+      else if (rank(goal) === 2 && shared >= goalsAtOnce(workers2)) out.set(goal.id, "left out");
+      else {
+        if (rank(goal) === 2) shared += 1;
+        out.set(goal.id, "chosen");
+        taken.push(goal);
+      }
+    }
+    return { taken, out };
+  }
+  function share(goals2, focus2, workers2) {
+    const given = new Map(goals2.map((g) => [g.id, 0]));
+    let left = workers2;
+    let open = goals2.filter((g) => g.asks > 0);
+    while (left > 0 && open.length > 0) {
+      const total = open.reduce((sum, g) => sum + score(g, focus2), 0);
+      const parts = open.map((g) => {
+        const exact = left * score(g, focus2);
+        return { g, whole: Math.trunc(exact / total), rest: exact % total };
+      });
+      let spare = left - parts.reduce((sum, p) => sum + p.whole, 0);
+      parts.sort((a, b) => b.rest - a.rest || (a.g.id < b.g.id ? -1 : 1));
+      let used = 0;
+      for (const { g, whole } of parts) {
+        const wish = whole + (spare > 0 ? 1 : 0);
+        if (spare > 0) spare -= 1;
+        const gets = Math.min(wish, g.asks - (given.get(g.id) ?? 0));
+        given.set(g.id, (given.get(g.id) ?? 0) + gets);
+        used += gets;
+      }
+      left -= used;
+      open = open.filter((g) => (given.get(g.id) ?? 0) < g.asks);
+    }
+    return given;
+  }
+  function draft(goals2, focus2, workers2) {
+    const { taken, out } = pick(goals2, focus2, workers2);
+    const given = /* @__PURE__ */ new Map();
+    let left = workers2;
+    for (const goal of taken.filter((g) => rank(g) < 2)) {
+      const gets = Math.min(left, goal.asks);
+      given.set(goal.id, gets);
+      left -= gets;
+    }
+    for (const [id, gets] of share(taken.filter((g) => rank(g) === 2), focus2, left)) given.set(id, gets);
+    return { out, given };
+  }
+  function plan(goals2, focus2, workers2) {
+    const { out, given } = draft(goals2, focus2, workers2);
+    const danger = goals2.some((g) => g.danger);
+    const other = /* @__PURE__ */ new Map();
+    for (const area of AREAS) {
+      if (focus2[area] !== "normal") other.set(area, draft(goals2, { ...focus2, [area]: "normal" }, workers2));
+    }
+    const verdicts = sorted(goals2, focus2).map((goal) => {
+      const outcome = out.get(goal.id) ?? "left out";
+      const people2 = given.get(goal.id) ?? 0;
+      const without = other.get(goal.area);
+      const differs = without && (without.out.get(goal.id) !== outcome || (without.given.get(goal.id) ?? 0) !== people2);
+      const paused = outcome === "waits" && danger && !goal.waitsFor;
+      const cause = goal.danger || paused ? "danger" : goal.ordered ? "order" : differs ? "focus" : "need";
+      return { id: goal.id, score: score(goal, focus2), workers: people2, outcome, cause };
+    });
+    return { verdicts, spare: workers2 - verdicts.reduce((sum, v) => sum + v.workers, 0) };
+  }
+  var wayScore = (way, focus2) => div(mul(mul(way.area === "basics" ? RULES.basics : RULES.weight[focus2[way.area]], way.covers), fx(100)), fx(way.days));
+  function worth(amount, workDays, need2) {
+    const want = add(RULES.wantLeast, mul(sub(RULES.wantMost, RULES.wantLeast), need2));
+    return mul(mul(fx(amount), workDays), want);
+  }
+  function accepts(gets, gives, trust) {
+    return gets >= mul(gives, RULES.margin[trust]);
+  }
+
+  // examples.ts
+  var { need } = RULES;
+  var people = 162 + 58 + 14;
+  var workers = Math.trunc(people * 60 / 100);
+  var eaten = mul(fx(people), fx(0.4));
+  var fishers = 14;
+  var fish = mul(fx(fishers), fx(1.5));
+  var farmers = Math.ceil(sub(eaten, fish) / mul(fx(2), fx(1.5)));
+  var free = workers - fishers - farmers - 11;
+  var foodDays = div(fx(188 + 96 + 128), eaten);
+  var foodNeed = shortage(foodDays, fx(8));
+  var wear = div(fx(workers), fx(45));
+  var toolDays = div(fx(22), wear);
+  var toolNeed = shortage(toolDays, RULES.lookAhead);
+  var seasonNeed = mul(sub(RULES.lookAhead, toolDays), wear);
+  var facts = { people, workers, fishers, farmers, free, eaten, foodDays, foodNeed, wear, toolDays, toolNeed, seasonNeed };
+  var mockupFocus = {
+    expansion: "high",
+    exploration: "normal",
+    trade: "high",
+    diplomacy: "normal",
+    technology: "low",
+    culture: "normal"
+  };
+  var goals = () => [
+    { id: "tools", area: "basics", need: toolNeed, asks: 7 },
+    { id: "food", area: "basics", need: foodNeed, asks: 40 },
+    { id: "homes", area: "basics", need: need.some, asks: 20 },
+    { id: "claimTin", area: "expansion", need: need.strong, asks: 10, big: true },
+    { id: "tradeTin", area: "trade", need: need.strong, asks: 2 },
+    { id: "border", area: "diplomacy", need: need.clear, asks: 5 },
+    { id: "wheel", area: "technology", need: need.clear, asks: 15, waitsFor: "20 bronze" },
+    { id: "learn", area: "technology", need: need.some, asks: 40 },
+    { id: "scoutNorth", area: "exploration", need: need.some, asks: 6 },
+    { id: "festival", area: "culture", need: need.some, asks: 20 }
+  ];
+  var tinWays = () => [
+    { id: "claimTin", area: "expansion", days: 30, covers: fx(1) },
+    { id: "tradeTin", area: "trade", days: 18, covers: div(fx(10), seasonNeed) }
+  ];
+  var loss = sub(eaten, fish);
+  var dayOne = sub(fx(412), loss);
+  var gain = sub(add(fish, mul(fx(60), mul(fx(1.2), fx(1.5)))), eaten);
+  var harvest = {
+    loss,
+    lasts: div(fx(412), loss),
+    dayOne,
+    dayOneLasts: div(dayOne, loss),
+    extra: 60 - farmers,
+    gain,
+    pause: Math.ceil(sub(mul(eaten, RULES.dangerDays), dayOne) / gain)
+  };
+  var tinWork = div(fx(1), fx(0.3));
+  var grainWork = fx(0.5);
+  function deal(tin, grain, korranFoodDays, ourToolNeed = toolNeed) {
+    const korranFood = shortage(fx(korranFoodDays), fx(8));
+    const us = { gets: worth(tin, tinWork, ourToolNeed), gives: worth(grain, grainWork, foodNeed) };
+    const them = { gets: worth(grain, grainWork, korranFood), gives: worth(tin, tinWork, fx(0)) };
+    return { us: { ...us, yes: accepts(us.gets, us.gives, "contacts") }, them: { ...them, yes: accepts(them.gets, them.gives, "contacts") } };
+  }
+  var show = () => {
+    const n = (x) => x / 1e3;
+    console.log("facts", facts, harvest);
+    const table = (title, g, focus2, w = free) => {
+      const p = plan(g, focus2, w);
+      console.log(`
+${title}: ${w} free, ${p.spare} over`);
+      for (const v of p.verdicts) console.log(v.id.padEnd(12), n(v.score), v.outcome, v.workers, v.cause);
+    };
+    table("mockup focus", goals(), mockupFocus);
+    table("expansion normal", goals(), { ...mockupFocus, expansion: "normal" });
+    table("technology high, trade normal", goals(), { ...mockupFocus, trade: "normal", technology: "high" });
+    const ordered = goals().map((g) => g.id === "claimTin" ? { ...g, ordered: true } : g);
+    table("order on normal", ordered, { ...mockupFocus, expansion: "normal" });
+    table("order, food danger", ordered.map((g) => g.id === "food" ? { ...g, danger: true, need: fx(1), asks: harvest.extra } : g), { ...mockupFocus, expansion: "normal" });
+    for (const f of [mockupFocus, { ...mockupFocus, expansion: "normal" }]) console.log(tinWays().map((w) => [w.id, n(wayScore(w, f)), n(w.covers)]));
+    for (const d of [2, 4, 8]) console.log("korran food days", d, JSON.stringify(deal(10, 20, d)));
+    for (const g of [20, 25, 30, 40, 60, 80]) console.log(g, "grain, full stores", JSON.stringify(deal(10, g, 8)));
+  };
+  if (globalThis.process?.argv[2] === "show") show();
+
+  // main.ts
+  var $ = (id) => document.getElementById(id);
+  var TITLES = {
+    tools: "Make tools",
+    food: "Fill the food stores",
+    homes: "Build homes",
+    claimTin: "Claim the Tin Hills",
+    tradeTin: "Swap grain for tin",
+    border: "Settle the river crossing",
+    wheel: "Invent the wheel",
+    learn: "Learning",
+    scoutNorth: "Scout the north",
+    festival: "Hold a festival"
+  };
+  var LEVELS = ["low", "normal", "high"];
+  var name = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  var days = (value) => Math.trunc(value / 1e3);
+  var focus = { ...mockupFocus };
+  var on = { ordered: false, failed: false, full: false };
+  function today() {
+    return goals().filter((g) => g.id !== "tradeTin" || !on.full && !on.failed).map((g) => {
+      if (g.id === "claimTin") return { ...g, ordered: on.ordered };
+      if (g.id === "food" && on.failed) return { ...g, need: fx(1), danger: true, asks: harvest.extra };
+      return g;
+    });
+  }
+  function advice(verdicts) {
+    const of = (id) => verdicts.find((v) => v.id === id);
+    const lines = [];
+    const claim = of("claimTin");
+    if (on.failed) lines.push(["Steward", `The harvest failed and food runs out in ${days(harvest.dayOneLasts)} days. 60 of us are looking for berries.`]);
+    if (claim?.outcome === "waits") lines.push(["Pathfinder", on.ordered ? "Your order waits until our stores are safe. Then the settlers leave." : "The settlers wait until our stores are safe."]);
+    else if (claim?.outcome === "suggested") lines.push(["Pathfinder", "There is tin in the Tin Hills, and nobody owns it yet. Shall we claim it?"]);
+    else if (claim) lines.push(["Pathfinder", `${claim.cause === "order" ? "As you ordered" : "Because expansion is High"}, ${claim.workers} settlers left for the Tin Hills.`]);
+    if (on.failed) lines.push(["Envoy", "We need all our food, so no grain goes to Korran."]);
+    else if (on.full) lines.push(["Envoy", "Korran has plenty of grain and turned our offer down."]);
+    else lines.push(["Envoy", "We need tin, so I sent a caravan to Korran with 20 grain."]);
+    lines.push(["Steward", `Tools run out in ${days(toolDays)} days. The smithy is making 12 more, and then we need tin.`]);
+    const learn = of("learn");
+    if (learn?.cause === "focus") lines.push(["Scholar", `Because technology is ${name(focus.technology)}, ${focus.technology === "low" ? "only " : ""}${learn.workers} of us work on new ideas. The wheel waits for 20 bronze.`]);
+    else lines.push(["Scholar", "The wheel waits for 20 bronze."]);
+    return lines;
+  }
+  function draw() {
+    const { verdicts } = plan(today(), focus, free);
+    const bar = (v) => {
+      const state = v.outcome === "chosen" ? String(v.workers) : v.id === "wheel" ? "Waits for bronze" : v.outcome === "waits" ? "Waits: danger" : v.outcome === "suggested" ? "Suggested to you" : "Not now";
+      const score2 = v.cause === "danger" && v.outcome === "chosen" ? "danger, goes first" : `score ${(v.score / 1e3).toFixed(2)}`;
+      return `<li class="${v.outcome === "chosen" ? "" : "off"} ${v.cause === "danger" && v.workers ? "danger" : ""}"><span>${TITLES[v.id]}<small>${score2}</small></span><i><u style="width:${Math.min(100, v.workers / 40 * 100)}%"></u></i><b>${state}</b></li>`;
+    };
+    $("goals").innerHTML = verdicts.map(bar).join("");
+    $("food").textContent = on.failed ? `Food runs out in ${days(harvest.dayOneLasts)} days: danger` : `Food in store for ${days(foodDays)} days, and holding steady`;
+    $("says").innerHTML = advice(verdicts).map(([who, text]) => `<p><b>${who}</b> ${text}</p>`).join("");
+    for (const b of document.querySelectorAll("[data-area]"))
+      b.setAttribute("aria-pressed", String(focus[b.dataset.area] === b.dataset.level));
+    for (const b of document.querySelectorAll("[data-on]"))
+      b.setAttribute("aria-pressed", String(on[b.dataset.on]));
+  }
+  $("areas").innerHTML = AREAS.map((a) => `<div class="area"><span>${name(a)}</span><div role="group" aria-label="${name(a)}">${LEVELS.map((l) => `<button type="button" data-area="${a}" data-level="${l}">${name(l)}</button>`).join("")}</div></div>`).join("");
+  document.addEventListener("click", (event) => {
+    const b = event.target.closest("button");
+    if (!b) return;
+    const { area, level } = b.dataset;
+    if (area && level) {
+      const highs = AREAS.filter((a) => a !== area && focus[a] === "high").length;
+      const refused = level === "high" && highs >= 2;
+      $("note").textContent = refused ? "Two areas are already High. Lower one first." : "Up to two areas can be High.";
+      if (!refused) focus = { ...focus, [area]: level };
+    } else if (b.dataset.on) {
+      const key = b.dataset.on;
+      on[key] = !on[key];
+    } else {
+      focus = { ...mockupFocus };
+      on.ordered = on.failed = on.full = false;
+    }
+    draw();
+  });
+  if (!deal(10, 20, 4).them.yes || deal(10, 20, 8).them.yes) throw new Error("The deal of the note changed");
+  draw();
+})();
+</script></body></html>
