@@ -25,19 +25,19 @@ export function eat(world: World, data: Pick<GameData, 'resources' | 'goods' | '
     if (need === 0) continue;
     const foodGroups = eatFrom(store, need, pantry);
     for (const home of eaters) {
-      home.foodGroups = foodGroups;
-      home.hungryDays = foodGroups > 0 ? 0 : home.hungryDays + 1;
+      home.foodGroups = [...foodGroups];
+      home.hungryDays = foodGroups.length > 0 ? 0 : home.hungryDays + 1;
     }
   }
 }
 
 /**
- * Takes a day's food, in equal parts from as many groups as can give their part. Says how many groups
- * that were, or 0 when there was not enough.
+ * Takes a day's food, in equal parts from as many groups as can give their part. Says which groups
+ * those were, or none when there was not enough.
  */
-function eatFrom(store: Store, need: Fx, pantry: Pantry): number {
+function eatFrom(store: Store, need: Fx, pantry: Pantry): FoodGroup[] {
   const table = pantry
-    .map(({ foods }) => ({ foods, held: total(store, foods) }))
+    .map(({ group, foods }) => ({ group, foods, held: total(store, foods) }))
     .sort((a, b) => b.held - a.held);
   for (let groups = table.length; groups > 0; groups--) {
     // Rounded up, so the last group never has to give more than the others.
@@ -45,12 +45,13 @@ function eatFrom(store: Store, need: Fx, pantry: Pantry): number {
     if ((table[groups - 1]?.held ?? 0) < part) continue;
     let left = need;
     for (const { foods } of table.slice(0, groups)) left = takeFoods(store, foods, part, left);
-    return groups;
+    const eaten = new Set(table.slice(0, groups).map(({ group }) => group));
+    return GROUPS.filter((group) => eaten.has(group));
   }
-  // No group has enough alone. Together they may, and then that counts as one.
+  // No group has enough alone. Together they may, and then that counts as one: the largest.
   let left = need;
   for (const { foods } of table) left = takeFoods(store, foods, left, left);
-  return left === 0 ? 1 : 0;
+  return left === 0 ? table.slice(0, 1).map(({ group }) => group) : [];
 }
 
 /** Takes up to `part`, and no more than is still `left` to eat. Says what is left after it. */

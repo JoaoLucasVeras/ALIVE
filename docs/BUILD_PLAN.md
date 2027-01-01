@@ -711,12 +711,14 @@ Close view.
 **Needs:** B07–B09. **Done when:** 60 fps on a standard map at every zoom,
 results recorded.
 
-#### C07 · Settlement panel
-1. [ ] Name, tier, capital flag, people, regions spanned.
-2. [ ] Next tier: progress bar and the missing requirements in words.
-3. [ ] Roles, diet groups, workers by job, store amounts, who shares the
-   store.
-4. [ ] Rival settlements show only what is known.
+#### C07 · Settlement panel ✅
+1. [x] Name, tier, capital flag, people, regions spanned.
+2. [x] Next tier: progress bar and the missing requirements in words.
+3. [x] Diet groups, workers by job, store amounts, who shares the store.
+   Roles show once A22 gives them.
+
+Rival settlements moved to C15 with report 055, because the screen does not
+get the places of others before version 0.6.
 
 **Needs:** C02, C12, A17. **Done when:** it matches the concept's panel using the real
 game.
@@ -1043,6 +1045,7 @@ has its effect.
 #### C15 · Panels complete for Stone and Bronze
 1. [ ] Settlement and region panels show every new system.
 2. [ ] Research panel; "what the next tier needs" everywhere it matters.
+3. [ ] Rival settlements show only what is known (from C07).
 
 **Needs:** C07, A22, B17, A41. **Done when:** every number in the concept's panels
 comes from the real game.
@@ -1584,7 +1587,7 @@ Every feature in the concept mockup and the task that delivers it:
 | Settlement panel: tier progress, roles, diet, workers, stores | C07, C15 |
 | Advisors feed | C11 |
 | Decision card with recommendation and timer | C14, C19, A52 |
-| Rival settlements with limited information | C07, A26 |
+| Rival settlements with limited information | C15, A26 |
 | Light and dark themes | B01, C01 |
 | Phone layout | C01 |
 

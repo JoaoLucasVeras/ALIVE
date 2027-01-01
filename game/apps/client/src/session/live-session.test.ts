@@ -48,12 +48,11 @@ describe('the panels on a real world', () => {
       messages,
       decision,
     } = session.getState();
-    expect(settlement).not.toHaveProperty('stores');
     expect(session.getState()).not.toHaveProperty('stores');
     expect(session.getState()).not.toHaveProperty('research');
-    expect(settlement).not.toHaveProperty('homes');
+    expect(settlement).not.toHaveProperty('food');
     expect(settlement).not.toHaveProperty('others');
-    expect(settlement?.workers).toEqual([]);
+    expect(settlement).toMatchObject({ work: [], stores: [], sites: [], sharedWith: [] });
     expect([orders, offers, messages, decision]).toEqual([[], [], [], undefined]);
   });
 
@@ -82,9 +81,9 @@ describe('the panels on a real world', () => {
         {
           name: 'Old Reed',
           people: 12,
-          workers: [
-            { job: 'Gathering', people: 5 },
-            { job: 'Learning', people: 1 },
+          work: [
+            { kind: 'Gathering', people: 5, parts: ['Berries 3', 'Wood 2'] },
+            { kind: 'Learning', people: 1, parts: [] },
           ],
         },
       ],

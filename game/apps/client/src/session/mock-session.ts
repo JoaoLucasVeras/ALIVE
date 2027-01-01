@@ -9,12 +9,11 @@ import { FOOD_GATHERED, LIFE_ADVISORS, newcomers, OUTWARD, SAMPLE_ORDERS } from 
 import type {
   Advisor,
   GameState,
-  Good,
   Message,
   OrderOffer,
   RunningOrder,
   SessionView,
-  SettlementState,
+  StoreGroup,
   StoreState,
 } from './session-view.ts';
 
@@ -30,9 +29,11 @@ const WORKERS = 6;
 const GATHERED = 1.2;
 const EATEN = 0.4;
 
-/** The sample game always has a home with stores. */
+type Good = 'food' | 'wood' | 'stone';
+
+/** The sample game always has one home. */
 export interface SampleState extends GameState {
-  settlements: [SettlementState & Required<Pick<SettlementState, 'homes' | 'stores'>>];
+  settlements: [GameState['settlements'][number]];
 }
 
 interface Running {
@@ -153,6 +154,17 @@ export class MockSession implements SessionView {
     ];
   }
 
+  /** The same stores for the camp's own panel. */
+  #storeGroups(): StoreGroup[] {
+    const all = this.#describeStores().map(({ id, name, amount, gained }) => {
+      return { id, name, amount, full: false, ...(gained !== undefined && { gained }) };
+    });
+    return [
+      { name: 'Food', goods: all.filter(({ id }) => id === 'food') },
+      { name: 'Materials', goods: all.filter(({ id }) => id !== 'food') },
+    ];
+  }
+
   #apply(command: PlayerCommand): void {
     switch (command.type) {
       case 'SetFocus': {
@@ -245,16 +257,22 @@ export class MockSession implements SessionView {
           next: {
             tier: 'Village',
             people: 50,
-            needs: 'a storehouse (20 wood) and food for one season',
+            needs: [
+              { what: 'A storehouse', done: false },
+              { what: 'Food for 15 days', done: false },
+            ],
           },
-          homes: this.#finished.has('buildHuts')
-            ? '2 huts, with room for 10 people'
-            : 'Three tents',
+          homes: {
+            room: PEOPLE,
+            words: this.#finished.has('buildHuts') ? 'Two huts.' : 'Three tents.',
+            full: false,
+          },
+          sites: [],
           huts: this.#huts(),
-          workers: this.#workers(),
+          work: this.#work(),
           others: 'The other four are children and elders.',
-          stores: { ...this.#stores, food: Math.round(this.#stores.food) },
-          gained: Object.fromEntries(this.#gained.map(({ good, amount }) => [good, amount])),
+          stores: this.#storeGroups(),
+          sharedWith: [],
           neighbours: this.#finished.has('scoutEast')
             ? ['Korran · camp in the east · Strangers no more']
             : [],
@@ -330,7 +348,7 @@ export class MockSession implements SessionView {
   }
 
   /** Who does what, as in the mockup: orders take workers from daily work. */
-  #workers(): { job: string; people: number }[] {
+  #work(): { kind: string; people: number; parts: string[] }[] {
     const active = (kind: OrderKind): boolean =>
       this.#orders.some(({ order, done }) => order === kind && done === undefined);
     const scouting = active('scoutEast') ? 2 : 0;
@@ -340,9 +358,9 @@ export class MockSession implements SessionView {
     if (active('gatherFood')) gathering = home - (active('buildHuts') ? 2 : 0);
     else if (active('buildHuts')) gathering = Math.min(gathering, home - 4);
     return [
-      { job: 'Gathering', people: gathering },
-      { job: 'Building', people: home - gathering },
-      { job: 'Scouting', people: scouting },
+      { kind: 'Gathering', people: gathering, parts: [] },
+      { kind: 'Building', people: home - gathering, parts: [] },
+      { kind: 'Scouting', people: scouting, parts: [] },
     ].filter(({ people }) => people > 0);
   }
 }

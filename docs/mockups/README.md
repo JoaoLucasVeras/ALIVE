@@ -37,6 +37,9 @@ Lucas approved their look on 2026-12-31: see [their page](../approvals/052-settl
 for its first ideas. Lucas approved the look on 2026-12-31: see
 [its page](../approvals/054-living-map/mockup/living.html).
 
+**The settlement panel** differs from mockup 0.1: it has homes, buildings, kinds of work, and everything in store in three
+groups. Lucas approved the look on 2027-01-01: see [its page](../approvals/055-settlement-panel/mockup/panel.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

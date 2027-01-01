@@ -349,18 +349,19 @@ session.send({ type: 'SetSpeed', speed: 2 });
 const file = await session.save();
 ```
 
-| File                | What it does                                                                                 |
-| ------------------- | -------------------------------------------------------------------------------------------- |
-| `worker-session.ts` | The screen's side. `start` and `load` make a session, and `close` ends it with its thread    |
-| `live-session.ts`   | The real game for the panels. It calls them only when something they show is different       |
-| `design-data.ts`    | The design data for the screen: names, eras and prices                                       |
-| `describe-game.ts`  | What the panels show of the world. What the world does not have yet is left out              |
-| `messages.ts`       | Everything the two sides can say to each other                                               |
-| `worker.ts`         | The thread itself: only a clock, the design data and a `GameHost`                            |
-| `game-host.ts`      | Runs one world: ticks, commands, saves, and what to do after a fault                         |
-| `pace.ts`           | When the next tick comes, at 10 or 20 ticks a second                                         |
-| `player-view.ts`    | What the screen gets: what one people knows. Add a table here when a later step needs it     |
-| `view-feed.ts`      | Finds what changed since the last tick, by comparing the world with what the screen was told |
+| File                     | What it does                                                                                 |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| `worker-session.ts`      | The screen's side. `start` and `load` make a session, and `close` ends it with its thread    |
+| `live-session.ts`        | The real game for the panels. It calls them only when something they show is different       |
+| `design-data.ts`         | The design data for the screen: names, eras and prices                                       |
+| `describe-game.ts`       | What the panels show of the world. What the world does not have yet is left out              |
+| `describe-settlement.ts` | What the settlement panel shows: next tier, food, homes, buildings, work and stores          |
+| `messages.ts`            | Everything the two sides can say to each other                                               |
+| `worker.ts`              | The thread itself: only a clock, the design data and a `GameHost`                            |
+| `game-host.ts`           | Runs one world: ticks, commands, saves, and what to do after a fault                         |
+| `pace.ts`                | When the next tick comes, at 10 or 20 ticks a second                                         |
+| `player-view.ts`         | What the screen gets: what one people knows. Add a table here when a later step needs it     |
+| `view-feed.ts`           | Finds what changed since the last tick, by comparing the world with what the screen was told |
 
 While the page is out of sight, as when another browser tab is shown, the world stands still. The speed that is set stays
 the same, so the game goes on by itself afterwards.
@@ -465,6 +466,10 @@ part of the game and draws it again only when that part is different.
 The top bar shows `stores` and `research` of the game as boxes, in `store-box.tsx`, and leaves them out while the world has
 none. A step that adds stores to the world fills them in `describe-game.ts`. `box-row.tsx` shows the boxes that fit, by the
 rules of `fit-boxes.ts`, and puts the rest behind a button.
+
+The settlement panel, `settlement-panel.tsx` with `settlement.css`, shows one place of your own, as in the mockup of report 055. `describe-settlement.ts` turns the world into its words and numbers, and a part without anything to say is left out.
+Goods come in three groups: food, tools and goods, and materials. A good counts as a material when a recipe or a building
+uses it, so a new good in the design data finds its group by itself. Places of other peoples are not sent to the screen yet.
 
 The commands are in `packages/sim/src/commands.ts`, each with its rules, and `check-command.ts`
 checks them. The panels and the simulation use the same check.
