@@ -739,13 +739,14 @@ game.
 and grows for 10 years on 20 seeds, and changing the way of life changes its work.
 Priorities moved to C13 (agreed with Lucas 2027-01-01), as no goal of theirs exists yet.
 
-#### C10 · Guidance panel
-1. [ ] Focus priorities (Low, Normal, High; at most two High) sending
+#### C10 · Guidance panel ✅
+1. [x] Focus priorities (Low, Normal, High; at most two High) sending
    `SetFocus`.
-2. [ ] Orders list: up to three, with progress and cancel (the order box and
-   cards come in C26).
-3. [ ] Way of life: six areas, three choices each, as in the mockup.
-4. [ ] Show that a change was received ("Workers will shift within 5 days").
+2. [x] Orders list: up to three, with progress and cancel (the order box and
+   cards come in C26). The real world fills it once people take orders.
+3. [x] Way of life: six areas, three choices each, as in the mockup.
+4. [x] Show that a change was received (as built: "Starts next morning,
+   settles in over 15 days", see report 057).
 
 **Needs:** C03, A19, C09. **Done when:** every control sends a valid command and
 the world responds within 5 game days.

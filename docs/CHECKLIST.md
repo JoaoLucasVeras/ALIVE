@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 61 done, 1 now, 75 left to do (137 items).
+Count on 2027-01-01: 62 done, 0 now, 75 left to do (137 items).
 
 ## Done
 
@@ -184,12 +184,13 @@ Count on 2027-01-01: 61 done, 1 now, 75 left to do (137 items).
   who works where and what to build, and keep the reason. They gather up to two regions away. Report 056, approved
   2027-01-01. (C09)
 
+- [x] **56. The guidance panel:** it says what people will do after a change and when, and marks what counts later. Phones
+  start closer to the camp. Report 057, approved 2027-01-01. (C10)
+
 ## Now
 
-- [ ] **56. The guidance panel:** it says what people will do after a change and when, and marks what counts later. Phones
-  start closer to the camp. Go-ahead 2027-01-01, mockup first. Report 057. (C10)
-
-Item 53, the first speed check, is postponed.
+Nothing. The next item is 57, the advisors' first version; it needs a breakdown and a go-ahead first. Item 53,
+the first speed check, is postponed.
 
 ## Left to do
 
