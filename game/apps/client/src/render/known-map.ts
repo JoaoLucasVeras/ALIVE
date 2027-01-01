@@ -43,9 +43,13 @@ export function knownMap(view: PlayerView, name: string): SampleMap {
     river: [],
     roads: [],
     roadLinks: linksOf(view),
+    wheel: knowsWheel(view),
     places: [],
   };
 }
+
+const knowsWheel = ({ civilisation }: PlayerView): boolean =>
+  civilisation.technologies.includes('the_wheel');
 
 /**
  * The map of what a people knows, kept up to date. Whatever looks the same stays the same object, so
@@ -87,14 +91,15 @@ export class KnownMap {
         ? old.homes
         : keepSame(old.homes, homesOf(view, this.#name));
     const roadLinks = sameData(view.roads, before.roads) ? old.roadLinks : linksOf(view);
-    if (changed.length === 0 && homes === old.homes && roadLinks === old.roadLinks) {
-      return undefined;
-    }
+    const wheel = knowsWheel(view);
+    const sameRoads = roadLinks === old.roadLinks && wheel === old.wheel;
+    if (changed.length === 0 && homes === old.homes && sameRoads) return undefined;
     this.#map = {
       ...old,
       regions: changed.length > 0 ? regions : old.regions,
       homes,
       ...(roadLinks && { roadLinks }),
+      wheel,
     };
     if (!changed.some((id) => changesRivers(old, this.#map, id))) keepRivers(old, this.#map);
     return this.#map;
@@ -116,7 +121,7 @@ const linksOf = ({ size, roads }: PlayerView): RoadLink[] =>
 
 function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
   return settlements.flatMap(
-    ({ id, name, civ, tier, people: count, regions, buildings, sites }, i) => {
+    ({ id, name, civ, tier, people: count, regions, buildings, sites, jobs }, i) => {
       const [middle] = regions;
       if (middle === undefined || civ === null) return [];
       return {
@@ -129,6 +134,7 @@ function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
         regions: regions.length,
         first: i === 0,
         ...beginOrder(buildings, sites),
+        jobs,
       };
     },
   );
@@ -161,7 +167,7 @@ function drawnRegion({ land, now }: RegionView): SampleRegion {
   };
 }
 
-/** What the map draws of a region's land: its grounds, its rivers and whether it is cold. */
+/** What the map draws of a region's land: its grounds, its rivers and how warm it is. */
 export function drawnLand(land: Land): Omit<SampleRegion, 'owner' | 'fog'> {
   const [main, ...others] = land.mix;
   return {
@@ -172,6 +178,6 @@ export function drawnLand(land: Land): Omit<SampleRegion, 'owner' | 'fog'> {
       share: share / SCALE,
     })),
     rivers: land.rivers,
-    cold: land.temperature === 'cold',
+    climate: land.temperature,
   };
 }

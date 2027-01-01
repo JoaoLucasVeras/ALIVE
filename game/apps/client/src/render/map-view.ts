@@ -4,6 +4,7 @@ import { Container, Graphics, Sprite } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Bounds, Camera, ZoomLevel } from './camera.ts';
 import type { WayOfLife } from './camp-life.ts';
+import { Carriers } from './carriers.ts';
 import type { CampView, HutProgress } from './camp-view.ts';
 import type { Walker } from './decoration.ts';
 import { decorate, TOWN_SCALE } from './decoration.ts';
@@ -12,11 +13,14 @@ import { HomeLabels } from './home-labels.ts';
 import { HomesView } from './homes-view.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
+import { GroundPalette } from './ground-palette.ts';
 import { Fog } from './fog.ts';
 import { Outline } from './outline.ts';
 import { drawContested } from './overlay.ts';
 import { RoadsView } from './roads-view.ts';
 import type { SampleMap } from './sample-map.ts';
+import type { SeasonMoment } from './season.ts';
+import { ALWAYS_SUMMER, nextSeason, sameMoment, seasonAt } from './season.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
@@ -33,10 +37,13 @@ const CARTS = [
 const PUFFS = 3;
 /** How long drawing what changed may take in one picture. A picture lasts 16. */
 const REDRAW_MS = 4;
+/** The same for the ways of those who carry goods, and for drawing the next season. */
+const WAYS_MS = 3;
+const SEASON_MS = 1;
 
 /**
  * The map on screen, drawn as in the mockup. From back to front: land, roads, what stands on it, the
- * colours of the peoples, homes with people and carts, smoke, borders, fog, what is picked, names.
+ * colours of the peoples, homes with their people and smoke, borders, fog, what is picked, names.
  */
 export class MapView {
   readonly root = new Container();
@@ -61,6 +68,9 @@ export class MapView {
   #tin = new Sprite();
   #camps: HomesView;
   #roads: RoadsView;
+  #carriers: Carriers;
+  #palette: GroundPalette;
+  #season = ALWAYS_SUMMER;
   #smokeFar: FarSmoke | undefined;
   #atlas: Atlas;
   #labels: MapLabels;
@@ -77,20 +87,23 @@ export class MapView {
     this.#labels = new MapLabels(map);
     this.#homeLabels = new HomeLabels(map, theme, sharpness);
     this.#names.addChild(this.#labels.root, this.#homeLabels.root);
-    this.#camps = new HomesView(map, atlas);
-    this.#roads = new RoadsView(map, atlas, theme);
+    this.#palette = new GroundPalette(theme);
+    this.#standing = new Standing(map, atlas);
+    this.#camps = new HomesView(map, atlas, (region) => this.#standing.near(region));
+    this.#roads = new RoadsView(map, atlas, theme, this.#palette);
+    this.#carriers = new Carriers(map, atlas);
     this.#fog = new Fog(map, theme);
     this.#outline = new Outline(map.size, theme);
     this.#theme = theme;
-    this.#land = new Terrain(map, theme);
+    this.#land = new Terrain(map, theme, this.#palette);
     this.#territory = new Territory(map, theme);
     const { houses, walkers } = decorate(map);
-    this.#standing = new Standing(map, atlas);
     this.#world.addChild(
       this.#land.root,
       this.#roads.ground,
       this.#standing.root,
       this.#roads.people,
+      this.#carriers.root,
       ...(map.bands ? [] : [this.#territory.tints]),
       this.#tinLayer,
       this.#streets,
@@ -163,7 +176,10 @@ export class MapView {
 
   /** Draws the land, borders and names in a theme's colours. Sprites follow the atlas. */
   paint(theme: Theme, sharpness: number): void {
-    if (theme !== this.#theme) this.#land.paint(theme);
+    if (theme !== this.#theme) {
+      this.#palette.paint(theme, this.#season);
+      this.#land.paint(theme);
+    }
     this.#theme = theme;
     this.#territory.paint(theme);
     drawContested(this.#contested.near.clear(), this.#map, theme, false);
@@ -194,6 +210,7 @@ export class MapView {
     }
     this.#roads.update(map);
     this.#camps.update(map);
+    this.#carriers.update(map);
     this.#homeLabels.update(map);
     this.#busy = this.#news = true;
   }
@@ -219,6 +236,31 @@ export class MapView {
       while (layer.redrawNext()) if (performance.now() >= until) return;
     }
     this.#busy = false;
+  }
+
+  /** Colours land and everything on it for this many days since the game began, whole or not. */
+  showDay(days: number): void {
+    const moment = seasonAt(days);
+    this.showSeason(moment);
+    if (moment.along < 1) return;
+    // The next season is drawn ahead of time, a little in each picture.
+    const until = performance.now() + SEASON_MS;
+    this.#atlas.prepareSeason(nextSeason(moment), () => performance.now() < until);
+  }
+
+  showSeason(moment: SeasonMoment): void {
+    if (sameMoment(moment, this.#season)) return;
+    this.#season = moment;
+    this.#palette.paint(this.#theme, moment);
+    this.#atlas.showSeason(moment);
+    this.#camps.showSeason(moment);
+  }
+
+  /** People look for their way once the land is drawn, a few in each picture. */
+  #findWays(): void {
+    const until = performance.now() + WAYS_MS;
+    const goOn = (): boolean => performance.now() < until;
+    if (this.#camps.prepare(goOn)) this.#carriers.prepare(this.#seconds, goOn);
   }
 
   /** Draws a line around the regions the player picked, and around the one under the mouse. */
@@ -268,9 +310,11 @@ export class MapView {
     this.#standing.follow(camera);
     this.#roads.follow(camera);
     this.#camps.follow(camera);
+    this.#carriers.follow(camera);
     this.#labels.follow(camera);
     this.#homeLabels.follow(camera);
     this.#redraw();
+    if (!this.#busy) this.#findWays();
     this.#smokeFar?.follow(camera);
   }
 
@@ -283,6 +327,7 @@ export class MapView {
   keepUp(): void {
     this.#camps.keepUp();
     this.#roads.keepUp();
+    this.#carriers.animate(0, 0, true);
   }
 
   /** Moves people, carts, smoke and waves on. */
@@ -290,6 +335,7 @@ export class MapView {
     const time = (this.#seconds += seconds);
     this.#camps.animate(time, seconds);
     this.#roads.animate(time, seconds);
+    this.#carriers.animate(time, seconds);
     this.#smokeFar?.animate(time);
     for (const { sprite, road, speed, start } of this.#carts) {
       const along = (time * speed + start) % 2;

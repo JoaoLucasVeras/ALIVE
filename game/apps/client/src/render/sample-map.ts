@@ -1,6 +1,7 @@
 import type { Cell, GridSize, Point } from '@alive/hex';
 import { distance, idToCell } from '@alive/hex';
-import type { Tier } from '@alive/sim';
+import type { Tier, Workers } from '@alive/sim';
+import type { Climate } from './season-colours.ts';
 
 /**
  * What the map draws, and the mockup's two maps, for comparing with it. The real world comes from
@@ -19,8 +20,8 @@ export interface SampleRegion {
   patches?: { terrain: Terrain; share: number }[];
   /** Edges that a river runs along, from 0 (east) clockwise. */
   rivers?: number[];
-  /** Where winters are long. Trees there have snow on them. */
-  cold?: boolean;
+  /** Mild when left out. Where it is cold, trees have snow on them all year. */
+  climate?: Climate;
   /** How much of its forest is left, from 0 to 1. Left out where nobody sees it today. */
   wood?: number;
   fog: 'clear' | 'dimmed' | 'hidden';
@@ -43,6 +44,8 @@ export interface MapHome {
   buildings: readonly string[];
   /** Those that are going up. Left out when there are none. */
   underway?: readonly Underway[];
+  /** Who does what today. Nobody works when it is left out or empty. */
+  jobs?: readonly Workers[];
 }
 export interface Underway {
   /** Its place in the list of buildings. */
@@ -102,6 +105,8 @@ export interface SampleMap {
   roads: Cell[][];
   /** The roads of a real world, sorted by id. */
   roadLinks?: readonly RoadLink[];
+  /** Goods go by cart, as its people know the wheel. */
+  wheel?: boolean;
   tin?: Cell;
   /** Where the influence meter is shown. */
   meter?: Cell;

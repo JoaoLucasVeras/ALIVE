@@ -29,7 +29,7 @@ export function farNatureOf(
   map: SampleMap,
   toRiver: (at: Point) => number,
 ): Wild[] {
-  const { cell, terrain, cold, rivers = [] } = region;
+  const { cell, terrain, climate, rivers = [] } = region;
   if (!terrain || terrain === 'water') return [];
   const { x, y } = centre(cell);
   let drawn = 0;
@@ -38,7 +38,7 @@ export function farNatureOf(
     x: x + (random() - 0.5) * width,
     y: y + (random() - 0.5) * height,
   });
-  const usual = cold || terrain === 'tundra' ? 'snowTree' : 'tree';
+  const usual = climate === 'cold' || terrain === 'tundra' ? 'snowTree' : 'tree';
   const wild: Wild[] = [];
   /** Adds something small, unless a river is in the way. */
   const add = (kind: Wild['kind'], at: Point, size: number): void => {

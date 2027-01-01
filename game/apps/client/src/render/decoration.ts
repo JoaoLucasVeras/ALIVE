@@ -123,9 +123,11 @@ export function decorate(map: SampleMap): Decoration {
       const { grass, standing } = natureOf(region, groundOf(region));
       const here = fields.filter(({ cell }) => cellKey(cell) === cellKey(region.cell));
       return [
-        ...grass.map(dress),
+        ...grass.map((wild) => dress(wild, region.climate)),
         ...here.map(({ field }) => field),
-        ...standing.filter((wild) => clear(wild) && offRoads(wild, TREE_FROM_ROAD)).map(dress),
+        ...standing
+          .filter((wild) => clear(wild) && offRoads(wild, TREE_FROM_ROAD))
+          .map((wild) => dress(wild, region.climate)),
       ];
     },
     // Mockup 0.1 shows nothing from far away, mockup 0.2 does.
@@ -133,7 +135,7 @@ export function decorate(map: SampleMap): Decoration {
       map.coastlines
         ? farNatureOf(region, map, toRiver)
             .filter((wild) => clearOfBuildings(wild) && offRoads(wild, 8 + 6 * wild.size))
-            .map(dress)
+            .map((wild) => dress(wild, region.climate))
         : [],
   };
 }

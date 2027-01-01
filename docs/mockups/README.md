@@ -33,6 +33,10 @@ Lucas approved their look on 2026-12-31: see [their page](../approvals/052-settl
 **Roads**, dirt, paved and being laid, differ a little from mockup 0.2. Lucas approved the look on 2026-12-31: see
 [its page](../approvals/053-roads/mockup/roads.html).
 
+**A living map**, with people at each Stone era job, carriers and carts, smoke and the four seasons, is in no mockup but
+for its first ideas. Lucas approved the look on 2026-12-31: see
+[its page](../approvals/054-living-map/mockup/living.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

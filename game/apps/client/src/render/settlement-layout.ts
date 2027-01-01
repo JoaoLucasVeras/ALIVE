@@ -237,7 +237,7 @@ const canBuildOn = (ground: Terrain | undefined): boolean =>
   ground !== undefined && ground !== 'water' && ground !== 'mountain';
 
 /** Tells the ground at a point of the map. Undefined where it is not known. */
-function groundOf(map: SampleMap): (at: Point) => Terrain | undefined {
+export function groundOf(map: SampleMap): (at: Point) => Terrain | undefined {
   // A place asks for the same few regions over and over.
   const patches = new Map<SampleRegion, readonly PlacedPatch[]>();
   return (at) => {

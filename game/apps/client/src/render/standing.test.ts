@@ -1,21 +1,14 @@
-import { Mesh, Texture } from 'pixi.js';
+import { Mesh } from 'pixi.js';
 import type { Container } from 'pixi.js';
 import { describe, expect, it } from 'vitest';
 import { Camera } from './camera.ts';
 import type { SampleMap, SampleRegion } from './sample-map.ts';
-import type { Atlas } from './sprites/atlas.ts';
-import { SPRITE_NAMES } from './sprites/catalogue.ts';
+import { BLANK_ATLAS } from './sprites/blank-atlas.ts';
 import { Standing } from './standing.ts';
 import { wholeLand } from './whole-land.ts';
 
 const world = wholeLand(7, { size: 'small' });
-const atlas: Atlas = {
-  textures: Object.fromEntries(
-    SPRITE_NAMES.map((name) => [name, Texture.WHITE]),
-  ) as unknown as Atlas['textures'],
-  whole: Texture.WHITE,
-  paint: () => undefined,
-};
+const atlas = BLANK_ATLAS;
 function look(zoom: number, x = 2000, y = 2000): Camera {
   const camera = new Camera({ left: 0, top: 0, right: 1e6, bottom: 1e6 });
   camera.resize(1280, 800);

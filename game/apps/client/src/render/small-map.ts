@@ -15,7 +15,8 @@ import { riverLines } from './rivers.ts';
 import type { SampleMap, SampleRegion } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { SmallSprites } from './sprites/small-sprites.ts';
-import { BANDS, groundColour } from './terrain.ts';
+import { shadeOf } from './ground-palette.ts';
+import { BANDS } from './terrain.ts';
 
 /** Pixels across: two for each one on the page, as in mockup 0.2. The height follows the world. */
 const WIDTH = 480;
@@ -226,7 +227,7 @@ export class SmallMap {
       }
       c.globalAlpha = 1;
     }
-    fill(c, dry, ({ cell, terrain }) => terrain && groundColour(cell, terrain, this.#theme));
+    fill(c, dry, ({ cell, terrain }) => terrain && this.#theme[shadeOf(cell, terrain)]);
 
     c.strokeStyle = water;
     for (const { points, width } of riverLines(this.#map)) {

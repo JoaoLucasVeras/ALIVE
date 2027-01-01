@@ -1,4 +1,5 @@
 import { BUILDINGS } from './buildings.ts';
+import { LOADS, TOOLS } from './carried.ts';
 import { GOING_UP } from './going-up.ts';
 import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
@@ -6,6 +7,7 @@ import { LOOKS, PEOPLE, personAt } from './people.ts';
 import { RESOURCE_ICONS } from './resource-icons.ts';
 import { ROLE_ICONS, STAGE_ICONS, TIER_ICONS } from './settlement-icons.ts';
 import type { Sprite } from './sprite.ts';
+import { IN_WARM_LAND } from './seasonal.ts';
 import { TOWNS } from './towns.ts';
 import { WILD } from './wild.ts';
 import { WORKSHOPS } from './workshops.ts';
@@ -27,6 +29,7 @@ export const SPRITE_GROUPS = {
   ),
   'New: Stone era workshops': WORKSHOPS,
   'New: buildings going up': GOING_UP,
+  'New: tools and loads': { ...prefixed('tool', TOOLS), ...prefixed('load', LOADS) },
   'New: villages and towns': TOWNS,
   'Trees, hills and mountains': { ...WILD, ...NATURE },
   'New: for later steps': BUILDINGS,
@@ -45,6 +48,8 @@ export const SPRITES = {
   ...BUILDINGS,
   ...WORKSHOPS,
   ...GOING_UP,
+  ...IN_WARM_LAND,
+  ...SPRITE_GROUPS['New: tools and loads'],
   ...SPRITE_GROUPS.Resources,
   ...SPRITE_GROUPS['Settlement tiers'],
   ...SPRITE_GROUPS['Settlement roles'],

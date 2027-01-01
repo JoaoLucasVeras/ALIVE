@@ -13,6 +13,7 @@ import { centre } from './map-units.ts';
 import { MapView } from './map-view.ts';
 import type { SampleMap } from './sample-map.ts';
 import { cosmeticRandom, openingMap } from './sample-map.ts';
+import { ALWAYS_SUMMER, onTheWay, SPRING, SUMMER } from './season.ts';
 import type { Stage } from './stage.ts';
 
 /** The way the ten people take out of the winter, from the mountains to the valley. */
@@ -38,6 +39,8 @@ const LOOK_EAST = 62;
 /** The part of the lifting in which the real land takes the place of the valley, under the mist. */
 const CHANGE_LAND = 0.2;
 const PUFFS = 16;
+/** How long drawing the spring may take in one picture. */
+const SPRING_MS = 1;
 const ANYWHERE = { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
 
 interface Flake extends Point {
@@ -100,6 +103,7 @@ export class OpeningScene {
     // The last step may have begun the game, which takes this scene away.
     if (this.#root.destroyed) return;
     if (!calm) this.#seconds += seconds;
+    if (this.#story) this.#prepareSpring();
     this.#movePeople(seconds);
     this.#draw(calm ? 1 : seconds);
   };
@@ -158,6 +162,7 @@ export class OpeningScene {
   rewind(): void {
     this.#real?.view.root.destroy({ children: true });
     this.#real = undefined;
+    this.#land.showSeason(ALWAYS_SUMMER);
     this.#valley.visible = true;
     this.#aim = undefined;
   }
@@ -258,9 +263,19 @@ export class OpeningScene {
     this.#drawSky(width, height);
   }
 
+  /** Draws the spring a little in each picture, so that it is there when the mist lifts. */
+  #prepareSpring(): void {
+    const until = performance.now() + SPRING_MS;
+    this.#stage.atlas.prepareSeason(SPRING, () => performance.now() < until);
+  }
+
   #showReal({ view, camera, away }: RealLand): void {
     const lifted = this.#lifted;
     const { x, y, zoom, width, height } = this.#camera;
+    // The valley is in summer, as in the mockup, and the game begins in spring.
+    const season = onTheWay(SUMMER, SPRING, lifted);
+    this.#land.showSeason(season);
+    view.showSeason(season);
     camera.resize(width, height);
     camera.zoomTo(zoom);
     camera.lookAt(x + away.x, y + away.y);

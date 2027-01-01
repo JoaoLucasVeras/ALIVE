@@ -15,7 +15,7 @@ export class SmallSprites {
   /** `scale` is how many pixels a map unit has where the sprites are drawn. */
   constructor(atlas: Atlas, scale: number) {
     this.#atlas = atlas;
-    this.#picture = atlas.whole.source.resource as HTMLCanvasElement;
+    this.#picture = atlas.picture;
     // Halving again and again mixes every pixel in.
     while (this.#part * ATLAS_SCALE > scale * 2) {
       const half = document.createElement('canvas');

@@ -177,8 +177,8 @@ Count on 2026-12-31: 58 done, 1 now, 78 left to do (137 items).
 
 ## Now
 
-- [ ] **52. A living map:** people, smoke and caravans that show real work. Started 2026-12-31; its mockup, with
-  the four seasons, waits for Lucas's approval. (B12)
+- [ ] **52. A living map:** people, smoke and caravans that show real work. Started 2026-12-31; the look
+  was approved the same day. Report 054 waits for Lucas's decision. (B12)
 
 ## Left to do
 

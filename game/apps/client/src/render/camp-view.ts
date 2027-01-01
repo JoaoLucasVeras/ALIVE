@@ -1,4 +1,5 @@
 import type { Cell } from '@alive/hex';
+import type { Texture } from 'pixi.js';
 import { Container, Sprite } from 'pixi.js';
 import type { Spot, WayOfLife } from './camp-life.ts';
 import { MIDDLE_WAY, placeOf, propsOf, SCHOOL, seatOf, TRADER, visitorsOf } from './camp-life.ts';
@@ -7,10 +8,12 @@ import { cosmeticRandom } from './sample-map.ts';
 import { Builders } from './builders.ts';
 import { Built } from './built.ts';
 import type { Underway } from './sample-map.ts';
+import type { Climate } from './season-colours.ts';
 import type { Layout } from './settlement-layout.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
+import { inClimate } from './sprites/seasonal.ts';
 import { personAt, VISITOR } from './sprites/people.ts';
 
 /** The mockup's Stone era camp. How it lives is in `camp-life.ts`. */
@@ -56,9 +59,12 @@ const POLES = ['hutPoles1', 'hutPoles2', 'hutPoles3'] as const;
 export class CampView {
   readonly root = new Container();
   #atlas: Atlas;
+  #climate: Climate | undefined;
   #way: WayOfLife = MIDDLE_WAY;
   /** Whether people go about their day. Before that they sit around the fire. */
   #living = true;
+  /** Whether the ten people of the opening are here. */
+  #ten = true;
   /** How far tents and fire are up, from 0 to 1. */
   #risen = 1;
   #huts: Sprite[];
@@ -75,8 +81,9 @@ export class CampView {
   #built: Built;
   #builders: Builders;
 
-  constructor(cell: Cell, atlas: Atlas) {
+  constructor(cell: Cell, atlas: Atlas, climate?: Climate) {
     this.#atlas = atlas;
+    this.#climate = climate;
     const { x, y } = centre(cell);
     this.root.position.set(x, y);
     const add = (name: SpriteName, at: Spot, size?: number): Sprite =>
@@ -87,6 +94,7 @@ export class CampView {
     this.#built = new Built(
       ({ flat, y }) => (flat ? fields : y < BEHIND ? back : this.#crowd),
       atlas,
+      climate,
     );
     this.#builders = new Builders(this.#crowd, atlas, { size: 1, first: 1 });
     this.#huts = HUTS.map((spot) => add('hut', spot));
@@ -119,6 +127,26 @@ export class CampView {
     this.#furnish();
   }
 
+  /** Where its people walk. */
+  get crowd(): Container {
+    return this.#crowd;
+  }
+
+  /** The buildings that are not drawn to the end yet. */
+  get rising(): ReadonlySet<number> {
+    return this.#built.rising;
+  }
+
+  /**
+   * People with real jobs take the place of the ten who act out a way of life, and of their visitors.
+   */
+  showTen(there: boolean): void {
+    if (there === this.#ten) return;
+    this.#ten = there;
+    for (const { sprite } of this.#people) sprite.visible = there;
+    this.#furnish();
+  }
+
   /** Takes in what stands there and what goes up. Whatever stood there already stays. */
   build(layout: Layout, underway: readonly Underway[] = []): void {
     this.#built.show(layout, underway);
@@ -135,7 +163,7 @@ export class CampView {
       const done = progress[i] ?? 0;
       sprite.visible = done > 0;
       const poles = POLES[Math.min(2, Math.floor(done * 3))] ?? 'hutPoles1';
-      sprite.texture = this.#atlas.textures[done < 1 ? poles : 'hut'];
+      sprite.texture = this.#textureOf(done < 1 ? poles : 'hut');
     });
   }
 
@@ -205,9 +233,13 @@ export class CampView {
   }
 
   #sprite(name: SpriteName, [x, y]: Spot, size = 1): Sprite {
-    const sprite = new Sprite({ texture: this.#atlas.textures[name], x, y });
+    const sprite = new Sprite({ texture: this.#textureOf(name), x, y });
     sprite.scale.set(size / ATLAS_SCALE);
     return sprite;
+  }
+
+  #textureOf(name: SpriteName): Texture {
+    return this.#atlas.textures[inClimate(name, this.#climate)];
   }
 
   #place(villager: Villager, person: number, [x, y]: Spot, walking: boolean, time: number): void {
@@ -226,10 +258,11 @@ export class CampView {
     this.#props.visible = this.#living;
     for (const { name, at, size } of propsOf(way))
       this.#props.addChild(this.#sprite(name, at, size));
+    const acted = this.#living && this.#ten;
     const visitors = visitorsOf(way);
-    this.#visitors.forEach((sprite, i) => (sprite.visible = this.#living && i < visitors));
-    for (const spark of this.#sparks) spark.visible = this.#living && way.learning === 2;
-    this.#torch.visible = this.#living && way.neighbours === 0;
-    this.#carried.visible = this.#living && way.neighbours === 1;
+    this.#visitors.forEach((sprite, i) => (sprite.visible = acted && i < visitors));
+    for (const spark of this.#sparks) spark.visible = acted && way.learning === 2;
+    this.#torch.visible = acted && way.neighbours === 0;
+    this.#carried.visible = acted && way.neighbours === 1;
   }
 }

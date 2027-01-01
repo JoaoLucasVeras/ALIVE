@@ -19,7 +19,10 @@ export function regionsAround(
 export function looksSame(a: SampleRegion, b: SampleRegion | undefined): boolean {
   if (a === b) return true;
   return (
-    a.terrain === b?.terrain && sameData(a.patches, b?.patches) && sameData(a.rivers, b?.rivers)
+    a.terrain === b?.terrain &&
+    a.climate === b?.climate &&
+    sameData(a.patches, b?.patches) &&
+    sameData(a.rivers, b?.rivers)
   );
 }
 

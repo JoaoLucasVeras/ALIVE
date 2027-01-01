@@ -4,12 +4,14 @@ import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
 import { looksSame, regionsAround, regionsToRedraw } from './changes.ts';
 import { centre, corners, RADIUS } from './map-units.ts';
+import { shadeOf } from './ground-palette.ts';
+import type { GroundPalette } from './ground-palette.ts';
 import { placePatches } from './patches.ts';
 import type { Piece, RedrawsInPieces } from './pieces.ts';
 import { cutIntoPieces, isOnScreen, refill } from './pieces.ts';
 import type { RiverLine } from './rivers.ts';
 import { riverLines } from './rivers.ts';
-import type { SampleMap, SampleRegion, Terrain as Ground } from './sample-map.ts';
+import type { SampleMap, SampleRegion } from './sample-map.ts';
 
 /** The size of the mockup's own map, so that one is a single piece. */
 export const PIECE = { cols: 18, rows: 12 };
@@ -58,6 +60,7 @@ export class Terrain implements RedrawsInPieces {
   readonly root = new Container();
   #map: SampleMap;
   #theme: Theme;
+  #palette: GroundPalette;
   #pieces: DrawnPiece[];
   #rivers: DrawnRiver[] = [];
   #layers = {
@@ -72,9 +75,11 @@ export class Terrain implements RedrawsInPieces {
   /** How strong the coast bands were last drawn. */
   #strength = -1;
 
-  constructor(map: SampleMap, theme: Theme) {
+  /** The palette has the colours of the ground and the roads. */
+  constructor(map: SampleMap, theme: Theme, palette: GroundPalette) {
     this.#map = map;
     this.#theme = theme;
+    this.#palette = palette;
     const { water, bands, ground, patches, rivers, shine, roads } = this.#layers;
     this.root.addChild(water, ...bands, ground, patches, rivers, shine, roads.near, roads.far);
     this.#pieces = cutIntoPieces(map.regions, PIECE).map((piece) => ({
@@ -85,18 +90,17 @@ export class Terrain implements RedrawsInPieces {
       ground: ground.addChild(new Graphics()),
       patches: patches.addChild(new Graphics()),
     }));
-    this.paint(theme);
+    for (const piece of this.#pieces) this.#drawPiece(piece);
+    drawRoads(roads.near, map, palette, 5);
+    drawRoads(roads.far, map, palette, 3);
+    this.#drawRivers();
   }
 
-  /** Draws everything in a theme's colours. */
+  /** Draws the water in a theme's colours. The ground follows the palette. */
   paint(theme: Theme): void {
     this.#theme = theme;
     this.#strength = -1;
-    for (const piece of this.#pieces) this.#drawPiece(piece);
     this.#drawRivers();
-    const { near, far } = this.#layers.roads;
-    drawRoads(near.clear(), this.#map, theme, 5);
-    drawRoads(far.clear(), this.#map, theme, 3);
   }
 
   /**
@@ -149,13 +153,13 @@ export class Terrain implements RedrawsInPieces {
     for (const draw of [water, ...bands, ground, patches]) draw.clear();
     let coast = false;
     for (const region of piece.regions) {
-      const { cell, terrain } = region;
+      const { cell, terrain, climate } = region;
       if (!terrain) continue;
       const wet = terrain === 'water';
       // With coastlines the land lies over the bands, and the bands over the water.
       const under = this.#map.coastlines && wet ? water : ground;
-      const colour = groundColour(cell, terrain, this.#theme);
-      under.poly(corners(cell, RADIUS + GROWN)).fill(colour);
+      const ink = this.#palette.ink(shadeOf(cell, terrain), climate);
+      under.poly(corners(cell, RADIUS + GROWN)).fill(ink);
       if (wet) continue;
       const around = regionsAround(this.#map, cell);
       if (this.#map.coastlines) {
@@ -168,8 +172,8 @@ export class Terrain implements RedrawsInPieces {
       const grounds = around.map((other) => other?.terrain);
       for (const { terrain: kind, shape, edge } of placePatches(region, grounds)) {
         // Grown over from next door, it has the shade of the ground there.
-        const from = (edge !== undefined && around[edge]?.cell) || cell;
-        patches.poly(shape).fill(groundColour(from, kind, this.#theme));
+        const from = (edge !== undefined && around[edge]) || region;
+        patches.poly(shape).fill(this.#palette.ink(shadeOf(from.cell, kind), from.climate));
       }
     }
     // White, so that the layer's tint is the colour.
@@ -232,15 +236,6 @@ function blend(under: string, over: string, alpha: number): string {
   return new Color(a.map((value, i) => value + ((b[i] ?? value) - value) * alpha)).toHex();
 }
 
-/** Three kinds of ground have a second shade, in every third region. */
-export function groundColour({ col, row }: Cell, terrain: Ground, theme: Theme): string {
-  const second = (col + row) % 3 === 0;
-  if (second && (terrain === 'plains' || terrain === 'desert' || terrain === 'tundra')) {
-    return theme[`${terrain}2`];
-  }
-  return theme[terrain];
-}
-
 function traceEdge(draw: Graphics, cell: Cell, edge: number): void {
   const ends = corners(cell);
   const [from, to] = [ends[edge], ends[(edge + 1) % 6]];
@@ -259,9 +254,14 @@ function drawRiver(points: readonly Point[], width: number, color: string): Grap
   return river.stroke({ color, width, ...ROUND });
 }
 
-function drawRoads(draw: Graphics, { roads }: SampleMap, theme: Theme, width: number): void {
+function drawRoads(
+  draw: Graphics,
+  { roads }: SampleMap,
+  palette: GroundPalette,
+  width: number,
+): void {
   for (const road of roads) {
     road.map(centre).forEach(({ x, y }, i) => (i ? draw.lineTo(x, y) : draw.moveTo(x, y)));
-    draw.stroke({ color: theme.road, width, ...ROUND });
+    draw.stroke({ ...palette.ink('road'), width, ...ROUND });
   }
 }

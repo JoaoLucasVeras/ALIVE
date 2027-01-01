@@ -4,10 +4,12 @@ import { Built } from './built.ts';
 import { centre } from './map-units.ts';
 import { Builders } from './builders.ts';
 import type { Underway } from './sample-map.ts';
+import type { Climate } from './season-colours.ts';
 import type { Layout } from './settlement-layout.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
+import { inClimate } from './sprites/seasonal.ts';
 
 /** From mockup 0.2: any camp of a band that is not its first. Measured from its middle. */
 const THINGS: readonly [name: SpriteName, x: number, y: number, size: number][] = [
@@ -19,7 +21,7 @@ const THINGS: readonly [name: SpriteName, x: number, y: number, size: number][] 
 const GLOW = 0.8;
 const BUILDER = 0.7;
 
-/** Tents around a fire, and what was built around them. Its people come with the living map. */
+/** Tents around a fire, and what was built around them. Its people are in `home-life.ts`. */
 export class SmallCamp {
   readonly root = new Container({ sortableChildren: true });
   #built: Built;
@@ -29,14 +31,15 @@ export class SmallCamp {
   /** So that no two fires flicker together. */
   #phase: number;
 
-  constructor(id: number, cell: Cell, atlas: Atlas) {
+  constructor(id: number, cell: Cell, atlas: Atlas, climate?: Climate) {
     this.#phase = id;
-    this.#built = new Built(() => this.root, atlas);
+    this.#built = new Built(() => this.root, atlas, climate);
     this.#builders = new Builders(this.root, atlas, { size: BUILDER, first: id });
     const { x, y } = centre(cell);
     this.root.position.set(x, y);
     const add = (name: SpriteName, left: number, top: number, size = 1, depth = top): Sprite => {
-      const sprite = new Sprite({ texture: atlas.textures[name], x: left, y: top, zIndex: depth });
+      const texture = atlas.textures[inClimate(name, climate)];
+      const sprite = new Sprite({ texture, x: left, y: top, zIndex: depth });
       sprite.scale.set(size / ATLAS_SCALE);
       return this.root.addChild(sprite);
     };
@@ -46,6 +49,16 @@ export class SmallCamp {
     add('firewood', 0, 2, 1, 6);
     this.#flame = add('flame', 0, 7);
     this.animate(0);
+  }
+
+  /** Where its people walk. */
+  get crowd(): Container {
+    return this.root;
+  }
+
+  /** The buildings that are not drawn to the end yet. */
+  get rising(): ReadonlySet<number> {
+    return this.#built.rising;
   }
 
   /** Takes in what stands there and what goes up. Whatever stood there already stays. */

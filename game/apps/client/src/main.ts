@@ -3,6 +3,7 @@ import 'pixi.js/unsafe-eval';
 import { idToCell } from '@alive/hex';
 import { LAND_SHAPES, MAP_SIZES } from '@alive/mapgen';
 import type { WorldSettings } from '@alive/sim';
+import { TICKS_PER_DAY } from '@alive/sim';
 import { showOnlySmallMap, showPanels } from './panels/app.tsx';
 import { showNewGame } from './panels/new-game.tsx';
 import type { MapControl } from './panels/small-map.tsx';
@@ -37,6 +38,8 @@ interface Game {
   session?: SessionView;
   /** Calls back when something on the map looks different. */
   onMapChange?: (show: (map: SampleMap) => void) => void;
+  /** Days since the game began, whole or not. Land without a game has no seasons. */
+  days?: () => number;
   /** For the box behind F3. */
   about: string;
   /** The map as the opening story left it on the screen. */
@@ -99,6 +102,7 @@ async function newWorld(settings: WorldSettings, waits = false): Promise<WorldGa
         const next = known.update(world.getState());
         if (next) show(next);
       }),
+    days: () => world.getState().tick / TICKS_PER_DAY,
     about: `world ${settings.seed}`,
     close: () => world.close(),
   };
@@ -165,7 +169,7 @@ function setUpGame(stage: Stage, place: HTMLElement, panels: HTMLElement): Promi
 const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
 
 function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage): void {
-  const { map, session, onMapChange, about } = game;
+  const { map, session, onMapChange, days, about } = game;
   const { app, atlas } = stage;
   const view = game.shown?.view ?? new MapView(map, atlas, stage.theme, stage.sharpness);
   app.stage.addChild(view.root);
@@ -266,6 +270,7 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     if (!camera.smooth) view.keepUp();
     else if (pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);
     news.catchUp();
+    if (days) view.showDay(days());
     view.follow(camera);
     smallMap?.follow(camera, view.busy);
   });

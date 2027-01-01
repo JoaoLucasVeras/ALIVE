@@ -36,7 +36,7 @@ export class Stage {
 
   private constructor(app: Stage['app'], theme: Theme) {
     this.app = app;
-    this.atlas = createAtlas(theme);
+    this.atlas = createAtlas(theme, app.renderer);
     this.#theme = theme;
     onThemeChange((name) => {
       this.#theme = THEMES[name];

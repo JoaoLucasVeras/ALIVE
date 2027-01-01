@@ -79,6 +79,7 @@ Updated 2026-12-31. If another file disagrees with this page, this page is right
 | [051](approvals/051-changing-map/index.html) | A map that follows the changing world | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/BLLagHer52JdKJ1Qr7VnNk)) |
 | [052](approvals/052-settlement-layouts/index.html) | Places that fill up house by house | Approved, December 31, 2026 (revision 2, [online page](https://claude.ai/artifact/4xKnvEsU6qLUZbugkb2ogT)) |
 | [053](approvals/053-roads/index.html) | Roads between places | Approved, December 31, 2026 (revision 1, [online page](https://claude.ai/artifact/28BRjrcwT5jE5mhphJwzRT)) |
+| [054](approvals/054-living-map/index.html) | A living map: people at work, carriers, smoke and seasons | **Waiting for Lucas** (revision 1, [online page](https://claude.ai/artifact/Sg7gARKZ4CjErQkZjet1tF)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

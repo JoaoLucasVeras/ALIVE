@@ -97,6 +97,11 @@ export class Standing implements RedrawsInPieces {
     }
   }
 
+  /** What stands on a region seen from near. */
+  near(region: SampleRegion): readonly Placed[] {
+    return this.#placedOn(region, 'near');
+  }
+
   redrawNext(): boolean {
     const stale = this.#pieces.filter((piece) => piece.stale);
     const next = stale.find(({ root }) => root.visible);
@@ -166,7 +171,7 @@ export class Standing implements RedrawsInPieces {
 
 /** Whether the same things stand on two regions. */
 function standsSame(a: SampleRegion, b: SampleRegion | undefined): boolean {
-  return a === b || (looksSame(a, b) && a.cold === b?.cold && !!b && treesLeft(a) === treesLeft(b));
+  return a === b || (looksSame(a, b) && !!b && treesLeft(a) === treesLeft(b));
 }
 
 /** Three waves on every region of water, as in the mockup. */

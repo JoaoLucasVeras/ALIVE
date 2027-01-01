@@ -97,7 +97,7 @@ describe('what stands on a generated world', () => {
 
   it('puts snow on the trees of cold regions only', () => {
     for (const { here, standing } of land) {
-      if (here.cold) expect(count(standing, 'tree')).toBe(0);
+      if (here.climate === 'cold') expect(count(standing, 'tree')).toBe(0);
       else if (here.terrain === 'forest' && !here.patches?.length) {
         expect(count(standing, 'snowTree')).toBe(0);
       }

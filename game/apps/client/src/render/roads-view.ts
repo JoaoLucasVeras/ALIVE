@@ -1,7 +1,9 @@
+import { cellToId } from '@alive/hex';
 import { Container, Graphics } from 'pixi.js';
 import type { Theme } from '../theme.ts';
 import type { Camera } from './camera.ts';
 import { zoomLevel } from './camera.ts';
+import type { GroundPalette } from './ground-palette.ts';
 import { isOnScreen } from './pieces.ts';
 import type { Course } from './road-course.ts';
 import { coursesOf } from './road-course.ts';
@@ -38,14 +40,18 @@ export class RoadsView {
   readonly people = new Container({ sortableChildren: true });
   #atlas: Atlas;
   #theme: Theme;
+  #palette: GroundPalette;
+  #map: SampleMap;
   #work: RoadWork;
   #roads: Drawn[] = [];
   #fading: Drawn[] = [];
   #crews = 0;
   #camera: Pick<Camera, 'x' | 'y' | 'zoom' | 'width' | 'height'> | undefined;
 
-  constructor(map: SampleMap, atlas: Atlas, theme: Theme) {
+  constructor(map: SampleMap, atlas: Atlas, theme: Theme, palette: GroundPalette) {
+    this.#map = map;
     this.#atlas = atlas;
+    this.#palette = palette;
     this.#theme = theme;
     this.#work = new RoadWork(map);
     this.update(map);
@@ -60,6 +66,7 @@ export class RoadsView {
   }
 
   update(map: SampleMap): void {
+    this.#map = map;
     const courses = coursesOf(map);
     const old = new Map(this.#roads.map((road) => [road.course.key, road]));
     if (courses.length === 0 && old.size === 0) return;
@@ -178,6 +185,9 @@ export class RoadsView {
     if (as?.seen === seen && near) return;
     road.as = { seen, zoom };
     const state = this.#work.stateOf(road.course);
-    drawRoad(road.draw.clear(), road.course, state, this.#theme, road.as);
+    const [start] = road.course.cells;
+    const region = start && this.#map.regions[cellToId(this.#map.size, start)];
+    const ink = this.#palette.ink('road', region?.climate);
+    drawRoad(road.draw.clear(), road.course, state, this.#theme, ink, road.as);
   }
 }
