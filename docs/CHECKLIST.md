@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-31. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2027-01-01. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 60 done, 0 now, 77 left to do (137 items).
+Count on 2027-01-01: 60 done, 1 now, 76 left to do (137 items).
 
 ## Done
 
@@ -183,8 +183,8 @@ Count on 2027-01-01: 60 done, 0 now, 77 left to do (137 items).
 
 ## Now
 
-Nothing. The next item is 55, the first version of the civilisation's AI; it needs a breakdown and a go-ahead first. Item 53,
-the first speed check, is postponed.
+- [ ] **55. The civilisation's AI, first version:** once a day the people look at food, homes, tools and storage, decide
+  who works where and what to build, and keep the reason. Report 056, waiting for Lucas's decision. (C09)
 
 ## Left to do
 
@@ -194,7 +194,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 - [ ] **53. First speed check.** Postponed, with no date: on 2026-12-31 Lucas said "We will push the speed check for
   later". Later items do not wait for it. (B10)
-- [ ] **55. The civilisation's AI, first version.** (C09)
 - [ ] **56. The guidance panel.** (C10)
 - [ ] **57. Advisors, first version.** (C11)
 - [ ] **136. The save and load screen:** buttons to save and load, a list of saves and automatic saving, and a
@@ -202,9 +201,11 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **60. Research, and what the Stone technologies do.** (A20, A21)
+- [ ] **60. Research, and what the Stone technologies do.** Until then every people knows Flint knapping from the
+  start, as Lucas chose with item 55. Looked at again here. (A20, A21)
 - [ ] **118. Droughts and floods.** Needs a mockup, and rules decided with Lucas. (A37)
-- [ ] **61. Settlement tiers and roles.** (A22)
+- [ ] **61. Settlement tiers and roles.** Found with report 056: a village needs 15 days of food, and only a people
+  that saves for winter aims for that many. (A22)
 - [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
 - [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** (A24)
@@ -214,7 +215,8 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **66. The technology tree screen.** Needs a mockup. (B17)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
 - [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
-- [ ] **67. The civilisation's AI, second version,** for the whole Stone era. (C13)
+- [ ] **67. The civilisation's AI, second version,** for the whole Stone era. The six priorities change what people
+  do from here on, as agreed with item 55. (C13)
 - [ ] **59. Order cards and the order box,** working with suggestions only. (C26)
 - [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
   region needs a mockup. (B25)
@@ -315,7 +317,7 @@ One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each
 
 ### Version 1.0, Complete
 
-- [ ] **93. Tune the numbers** with the balance harness. (R01)
+- [ ] **93. Tune the numbers** with the balance harness. Report 056: the three food choices now differ little. (R01)
 - [ ] **94. Playtest rounds with outside players,** fixing each round's top problems. (R02)
 - [ ] **95. Final art, colour-blind and contrast checks** in both themes. (R03)
 - [ ] **96. Final speed check** on the target laptop. (R04)

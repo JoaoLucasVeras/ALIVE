@@ -4,6 +4,7 @@ import type { Making } from './crafting.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Workers, WorkPlan } from './jobs.ts';
+import type { Reason } from './ai/reason.ts';
 
 export const TIERS = ['camp', 'village', 'town', 'city'] as const;
 export type Tier = (typeof TIERS)[number];
@@ -23,8 +24,10 @@ export interface Settlement {
   buildings: string[];
   /** What it wants to build, the most important first. A finished one moves to `buildings`. */
   sites: Site[];
-  /** What its people want done. Their AI fills this in. Without a plan nobody works yet. */
+  /** What its people want done. Their AI fills this in every day. Without a plan nobody works. */
   plan: WorkPlan;
+  /** Why they want it, the most important first. The advisors will tell it. */
+  reasons: Reason[];
   /** Who does what today, in the order of the plan. */
   jobs: Workers[];
   /** How fast everybody works today: 1 by hand, and more with tools. */
@@ -52,6 +55,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     buildings: [],
     sites: [],
     plan: [],
+    reasons: [],
     jobs: [],
     workRate: fx(1),
     making: [],

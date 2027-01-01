@@ -6888,6 +6888,9 @@
       "stonePerRegion": 2,
       "pavedCutStonePerRegion": 5
     },
+    "gathering": {
+      "regionsAround": 2
+    },
     "sight": {
       "ownedRegion": 1,
       "settlement": 2,

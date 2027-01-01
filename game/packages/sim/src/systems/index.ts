@@ -1,5 +1,6 @@
 import type { System } from '../system.ts';
 import { applyCommands } from './apply-commands.ts';
+import { planDay } from '../ai/plan-day.ts';
 import { updateSight } from '../sight.ts';
 import { construct } from './construction.ts';
 import { craft } from './crafting.ts';
@@ -13,6 +14,7 @@ import { spoil } from './spoilage.ts';
 import { keepStores } from './stores.ts';
 import { handOutTools } from './tools.ts';
 
+const AI = 'civilisation AI';
 const notBuiltYet = (): void => undefined;
 
 /** Every system, in the order it runs. The order comes from docs/ENGINE_DESIGN.md. */
@@ -20,10 +22,10 @@ export const SYSTEMS: readonly System[] = [
   { name: 'commands', every: 'tick', run: applyCommands },
   { name: 'movers', every: 'tick', run: notBuiltYet },
   {
-    name: 'civilisation AI',
+    name: AI,
     every: 'day, in slices',
     rows: (world) => world.civilisations,
-    run: notBuiltYet,
+    run: planDay,
   },
   { name: 'labour', every: 'day', run: assignLabour },
   { name: 'tools', every: 'day', run: handOutTools },
@@ -44,3 +46,6 @@ export const SYSTEMS: readonly System[] = [
   // Only for testing. Remove it once real systems change the world.
   { name: 'dummy', every: 'tick', run: runDummy },
 ];
+
+/** Every system but the AI, for tests and tools that say themselves who works where. */
+export const WITHOUT_AI: readonly System[] = SYSTEMS.filter(({ name }) => name !== AI);

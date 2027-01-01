@@ -249,6 +249,8 @@ Units gathered per worker per day, before the tool multiplier.
 | Spices | not decided |
 | Silk | not decided |
 
+People gather on the regions their place covers and on land up to 2 regions around it, as long as no other people or place holds it.
+
 ### Where resources lie
 
 How many of the regions that fit have the resource. Patches count where it says so; otherwise the main ground of the region decides.

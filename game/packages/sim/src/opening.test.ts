@@ -2,6 +2,7 @@ import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { testMap } from '@alive/mapgen';
 import { describe, expect, it } from 'vitest';
+import { habitsOf } from './ai/index.ts';
 import type { FocusArea, FocusLevel } from './guidance.ts';
 import {
   FOCUS_AREAS,
@@ -78,7 +79,7 @@ describe('the choices made before a game', () => {
   it('change nothing else in the world', () => {
     const [plain, chosen] = [newWorld(), newWorld([MINE])];
     const own = chosen.civilisations[0];
-    if (own) Object.assign(own, applyOpening({}));
+    if (own) Object.assign(own, applyOpening({}), { habits: habitsOf(usual.wayOfLife) });
     expect(chosen).toEqual(plain);
   });
 
@@ -208,7 +209,7 @@ describe('the name of a people', () => {
 describe('the same choices and seed give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld([MINE]))).toBe('1c84ee98f2e87834');
+    expect(hashWorld(newWorld([MINE]))).toBe('ed0060941a510d1d');
     expect(hashWorld(newWorld([MINE]))).toBe(hashWorld(newWorld([MINE])));
   });
 

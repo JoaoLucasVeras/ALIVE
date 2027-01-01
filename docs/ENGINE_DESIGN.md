@@ -105,8 +105,8 @@ Plain data, easy to save and compare:
 | --- | --- |
 | Map | Hex regions (axial coordinates): terrain mix, climate, rivers, special sites, owner, claim strengths, fog per civilisation |
 | Deposits | Per region: forests, game, fish, quarries, ore and tin veins, coal and oil, with what is left and the full size. Farmland fertility is kept in the region itself |
-| Civilisations | Guidance (focus, orders, way of life), known technologies, research progress, trust with others, who shares maps with it, advisor messages |
-| Settlements | Region(s), tier, population, role(s), buildings, workers by job, goods being made and why one stopped, buildings wanted and the work done on them, stores link |
+| Civilisations | Guidance (focus, orders, way of life), how far a changed way of life has settled in, known technologies, research progress, trust with others, who shares maps with it, advisor messages |
+| Settlements | Region(s), tier, population, role(s), buildings, workers by job, goods being made and why one stopped, buildings wanted and the work done on them, the AI's reasons of the day, stores link |
 | Roads | One row for each pair of neighbouring regions with a road between them |
 | Stores | One store per road-connected group of settlements: amounts of every good. Named after the first settlement in it |
 | Movers | Caravans, settlers, scouts: route, cargo, arrival tick |
@@ -172,6 +172,7 @@ sandbox already does with its list of legal actions.
 ## The civilisation AI
 
 The full design is in [AI_DESIGN.md](AI_DESIGN.md) (2026-12-21); this is the short version.
+The basics (food, homes, tools, storage) are built since report 056, in `sim/src/ai`. `planDay` plans one place a day.
 
 One AI carries out guidance for every civilisation; rival civilisations add
 a personality layer that sets their guidance the way a player would.

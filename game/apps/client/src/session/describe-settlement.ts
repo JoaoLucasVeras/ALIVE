@@ -170,7 +170,8 @@ function describeOthers(home: Settlement, people: number): string | undefined {
   const busy = home.jobs.reduce((sum, { workers }) => sum + workers, 0);
   if (busy === 0) return undefined;
   const able = workersOf(home, DESIGN);
-  const idle = able > busy ? `, and ${able - busy} have no work` : '';
+  const free = able - busy;
+  const idle = free > 0 ? `, and ${free} ${free === 1 ? 'has' : 'have'} no work` : '';
   return `${people - able} are children and elders${idle}.`;
 }
 

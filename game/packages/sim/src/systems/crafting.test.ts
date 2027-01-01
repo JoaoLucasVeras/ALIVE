@@ -13,6 +13,7 @@ import { step, TICKS_PER_DAY } from '../step.ts';
 import { amountOf, createStore, putIn } from '../store.ts';
 import { createWorld } from '../world.ts';
 import { craft } from './crafting.ts';
+import { WITHOUT_AI } from './index.ts';
 
 const data = loadGameData(gameData);
 const recipe = (id: string): Recipe => {
@@ -330,7 +331,7 @@ function rateWithOneHut(people: number): number {
       .map(([good, amount]) => ({ good, amount: fx(amount) }))
       .filter(({ amount }) => amount > 0)
       .sort((a, b) => (a.good < b.good ? -1 : 1));
-    for (let tick = 0; tick < TICKS_PER_DAY; tick++) step(world, data);
+    for (let tick = 0; tick < TICKS_PER_DAY; tick++) step(world, data, [], WITHOUT_AI);
   }
   return toNumber(home.workRate);
 }

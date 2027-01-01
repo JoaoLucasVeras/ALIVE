@@ -9,6 +9,10 @@ its choices and explains itself. It follows [GAME_VISION.md](GAME_VISION.md) and
 57 (advisors), 58 (orders), 67 (Stone), 125 (Bronze), 74 and 131 (rivals), 82 (Medieval) and 87 (later eras) of the
 [checklist](CHECKLIST.md).
 
+**Built so far** (item 55, report 056): the basics, meaning food, homes, tools, storage and what a village needs. That
+is sections 4 to 6 without priorities, orders, learning, newcomers and neighbours, and the reasons of section 7 as data.
+The other areas come with their own steps.
+
 Numbers marked **(new)** are proposals of this note. All are starting values for playtesting.
 
 ## 1. In short
@@ -287,6 +291,15 @@ Korran is an expansionist, so claiming land it also claims (trust −5) hurts it
 price does.
 
 ## 10. Rules for the build
+
+What the first version (item 55) filled in where this note was silent:
+
+- People work the land up to two regions from home, where nobody else holds it. Lucas's choice, 2027-01-01.
+- Each morning, those who gather today's food come first. Then danger, then the goals, then daily work.
+- Food in danger is filled back up within 5 days. Tools are in danger only once a people has had some.
+- No homes are planned beyond 100 people for each region a place covers.
+- A change in the way of life settles in over 15 days, in even steps.
+
 
 - **Same result everywhere:** fixed-point numbers, lists sorted by id, ties to the lower id. Only
   rivals' surprises use random numbers, from the AI's own seeded stream.

@@ -1,4 +1,5 @@
 export { applyCommands } from './systems/apply-commands.ts';
+export * from './ai/index.ts';
 export * from './check-command.ts';
 export * from './civilisation.ts';
 export * from './commands.ts';
@@ -31,5 +32,6 @@ export * from './store.ts';
 export * from './start-game.ts';
 export { step, TICKS_PER_DAY } from './step.ts';
 export * from './system.ts';
-export { SYSTEMS } from './systems/index.ts';
+export { SYSTEMS, WITHOUT_AI } from './systems/index.ts';
+export * from './worked-land.ts';
 export * from './world.ts';

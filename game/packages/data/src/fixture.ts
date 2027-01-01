@@ -132,6 +132,7 @@ export function smallGameData() {
         ...{ taughtCostMultiplier: 0.5, signatureAfterTechnologies: 6 },
       },
       roads: { stonePerRegion: 2, pavedCutStonePerRegion: 5 },
+      gathering: { regionsAround: 2 },
       sight: { ownedRegion: 1, settlement: 2, scout: 2 },
       landmarksPerCity: 1,
     },

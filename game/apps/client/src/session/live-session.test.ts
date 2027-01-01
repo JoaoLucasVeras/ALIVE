@@ -90,6 +90,20 @@ describe('the panels on a real world', () => {
     });
   });
 
+  it('shows people at work, and what they bring home, from the first day', async () => {
+    const { clock, session } = await begin();
+    clock.pass(DAY);
+    const { stores, settlements } = session.getState();
+    expect(stores?.[0]).toMatchObject({ id: 'food', foodGroups: 1 });
+    expect(settlements[0]?.work).toMatchObject([{ kind: 'Gathering', people: 6 }]);
+    expect(settlements[0]?.stores[0]?.name).toBe('Food');
+    clock.pass(29 * DAY);
+    const later = session.getState();
+    expect(later.settlements[0]?.homes.room).toBe(15);
+    expect(later.settlements[0]?.people).toBeGreaterThan(10);
+    expect(later.stores?.map(({ id }) => id)).toContain('tools');
+  });
+
   it('names the era after the last opening technology that is known', async () => {
     const { world } = await begin();
     const view = world.getState();
@@ -139,21 +153,27 @@ describe('the panels on a real world', () => {
     expect(session.getState().research?.percent).toBeGreaterThan(first);
   });
 
-  it('tells the panels once a day, not on every tick, and keeps the other parts', async () => {
+  it('tells the panels twice a day, not on every tick, and keeps the other parts', async () => {
     const { clock, session, world, calls } = await begin();
     const before = session.getState();
-    clock.pass(DAY - 100);
-    expect(world.getState().tick).toBe(19);
-    expect(calls()).toBe(0);
-    expect(session.getState()).toBe(before);
+    // The first tick of a day has all its work, and the last one brings the next date.
     clock.pass(100);
     expect(calls()).toBe(1);
+    const morning = session.getState();
+    expect(morning.settlements).not.toBe(before.settlements);
+    clock.pass(DAY - 200);
+    expect(world.getState().tick).toBe(19);
+    expect(calls()).toBe(1);
+    expect(session.getState()).toBe(morning);
+    clock.pass(100);
+    expect(calls()).toBe(2);
     const after = session.getState();
     expect(after.date.day).toBe(2);
-    expect(after.settlements).toBe(before.settlements);
+    expect(after.settlements).toBe(morning.settlements);
+    expect(after.stores).toBe(morning.stores);
     expect(after.guidance).toBe(before.guidance);
     clock.pass(9 * DAY);
-    expect(calls()).toBe(10);
+    expect(calls()).toBe(20);
   });
 
   it('sets priorities, way of life and speed in the world, also while paused', async () => {
