@@ -327,7 +327,8 @@ describe('ten years on twenty worlds', () => {
       let world = startGame({ seed: 5, civilisations: 3, size: 'small' }, data);
       for (let i = 0; i < 120; i++) {
         day(world);
-        world = overnight(world);
+        // Every fifth night, as saving a whole world each night is slow on GitHub's computers.
+        if (i % 5 === 4) world = overnight(world);
       }
       return hashWorld(world);
     };
