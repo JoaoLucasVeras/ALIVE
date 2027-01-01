@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The settlement panel, a mockup for ALIVE</title><meta name="claude:search" content="A mockup of the settlement panel for the browser game ALIVE. Buttons show seven places, from a new camp to a village and a place of another people, each with its food, homes, work and stores over a picture of the map, in a light or dark theme."><style>/*fonts*/
+/*css*/
+:root{--bg:#fff;--fg:#1d2622;--soft:#5d6a64;--rule:#d5dcd8;--green:#0f6e56}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--fg:#e4ece8;--soft:#a3b1aa;--rule:#33403a;--green:#5fd3ac}
+*{box-sizing:border-box}html{overflow:auto}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow:visible;height:auto}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+main>h1,main>h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0}main>h1{font-size:30px}main>h2{font-size:21px;margin-top:36px}main p{margin:8px 0 0;max-width:70ch}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.row button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}.row button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}.row button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}#dark{margin-left:auto}
+#stage{position:relative;height:800px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:12px}#map{position:absolute;inset:0;background:center/cover}#stage #panels{position:absolute}#date{position:absolute;left:12px;top:12px;padding:6px 12px;font-variant-numeric:tabular-nums}#date:empty{display:none}
+main table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);font-weight:400}main tbody th{font-weight:600;width:9em}
+/* The new parts of the panel. */
+.under{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.under .btn.here{margin:0}#settlement h4 span{color:var(--muted)}
+#settlement.below{mask-image:linear-gradient(#000 calc(100% - 34px),#0005)}
+#settlement h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}#settlement :is(h3,h4) span{font:400 11.5px var(--body);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+#settlement h4{display:flex;justify-content:space-between;font:500 11.5px var(--body);color:var(--ink);margin:9px 0 4px}#settlement h4:first-of-type{margin-top:4px}
+.needs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;font-size:12px}.needs li{display:flex;align-items:center;gap:7px}.needs i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--muted);font:700 9px/1 var(--body);display:grid;place-items:center;flex:none}.needs .done{color:var(--muted)}.needs .done i{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--ui-solid)}.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chips{display:flex;gap:5px;margin-bottom:5px}.chip{padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:11.5px;border:1px solid transparent}.chip.off{background:none;border:1px dashed var(--muted);color:var(--muted);font-weight:400}
+#settlement .jobs small{grid-column:1/-1;color:var(--muted);font-size:11.5px;margin:-3px 0 3px}#settlement .jobs>span:nth-child(n){text-align:left;color:inherit}#settlement .jobs>.bar+span{text-align:right;color:var(--muted)}#settlement .jobs.sites{grid-template-columns:minmax(70px,max-content) 1fr max-content;margin-top:5px}#settlement .jobs>span.wait{grid-column:2/-1;text-align:right;color:var(--warn)}.note.rest{margin-top:4px}
+.stores em{font-style:normal;color:var(--warn);font-size:10.5px;margin-left:5px}.tier.rv{background:color-mix(in srgb,var(--rival) 18%,var(--ui-solid));color:var(--ink)}.note.hidden{margin-top:12px}
+@media(max-width:860px){#settlement{display:block;top:auto;bottom:12px;max-height:72%}#stage{height:760px}#dark{margin-left:0}main table,main tbody,main tr,main th,main td{display:block}main tbody th{border:0;padding-bottom:0;width:auto}}
+</style></head><body><main>
+<h1>The settlement panel</h1>
+<p>A mockup for your approval. This is what you would see after clicking a settlement. Pick a place to see its panel.</p>
+<div class="row"><button data-place="village">Village</button><button data-place="almost">Almost a village</button><button data-place="waiting">Waiting for wood</button><button data-place="camp">Small camp</button><button data-place="hungry">Hungry camp</button><button data-place="today">Your game at first</button><button data-place="rival">Another people</button><button id="dark">Dark theme</button></div>
+<p id="words" aria-live="polite"></p>
+<div id="stage"><div id="map" role="img" aria-label="The game's map"></div><div id="panels"><div id="date" class="panel"></div><div id="settlement" class="panel right" role="region" aria-label="Settlement" tabindex="0"></div></div></div>
+<p class="soft">The numbers come from the game's own rules for food, work, building and stores. Who works where, what gets built and the word Village are made up, because the parts that decide them come later. The map is only a picture, so it does not match each place. On a computer the panel ends where the small map begins, as in the game, so a large place needs scrolling.</p>
+<h2>What is new</h2>
+<table><tbody>
+<tr><th scope="row">Next step</th><td>Each thing the place still needs is on a list, with a tick when it is done.</td></tr>
+<tr><th scope="row">Food</th><td>How many days it lasts, which of the three food groups people eat from, and a warning when they go hungry.</td></tr>
+<tr><th scope="row">Homes</th><td>How many people have room, and what is being built. A building that cannot begin says what it waits for.</td></tr>
+<tr><th scope="row">Work</th><td>The five kinds of work as before, now with what people gather and make.</td></tr>
+<tr><th scope="row">Stores</th><td>Everything the place has, in three groups, and which places share it by road. “Full” means that more of it would be lost.</td></tr>
+<tr><th scope="row">Another people</th><td>Only what you can see: whose it is and how large. The rest stays hidden.</td></tr>
+</tbody></table>
+</main><script>/*code*/</script></body></html>

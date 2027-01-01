@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-31: 59 done, 0 now, 78 left to do (137 items).
+Count on 2026-12-31: 59 done, 1 now, 77 left to do (137 items).
 
 ## Done
 
@@ -180,7 +180,8 @@ Count on 2026-12-31: 59 done, 0 now, 78 left to do (137 items).
 
 ## Now
 
-Nothing. The next item is 53, the first speed check; it needs a breakdown and a go-ahead first.
+- [ ] **54. The settlement panel with real data.** Go-ahead from Lucas on 2026-12-31: a mockup first, and everything in
+  store shown in groups. (C07)
 
 ## Left to do
 
@@ -188,8 +189,8 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **53. First speed check.** (B10)
-- [ ] **54. The settlement panel with real data.** (C07)
+- [ ] **53. First speed check.** Postponed, with no date: on 2026-12-31 Lucas said "We will push the speed check for
+  later". Later items do not wait for it. (B10)
 - [ ] **55. The civilisation's AI, first version.** (C09)
 - [ ] **56. The guidance panel.** (C10)
 - [ ] **57. Advisors, first version.** (C11)
