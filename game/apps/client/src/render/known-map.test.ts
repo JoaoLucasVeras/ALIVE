@@ -85,6 +85,20 @@ describe('the map of what a people knows', () => {
     expect(known.update(viewWorld(world, 0, data))).toBeUndefined();
   });
 
+  it('shows what was built, and keeps the list while only the people change', () => {
+    const world = begun();
+    const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');
+    const [home] = world.settlements;
+    if (!home) throw new Error('No camp');
+    home.buildings.push('house');
+    const built = known.update(viewWorld(world, 0, data))?.homes[0];
+    expect(built?.buildings).toEqual(['house']);
+    home.people = fx(14);
+    const grown = known.update(viewWorld(world, 0, data))?.homes[0];
+    expect(grown?.people).toBe(14);
+    expect(grown?.buildings).toBe(built?.buildings);
+  });
+
   it('shows whole people, the tier and the size of a home as they change, and no new land', () => {
     const world = begun();
     const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');

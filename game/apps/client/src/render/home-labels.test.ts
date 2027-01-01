@@ -28,7 +28,16 @@ vi.spyOn(Texture, 'from').mockImplementation(() => new Texture());
 beforeEach(() => void (written.length = 0));
 
 const home = (id: number, other: Partial<MapHome> = {}): MapHome => ({
-  ...{ id, name: `Home ${id}`, civ: 0, tier: 'camp', people: 10, regions: 1, first: id === 0 },
+  ...{
+    id,
+    name: `Home ${id}`,
+    civ: 0,
+    tier: 'camp',
+    people: 10,
+    regions: 1,
+    first: id === 0,
+    buildings: [],
+  },
   cell: { col: 4 + 3 * id, row: 6 },
   ...other,
 });
@@ -106,6 +115,18 @@ group('the names and marks of homes', () => {
     labels.paint(THEMES.dark, 1);
     shown(labels, 1);
     expect(written).toHaveLength(4);
+  });
+
+  it('stand below the lowest building of a place that grew', () => {
+    const lineOf = (buildings: string[]): number => {
+      const labels = new HomeLabels(mapOf(home(1, { buildings })), THEMES.light, 1);
+      shown(labels, 1.45);
+      const [, names] = labels.root.children as Container[];
+      return names?.children[0]?.y ?? 0;
+    };
+    const camp = lineOf([]);
+    expect(lineOf(['house'])).toBeGreaterThanOrEqual(camp);
+    expect(lineOf(new Array<string>(20).fill('house'))).toBeGreaterThan(camp + 20);
   });
 
   it('go with their home', () => {

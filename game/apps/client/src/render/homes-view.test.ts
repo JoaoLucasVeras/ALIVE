@@ -1,3 +1,4 @@
+import type { Container } from 'pixi.js';
 import { Texture } from 'pixi.js';
 import { expect, it } from 'vitest';
 import { Camera } from './camera.ts';
@@ -16,7 +17,16 @@ const atlas: Atlas = {
   paint: () => undefined,
 };
 const home = (id: number, col: number, people = 10): MapHome => ({
-  ...{ id, name: `Home ${id}`, civ: 0, tier: 'camp', people, regions: 1, first: id === 0 },
+  ...{
+    id,
+    name: `Home ${id}`,
+    civ: 0,
+    tier: 'camp',
+    people,
+    regions: 1,
+    first: id === 0,
+    buildings: [],
+  },
   cell: { col, row: 6 },
 });
 const mapOf = (...homes: MapHome[]): SampleMap => ({
@@ -42,6 +52,28 @@ it('draws only homes that came or moved', () => {
   expect(view.root.children).not.toContain(second);
   view.update(mapOf(home(0, 2)));
   expect(view.root.children).toEqual([first]);
+});
+
+it('adds a new building and leaves those that stand there alone', () => {
+  const built = (...buildings: string[]): SampleMap =>
+    // The whole of the mockup's land, where both have room.
+    ({
+      ...campMap(),
+      homes: [home(0, 5), home(1, 10)].map((each) => ({ ...each, buildings })),
+    });
+  const view = new HomesView(built('house'), atlas);
+  const all = (): Container[] =>
+    view.root.children.flatMap((place) => [
+      ...place.children,
+      ...place.children.flatMap(({ children }) => children),
+    ]);
+  const before = all();
+  view.update(built('house', 'storehouse'));
+  view.keepUp();
+  expect(all()).toHaveLength(before.length + 2);
+  for (const sprite of before) expect(all()).toContain(sprite);
+  view.update(built('house', 'storehouse'));
+  expect(all()).toHaveLength(before.length + 2);
 });
 
 it('shows the homes on the screen, and none from farthest away', () => {

@@ -1,7 +1,7 @@
 import type { Cell } from '@alive/hex';
 import { cellToId, isInside, neighbours } from '@alive/hex';
 import { sameData } from '../session/same-data.ts';
-import type { SampleMap, SampleRegion } from './sample-map.ts';
+import type { MapHome, SampleMap, SampleRegion } from './sample-map.ts';
 
 /** The regions across each edge, where they are on the map. */
 export function regionsAround(
@@ -37,4 +37,19 @@ export function regionsToRedraw(
     for (const other of regionsAround(map, region.cell)) if (other) redraw.add(other);
   });
   return redraw;
+}
+
+/** The regions where a home came, went, built or became the first one, and those around them. */
+export function regionsWithOtherHomes(before: SampleMap, map: SampleMap): SampleRegion[] {
+  if (before.homes === map.homes) return [];
+  const placeOf = ({ cell, first, buildings }: MapHome): string =>
+    [cellToId(map.size, cell), first, ...buildings].join();
+  const [old, now] = [new Set(before.homes.map(placeOf)), new Set(map.homes.map(placeOf))];
+  const other = [
+    ...before.homes.filter((home) => !now.has(placeOf(home))),
+    ...map.homes.filter((home) => !old.has(placeOf(home))),
+  ];
+  return other
+    .flatMap(({ cell }) => [map.regions[cellToId(map.size, cell)], ...regionsAround(map, cell)])
+    .filter((region) => region !== undefined);
 }

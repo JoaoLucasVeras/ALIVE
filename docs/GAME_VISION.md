@@ -823,3 +823,5 @@ To settle in the design document:
 | 2026-12-30 | Until release, a recording from an older version of the game is refused with a plain message | Other rules would play it out differently. Saved games work the same way. Report 050 |
 | 2026-12-30 | The save and load screen also gets a button that saves a recording of the game | So a teammate who finds a bug can send it. Checklist item 136. Report 050 |
 | 2026-12-30 | From far away the map shows a mark for each place, and names only for cities from farthest away | As in mockup 0.2. Report 051 |
+| 2026-12-31 | The map draws one hut for each real house. The first two of the first camp stay as large as in mockup 0.1, and houses may stand a little outside their region | So you see what your people really built. Report 052 |
+| 2026-12-31 | Buildings are seen going up in steps, with two people at work. The drawing takes longer than the fastest real work: 7 seconds for a house, 10 for a workshop, 12 for a farm | Lucas: "I think it would look better rather than them popping up". The rules stay the same. Report 052 |

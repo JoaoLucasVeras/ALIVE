@@ -6,6 +6,7 @@ import type { HutProgress } from './camp-view.ts';
 import { CampView } from './camp-view.ts';
 import { centre, RADIUS } from './map-units.ts';
 import type { MapHome, SampleMap } from './sample-map.ts';
+import { layoutOf } from './settlement-layout.ts';
 import { SmallCamp } from './small-camp.ts';
 import type { Atlas } from './sprites/atlas.ts';
 
@@ -21,7 +22,8 @@ interface Drawn {
 }
 
 /**
- * Where people live: the first home with its ten people, and tents around a fire for every other.
+ * Where people live: the first home with its ten people, tents around a fire for every other, and
+ * what was built around them.
  * A place that appears, goes or moves is drawn without touching the others.
  */
 export class HomesView {
@@ -36,12 +38,17 @@ export class HomesView {
     this.update(map);
   }
 
-  update({ size, homes }: SampleMap): void {
+  update(map: SampleMap): void {
+    const { size, homes } = map;
     const gone = new Set(this.#homes.keys());
     for (const home of homes) {
       const what = `${cellToId(size, home.cell)} ${home.first}`;
       const old = this.#homes.get(home.id);
       if (old?.what === what) {
+        const { buildings, underway } = old.home;
+        if (buildings !== home.buildings || underway !== home.underway) {
+          old.view.build(layoutOf(home, map), home.underway);
+        }
         old.home = home;
         gone.delete(home.id);
         continue;
@@ -50,6 +57,9 @@ export class HomesView {
       gone.delete(home.id);
       const view = home.first ? this.#firstCamp(home) : this.#smallCamp(home);
       this.#homes.set(home.id, { what, home, view });
+      view.build(layoutOf(home, map), home.underway);
+      // What was there before we looked is not built before our eyes.
+      view.keepUp();
       this.root.addChild(view.root);
     }
     for (const id of gone) {
@@ -88,9 +98,15 @@ export class HomesView {
 
   animate(time: number, seconds: number): void {
     for (const { view } of this.#homes.values()) {
-      // People who are not on the screen walk on when it shows them again.
+      // People who are not on the screen walk on when it shows them again. Their buildings go on.
       if (view.root.visible) view.animate(time, seconds);
+      else view.keepUp();
     }
+  }
+
+  /** Shows every building as far as it really is, for somebody who wants no movement. */
+  keepUp(): void {
+    for (const { view } of this.#homes.values()) view.keepUp();
   }
 
   get #first(): CampView | undefined {

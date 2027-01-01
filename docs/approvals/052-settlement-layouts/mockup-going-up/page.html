@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Buildings going up, a mockup for ALIVE</title><meta name="claude:search" content="A mockup for the browser game ALIVE in which a small Stone era village builds itself on a hex map. People walk to each site, and houses, workshops and fields rise in steps. It can be paused, sped up, dragged and zoomed, in light and dark themes, with every step shown in a strip below."><style>/*fonts*/
+:root{--bg:#fff;--ink:#1d2622;--soft:#5d6a64;--line:#d5dcd8;--green:#0f6e56;--tag:rgba(255,255,255,.9)}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--ink:#e4ece8;--soft:#a3b1aa;--line:#33403a;--green:#5fd3ac;--tag:rgba(24,30,27,.9)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:21px;margin-top:36px}h3{font-size:17px}p{margin:8px 0 0;max-width:70ch}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#stage{position:relative;height:min(68vh,640px);min-height:380px;border:1px solid var(--line);border-radius:12px;overflow:hidden}#map{position:absolute;inset:0;touch-action:none;cursor:grab}[hidden]{display:none!important}
+.cards{display:grid;gap:26px;margin-top:16px}.cards canvas{width:100%;border-radius:10px;display:block;margin-bottom:10px}.cards p{margin-top:3px;font-size:15px}
+</style></head><body><main>
+<h1>Watch it being built</h1>
+<p>A mockup for your approval. Buildings no longer pop up: people walk over, and each building rises in steps while they work on it.</p>
+<div class="row"><button id="again">Start again</button><button id="pause" aria-pressed="false">Pause</button><button id="fast" aria-pressed="false">2×</button><button data-view="Regional">Regional</button><button data-view="Close">Close</button><button data-view="Nearest">Nearest</button><button id="dark" aria-pressed="false">Dark theme</button></div>
+<div id="stage"><div id="map" role="application" aria-label="Map of a village that is being built. Drag to move, and use the wheel or plus and minus to zoom."></div></div>
+<p class="soft">The village is placed by hand for this page. A house takes 7 seconds here and a workshop 10.</p>
+<h2>Every step</h2>
+<div class="cards">
+<div><canvas data-shop="hut" role="img" aria-label="House, from the first step to the finished building"></canvas><h3>House</h3><p class="soft">Stakes and logs, poles, then reeds from the bottom to the top. The two steps with poles are the ones you approved in the opening of mockup 0.1.</p></div>
+<div><canvas data-shop="storehouse" role="img" aria-label="Storehouse, from the first step to the finished building"></canvas><h3>Storehouse</h3><p class="soft">Posts, a frame, walls, then the roof.</p></div>
+<div><canvas data-shop="knappersHut" role="img" aria-label="Knapper's hut, from the first step to the finished building"></canvas><h3>Knapper's hut</h3><p class="soft">Posts and a roof of reeds. The working stone comes last.</p></div>
+<div><canvas data-shop="weaverHut" role="img" aria-label="Weaver hut, from the first step to the finished building"></canvas><h3>Weaver hut</h3><p class="soft">A round frame, woven walls and a roof. The reeds for it lie ready.</p></div>
+<div><canvas data-shop="tannery" role="img" aria-label="Tannery, from the first step to the finished building"></canvas><h3>Tannery</h3><p class="soft">Bent poles, covered with hides. The rack stands empty until it is done.</p></div>
+<div><canvas data-shop="smokehouse" role="img" aria-label="Smokehouse, from the first step to the finished building"></canvas><h3>Smokehouse</h3><p class="soft">Tall poles, covered from below. The fire is lit when it is done.</p></div>
+<div><canvas data-shop="charcoalKiln" role="img" aria-label="Charcoal kiln, from the first step to the finished building"></canvas><h3>Charcoal kiln</h3><p class="soft">Wood stacked around a pole, then covered with earth and turf.</p></div>
+<div><canvas data-shop="field" role="img" aria-label="Field, from the first step to the finished building"></canvas><h3>Field</h3><p class="soft">Dug, sown, green, then ripe.</p></div>
+</div>
+<h2>How it follows the real work</h2>
+<p>A building shows its first step when its work begins, and its steps follow the work that is done. In the rules, five builders finish a house within a single day, which is 2 seconds. So the drawing never goes faster than you can follow: it takes at least the time shown here, and may finish a few seconds after the real work. The rules stay as they are.</p>
+</main><script>/*code*/</script></body></html>

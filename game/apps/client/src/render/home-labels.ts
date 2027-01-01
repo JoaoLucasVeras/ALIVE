@@ -7,6 +7,7 @@ import { BODY, drawIn, TITLE, write } from './map-text.ts';
 import { centre } from './map-units.ts';
 import { peopleColour } from './peoples.ts';
 import type { MapHome, SampleMap } from './sample-map.ts';
+import { layoutOf } from './settlement-layout.ts';
 import { Pen } from './sprites/pen.ts';
 import { STAGE_ICONS, TIER_ICONS } from './sprites/settlement-icons.ts';
 
@@ -66,6 +67,8 @@ class Tag {
 
 interface HomeTags {
   home: MapHome;
+  /** How far down its buildings reach. */
+  bottom: number;
   name: Tag;
   badge: Tag;
 }
@@ -99,13 +102,14 @@ export class HomeLabels {
     this.#look += 1;
   }
 
-  update({ homes }: SampleMap): void {
+  update(map: SampleMap): void {
     const gone = new Set(this.#tags.keys());
-    for (const home of homes) {
+    for (const home of map.homes) {
+      const { bottom } = layoutOf(home, map);
       gone.delete(home.id);
       const tags = this.#tags.get(home.id);
-      if (tags) tags.home = home;
-      else this.#tags.set(home.id, this.#add(home));
+      if (tags) Object.assign(tags, { home, bottom });
+      else this.#tags.set(home.id, this.#add(home, bottom));
     }
     for (const id of gone) {
       this.#tags.get(id)?.name.destroy();
@@ -144,8 +148,8 @@ export class HomeLabels {
     }
   }
 
-  #add(home: MapHome): HomeTags {
-    const tags = { home, name: new Tag(), badge: new Tag() };
+  #add(home: MapHome, bottom: number): HomeTags {
+    const tags = { home, bottom, name: new Tag(), badge: new Tag() };
     this.#names.addChild(tags.name.sprite);
     this.#badges.addChild(tags.badge.sprite);
     return tags;
@@ -177,7 +181,13 @@ export class HomeLabels {
     this.#put(name, NAME, x, line);
   }
 
-  #showName({ home, name }: HomeTags, x: number, y: number, zoom: number, used: Box[]): void {
+  #showName(
+    { home, bottom, name }: HomeTags,
+    x: number,
+    y: number,
+    zoom: number,
+    used: Box[],
+  ): void {
     const { first, tier } = home;
     const size = first ? Math.max(FIRST.name, TIER[tier].name) : TIER[tier].name;
     const under = first ? FIRST.under : TIER[tier].under;
@@ -189,7 +199,9 @@ export class HomeLabels {
       return width;
     });
     // The first camp has more around it than the others.
-    const line = first ? y + 84 * zoom + 8 : y + 44 * zoom + 18;
+    // In a place that grew, it stands under the lowest building, as in mockup 0.2.
+    const below = first ? 84 * zoom + 8 : 44 * zoom + 18;
+    const line = y + Math.max(below, bottom === 0 ? 0 : (bottom + 2) * zoom + 18);
     // Its name goes when the edge of the screen would cut it off, as in the mockup.
     const whole = !first || x - name.halfWidth >= 10;
     if (!whole || !claim(used, name.halfWidth, x, line, size, 18)) name.sprite.visible = false;

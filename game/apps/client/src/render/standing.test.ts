@@ -119,7 +119,7 @@ describe('what stands on the land, on the screen', () => {
       .slice(0, 1)
       .map(({ cell }) => ({
         ...{ id: 1, name: 'Oakridge', civ: 0, tier: 'camp' as const, people: 10, regions: 1 },
-        ...{ cell, first: false },
+        ...{ cell, buildings: [], first: false },
       }));
     expect(homes).toHaveLength(1);
     expect(renew(standing, { ...world, homes })).toBeLessThanOrEqual(4);

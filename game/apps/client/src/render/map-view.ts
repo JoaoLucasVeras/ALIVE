@@ -271,6 +271,11 @@ export class MapView {
     this.#seconds = seconds;
   }
 
+  /** For somebody who wants no movement: buildings are shown as far as they really are. */
+  keepUp(): void {
+    this.#camps.keepUp();
+  }
+
   /** Moves people, carts, smoke and waves on. */
   animate(seconds: number): void {
     const time = (this.#seconds += seconds);
