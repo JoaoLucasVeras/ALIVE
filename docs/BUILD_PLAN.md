@@ -716,7 +716,8 @@ results recorded.
 2. [ ] Next tier: progress bar and the missing requirements in words.
 3. [ ] Roles, diet groups, workers by job, store amounts, who shares the
    store.
-4. [ ] Rival settlements show only what is known.
+4. [ ] Rival settlements show only what is known. Proposed in report 055: moves to C15, because the
+   screen does not get the places of others before version 0.6. Roles show once A22 gives them.
 
 **Needs:** C02, C12, A17. **Done when:** it matches the concept's panel using the real
 game.

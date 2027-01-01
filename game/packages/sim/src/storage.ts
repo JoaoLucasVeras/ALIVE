@@ -41,7 +41,11 @@ export type Room = (good: string) => Fx;
  * The room of places that share a store, all of one people. A place without a storehouse keeps a
  * little. Baskets and pottery make more room for food, and together they count twice.
  */
-export function roomOf(world: World, homes: readonly Settlement[], data: StorageRules): Room {
+export function roomOf(
+  world: Pick<World, 'civilisations'>,
+  homes: readonly Settlement[],
+  data: StorageRules,
+): Room {
   const { storage } = data.defaults;
   const usual = homes.reduce((sum, home) => add(sum, placeHolds(home, data)), fx(0));
   let food = usual;
@@ -61,7 +65,7 @@ function placeHolds({ buildings }: Settlement, { defaults }: StorageRules): Fx {
 
 /** Whether the people of these places know a technology. Independent peoples know none yet. */
 export function knows(
-  { civilisations }: World,
+  { civilisations }: Pick<World, 'civilisations'>,
   homes: readonly Settlement[],
   technology: string,
 ): boolean {

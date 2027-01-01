@@ -2,7 +2,7 @@ import type { GameData } from '@alive/data';
 import type { Region, RegionView, World } from '@alive/sim';
 import { canFind, FOG, knownRoads, viewRegion } from '@alive/sim';
 import type { PlayerView, RowChanges, ViewChanges } from './player-view.ts';
-import { applyChanges, viewWorld } from './player-view.ts';
+import { applyChanges, storesOf, viewWorld } from './player-view.ts';
 import { sameData } from './same-data.ts';
 
 /**
@@ -36,16 +36,18 @@ export class ViewFeed {
     const isOwn = ({ civ }: { civ: number | null }): boolean => civ === people;
     const regions = this.#regions(world);
     const settlements = rowChanges(told.settlements, world.settlements.filter(isOwn));
+    const stores = rowChanges(told.stores, storesOf(world, people));
     const movers = rowChanges(told.movers, world.movers.filter(isOwn));
     const roads = rowChanges(told.roads, knownRoads(world, people));
     const itself = !sameData(told.civilisation, civilisation);
-    const same = !regions && !settlements && !movers && !roads && !itself;
+    const same = !regions && !settlements && !stores && !movers && !roads && !itself;
     if (told.tick === world.tick && same) return undefined;
     const changes: ViewChanges = structuredClone({
       tick: world.tick,
       ...(regions && { regions }),
       ...(itself && { civilisation }),
       ...(settlements && { settlements }),
+      ...(stores && { stores }),
       ...(movers && { movers }),
       ...(roads && { roads }),
     });

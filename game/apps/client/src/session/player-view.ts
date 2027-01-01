@@ -1,6 +1,6 @@
 import type { GameData } from '@alive/data';
 import type { GridSize } from '@alive/hex';
-import type { Civilisation, Mover, RegionView, Road, Settlement, World } from '@alive/sim';
+import type { Civilisation, Mover, RegionView, Road, Settlement, Store, World } from '@alive/sim';
 import { knownRoads, viewRegion } from '@alive/sim';
 
 /**
@@ -20,6 +20,8 @@ export interface PlayerView {
   civilisation: Civilisation;
   /** Sorted by id. */
   settlements: readonly Settlement[];
+  /** What its settlements have in store. Sorted by id. */
+  stores: readonly Store[];
   /** Sorted by id. */
   movers: readonly Mover[];
   /** Those it knows of, finished. Sorted by id. */
@@ -33,6 +35,7 @@ export interface ViewChanges {
   regions?: RegionView[];
   civilisation?: Civilisation;
   settlements?: RowChanges<Settlement>;
+  stores?: RowChanges<Store>;
   movers?: RowChanges<Mover>;
   roads?: RowChanges<Road>;
 }
@@ -56,14 +59,21 @@ export function viewWorld(world: World, people: number, data: GameData): PlayerV
     regions: world.regions.map(({ id }) => viewRegion(world, people, id, data)),
     civilisation,
     settlements: world.settlements.filter(({ civ }) => civ === people),
+    stores: storesOf(world, people),
     movers: world.movers.filter(({ civ }) => civ === people),
     roads: knownRoads(world, people),
   });
 }
 
+/** The stores that a people's settlements use. Only places of one people ever share a store. */
+export function storesOf({ settlements, stores }: World, people: number): Store[] {
+  const own = new Set(settlements.flatMap(({ civ, store }) => (civ === people ? [store] : [])));
+  return stores.filter(({ id }) => own.has(id));
+}
+
 /** The next view. Parts that did not change are the same objects as before. */
 export function applyChanges(view: PlayerView, changes: ViewChanges): PlayerView {
-  const { tick, regions, civilisation, settlements, movers, roads } = changes;
+  const { tick, regions, civilisation, settlements, stores, movers, roads } = changes;
   const next = { ...view, tick };
   if (regions) {
     const all = [...view.regions];
@@ -72,6 +82,7 @@ export function applyChanges(view: PlayerView, changes: ViewChanges): PlayerView
   }
   if (civilisation) next.civilisation = civilisation;
   if (settlements) next.settlements = mergeRows(view.settlements, settlements);
+  if (stores) next.stores = mergeRows(view.stores, stores);
   if (movers) next.movers = mergeRows(view.movers, movers);
   if (roads) next.roads = mergeRows(view.roads, roads);
   return next;

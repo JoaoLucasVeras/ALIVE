@@ -36,7 +36,7 @@ describe('eating', () => {
     const world = table({ berries: 10, wood: 5 });
     eat(world, data);
     expect(left(world)).toEqual({ berries: 6000, wood: 5000 });
-    expect(home(world)).toMatchObject({ foodGroups: 1, hungryDays: 0 });
+    expect(home(world)).toMatchObject({ foodGroups: ['extras'], hungryDays: 0 });
   });
 
   it.each([
@@ -52,7 +52,7 @@ describe('eating', () => {
   it('eats evenly from as many groups as can give their part', () => {
     const world = table({ berries: 10, fish: 10, wild_grain: 10 });
     eat(world, data);
-    expect(home(world).foodGroups).toBe(3);
+    expect(home(world).foodGroups).toEqual(['staple', 'protein', 'extras']);
     expect(Object.values(left(world)).reduce((a, b) => a + b, 0)).toBe(26_000);
     for (const amount of Object.values(left(world)))
       expect(Math.abs(amount - 8667)).toBeLessThan(3);
@@ -61,14 +61,14 @@ describe('eating', () => {
   it('does not count a group with only a crumb, and does not waste it either', () => {
     const world = table({ berries: 10, fish: 0.5 });
     eat(world, data);
-    expect(home(world).foodGroups).toBe(1);
+    expect(home(world).foodGroups).toEqual(['extras']);
     expect(left(world)).toEqual({ berries: 6000, fish: 500 });
   });
 
   it('puts small rests together, which counts as one group', () => {
     const world = table({ berries: 1.9, fish: 1.2, wild_grain: 1 });
     eat(world, data);
-    expect(home(world)).toMatchObject({ foodGroups: 1, hungryDays: 0 });
+    expect(home(world)).toMatchObject({ foodGroups: ['extras'], hungryDays: 0 });
     expect(left(world)).toEqual({ wild_grain: 100 });
   });
 
@@ -82,13 +82,13 @@ describe('eating', () => {
     const world = table({ berries: 3.999 });
     eat(world, data);
     expect(left(world)).toEqual({});
-    expect(home(world)).toMatchObject({ foodGroups: 0, hungryDays: 1 });
+    expect(home(world)).toMatchObject({ foodGroups: [], hungryDays: 1 });
     eat(world, data);
     expect(home(world).hungryDays).toBe(2);
     const [store] = world.stores;
     if (store) putIn(store, 'fish', fx(4));
     eat(world, data);
-    expect(home(world)).toMatchObject({ foodGroups: 1, hungryDays: 0 });
+    expect(home(world)).toMatchObject({ foodGroups: ['protein'], hungryDays: 0 });
   });
 
   it('treats places that share a store alike, whichever comes first', () => {

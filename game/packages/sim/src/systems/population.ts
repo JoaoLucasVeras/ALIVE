@@ -15,14 +15,14 @@ export function updatePopulation(world: World, data: Pick<GameData, 'defaults'>)
       const left = sub(home.people, share(home.people, rules.hungerLossPercentPerDay));
       // Less than one person is nobody.
       home.people = left < fx(1) ? fx(0) : left;
-    } else if (home.foodGroups > 0) {
-      const faster = rules.growthByFoodGroups[home.foodGroups - 1] ?? fx(1);
+    } else if (home.foodGroups.length > 0) {
+      const faster = rules.growthByFoodGroups[home.foodGroups.length - 1] ?? fx(1);
       const born = mul(share(home.people, rules.growthPercentPerDay), faster);
       // A place with more people than homes keeps them, but does not grow.
       home.people = max(home.people, min(roomFor(home, data), add(home.people, born)));
     }
     // Nobody is left to be hungry or fed.
-    if (home.people === 0) [home.hungryDays, home.foodGroups] = [0, 0];
+    if (home.people === 0) [home.hungryDays, home.foodGroups] = [0, []];
   }
 }
 

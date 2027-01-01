@@ -7,6 +7,11 @@ function wait(session: MockSession, seconds: number): void {
 }
 const day = 2; // seconds
 
+/** The goods on the camp's panel, all groups together. */
+const goodsOf = (session: MockSession) =>
+  session.getState().settlements[0].stores.flatMap(({ goods }) => goods);
+const foodOf = (session: MockSession) => goodsOf(session).find(({ id }) => id === 'food');
+
 describe('the sample game', () => {
   it('starts like the mockup: ten people, three tents, year 1', () => {
     const {
@@ -15,8 +20,15 @@ describe('the sample game', () => {
       orders,
       offers,
     } = new MockSession().getState();
-    expect(settlement).toMatchObject({ people: 10, homes: 'Three tents', huts: [0, 0] });
-    expect(settlement.stores).toEqual({ food: 60, wood: 10, stone: 5 });
+    expect(settlement).toMatchObject({
+      people: 10,
+      homes: { words: 'Three tents.' },
+      huts: [0, 0],
+    });
+    expect(settlement.stores).toMatchObject([
+      { name: 'Food', goods: [{ amount: 60 }] },
+      { name: 'Materials', goods: [{ amount: 10 }, { amount: 5 }] },
+    ]);
     expect(date).toEqual({ year: 1, season: 'Spring', day: 1 });
     expect(orders).toEqual([]);
     expect(offers.map(({ order }) => order)).toEqual(['buildHuts', 'gatherFood', 'scoutEast']);
@@ -27,11 +39,12 @@ describe('the sample game', () => {
     session.send({ type: 'GiveOrder', order: 'gatherFood' });
     for (let i = 0; i < 20; i++) {
       wait(session, 2 * day);
-      const { stores, settlements } = session.getState();
-      const amounts = Object.fromEntries((stores ?? []).map(({ id, amount }) => [id, amount]));
-      expect(amounts).toEqual(settlements[0].stores);
+      const { stores } = session.getState();
+      const amounts = (all: readonly { id: string; amount: number }[] = []) =>
+        all.map(({ id, amount }) => [id, amount]);
+      expect(amounts(stores)).toEqual(amounts(goodsOf(session)));
       const food = stores?.find(({ id }) => id === 'food');
-      expect(food?.gained).toBe(settlements[0].gained.food);
+      expect(food?.gained).toBe(foodOf(session)?.gained);
     }
   });
 
@@ -76,22 +89,17 @@ describe('the sample game', () => {
     expect(session.getState().orders[0]).toMatchObject({ daysLeft: 15, progress: 0 });
     wait(session, 10 * day + 0.1);
     answer();
-    const before = session.getState().settlements[0].stores.food;
+    const before = foodOf(session)?.amount ?? 0;
     wait(session, 5 * day);
-    const {
-      settlements: [settlement],
-      orders,
-      ordersFinished,
-      messages,
-    } = session.getState();
-    expect(settlement.stores.food).toBeGreaterThan(before + 45);
-    expect(settlement.gained).toEqual({ food: 54 });
+    const { orders, ordersFinished, messages } = session.getState();
+    expect(foodOf(session)?.amount).toBeGreaterThan(before + 45);
+    expect(foodOf(session)?.gained).toBe(54);
     expect(orders[0]?.done).toBe(true);
     expect(ordersFinished).toBe(1);
     expect(messages[0]?.text).toContain('54 more food');
     wait(session, 7);
     expect(session.getState().orders).toEqual([]);
-    expect(session.getState().settlements[0].gained).toEqual({});
+    expect(foodOf(session)).not.toHaveProperty('gained');
   });
 
   it('raises the huts one after the other, and only once', () => {
@@ -110,7 +118,7 @@ describe('the sample game', () => {
       offers,
     } = session.getState();
     expect(settlement.huts).toEqual([1, 1]);
-    expect(settlement.homes).toContain('2 huts');
+    expect(settlement.homes).toMatchObject({ words: 'Two huts.' });
     expect(offers.find(({ order }) => order === 'buildHuts')?.blocked).toBe(
       'That is already done.',
     );
@@ -119,7 +127,7 @@ describe('the sample game', () => {
   it('moves workers for orders: six work, and the numbers always add up', () => {
     const session = new MockSession();
     const jobs = (): Record<string, number> =>
-      Object.fromEntries(session.getState().settlements[0].workers.map((w) => [w.job, w.people]));
+      Object.fromEntries(session.getState().settlements[0].work.map((w) => [w.kind, w.people]));
     expect(jobs()).toEqual({ Gathering: 3, Building: 3 });
     session.send({ type: 'GiveOrder', order: 'scoutEast' });
     expect(jobs()).toEqual({ Gathering: 3, Building: 1, Scouting: 2 });
@@ -183,6 +191,6 @@ describe('the sample game', () => {
   it('changes a little as time passes, without any orders', () => {
     const session = new MockSession();
     wait(session, 10 * day);
-    expect(session.getState().settlements[0].stores.food).toBeLessThan(60);
+    expect(foodOf(session)?.amount).toBeLessThan(60);
   });
 });

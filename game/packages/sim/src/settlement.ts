@@ -1,3 +1,4 @@
+import type { FoodGroup } from '@alive/data';
 import type { Site } from './construction.ts';
 import type { Making } from './crafting.ts';
 import type { Fx } from './fx.ts';
@@ -32,8 +33,8 @@ export interface Settlement {
   making: Making[];
   /** Days in a row without enough to eat. 0 when fed. */
   hungryDays: number;
-  /** How many food groups people ate from today. 0 when nobody was fed. */
-  foodGroups: number;
+  /** The food groups people ate from today: staples, protein, extras. Empty when they were not fed. */
+  foodGroups: FoodGroup[];
   /** The store it shares with the places its roads reach. Without one nobody eats, starves or is born yet. */
   store: number | null;
 }
@@ -55,7 +56,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     workRate: fx(1),
     making: [],
     hungryDays: 0,
-    foodGroups: 0,
+    foodGroups: [],
     store: null,
   };
 }

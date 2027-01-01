@@ -100,7 +100,7 @@ describe('hunger', () => {
   it('without end leaves an empty place, never less than nobody', () => {
     const { world, home } = camp();
     days(world, 400);
-    expect(home).toMatchObject({ people: 0, hungryDays: 0, foodGroups: 0 });
+    expect(home).toMatchObject({ people: 0, hungryDays: 0, foodGroups: [] });
     expect(world.settlements).toHaveLength(1);
   });
 

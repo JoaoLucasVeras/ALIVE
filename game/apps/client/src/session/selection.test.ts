@@ -9,8 +9,11 @@ const place = (id: number, ...regions: number[]): SettlementState => ({
   people: 10,
   regions,
   huts: [0, 0],
-  workers: [],
-  gained: {},
+  homes: { room: 10, words: 'The first tents.', full: false },
+  sites: [],
+  work: [],
+  stores: [],
+  sharedWith: [],
   neighbours: [],
 });
 const places = [place(2, 40, 41), place(5, 7), place(9, 90)];

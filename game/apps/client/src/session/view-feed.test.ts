@@ -12,6 +12,8 @@ import {
   farm,
   FOG,
   fx,
+  openStore,
+  putIn,
   reveal,
   rng,
   setClaim,
@@ -53,7 +55,7 @@ const stir: System = {
     for (const mover of world.movers) {
       if (rng.chance(luck, fx(0.2))) mover.region = any(neighbourIds(world.size, mover.region));
     }
-    switch (rng.int(luck, 14)) {
+    switch (rng.int(luck, 16)) {
       case 0:
         region.owner = rng.chance(luck, fx(0.3)) ? null : people.id;
         break;
@@ -115,7 +117,17 @@ const stir: System = {
       case 13: {
         const road = world.roads[0];
         if (road) cutRoad(world, road.from, road.to);
+        break;
       }
+      case 14: {
+        const place = any(world.settlements);
+        if (place.store === null && !world.stores.some(({ id }) => id === place.id)) {
+          openStore(world, place);
+        }
+        break;
+      }
+      case 15:
+        if (world.stores.length > 0) putIn(any(world.stores), 'wood', fx(rng.int(luck, 9)));
     }
   },
 };
@@ -149,6 +161,17 @@ describe('what the screen is told', () => {
     expect(feed.next(world)).toBeUndefined();
   });
 
+  it('is one store when something is put in it', () => {
+    const world = camps();
+    for (const place of world.settlements) openStore(world, place);
+    const feed = new ViewFeed(world, 0, data);
+    const [own, other] = world.stores;
+    if (own) putIn(own, 'berries', fx(3));
+    if (other) putIn(other, 'berries', fx(5));
+    const changed = [{ id: 0, goods: [{ good: 'berries', amount: 3000 }] }];
+    expect(feed.next(world)).toEqual({ tick: 0, stores: { changed, removed: [] } });
+  });
+
   it('is one region when one region changes', () => {
     const world = camps();
     const feed = new ViewFeed(world, 0, data);
@@ -173,11 +196,13 @@ describe('what the screen is told', () => {
     expect(feed.next(world)?.regions).toMatchObject([{ land: { id: first.id }, now: null }]);
   });
 
-  it('leaves out other peoples, their places and their scouts', () => {
+  it('leaves out other peoples, their places, their stores and their scouts', () => {
     const world = camps();
+    for (const place of world.settlements) openStore(world, place);
     const { told } = new ViewFeed(world, 1, data);
     expect(told.civilisation.id).toBe(1);
     expect(told.settlements.map(({ civ }) => civ)).toEqual([1]);
+    expect(told.stores.map(({ id }) => id)).toEqual([1]);
     expect(told.movers.map(({ civ }) => civ)).toEqual([1]);
     expect(told.start).toBe(world.starts[1]);
   });

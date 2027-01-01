@@ -1,0 +1,133 @@
+/* The settlement panel, from the mockup of report 055. Works together with panels.css. */
+#settlement.below {
+  mask-image: linear-gradient(#000 calc(100% - 34px), #0005);
+}
+#settlement .under {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+#settlement .btn.here {
+  margin: 0;
+}
+#settlement :is(h3, h4) {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#settlement h3 {
+  align-items: baseline;
+}
+#settlement h3 b {
+  font-weight: inherit;
+}
+#settlement :is(h3, h4) span {
+  font: 400 11.5px var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+#settlement h4 {
+  font: 500 11.5px var(--body);
+  color: var(--ink);
+  margin: 9px 0 4px;
+}
+#settlement h4:first-of-type {
+  margin-top: 4px;
+}
+#settlement h4 span {
+  color: var(--muted);
+}
+/* Only for screen readers. */
+#settlement .spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.needs {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+.needs li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.needs i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  font: 700 9px/1 var(--body);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.needs .done {
+  color: var(--muted);
+}
+.needs .done i {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--ui-solid);
+}
+.chips {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+.chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 11.5px;
+  border: 1px solid transparent;
+}
+.chip.off {
+  background: none;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+  font-weight: 400;
+}
+#settlement .jobs small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11.5px;
+  margin: -3px 0 3px;
+}
+#settlement .jobs > span {
+  text-align: left;
+  color: inherit;
+}
+#settlement .jobs > .bar + span {
+  text-align: right;
+  color: var(--muted);
+}
+#settlement .jobs.sites {
+  grid-template-columns: minmax(70px, max-content) 1fr max-content;
+  margin-top: 5px;
+}
+#settlement .jobs > span.wait {
+  grid-column: 2 / -1;
+  text-align: right;
+  color: var(--warn);
+}
+.note.rest {
+  margin-top: 4px;
+}
+.stores .full {
+  font-style: normal;
+  color: var(--warn);
+  font-size: 10.5px;
+  margin-left: 5px;
+}

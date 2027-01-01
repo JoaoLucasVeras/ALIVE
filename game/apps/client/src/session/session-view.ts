@@ -17,7 +17,6 @@ export interface SessionView<State = GameState> {
 
 export type Advisor = 'Steward' | 'Pathfinder' | 'Scholar' | 'Envoy';
 export type Season = 'Spring' | 'Summer' | 'Autumn' | 'Winter';
-export type Good = 'food' | 'wood' | 'stone';
 
 export interface GameState {
   civ: string;
@@ -73,17 +72,56 @@ export interface SettlementState {
   people: number;
   /** Ids of the regions it covers. The first is its centre. */
   regions: readonly number[];
-  next?: { tier: string; people: number; needs: string };
-  homes?: string;
+  next?: NextTier;
+  /** Left out for a place that has no store to eat from yet. */
+  food?: FoodState;
+  homes: { room: number; words: string; full: boolean };
+  /** What is going up or wanted, the most important first. */
+  sites: SiteState[];
   /** How far each of the two huts is, from 0 to 1. */
   huts: [first: number, second: number];
-  workers: { job: string; people: number }[];
+  /** The kinds of work somebody does. `parts` says what they gather or make, such as "Berries 3". */
+  work: { kind: string; people: number; parts: string[] }[];
   /** Who does not work, in words. */
   others?: string;
-  stores?: Record<Good, number>;
-  /** What an order has just added to a store. Shown for a few seconds. */
-  gained: Partial<Record<Good, number>>;
+  /** What is in store, by group. A group with nothing in it is left out, and so is a good. */
+  stores: StoreGroup[];
+  /** The places that share the store by road. */
+  sharedWith: string[];
   neighbours: string[];
+}
+
+export interface NextTier {
+  tier: string;
+  /** How many people it takes. */
+  people: number;
+  /** What else it takes. */
+  needs: { what: string; done: boolean }[];
+}
+
+export interface FoodState {
+  /** How long the store lasts, in days. */
+  days: number;
+  groups: { name: string; eaten: boolean }[];
+  /** What the food does to the people, in words. Left out before the first meal. */
+  words?: string;
+  /** Whether people went without enough today. */
+  hungry: boolean;
+}
+
+export interface SiteState {
+  name: string;
+  /** From 0 to 1. */
+  done: number;
+  /** What it cannot begin without, in words, such as "wood". */
+  waitsFor?: string;
+}
+
+export interface StoreGroup {
+  name: string;
+  /** How much fits of each good. Left out where nothing limits it. */
+  room?: number;
+  goods: { id: string; name: string; amount: number; full: boolean; gained?: number }[];
 }
 
 /** A people that holds or claims land. */
