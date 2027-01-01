@@ -326,6 +326,9 @@ exactly as it was, so a game goes on as if it had never stopped. Both work in br
 | `newer version` | A newer version made it                                             |
 | `other build`   | The same version made it, but with other numbers in `packages/data` |
 
+`saveWorld` takes a third part, `beside`: plain data that is no part of the world and does not change it. `GameHost` puts the
+recording so far in it, and what the screen wants to have again. `loadSave` gives both back.
+
 The version is `GAME_VERSION` in `game-version.ts`. A test keeps it equal to `package.json`, so change both together. Raise
 it for every version that teammates get: a changed rule is not noticed any other way.
 
@@ -343,12 +346,12 @@ whole game is a small file. The code is in `sim/src/replay`.
 | `replayDifference(recording, replay)` | Says from which day on the two differ, or nothing when they are the same   |
 
 `WorkerSession.recording()` gives the recording of the game that is being played. After a fault in the rules it still does,
-and its replay meets the same fault. No button in the game asks for it yet.
+and its replay meets the same fault. The button is in the saved games, and on the card of a game that has stopped.
 
 - **Older versions.** A recording from another version is refused, like a save, because other rules would play it out
   differently.
 - **Speed and pauses** are not in it. They never change the world.
-- **A game that was loaded** has no recording, because a save does not say what came before it.
+- **A game that was loaded** keeps its recording since the first day, because the save holds it.
 - **The day that is named** can be one too late: a fingerprint is read in twenty parts during the day.
 
 `npm run replay` plays the two recorded games in `tools/replays` again. GitHub does it on Windows and Linux with every
@@ -379,12 +382,22 @@ const file = await session.save();
 | `advisor-words.ts`       | Small words for the advisors: numbers, names, who does what                                  |
 | `supplies-left.ts`       | How many days food and tools last                                                            |
 | `describe-settlement.ts` | What the settlement panel shows: next tier, food, homes, buildings, work and stores          |
+| `game-keeper.ts`         | Saves one game: when asked, after every five minutes of play, and when it is left            |
+| `save-shelf.ts`          | All saves in this browser, for the screens that show them                                    |
+| `save-store.ts`          | Keeps them in the browser's database                                                         |
+| `left-behind.ts`         | Holds the last save of a page that is being closed, until the game is opened again           |
+| `save-list.ts`           | What the list knows of a save, and which automatic ones go when a new one comes              |
+| `save-words.ts`          | Small words for saves: when, how large, and the name of a file                               |
 | `messages.ts`            | Everything the two sides can say to each other                                               |
 | `worker.ts`              | The thread itself: only a clock, the design data and a `GameHost`                            |
 | `game-host.ts`           | Runs one world: ticks, commands, saves, and what to do after a fault                         |
 | `pace.ts`                | When the next tick comes, at 10 or 20 ticks a second                                         |
 | `player-view.ts`         | What the screen gets: what one people knows. Add a table here when a later step needs it     |
 | `view-feed.ts`           | Finds what changed since the last tick, by comparing the world with what the screen was told |
+
+**When a page closes** there is no time left to pack a world or to wait for a database. So the keeper makes a save ready every
+five seconds of play, and writes it to `localStorage` at that moment. The next time the game opens, `SaveShelf.look` moves it
+into the list. `panels/saves-screen.tsx` shows the list, and `panels/welcome-back.tsx` the card for somebody who comes back.
 
 While the page is out of sight, as when another browser tab is shown, the world stands still. The speed that is set stays
 the same, so the game goes on by itself afterwards.

@@ -25,13 +25,14 @@ export function regionAt(camera: Camera, size: GridSize, x: number, y: number): 
 
 /**
  * Tells clicks and taps from dragging and pinching, and follows the mouse. Call the result once a
- * frame, because the map also moves under a mouse that stands still.
+ * frame, because the map also moves under a mouse that stands still. It ends with the `signal`.
  */
 export function connectPointing(
   element: HTMLElement,
   camera: Camera,
   size: GridSize,
   { pick, point }: PointingActions,
+  signal?: AbortSignal,
 ): (seconds: number) => void {
   /** Where every finger or pressed mouse button was last. */
   const down = new Map<number, { x: number; y: number }>();
@@ -47,13 +48,17 @@ export function connectPointing(
     return { x: event.clientX - box.left, y: event.clientY - box.top };
   };
 
-  element.addEventListener('pointerdown', (event) => {
+  const listen = <Kind extends keyof HTMLElementEventMap>(
+    kind: Kind,
+    hear: (event: HTMLElementEventMap[Kind]) => void,
+  ): void => element.addEventListener(kind, hear, signal && { signal });
+  listen('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     down.set(event.pointerId, local(event));
     // Two fingers pinch, and never click.
     moved = down.size === 1 ? 0 : Infinity;
   });
-  element.addEventListener('pointermove', (event) => {
+  listen('pointermove', (event) => {
     const at = local(event);
     const before = down.get(event.pointerId);
     if (before) {
@@ -65,13 +70,13 @@ export function connectPointing(
     rested = 0;
     byHand = true;
   });
-  element.addEventListener('pointerup', (event) => {
+  listen('pointerup', (event) => {
     if (!down.delete(event.pointerId) || moved > STILL) return;
     const { x, y } = local(event);
     pick(regionAt(camera, size, x, y));
   });
-  element.addEventListener('pointercancel', (event) => down.delete(event.pointerId));
-  element.addEventListener('pointerleave', () => (mouse = undefined));
+  listen('pointercancel', (event) => down.delete(event.pointerId));
+  listen('pointerleave', () => (mouse = undefined));
 
   return (seconds) => {
     const at = down.size === 0 ? mouse : undefined;

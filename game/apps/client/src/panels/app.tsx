@@ -1,6 +1,8 @@
 import type { Speed } from '@alive/sim';
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import type { GameKeeper } from '../session/game-keeper.ts';
+import type { SaveShelf } from '../session/save-shelf.ts';
 import type { Selection } from '../session/selection.ts';
 import { nextSettlement } from '../session/selection.ts';
 import type { Message, SessionView } from '../session/session-view.ts';
@@ -10,7 +12,10 @@ import { GuidancePanel } from './guidance-panel.tsx';
 import { GuideCard } from './guide-card.tsx';
 import { HoverCard } from './hover-card.tsx';
 import { OrderComposer } from './order-composer.tsx';
+import { NotSavedCard } from './not-saved-card.tsx';
 import { RegionPanel } from './region-panel.tsx';
+import type { LoadGame } from './saves-screen.tsx';
+import { SavesScreen } from './saves-screen.tsx';
 import { SettlementPanel } from './settlement-panel.tsx';
 import type { MapControl } from './small-map.tsx';
 import { SmallMap } from './small-map.tsx';
@@ -24,14 +29,37 @@ interface Props {
   session: SessionView;
   map: MapControl;
   selection: Selection;
+  /** Left out for a game that cannot be saved. */
+  saving?: Saving | undefined;
+}
+
+/** What the panels need to save this game and to load another. */
+export interface Saving {
+  keeper: GameKeeper;
+  shelf: SaveShelf;
+  load: LoadGame;
 }
 
 /** Every panel around the map. On a phone the side panels open with buttons, one at a time. */
-function App({ session, map, selection }: Props) {
+function App({ session, map, selection, saving }: Props) {
   const picked = useSelection(selection, (from) => from.picked);
   const [side, setSide] = useState<Side>();
   const [composing, setComposing] = useState(false);
+  const [saves, setSaves] = useState(false);
+  /** Whether something in front of the game has the keyboard. */
+  const busy = composing || saves;
   const speedBefore = useRef<Speed>(1);
+
+  const openSaves = (): void => {
+    saving?.keeper.hold();
+    setSide(undefined);
+    setSaves(true);
+  };
+  const closeSaves = (): void => {
+    saving?.keeper.goOn();
+    setSaves(false);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('.toSaves')?.focus());
+  };
 
   /** Takes the map to the place of a message. On a phone no panel opens, so that the map stays in sight. */
   const onlyMap = useRef(false);
@@ -75,7 +103,7 @@ function App({ session, map, selection }: Props) {
     if (picked && panel && panel.width > 0) map.uncover(picked.region, panel);
   }, [picked, side]);
   useEffect(() => {
-    if (composing) return;
+    if (busy) return;
     // Tab goes through the settlements, unless the keyboard is what brought the player to a button.
     let clicked = false;
     const onPress = (): void => void (clicked = true);
@@ -101,7 +129,7 @@ function App({ session, map, selection }: Props) {
       removeEventListener('keydown', onKey);
       removeEventListener('pointerdown', onPress, true);
     };
-  }, [composing]);
+  }, [busy]);
 
   const toggle = (name: Side, label: string) => (
     <button
@@ -114,7 +142,11 @@ function App({ session, map, selection }: Props) {
   );
   return (
     <>
-      <TopBar session={session} held={composing} />
+      <TopBar
+        session={session}
+        held={busy}
+        onSaves={saving && !composing ? openSaves : undefined}
+      />
       <GuidancePanel session={session} open={side === 'guidance'} onGiveOrder={openComposer} />
       {picked && picked.settlement === undefined ? (
         <RegionPanel
@@ -140,14 +172,23 @@ function App({ session, map, selection }: Props) {
       <AdvisorsFeed session={session} onPlace={jump} />
       {composing && <OrderComposer session={session} onClose={closeComposer} />}
       {!composing && <DecisionCard session={session} />}
-      <StoppedCard session={session} />
+      <StoppedCard session={session} keeper={saving?.keeper} onSaves={saving && openSaves} />
+      {saving && !saves && <NotSavedCard keeper={saving.keeper} onSaves={openSaves} />}
       <GuideCard session={session} hidden={composing} onGiveOrder={openComposer} />
       <SmallMap map={map} />
-      {!composing && <HoverCard session={session} selection={selection} />}
+      {!busy && <HoverCard session={session} selection={selection} />}
       <div class="toggles">
         {toggle('guidance', 'Orders')}
         {toggle('settlement', picked && picked.settlement === undefined ? 'Land' : 'Settlement')}
       </div>
+      {saving && saves && (
+        <SavesScreen
+          shelf={saving.shelf}
+          playing={{ keeper: saving.keeper, session }}
+          load={saving.load}
+          onClose={closeSaves}
+        />
+      )}
     </>
   );
 }
@@ -159,6 +200,11 @@ function leaveButton(): void {
 
 export function showPanels(place: HTMLElement, props: Props): void {
   render(<App {...props} />, place);
+}
+
+/** Takes everything away that this or another screen shows there. */
+export function clearPanels(place: HTMLElement): void {
+  render(null, place);
 }
 
 /** Only the small map, for land without a game. */

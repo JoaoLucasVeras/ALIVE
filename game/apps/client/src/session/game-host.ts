@@ -1,9 +1,9 @@
 import type { GameData } from '@alive/data';
-import type { ReplayOptions, Speed, World } from '@alive/sim';
+import type { PrintSoFar, RecordedSoFar, ReplayOptions, Speed, World } from '@alive/sim';
 import {
   applyCommands,
   DailyFingerprint,
-  loadWorld,
+  loadSave,
   Recorder,
   SaveError,
   saveWorld,
@@ -32,11 +32,19 @@ export interface HostOptions {
   start?: ReplayOptions['start'];
 }
 
+/** What a save holds beside the world. */
+interface Beside {
+  recorded?: RecordedSoFar;
+  print?: PrintSoFar;
+  /** What the screen asked to keep. */
+  screen?: unknown;
+}
+
 interface Game {
   world: World;
   print: DailyFingerprint;
   feed: ViewFeed;
-  /** Only for a game that began here. A save does not say what came before it. */
+  /** Left out only for a save that says nothing of what came before it. */
   recorder?: Recorder;
 }
 
@@ -64,9 +72,15 @@ export class GameHost {
       case 'start':
       case 'load':
         try {
-          const world = await this.#world(message);
-          const recorder = message.type === 'start' && new Recorder(message.settings);
-          this.#begin(world, message.speed, recorder || undefined);
+          if (message.type === 'start') {
+            const { data, start = startGame } = this.#options;
+            const recorded = { settings: message.settings, commands: [], days: [] };
+            this.#begin(start(message.settings, data), message.speed, { recorded });
+          } else {
+            const { world, beside } = await loadSave(message.file, this.#options.data);
+            // The file has not been changed since `#save` wrote it.
+            this.#begin(world, message.speed, (beside ?? {}) as Beside);
+          }
         } catch (error) {
           this.#options.post({ type: 'refused', reason: reasonOf(error) });
         }
@@ -77,21 +91,18 @@ export class GameHost {
         this.#hidden = message.hidden;
         return this.#keepPace();
       case 'save':
-        return this.#answer(message.request, ({ world }) => saveWorld(world, this.#options.data));
+        return this.#answer(message.request, (game) => this.#save(game, message.screen));
       case 'record':
         return this.#answer(message.request, (game) => this.#recording(game));
     }
   }
 
-  async #world(message: ToWorker & { type: 'start' | 'load' }): Promise<World> {
-    const { data, start = startGame } = this.#options;
-    return message.type === 'load' ? loadWorld(message.file, data) : start(message.settings, data);
-  }
-
-  #begin(world: World, speed: Speed, recorder?: Recorder): void {
+  #begin(world: World, speed: Speed, { recorded, print: sofar, screen }: Beside): void {
     const feed = new ViewFeed(world, PLAYER, this.#options.data);
-    this.#game = { world, print: new DailyFingerprint(world), feed, ...(recorder && { recorder }) };
-    this.#options.post({ type: 'ready', view: feed.told, speed });
+    const print = new DailyFingerprint(world, sofar);
+    const recorder = recorded && new Recorder(recorded.settings, recorded);
+    this.#game = { world, print, feed, ...(recorder && { recorder }) };
+    this.#options.post({ type: 'ready', view: feed.told, speed, screen });
     this.#speed = speed;
     this.#keepPace();
   }
@@ -145,8 +156,17 @@ export class GameHost {
     }
   }
 
+  #save({ world, print, recorder }: Game, screen: unknown): Promise<Uint8Array> {
+    const beside: Beside = {
+      ...(recorder && { recorded: recorder.sofar }),
+      ...(print.sofar && { print: print.sofar }),
+      ...(screen !== undefined && { screen }),
+    };
+    return saveWorld(world, this.#options.data, beside);
+  }
+
   #recording({ world, recorder }: Game, fault?: string): Uint8Array {
-    if (!recorder) throw new Error('A game that was loaded from a save has no recording.');
+    if (!recorder) throw new Error('The save this game was loaded from holds no recording.');
     return writeRecording(recorder.upTo(world, fault), this.#options.data);
   }
 

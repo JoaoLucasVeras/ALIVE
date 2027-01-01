@@ -194,7 +194,7 @@ Count on 2027-01-01: 63 done, 1 now, 73 left to do (137 items).
 
 - [ ] **136. The save and load screen:** buttons to save and load, a list of saves and automatic saving, and a
   button that saves a recording of the game (report 050). Added 2026-12-22 with the go-ahead for item 32. Started
-  2027-01-01; its mockup is waiting for approval. (C37)
+  2027-01-01; the mockup was approved the same day. Report 059 is waiting for approval. (C37)
 
 Item 53, the first speed check, is postponed.
 

@@ -43,6 +43,8 @@ const newThread = (): Thread =>
  * and `close` this one when the new one is there. So a file that is refused costs nobody a game.
  */
 export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
+  /** What the screen kept in the save that this game was loaded from. */
+  readonly kept: unknown;
   readonly #thread: Thread;
   readonly #page: Page | undefined;
   readonly #look = (): void => this.#post({ type: 'hidden', hidden: this.#page?.hidden ?? false });
@@ -85,9 +87,10 @@ export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
 
   private constructor(
     thread: Thread,
-    { view, speed }: FromWorker & { type: 'ready' },
+    { view, speed, screen }: FromWorker & { type: 'ready' },
     page?: Page,
   ) {
+    this.kept = screen;
     this.#thread = thread;
     this.#page = page;
     this.#state = { ...view, speed };
@@ -111,25 +114,31 @@ export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
     if (this.#ended === undefined) this.#post({ type: 'command', command });
   }
 
-  /** The world as a file, as it is when the request arrives. The game goes on meanwhile. */
-  save(): Promise<Uint8Array> {
-    return this.#ask('save');
+  /**
+   * The world as a file, as it is when the request arrives. The game goes on meanwhile. `screen` is
+   * plain data, which is there again as `kept` when the file is loaded.
+   */
+  save(screen?: unknown): Promise<Uint8Array> {
+    return this.#ask((request) => ({ type: 'save', request, screen }));
   }
 
   /**
    * The game up to now as a recording: how it began and every command, for `readRecording`. It can
-   * still be had after a fault in the rules, to look for the fault. A game that was loaded has none.
+   * still be had after a fault in the rules, to look for the fault. A loaded game goes on with the
+   * recording that is in its save.
    */
   recording(): Promise<Uint8Array> {
-    return this.#lastRecording ? Promise.resolve(this.#lastRecording) : this.#ask('record');
+    return this.#lastRecording
+      ? Promise.resolve(this.#lastRecording)
+      : this.#ask((request) => ({ type: 'record', request }));
   }
 
-  #ask(type: 'save' | 'record'): Promise<Uint8Array> {
+  #ask(message: (request: number) => ToWorker): Promise<Uint8Array> {
     return new Promise((resolve, reject) => {
       if (this.#ended !== undefined) return reject(new Error(this.#ended));
       const request = this.#nextRequest++;
       this.#saves.set(request, { resolve, reject });
-      this.#post({ type, request });
+      this.#post(message(request));
     });
   }
 

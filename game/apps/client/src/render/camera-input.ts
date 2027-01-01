@@ -9,8 +9,15 @@ const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
   ArrowDown: [0, -1],
 };
 
-/** Connects the mouse, touch and keyboard to the camera. Call the result once a frame. */
-export function connectCameraInput(element: HTMLElement, camera: Camera): (s: number) => void {
+/**
+ * Connects the mouse, touch and keyboard to the camera, until the `signal`. Call the result once a
+ * frame.
+ */
+export function connectCameraInput(
+  element: HTMLElement,
+  camera: Camera,
+  signal: AbortSignal,
+): (seconds: number) => void {
   const fingers = new Map<number, { x: number; y: number }>();
   const held = new Set<string>();
 
@@ -25,30 +32,38 @@ export function connectCameraInput(element: HTMLElement, camera: Camera): (s: nu
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, spread: Math.hypot(a.x - b.x, a.y - b.y) };
   };
 
-  element.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    element.setPointerCapture(event.pointerId);
-    fingers.set(event.pointerId, local(event));
-    camera.stopZoom();
-    camera.stopGlide();
-    element.classList.add('dragging');
-  });
-  element.addEventListener('pointermove', (event) => {
-    if (!fingers.has(event.pointerId)) return;
-    const before = grip();
-    fingers.set(event.pointerId, local(event));
-    const after = grip();
-    camera.dragBy(after.x - before.x, after.y - before.y);
-    if (before.spread > 0 && after.spread > 0) {
-      camera.zoomTo((camera.zoom * after.spread) / before.spread, after.x, after.y);
-    }
-  });
+  element.addEventListener(
+    'pointerdown',
+    (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      element.setPointerCapture(event.pointerId);
+      fingers.set(event.pointerId, local(event));
+      camera.stopZoom();
+      camera.stopGlide();
+      element.classList.add('dragging');
+    },
+    { signal },
+  );
+  element.addEventListener(
+    'pointermove',
+    (event) => {
+      if (!fingers.has(event.pointerId)) return;
+      const before = grip();
+      fingers.set(event.pointerId, local(event));
+      const after = grip();
+      camera.dragBy(after.x - before.x, after.y - before.y);
+      if (before.spread > 0 && after.spread > 0) {
+        camera.zoomTo((camera.zoom * after.spread) / before.spread, after.x, after.y);
+      }
+    },
+    { signal },
+  );
   const release = (event: PointerEvent): void => {
     fingers.delete(event.pointerId);
     if (fingers.size === 0) element.classList.remove('dragging');
   };
-  element.addEventListener('pointerup', release);
-  element.addEventListener('pointercancel', release);
+  element.addEventListener('pointerup', release, { signal });
+  element.addEventListener('pointercancel', release, { signal });
 
   element.addEventListener(
     'wheel',
@@ -59,20 +74,24 @@ export function connectCameraInput(element: HTMLElement, camera: Camera): (s: nu
       const { x, y } = local(event);
       camera.zoomBy(Math.exp(-pixels * 0.0015), x, y);
     },
-    { passive: false },
+    { passive: false, signal },
   );
 
-  addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return;
-    if (event.key in ARROWS) held.add(event.key);
-    else if (event.key === '+' || event.key === '=') camera.zoomBy(KEY_ZOOM_STEP);
-    else if (event.key === '-' || event.key === '_') camera.zoomBy(1 / KEY_ZOOM_STEP);
-    else return;
-    event.preventDefault();
-  });
-  addEventListener('keyup', (event) => held.delete(event.key));
+  addEventListener(
+    'keydown',
+    (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return;
+      if (event.key in ARROWS) held.add(event.key);
+      else if (event.key === '+' || event.key === '=') camera.zoomBy(KEY_ZOOM_STEP);
+      else if (event.key === '-' || event.key === '_') camera.zoomBy(1 / KEY_ZOOM_STEP);
+      else return;
+      event.preventDefault();
+    },
+    { signal },
+  );
+  addEventListener('keyup', (event) => held.delete(event.key), { signal });
   // A key let go in another window would otherwise stay held.
-  addEventListener('blur', () => held.clear());
+  addEventListener('blur', () => held.clear(), { signal });
 
   return (seconds) => {
     for (const key of held) {

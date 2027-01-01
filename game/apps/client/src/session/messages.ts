@@ -13,14 +13,15 @@ export type ToWorker =
   /** Whether the page is out of sight. Meanwhile the world stands still, and keeps its speed. */
   | { type: 'hidden'; hidden: boolean }
   /** `request` comes back with the answer. */
-  | { type: 'save'; request: number }
+  /** `screen` is plain data that the screen wants to have again when the save is loaded. */
+  | { type: 'save'; request: number; screen?: unknown }
   /** Asks for the recording of the game up to now. It comes back as `saved` too. */
   | { type: 'record'; request: number };
 
 /** What the thread that runs the world tells the screen. */
 export type FromWorker =
   /** The world is there, and time begins to pass. Everything the player knows. */
-  | { type: 'ready'; view: PlayerView; speed: Speed }
+  | { type: 'ready'; view: PlayerView; speed: Speed; screen?: unknown }
   /** The world could not be started or loaded. */
   | { type: 'refused'; reason: Reason }
   /** After every tick, and after a command that changed something. */
@@ -29,7 +30,7 @@ export type FromWorker =
   | { type: 'not saved'; request: number; reason: Reason }
   /**
    * A fault in the simulation. The world is broken off in the middle of a tick, for good. The
-   * recording plays the game up to the same fault. A game that was loaded has none.
+   * recording plays the game up to the same fault.
    */
   | { type: 'stopped'; reason: Reason; recording?: Uint8Array };
 

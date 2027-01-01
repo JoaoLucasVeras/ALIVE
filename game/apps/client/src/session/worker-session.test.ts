@@ -13,6 +13,7 @@ import {
   replayDifference,
   SaveError,
   saveWorld,
+  startGame,
   step,
   SYSTEMS,
   updateSight,
@@ -74,7 +75,7 @@ describe('a world that runs beside the screen', () => {
     expect(heard).toHaveLength(10);
     expect(heard).toEqual(codes);
     const saved = await session.save();
-    expect(saved).toEqual(await saveWorld(world, data));
+    expect(await loadWorld(saved, data)).toEqual(world);
     expect(session.getState()).toMatchObject(viewWorld(world, 0, data));
   });
 
@@ -321,11 +322,32 @@ describe('the recording of a game', () => {
     expect(replayDifference(game, playRecording(game, data))).toContain('did not happen again');
   });
 
-  it('does not exist for a game that was loaded, which goes on all the same', async () => {
-    const first = await WorkerSession.start(settings, real());
+  it('goes on in a loaded game, saved at any moment of a day, as if it had never stopped', async () => {
+    const whole = real();
+    const first = await WorkerSession.start(settings, whole);
+    let part = real();
+    let second = await WorkerSession.start(settings, part);
+    for (const ms of [700, 1300, 2100, 1900, 100]) {
+      for (const session of [first, second]) session.send(command(1, ms));
+      whole.clock.pass(ms);
+      part.clock.pass(ms);
+      const file = await second.save({ note: ms });
+      second.close();
+      part = real();
+      second = await WorkerSession.load(file, { thread: part.thread });
+      expect(second.kept).toEqual({ note: ms });
+    }
+    const recording = readRecording(await second.recording(), data);
+    expect(recording).toEqual(readRecording(await first.recording(), data));
+    expect(recording.days).toHaveLength(3);
+    expect(playRecording(recording, data)).toEqual(recording);
+  });
+
+  it('does not exist for a save without one, which goes on all the same', async () => {
     const two = real();
-    const second = await WorkerSession.load(await first.save(), two);
-    await expect(second.recording()).rejects.toThrow('loaded from a save has no recording');
+    const second = await WorkerSession.load(await saveWorld(startGame(settings, data), data), two);
+    expect(second.kept).toBeUndefined();
+    await expect(second.recording()).rejects.toThrow('holds no recording');
     two.clock.pass(500);
     expect(second.getState().tick).toBe(5);
     second.close();

@@ -1,13 +1,21 @@
 import type { PlayerCommand } from '@alive/sim';
 import { checkCommand, TICKS_PER_DAY } from '@alive/sim';
+import type { KeptNews } from './advisor-news.ts';
 import { AdvisorNews } from './advisor-news.ts';
 import { describeGame, nameOfPeople } from './describe-game.ts';
 import { describeRegion } from './describe-region.ts';
 import { StoreHistory } from './describe-stores.ts';
 import { sameData } from './same-data.ts';
 import type { GameState, RegionState, SessionView } from './session-view.ts';
+import type { KeptWays } from './way-changes.ts';
 import { WayHistory } from './way-changes.ts';
 import type { WorkerSession } from './worker-session.ts';
+
+export interface KeptGame {
+  stores: StoreHistory['kept'];
+  ways: KeptWays;
+  news: KeptNews;
+}
 
 /**
  * The real game for the panels: turns what the player knows of the world into what they show. It
@@ -17,13 +25,17 @@ import type { WorkerSession } from './worker-session.ts';
 export class LiveSession implements SessionView {
   readonly #world: WorkerSession;
   readonly #listeners = new Set<() => void>();
-  readonly #history = new StoreHistory();
-  readonly #ways = new WayHistory();
-  readonly #news = new AdvisorNews();
+  readonly #history: StoreHistory;
+  readonly #ways: WayHistory;
+  readonly #news: AdvisorNews;
   #state: GameState;
 
-  constructor(world: WorkerSession) {
+  /** For a game that was saved, give what `kept` was then. */
+  constructor(world: WorkerSession, kept?: KeptGame) {
     this.#world = world;
+    this.#history = new StoreHistory(kept?.stores);
+    this.#ways = new WayHistory(kept?.ways);
+    this.#news = new AdvisorNews(kept?.news);
     this.#state = this.#describe();
     world.subscribe(({ regions }) => this.#read(regions !== undefined));
   }
@@ -35,6 +47,11 @@ export class LiveSession implements SessionView {
 
   getState(): GameState {
     return this.#state;
+  }
+
+  /** What the panels know that is not in the world, such as the messages. Plain data for a save. */
+  get kept(): KeptGame {
+    return { stores: this.#history.kept, ways: this.#ways.kept, news: this.#news.kept };
   }
 
   region(id: number): RegionState | undefined {

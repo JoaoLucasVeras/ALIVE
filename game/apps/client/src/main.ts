@@ -1,13 +1,17 @@
 // Lets PixiJS run on sites that do not allow code built from text.
 import 'pixi.js/unsafe-eval';
+import type { Ticker } from 'pixi.js';
 import { idToCell } from '@alive/hex';
 import { LAND_SHAPES, MAP_SIZES } from '@alive/mapgen';
-import type { WorldSettings } from '@alive/sim';
+import type { Speed, WorldSettings } from '@alive/sim';
 import { TICKS_PER_DAY } from '@alive/sim';
-import { showOnlySmallMap, showPanels } from './panels/app.tsx';
+import { clearPanels, showOnlySmallMap, showPanels } from './panels/app.tsx';
 import { showNewGame } from './panels/new-game.tsx';
 import type { MapControl } from './panels/small-map.tsx';
+import type { LoadGame } from './panels/saves-screen.tsx';
+import { NotSavedFirst } from './panels/saves-screen.tsx';
 import { showStory } from './panels/story.tsx';
+import { newestSave, showWelcomeBack } from './panels/welcome-back.tsx';
 import { connectCameraInput } from './render/camera-input.ts';
 import { Camera } from './render/camera.ts';
 import { addFrameStats } from './render/frame-stats.ts';
@@ -22,6 +26,8 @@ import { pointOnSmallMap, SmallMap } from './render/small-map.ts';
 import { Stage } from './render/stage.ts';
 import type { RevealedMap } from './render/opening-scene.ts';
 import { OpeningScene } from './render/opening-scene.ts';
+import type { KeptScreen, View } from './session/game-keeper.ts';
+import { GameKeeper, messageOf, newMark } from './session/game-keeper.ts';
 import { lastGame, rememberGame } from './session/last-game.ts';
 import type { NewGame } from './session/new-game.ts';
 import { gameFrom, OPEN_NOW, randomWorld, worldSettings } from './session/new-game.ts';
@@ -29,6 +35,9 @@ import { MockSession } from './session/mock-session.ts';
 import { LiveSession } from './session/live-session.ts';
 import { pickAt, pickedLand, Selection } from './session/selection.ts';
 import type { SessionView } from './session/session-view.ts';
+import { LeftBehind } from './session/left-behind.ts';
+import { SaveShelf } from './session/save-shelf.ts';
+import { openSaveStore } from './session/save-store.ts';
 import { Story } from './session/story.ts';
 import { WorkerSession } from './session/worker-session.ts';
 
@@ -40,6 +49,8 @@ interface Game {
   onMapChange?: (show: (map: SampleMap) => void) => void;
   /** Days since the game began, whole or not. Land without a game has no seasons. */
   days?: () => number;
+  /** How fast it goes on once it is shown, for a game that was loaded. */
+  speed?: Speed;
   /** For the box behind F3. */
   about: string;
   /** The map as the opening story left it on the screen. */
@@ -49,8 +60,15 @@ interface Game {
 /** A game with a world of its own. */
 interface WorldGame extends Game {
   session: LiveSession;
-  /** Ends it, with its thread. */
-  close: () => void;
+  world: WorkerSession;
+  /** What was kept of the screen, for a game that was loaded. */
+  kept?: KeptScreen | undefined;
+}
+
+/** The saves in this browser, and the last one of a page that was closed. */
+interface Saves {
+  shelf: SaveShelf;
+  left: LeftBehind;
 }
 
 /**
@@ -92,31 +110,74 @@ async function askedGame(): Promise<Game | undefined> {
 /** Starts a world with these settings. With `waits`, time does not pass until the game begins. */
 async function newWorld(settings: WorldSettings, waits = false): Promise<WorldGame> {
   const world = await WorkerSession.start(settings, { speed: waits ? 0 : 1 });
-  const session = new LiveSession(world);
+  return gameOf(world, `world ${settings.seed}`);
+}
+
+/**
+ * Opens a save. Time does not pass until the map is there. Whoever goes back to an older save leaves
+ * the newer ones as they are: what they do from there is another course of the game.
+ */
+async function savedWorld(
+  from: Parameters<LoadGame>[0],
+  { shelf }: Saves,
+  playing?: GameKeeper,
+): Promise<WorldGame> {
+  const file = from instanceof Uint8Array ? from : await shelf.file(from.id);
+  let world: WorkerSession;
+  try {
+    world = await WorkerSession.load(file, { speed: 0 });
+  } catch (error) {
+    if (!(from instanceof Uint8Array)) shelf.refuse(from.id, error);
+    throw error;
+  }
+  const kept = world.kept as KeptScreen | undefined;
+  if (!kept) return { ...gameOf(world, 'loaded world'), speed: 1 };
+  const newest = shelf.list.find(({ game }) => game === kept.game);
+  const goesOn =
+    !(from instanceof Uint8Array) && newest?.id === from.id && playing?.game !== kept.game;
+  const course = goesOn ? kept.course : newMark();
+  return { ...gameOf(world, 'loaded world', { ...kept, course }), speed: kept.speed };
+}
+
+function gameOf(world: WorkerSession, about: string, kept?: KeptScreen): WorldGame {
+  const session = new LiveSession(world, kept?.panels);
   const known = new KnownMap(world.getState(), session.getState().civ);
   return {
     map: known.map,
     session,
+    world,
+    kept,
     onMapChange: (show) =>
       void world.subscribe(() => {
         const next = known.update(world.getState());
         if (next) show(next);
       }),
     days: () => world.getState().tick / TICKS_PER_DAY,
-    about: `world ${settings.seed}`,
-    close: () => world.close(),
+    about,
   };
 }
 
 /** Lets the player set up a game, tells the opening story, and makes its world. */
-function setUpGame(stage: Stage, place: HTMLElement, panels: HTMLElement): Promise<Game> {
+function setUpGame(
+  stage: Stage,
+  place: HTMLElement,
+  panels: HTMLElement,
+  saves: Saves,
+): Promise<Game> {
   const scene = new OpeningScene(stage, place);
   return new Promise((resolve) => {
+    const load: LoadGame = async (from) => {
+      const game = await savedWorld(from, saves);
+      scene.close();
+      resolve(game);
+    };
+    const shown = { shelf: saves.shelf, load };
     const choose = (first: NewGame, failed: boolean): void =>
       showNewGame(panels, {
         first,
         open: OPEN_NOW,
         failed,
+        saves: shown,
         async onStart(chosen, quick) {
           if (!quick) {
             rememberGame(chosen);
@@ -154,22 +215,34 @@ function setUpGame(stage: Stage, place: HTMLElement, panels: HTMLElement): Promi
         },
       });
       const again = (): void => {
-        game?.close();
+        game?.world.close();
         game = undefined;
         scene.rewind();
         story.again();
       };
       scene.tell(story, showStory(panels, { story, onAgain: again }));
     };
-    choose(gameFrom(lastGame(), OPEN_NOW, randomWorld()), false);
+    const begin = (): void => choose(gameFrom(lastGame(), OPEN_NOW, randomWorld()), false);
+    if (newestSave(saves.shelf)) showWelcomeBack(panels, { saves: shown, onNew: begin });
+    else begin();
   });
 }
 
 /** What the three zoom buttons do. */
 const LEVEL_ZOOMS = { Strategic: 0.42, Regional: 0.9, Close: 1.8 };
 
-function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage): void {
-  const { map, session, onMapChange, days, about } = game;
+/** Shows a game. `onLoad` gets the one that the player loads instead. Returns what takes it away. */
+function start(
+  place: HTMLElement,
+  panels: HTMLElement,
+  game: Game | WorldGame,
+  stage: Stage,
+  saves: Saves,
+  onLoad: (next: WorldGame) => void,
+): () => void {
+  const { map, session, onMapChange, days } = game;
+  const ended = new AbortController();
+  const { signal } = ended;
   const { app, atlas } = stage;
   const view = game.shown?.view ?? new MapView(map, atlas, stage.theme, stage.sharpness);
   app.stage.addChild(view.root);
@@ -177,11 +250,12 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
   const camera = new Camera(view.bounds);
   const fit = (): void => camera.resize(app.screen.width, app.screen.height);
   fit();
-  const start = (innerWidth <= 860 && map.phoneStart) || map.start;
+  const kept = 'kept' in game ? game.kept : undefined;
+  const start = viewFrom(kept?.view) ?? ((innerWidth <= 860 && map.phoneStart) || map.start);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const followCalm = (): void => void (camera.smooth = !calm.matches);
   followCalm();
-  calm.addEventListener('change', followCalm);
+  calm.addEventListener('change', followCalm, { signal });
   const { x, y, zoom } = game.shown?.at ?? start;
   camera.zoomTo(zoom);
   camera.lookAt(x, y);
@@ -216,11 +290,29 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     },
     onLevelChange: (listener) => camera.onLevelChange(listener),
   };
+  const keeper =
+    'world' in game
+      ? new GameKeeper({ ...game, ...saves, page: document, frame: window })
+      : undefined;
+  if (keeper) keeper.view = () => ({ x: camera.x, y: camera.y, zoom: camera.zoom });
+  const load: LoadGame = async (from, { evenUnsaved = false } = {}) => {
+    const next = await savedWorld(from, saves, keeper);
+    try {
+      await keeper?.leave();
+    } catch (error) {
+      if (!evenUnsaved) {
+        next.world.close();
+        throw new NotSavedFirst(`This game could not be saved first. ${messageOf(error)}`);
+      }
+    }
+    onLoad(next);
+  };
   let followMouse: ((seconds: number) => void) | undefined;
   if (!session) showOnlySmallMap(panels, control);
   else {
     const selection = new Selection();
-    showPanels(panels, { session, map: control, selection });
+    const saving = keeper && { keeper, shelf: saves.shelf, load };
+    showPanels(panels, { session, map: control, selection, saving });
     const showCamp = (): void => {
       const { settlements, guidance } = session.getState();
       view.showHuts(settlements[0]?.huts ?? [0, 0]);
@@ -238,15 +330,22 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     const isThere = (region: number): boolean =>
       session.region(region) !== undefined ||
       pickAt(session.getState().settlements, region).settlement !== undefined;
-    followMouse = connectPointing(place, camera, map.size, {
-      pick: (region) =>
-        selection.pick(
-          region !== undefined && isThere(region)
-            ? pickAt(session.getState().settlements, region)
-            : undefined,
-        ),
-      point: (pointed) => selection.point(pointed && isThere(pointed.region) ? pointed : undefined),
-    });
+    followMouse = connectPointing(
+      place,
+      camera,
+      map.size,
+      {
+        pick: (region) =>
+          selection.pick(
+            region !== undefined && isThere(region)
+              ? pickAt(session.getState().settlements, region)
+              : undefined,
+          ),
+        point: (pointed) =>
+          selection.point(pointed && isThere(pointed.region) ? pointed : undefined),
+      },
+      signal,
+    );
   }
 
   const news = new MapNews((next) => {
@@ -256,13 +355,13 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
   });
   onMapChange?.((next) => news.take(next));
 
-  stage.onPaint(() => {
+  const stopPainting = stage.onPaint(() => {
     smallMap?.paint(stage.theme);
     view.paint(stage.theme, stage.sharpness);
   });
 
-  const moveCamera = connectCameraInput(place, camera);
-  app.ticker.add((ticker) => {
+  const moveCamera = connectCameraInput(place, camera, signal);
+  const everyFrame = (ticker: Ticker): void => {
     moveCamera(ticker.elapsedMS / 1000);
     followMouse?.(ticker.elapsedMS / 1000);
     const { speed, decision } = session?.getState() ?? { speed: 1 };
@@ -273,8 +372,39 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     if (days) view.showDay(days());
     view.follow(camera);
     smallMap?.follow(camera, view.busy);
+  };
+  app.ticker.add(everyFrame);
+  describeStats = () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}\n${game.about}`;
+  if (game.speed !== undefined) session?.send({ type: 'SetSpeed', speed: game.speed });
+
+  return () => {
+    ended.abort();
+    keeper?.close();
+    if ('world' in game) game.world.close();
+    app.ticker.remove(everyFrame);
+    app.renderer.off('resize', fit);
+    stopPainting();
+    clearPanels(panels);
+    view.root.destroy({ children: true });
+  };
+}
+
+/** For the box behind F3, which stays when another game is loaded. */
+let describeStats = (): string => '';
+
+/** A place to look at from a save, if it is one. */
+function viewFrom(view: View | undefined): View | undefined {
+  return view && [view.x, view.y, view.zoom].every(Number.isFinite) ? view : undefined;
+}
+
+async function openSaves(): Promise<Saves> {
+  const left = new LeftBehind();
+  const store = await openSaveStore().catch((error: unknown) => {
+    // The game can be played without, and the screen says so.
+    console.warn(error);
+    return undefined;
   });
-  addFrameStats(app, () => `${camera.level}, zoom ${camera.zoom.toFixed(2)}\n${about}`);
+  return { left, shelf: await SaveShelf.open(store, left) };
 }
 
 async function play(place: HTMLElement, panels: HTMLElement): Promise<void> {
@@ -283,9 +413,17 @@ async function play(place: HTMLElement, panels: HTMLElement): Promise<void> {
   try {
     const stage = await Stage.open(place);
     problem = 'The world could not be made. Load the page again to try another one.';
-    const game = (await askedGame()) ?? (await setUpGame(stage, place, panels));
+    const saves = await openSaves();
+    const game = (await askedGame()) ?? (await setUpGame(stage, place, panels, saves));
     problem = noMap;
-    start(place, panels, game, stage);
+    const run = (next: Game): void => {
+      const stop = start(place, panels, next, stage, saves, (loaded) => {
+        stop();
+        run(loaded);
+      });
+    };
+    run(game);
+    addFrameStats(stage.app, () => describeStats());
   } catch (error) {
     console.error(error);
     place.className = 'problem';

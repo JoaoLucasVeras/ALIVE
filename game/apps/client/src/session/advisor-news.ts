@@ -54,25 +54,73 @@ interface Said {
   seen: number;
 }
 
+/** What `AdvisorNews` knows, as plain data. */
+export interface KeptNews {
+  messages: readonly Message[];
+  nextId: number;
+  day: number;
+  wait: number;
+  dangers: [string, Danger][];
+  said: [string, Said][];
+  waiting: [string, number][];
+  built: [number, readonly string[]][];
+  tools: number[];
+  ways?: Partial<Record<LifeArea, number>>;
+  events: readonly Event[];
+}
+
 /**
  * Turns what the people decided, and the reasons they saved, into what the advisors say. It looks at
- * the world once a day. Nothing is said that is not in the world. It belongs to the screen, so a
- * game that is loaded begins with no news.
+ * the world once a day. Nothing is said that is not in the world. It belongs to the screen, so a save
+ * keeps it beside the world, as `kept`.
  */
 export class AdvisorNews {
-  #messages: Message[] = [];
-  #nextId = 1;
-  #day = -1;
-  #wait = 0;
-  readonly #dangers = new Map<string, Danger>();
-  readonly #said = new Map<string, Said>();
+  #messages: readonly Message[];
+  #nextId: number;
+  #day: number;
+  #wait: number;
+  readonly #dangers: Map<string, Danger>;
+  readonly #said: Map<string, Said>;
   /** Since which day something waits. */
-  readonly #waiting = new Map<string, number>();
-  readonly #built = new Map<number, readonly string[]>();
-  readonly #tools = new Set<number>();
+  readonly #waiting: Map<string, number>;
+  readonly #built: Map<number, readonly string[]>;
+  readonly #tools: Set<number>;
   #people = '';
   #ways: Partial<Record<LifeArea, number>> | undefined;
-  #events: Event[] = [];
+  #events: readonly Event[];
+
+  /** For a game that was saved, give what `kept` was then. */
+  constructor(kept?: KeptNews) {
+    this.#messages = kept?.messages ?? [];
+    this.#nextId = kept?.nextId ?? 1;
+    this.#day = kept?.day ?? -1;
+    this.#wait = kept?.wait ?? 0;
+    this.#dangers = new Map(kept?.dangers);
+    this.#said = new Map(kept?.said);
+    this.#waiting = new Map(kept?.waiting);
+    this.#built = new Map(kept?.built);
+    this.#tools = new Set(kept?.tools);
+    this.#ways = kept?.ways;
+    this.#events = kept?.events ?? [];
+  }
+
+  /** Everything it knows, as plain data for a save. */
+  get kept(): KeptNews {
+    return {
+      messages: this.#messages,
+      nextId: this.#nextId,
+      day: this.#day,
+      wait: this.#wait,
+      // Copies, as these are changed while they wait to be sent.
+      dangers: [...this.#dangers].map(([key, danger]) => [key, { ...danger }]),
+      said: [...this.#said].map(([key, said]) => [key, { ...said }]),
+      waiting: [...this.#waiting],
+      built: [...this.#built],
+      tools: [...this.#tools],
+      ...(this.#ways && { ways: this.#ways }),
+      events: this.#events,
+    };
+  }
 
   /** What was said, newest first. */
   get messages(): readonly Message[] {
@@ -184,7 +232,7 @@ export class AdvisorNews {
         const topic = `${building} ready`;
         this.#events = this.#events.filter((one) => one.topic !== topic || one.home !== home.id);
         const text = builtText(home, building);
-        this.#events.push({
+        this.#tellLater({
           topic,
           key: text,
           level: 'note',
@@ -195,6 +243,10 @@ export class AdvisorNews {
         });
       }
     }
+  }
+
+  #tellLater(event: Event): void {
+    this.#events = [...this.#events, event];
   }
 
   /** People take in a new way of life in the morning. */
@@ -209,7 +261,7 @@ export class AdvisorNews {
       this.#events = this.#events.filter(({ topic }) => topic !== `way ${area}`);
       if (!does) continue;
       const text = `You chose “${LIFE[area].choices[toward][0]}”, so ${does}.`;
-      this.#events.push({
+      this.#tellLater({
         topic: `way ${area}`,
         key: `${toward} ${this.#day}`,
         level: 'note',

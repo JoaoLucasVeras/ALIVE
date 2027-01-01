@@ -10,8 +10,15 @@ const SPEEDS: { speed: Speed; sign: string; name: string }[] = [
   { speed: 2, sign: '2×', name: 'Double speed' },
 ];
 
-/** `held` is true while the order box keeps the game still. */
-export function TopBar({ session, held }: { session: SessionView; held: boolean }) {
+interface Props {
+  session: SessionView;
+  /** True while the order box or the saves keep the game still. */
+  held: boolean;
+  /** Left out for a game that cannot be saved. */
+  onSaves?: (() => void) | undefined;
+}
+
+export function TopBar({ session, held, onSaves }: Props) {
   const { civ, era, date, speed, people, stores, research, stopped, deciding } = useGame(
     session,
     ({ settlements, ...game }) => ({
@@ -70,6 +77,15 @@ export function TopBar({ session, held }: { session: SessionView; held: boolean 
             );
           })}
         </div>
+        {onSaves && (
+          <button
+            class="btn toSaves"
+            title="Save, load, or go back to an older save"
+            onClick={onSaves}
+          >
+            Saves
+          </button>
+        )}
       </div>
     </div>
   );
