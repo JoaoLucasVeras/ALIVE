@@ -40,7 +40,8 @@ export interface GameState {
   offers: OrderOffer[];
   ordersFinished: number;
   /** What the advisors said, newest first. */
-  messages: Message[];
+  messages: readonly Message[];
+  advisors: Readonly<Record<Advisor, AdvisorStatus>>;
   decision?: Decision;
   /** Why the game cannot go on, after a fault in it. */
   stopped?: string;
@@ -192,8 +193,21 @@ export interface OrderOffer {
 export interface Message {
   id: number;
   advisor: Advisor;
+  level: 'note' | 'warning' | 'urgent';
   text: string;
-  warning?: boolean;
+  /** The day it is from, such as "Autumn 3". */
+  when: string;
+  /** Where a click leads. Left out for news about no place. */
+  place?: { name: string; settlement: number; region: number };
+  /** The danger that an urgent message told of is past. */
+  over?: boolean;
+}
+
+/** What an advisor looks after, in one line. */
+export interface AdvisorStatus {
+  text: string;
+  /** Its part of the game is not built yet. */
+  waits?: boolean;
 }
 
 export interface Decision {

@@ -1,6 +1,7 @@
 import type { PlayerCommand } from '@alive/sim';
 import { checkCommand, TICKS_PER_DAY } from '@alive/sim';
-import { describeGame } from './describe-game.ts';
+import { AdvisorNews } from './advisor-news.ts';
+import { describeGame, nameOfPeople } from './describe-game.ts';
 import { describeRegion } from './describe-region.ts';
 import { StoreHistory } from './describe-stores.ts';
 import { sameData } from './same-data.ts';
@@ -18,6 +19,7 @@ export class LiveSession implements SessionView {
   readonly #listeners = new Set<() => void>();
   readonly #history = new StoreHistory();
   readonly #ways = new WayHistory();
+  readonly #news = new AdvisorNews();
   #state: GameState;
 
   constructor(world: WorkerSession) {
@@ -48,7 +50,8 @@ export class LiveSession implements SessionView {
     const day = Math.floor(world.tick / TICKS_PER_DAY);
     this.#history.note(day, world.stores);
     this.#ways.note(day, world.civilisation.habits);
-    return describeGame(world, this.#history, this.#ways);
+    this.#news.note(world, this.#history, nameOfPeople(world.civilisation));
+    return describeGame(world, this.#history, this.#ways, this.#news);
   }
 
   /** `land` is true when regions changed. Those are not in the state, but panels may show one. */

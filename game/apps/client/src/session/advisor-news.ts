@@ -1,0 +1,269 @@
+import type { LifeArea, Settlement } from '@alive/sim';
+import { LIFE_AREAS, TICKS_PER_DAY } from '@alive/sim';
+import { LIFE } from '../panels/words.ts';
+import { NEW_WAYS } from './advisor-words.ts';
+import { dateAfter } from './calendar.ts';
+import type { StoreHistory } from './describe-stores.ts';
+import { describeStores } from './describe-stores.ts';
+import { DESIGN } from './design-data.ts';
+import type { Message } from './session-view.ts';
+import type { Basic, Past, Saying } from './steward-says.ts';
+import {
+  BASICS,
+  builtText,
+  calmText,
+  dangerText,
+  daysLeft,
+  inDanger,
+  sayings,
+} from './steward-says.ts';
+import type { WorldState } from './worker-session.ts';
+
+/** An advisor says at most one thing a minute, but for what is urgent. */
+const PAUSE_SECONDS = 60;
+const SECONDS_PER_DAY = 2; // at normal speed
+/** A danger is over when it has stayed away for so many days, so that news does not come and go. */
+const CALM_DAYS = 3;
+/** News of something that happened is too old to tell after so many days. */
+const FRESH_DAYS = 5;
+/** An answer to the player keeps for longer than the pause, so that it is never lost. */
+const ANSWER_DAYS = PAUSE_SECONDS / SECONDS_PER_DAY + 1;
+/** Something has to wait for so many days before that is news. */
+const PATIENCE_DAYS = 5;
+/** What was not so for a season is new when it comes back. */
+const FORGET_DAYS = DESIGN.defaults.time.daysPerSeason;
+/** A store that is empty within one season is worth a warning. */
+const WARN_DAYS = DESIGN.defaults.time.daysPerSeason;
+const MESSAGES_KEPT = 30;
+
+interface Danger {
+  message: Message;
+  /** What was said when it was worst, and how many days were left then. */
+  text: string;
+  left: number;
+  calm: number;
+}
+interface Event extends Saying {
+  /** The last day on which it is worth telling. */
+  until: number;
+  home?: Settlement['id'];
+}
+interface Said {
+  key: string;
+  /** The last day on which it was still so. */
+  seen: number;
+}
+
+/**
+ * Turns what the people decided, and the reasons they saved, into what the advisors say. It looks at
+ * the world once a day. Nothing is said that is not in the world. It belongs to the screen, so a
+ * game that is loaded begins with no news.
+ */
+export class AdvisorNews {
+  #messages: Message[] = [];
+  #nextId = 1;
+  #day = -1;
+  #wait = 0;
+  readonly #dangers = new Map<string, Danger>();
+  readonly #said = new Map<string, Said>();
+  /** Since which day something waits. */
+  readonly #waiting = new Map<string, number>();
+  readonly #built = new Map<number, readonly string[]>();
+  readonly #tools = new Set<number>();
+  #people = '';
+  #ways: Partial<Record<LifeArea, number>> | undefined;
+  #events: Event[] = [];
+
+  /** What was said, newest first. */
+  get messages(): readonly Message[] {
+    return this.#messages;
+  }
+
+  /**
+   * Call it with every state of the world. Only the first one after the morning of a day counts.
+   * `people` is the name of the people, for a place without its own.
+   */
+  note(world: WorldState, history: StoreHistory, people: string): void {
+    if (world.tick === 0) return;
+    // Everything a day brings happens on its first tick.
+    const day = Math.floor((world.tick - 1) / TICKS_PER_DAY);
+    if (day === this.#day) return;
+    this.#people = people;
+    const first = this.#day < 0;
+    this.#wait -= first ? 0 : ((day - this.#day) * SECONDS_PER_DAY) / Math.max(1, world.speed);
+    this.#day = day;
+    const runsOut = soonEmpty(world, history);
+    const all: (Saying & { home?: Settlement['id'] })[] = [];
+    for (const home of world.settlements) {
+      this.#watchBuildings(home, first);
+      const past: Past = { hadTools: this.#hadTools(world, home, first), firstDay: day === 0 };
+      for (const basic of BASICS) this.#watchDanger(world, home, basic, past);
+      const calm = sayings(world, home, runsOut).filter(
+        ({ topic }) => !this.#isUrgent(home, topic),
+      );
+      all.push(...calm.map((saying) => ({ ...saying, home: home.id })));
+    }
+    this.#watchWays(world);
+    this.#events = this.#events.filter(({ until }) => day <= until);
+    this.#tell(world, [...this.#events, ...all]);
+  }
+
+  /** Says the one thing that matters most, when it is time again and it is new. */
+  #tell(world: WorldState, all: readonly (Saying & { home?: Settlement['id'] })[]): void {
+    const name = ({ topic, home }: (typeof all)[number]): string => `${home ?? ''} ${topic}`;
+    const waited = (one: (typeof all)[number]): boolean => {
+      const id = `${name(one)} ${one.key}`;
+      const since = this.#waiting.get(id) ?? this.#day;
+      this.#waiting.set(id, since);
+      return this.#day - since >= PATIENCE_DAYS;
+    };
+    const waiting = new Set(
+      all.filter(({ waits }) => waits).map((one) => `${name(one)} ${one.key}`),
+    );
+    for (const id of this.#waiting.keys()) if (!waiting.has(id)) this.#waiting.delete(id);
+    const isNew = (one: (typeof all)[number]): boolean => {
+      const said = this.#said.get(name(one));
+      return said?.key !== one.key || this.#day - said.seen > FORGET_DAYS;
+    };
+    const news = all
+      .filter((one) => (!one.waits || waited(one)) && isNew(one))
+      .sort((a, b) => b.rank - a.rank);
+    for (const one of all) {
+      const said = this.#said.get(name(one));
+      if (said && !isNew(one)) said.seen = this.#day;
+    }
+    const [best] = news;
+    if (!best || this.#wait > 0) return;
+    this.#wait = PAUSE_SECONDS;
+    this.#said.set(name(best), { key: best.key, seen: this.#day });
+    this.#events = this.#events.filter((event) => event !== best);
+    const home = world.settlements.find(({ id }) => id === best.home);
+    this.#add(best.level, best.text, home);
+  }
+
+  #watchDanger(world: WorldState, home: Settlement, basic: Basic, past: Past): void {
+    const key = `${home.id} ${basic}`;
+    const danger = this.#dangers.get(key);
+    if (inDanger(home, basic)) {
+      const text = dangerText(world, home, basic, past);
+      const left = daysLeft(world, home, basic);
+      if (!danger) {
+        const message = this.#add('urgent', text, home);
+        this.#dangers.set(key, { message, text, left, calm: 0 });
+      } else {
+        danger.calm = 0;
+        if (left <= danger.left) Object.assign(danger, { text, left });
+        this.#change(danger, { text });
+      }
+    } else if (danger) {
+      danger.calm += 1;
+      const over = danger.calm >= CALM_DAYS;
+      this.#change(
+        danger,
+        over ? { text: danger.text, over } : { text: calmText(world, home, basic) },
+      );
+      if (over) this.#dangers.delete(key);
+    }
+  }
+
+  #isUrgent(home: Settlement, topic: string): boolean {
+    return BASICS.some(
+      (basic) => topic.startsWith(basic) && this.#dangers.has(`${home.id} ${basic}`),
+    );
+  }
+
+  #watchBuildings(home: Settlement, first: boolean): void {
+    const before = [...(this.#built.get(home.id) ?? [])];
+    this.#built.set(home.id, home.buildings);
+    if (first) return;
+    for (const building of home.buildings) {
+      const at = before.indexOf(building);
+      if (at >= 0) before.splice(at, 1);
+      else {
+        // Only the newest house is news.
+        const topic = `${building} ready`;
+        this.#events = this.#events.filter((one) => one.topic !== topic || one.home !== home.id);
+        const text = builtText(home, building);
+        this.#events.push({
+          topic,
+          key: text,
+          level: 'note',
+          rank: 3,
+          text,
+          until: this.#day + FRESH_DAYS,
+          home: home.id,
+        });
+      }
+    }
+  }
+
+  /** People take in a new way of life in the morning. */
+  #watchWays({ civilisation: { habits } }: WorldState): void {
+    const before = this.#ways;
+    this.#ways = Object.fromEntries(LIFE_AREAS.map((area) => [area, habits[area].toward]));
+    if (!before) return;
+    for (const area of LIFE_AREAS) {
+      const { toward } = habits[area];
+      const does = NEW_WAYS[area]?.[toward];
+      if (before[area] === toward) continue;
+      this.#events = this.#events.filter(({ topic }) => topic !== `way ${area}`);
+      if (!does) continue;
+      const text = `You chose “${LIFE[area].choices[toward][0]}”, so ${does}.`;
+      this.#events.push({
+        topic: `way ${area}`,
+        key: `${toward} ${this.#day}`,
+        level: 'note',
+        rank: 5,
+        text,
+        until: this.#day + ANSWER_DAYS,
+      });
+    }
+  }
+
+  #hadTools(world: WorldState, home: Settlement, first: boolean): boolean {
+    const store = world.stores.find(({ id }) => id === home.store);
+    const has = DESIGN.tools.some(({ good }) =>
+      store?.goods.some((row) => row.good === good && row.amount > 0),
+    );
+    // Nobody knows what came before a game that was loaded.
+    if (has || (first && this.#day > 0)) this.#tools.add(home.id);
+    return this.#tools.has(home.id);
+  }
+
+  #add(level: Message['level'], text: string, home?: Settlement): Message {
+    const { season, day } = dateAfter(this.#day);
+    const region = home?.regions[0];
+    const message: Message = {
+      id: this.#nextId++,
+      advisor: 'Steward',
+      level,
+      text,
+      when: `${season} ${day}`,
+      ...(home &&
+        region !== undefined && {
+          place: { name: home.name || this.#people, settlement: home.id, region },
+        }),
+    };
+    this.#messages = [message, ...this.#messages].slice(0, MESSAGES_KEPT);
+    return message;
+  }
+
+  #change(danger: Danger, now: Partial<Message>): void {
+    const { message } = danger;
+    danger.message = { ...message, ...now };
+    this.#messages = this.#messages.map((one) => (one.id === message.id ? danger.message : one));
+  }
+}
+
+/** In how many days food and tools run out if it goes on as now, where that is within a season. */
+function soonEmpty(
+  world: WorldState,
+  history: StoreHistory,
+): Partial<Record<'food' | 'tools', number>> {
+  const stores = describeStores(world.stores, world.settlements, history) ?? [];
+  return Object.fromEntries(
+    stores.flatMap(({ id, daysLeft }) =>
+      daysLeft !== undefined && daysLeft <= WARN_DAYS ? [[id, daysLeft]] : [],
+    ),
+  );
+}

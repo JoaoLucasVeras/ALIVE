@@ -189,7 +189,8 @@ Count on 2027-01-01: 62 done, 1 now, 74 left to do (137 items).
 
 ## Now
 
-- [ ] **57. Advisors, first version.** Started 2027-01-01; its mockup is waiting for approval. (C11)
+- [ ] **57. Advisors, first version.** Started 2027-01-01; the mockup was approved the same day. Report 058 is waiting for
+  approval. (C11)
 
 Item 53, the first speed check, is postponed.
 

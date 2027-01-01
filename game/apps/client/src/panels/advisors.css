@@ -1,0 +1,165 @@
+/* The advisors, from the mockup of report 058. Works together with panels.css. */
+#panels {
+  --warn-ink: #8a5a12;
+  /* How high the advisors' panel is. advisors-feed.tsx keeps it up to date. */
+  --advisors: 250px;
+}
+:root[data-theme='dark'] #panels {
+  --warn-ink: var(--warn);
+}
+.advisors .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.advisors .head h2 {
+  margin: 0;
+}
+#adviceLines {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 12px;
+}
+#adviceLines:hover {
+  text-decoration: underline;
+}
+#lines {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+#lines[hidden] {
+  display: none;
+}
+#lines > div {
+  display: grid;
+  grid-template-columns: 18px 74px minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  line-height: 1.3;
+}
+#lines b {
+  font-weight: 600;
+}
+#lines .waits {
+  color: var(--muted);
+}
+#lines .waits b {
+  font-weight: 400;
+}
+#lines .waits .av {
+  opacity: 0.5;
+}
+.av.small {
+  width: 18px;
+  height: 18px;
+  font-size: 9.5px;
+}
+.advisors .feed {
+  gap: 2px;
+  margin: 6px -6px 0;
+  max-height: 132px;
+}
+.advisors .urgent:not(:empty) {
+  margin: 0 -4px 8px;
+}
+.urgent:not(:empty) ~ .feed {
+  max-height: 84px;
+}
+.advisors .feed .note {
+  padding: 0 6px;
+}
+.feed.below {
+  mask-image: linear-gradient(#000 calc(100% - 26px), #0005);
+}
+#panels .msg {
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  line-height: 1.4;
+  font-size: 12.5px;
+}
+.msg .text > span {
+  display: block;
+}
+.msg .text > .who {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.msg em {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 600;
+}
+.msg small {
+  margin-left: auto;
+  padding-left: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.msg i {
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent-ink);
+}
+.msg svg {
+  margin-right: 2px;
+  vertical-align: -1px;
+}
+.msg.warning em {
+  color: var(--warn-ink);
+}
+.msg.past em {
+  color: var(--muted);
+  font-weight: 400;
+}
+#panels button.msg:hover {
+  background: var(--accent-soft);
+}
+#panels .msg.now {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border: 1.5px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 11%, var(--ui-solid));
+}
+#panels button.msg.now:hover {
+  background: color-mix(in srgb, var(--danger) 18%, var(--ui-solid));
+}
+.msg.now em {
+  color: var(--danger);
+}
+/* The guidance ends where the advisors begin, and the buttons of a phone sit between them. */
+#panels .left {
+  max-height: calc(100% - 74px - var(--advisors) - 20px);
+}
+@media (max-width: 860px) {
+  .advisors .feed {
+    max-height: 106px;
+  }
+  #panels .toggles {
+    bottom: calc(var(--advisors) + 18px + env(safe-area-inset-bottom, 0px));
+  }
+  #panels .decision {
+    bottom: calc(var(--advisors) + 60px + env(safe-area-inset-bottom, 0px));
+  }
+  #panels :is(.left, .right) {
+    max-height: calc(100% - 118px - var(--advisors) - 62px);
+  }
+}
+@media (max-width: 580px) {
+  #panels :is(.left, .right) {
+    max-height: calc(100% - 146px - var(--advisors) - 62px);
+  }
+}

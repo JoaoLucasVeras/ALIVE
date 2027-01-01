@@ -219,10 +219,15 @@ export class MockSession implements SessionView {
   }
 
   #say(advisor: Advisor, text: string): void {
-    this.#messages = [{ id: this.#nextId++, advisor, text }, ...this.#messages].slice(
-      0,
-      MESSAGES_KEPT,
-    );
+    this.#messages = [
+      { id: this.#nextId++, advisor, level: 'note' as const, text, when: this.#today() },
+      ...this.#messages,
+    ].slice(0, MESSAGES_KEPT);
+  }
+
+  #today(): string {
+    const { season, day } = dateAfter(Math.floor(this.#time / DAY + 1e-6));
+    return `${season} ${day}`;
   }
 
   #changed(): void {
@@ -286,6 +291,12 @@ export class MockSession implements SessionView {
       offers,
       ordersFinished: this.#ordersFinished,
       messages: this.#messages,
+      advisors: {
+        Steward: { text: 'Looks after food, homes and tools.' },
+        Pathfinder: { text: 'Looks for land and neighbours.' },
+        Scholar: { text: 'Waits until research begins.', waits: true },
+        Envoy: { text: 'Waits to meet other peoples.', waits: true },
+      },
       ...(this.#decision && {
         decision: { ...this.#decision.card, id: this.#decision.id },
       }),
