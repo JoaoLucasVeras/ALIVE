@@ -168,7 +168,6 @@ Count on 2026-12-31: 57 done, 0 now, 80 left to do (137 items).
 - [x] **49. Drawing from the simulation's changes.** When a place appears or grows, or land is discovered, only that part
   of the map is drawn again. Names show the real number of people, and places have a mark from far away. Report 051,
   approved 2026-12-30. (B14)
-
 - [x] **50. Settlement layouts** generated from the simulation, on one region. Every real house is one hut, workshops stand
   on ground that suits them, fields lie next door, and two people build each one step by step. Nothing that stands ever
   moves. Report 052, approved 2026-12-31. Several regions are item 109. (B11)
