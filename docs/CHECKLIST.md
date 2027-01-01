@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 60 done, 1 now, 76 left to do (137 items).
+Count on 2027-01-01: 61 done, 0 now, 76 left to do (137 items).
 
 ## Done
 
@@ -180,11 +180,14 @@ Count on 2027-01-01: 60 done, 1 now, 76 left to do (137 items).
 - [x] **54. The settlement panel with real data.** What a place needs to grow, its food, homes, buildings and work, and
   everything in store in three groups. Report 055, approved 2027-01-01. Work and goods fill it in the real game with item 55,
   roles come with item 61, and the places of other peoples with item 72. (C07)
+- [x] **55. The civilisation's AI, first version:** once a day the people look at food, homes, tools and storage, decide
+  who works where and what to build, and keep the reason. They gather up to two regions away. Report 056, approved
+  2027-01-01. (C09)
 
 ## Now
 
-- [ ] **55. The civilisation's AI, first version:** once a day the people look at food, homes, tools and storage, decide
-  who works where and what to build, and keep the reason. Report 056, waiting for Lucas's decision. (C09)
+Nothing. The next item is 56, the guidance panel; it needs a breakdown and a go-ahead first. Item 53,
+the first speed check, is postponed.
 
 ## Left to do
 

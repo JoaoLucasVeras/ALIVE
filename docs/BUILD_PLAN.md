@@ -723,7 +723,7 @@ get the places of others before version 0.6.
 **Needs:** C02, C12, A17. **Done when:** it matches the concept's panel using the real
 game.
 
-#### C09 · Civilisation AI v1
+#### C09 · Civilisation AI v1 ✅
 1. [x] `sim/src/ai/look.ts` and `goals.ts`: needs (days of food, housing room, tool days,
    room in the storehouse, materials for the next tier).
 2. [x] What can be done: gathering, crafting, building (house, storehouse, workshops),
