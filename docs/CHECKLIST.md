@@ -172,7 +172,8 @@ Count on 2026-12-31: 56 done, 1 now, 80 left to do (137 items).
 ## Now
 
 - [ ] **50. Settlement layouts** generated from the simulation, on one region. Several regions are item 109.
-  Report 052 waits for Lucas's decision. (B11)
+  Lucas asked to see
+  buildings go up. The mockup of that waits for approval, then report 052 gets revision 2. (B11)
 
 ## Left to do
 

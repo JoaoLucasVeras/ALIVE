@@ -77,7 +77,7 @@ Updated 2026-12-31. If another file disagrees with this page, this page is right
 | [049](approvals/049-building/index.html) | Building houses, storehouses and workshops | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/X7LGss6DGS8JQNcEDqRQiR)) |
 | [050](approvals/050-replays/index.html) | Replays and the replay checker | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/B631TMwr4PXNtNKAh3ZHXP)) |
 | [051](approvals/051-changing-map/index.html) | A map that follows the changing world | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/BLLagHer52JdKJ1Qr7VnNk)) |
-| [052](approvals/052-settlement-layouts/index.html) | Places that fill up house by house | **Waiting for Lucas's decision** (revision 1, [online page](https://claude.ai/artifact/4xKnvEsU6qLUZbugkb2ogT)) |
+| [052](approvals/052-settlement-layouts/index.html) | Places that fill up house by house | **Lucas asked for a change**: buildings seen going up. Its mockup waits for approval (revision 1, [online page](https://claude.ai/artifact/4xKnvEsU6qLUZbugkb2ogT)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

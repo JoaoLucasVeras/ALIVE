@@ -1,4 +1,5 @@
 import { BUILDINGS } from './buildings.ts';
+import { GOING_UP } from './going-up.ts';
 import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
 import { LOOKS, PEOPLE, personAt } from './people.ts';
@@ -25,6 +26,7 @@ export const SPRITE_GROUPS = {
     LOOKS.map((_, i) => [`person ${i + 1}`, PEOPLE[personAt(i, undefined)]]),
   ),
   'New: Stone era workshops': WORKSHOPS,
+  'New: buildings going up': GOING_UP,
   'New: villages and towns': TOWNS,
   'Trees, hills and mountains': { ...WILD, ...NATURE },
   'New: for later steps': BUILDINGS,
@@ -42,6 +44,7 @@ export const SPRITES = {
   ...WILD,
   ...BUILDINGS,
   ...WORKSHOPS,
+  ...GOING_UP,
   ...SPRITE_GROUPS.Resources,
   ...SPRITE_GROUPS['Settlement tiers'],
   ...SPRITE_GROUPS['Settlement roles'],
