@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The advisors, a mockup for ALIVE</title><meta name="claude:search" content="A mockup of the advisors panel for the browser game ALIVE. Four advisors say what your people do and why, urgent news stays on top until the danger is over, and a click on a message takes the map to the place."><style>/*fonts*/
+/*css*/
+:root{--bg:#fff;--fg:#1d2622;--soft:#5d6a64;--rule:#d5dcd8;--green:#0f6e56}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--fg:#e4ece8;--soft:#a3b1aa;--rule:#33403a;--green:#5fd3ac}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}html{overflow:auto}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow:visible;height:auto}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+main>h1,main>h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0}main>h1{font-size:30px}main>h2{font-size:21px;margin-top:36px}main p{margin:8px 0 0;max-width:70ch}#words{min-height:3em}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.row button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}.row button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}.row button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}#dark{margin-left:auto}
+#stage{position:relative;height:800px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:12px}#map{position:absolute;left:0;top:0;width:1900px;height:1240px;transition:transform .7s ease-in-out}#stage #panels{position:absolute}#date{position:absolute;left:10px;top:12px;padding:10px 12px;font-variant-numeric:tabular-nums}
+main table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);font-weight:400}main tbody th{font-weight:600;width:11em}
+/* The new parts of the panel. */
+.advisors .head{display:flex;justify-content:space-between;align-items:baseline}.advisors .head h2{margin:0}#fold{border:0;background:none;padding:2px 0;color:var(--accent-ink);font-weight:600;font-size:12px}#fold:hover{text-decoration:underline}
+#lines{margin:6px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line);display:grid;gap:4px;font-size:12.5px}#lines[hidden]{display:none}#lines>div{display:grid;grid-template-columns:18px 74px minmax(0,1fr);gap:7px;align-items:center;line-height:1.3}#lines b{font-weight:600}#lines .waits{color:var(--muted)}#lines .waits b{font-weight:400}#lines .waits .av{opacity:.5}.av.small{width:18px;height:18px;font-size:9.5px}
+.advisors .feed{gap:2px;margin:6px -6px 0;max-height:132px}#urgent:not(:empty)~.feed{max-height:84px}.advisors .feed .note{padding:0 6px}.feed.below{mask-image:linear-gradient(#000 calc(100% - 26px),#0005)}
+.msg{width:100%;padding:4px 6px;border:0;border-radius:8px;background:none;text-align:left;line-height:1.4}#panels button.msg{font-size:12.5px}button.msg:hover{background:var(--accent-soft)}.msg .text>span{display:block}.msg em{font-style:normal;font-weight:600;margin-left:6px}.msg .who{display:flex!important;align-items:baseline;flex-wrap:wrap}.msg small{margin-left:auto;padding-left:8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}.msg i{font-style:normal;color:var(--accent-ink);font-weight:600;white-space:nowrap}.msg svg{margin-right:2px;vertical-align:-1px}
+.msg.warning em{color:var(--warn-ink)}.msg.past em{color:var(--muted);font-weight:400}
+#stage{--warn-ink:#8a5a12}:root[data-theme=dark] #stage{--warn-ink:var(--warn)}
+.msg.now{border:1.5px solid var(--danger);background:color-mix(in srgb,var(--danger) 11%,var(--ui-solid));padding:6px 8px;margin-top:6px}.msg.now em{color:var(--danger)}button.msg.now:hover{background:color-mix(in srgb,var(--danger) 18%,var(--ui-solid))}#urgent:not(:empty){margin:0 -4px 8px}
+#guidance.below{mask-image:linear-gradient(#000 calc(100% - 34px),#0005)}#panels #guidance{max-height:calc(100% - 74px - var(--advisors,250px) - 20px)}#panels #guidance :disabled{opacity:1}
+@media(max-width:1100px){.advisors{width:360px}}
+@media(max-width:860px){#stage #panels .toggles{bottom:calc(var(--advisors,160px) + 18px)}#panels #guidance{top:64px;max-height:calc(100% - 64px - var(--advisors,250px) - 62px)}#stage{height:760px}#dark{margin-left:0}.advisors{width:calc(100% - 20px)}.advisors .feed{max-height:106px}main table,main tbody,main tr,main th,main td{display:block}main tbody th{border:0;padding-bottom:0;width:auto}}
+@media(prefers-reduced-motion:reduce){#map{transition:none}}
+</style></head><body><main>
+<h1>The advisors</h1>
+<p>A mockup for your approval. Your advisors now say what your people do and why, and you can jump to the place.</p>
+<div class="row"><button data-state="start">First day</button><button data-state="normal">A normal day</button><button data-state="urgent">Urgent</button><button data-state="two">Two urgent</button><button data-state="over">Danger over</button><button data-state="later">A later version</button><button id="dark">Dark theme</button></div>
+<p id="words" aria-live="polite"></p>
+<div id="stage"><div id="map" role="img" aria-label="The game's map"></div><div id="panels"><div id="date" class="panel"></div><div id="guidance" class="panel left" role="region" aria-label="Guidance" tabindex="0"></div><div id="advisors" class="panel advisors" role="region" aria-label="Advisors"></div><div class="toggles"><button id="orders" aria-expanded="false" aria-controls="guidance">Orders</button></div></div></div>
+<p class="soft">The advisors' panel works here. The map is a picture that moves, and the guidance panel is only there to show the space it has left.</p>
+<h2>What is new</h2>
+<table><tbody>
+<tr><th scope="row">A line from each</th><td>What each advisor looks after, right now. Three of them say what they are waiting for. “Hide status” folds the lines away, and on phones and low screens they start folded.</td></tr>
+<tr><th scope="row">Three levels</th><td>A note is plain. A warning says so, for a store that runs out within a season. Urgent news has a red frame.</td></tr>
+<tr><th scope="row">Urgent news</th><td>Appears at once and stays on top until the danger is over. Then it moves down into the list, marked “Over”. The game never pauses for it.</td></tr>
+<tr><th scope="row">Jump to the place</th><td>A message about a place names it. Click anywhere on the message, and the map goes there.</td></tr>
+<tr><th scope="row">The guidance panel</th><td>Gets shorter when the advisors need more room, so the two never overlap. You scroll to see the rest of it.</td></tr>
+</tbody></table>
+</main><script>/*code*/</script></body></html>
