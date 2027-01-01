@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The guidance panel, a mockup for ALIVE</title><meta name="claude:search" content="A mockup of the guidance panel for the browser game ALIVE. It answers a change in the way of life with what people will do and when, marks choices that count later, and compares how the game starts on a phone now and with the closer view."><style>/*fonts*/
+/*css*/
+:root{--bg:#fff;--fg:#1d2622;--soft:#5d6a64;--rule:#d5dcd8;--green:#0f6e56}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--fg:#e4ece8;--soft:#a3b1aa;--rule:#33403a;--green:#5fd3ac}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}html{overflow:auto}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow:visible;height:auto}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+main>h1,main>h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0}main>h1{font-size:30px}main>h2{font-size:21px;margin-top:36px}main p{margin:8px 0 0;max-width:70ch}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.row button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}.row button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}.row button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}#dark{margin-left:auto}
+#stage{position:relative;height:800px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:12px}#map{position:absolute;inset:0;background:center/cover}#stage #panels{position:absolute}#date{position:absolute;left:10px;top:12px;padding:10px 12px;font-variant-numeric:tabular-nums}
+main table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);font-weight:400}main tbody th{font-weight:600;width:11em}
+.phones{display:flex;flex-wrap:wrap;gap:24px;margin-top:14px}.phones figure{margin:0;width:min(320px,100%)}.phones img{display:block;width:100%;aspect-ratio:390/844;border:1px solid var(--rule);border-radius:18px}.phones figcaption{margin-top:6px;font-weight:600}
+/* The new parts of the panel. */
+.answer{margin:-1px 0 9px;padding:6px 9px 7px;border-radius:8px;background:var(--accent-soft);font-size:12px;line-height:1.4}.answer .prog{height:4px;margin:6px 0 4px}.answer span{font-size:11.5px;color:var(--accent-ink);font-weight:600;font-variant-numeric:tabular-nums}.answer b{color:var(--accent-ink);font-weight:600}
+small.later{display:block;font:400 11px/1.2 var(--body);color:var(--muted);letter-spacing:0;text-transform:none}#guidance h3 small.later{display:inline-block;margin-left:7px;padding:1px 7px;border:1px dashed var(--muted);border-radius:999px;font-size:11px}#guidance .focus+.note{margin-top:5px}
+#guidance.below{mask-image:linear-gradient(#000 calc(100% - 34px),#0005)}
+@media(max-width:860px){#guidance{display:block;top:70px}#stage{height:760px}#dark{margin-left:0}main table,main tbody,main tr,main th,main td{display:block}main tbody th{border:0;padding-bottom:0;width:auto}}
+</style></head><body><main>
+<h1>The guidance panel</h1>
+<p>A mockup for your approval. When you change how your people live, the panel now answers: what they will do, and when.</p>
+<div class="row"><button data-state="first">Before a change</button><button data-state="changed">Just changed</button><button data-state="halfway">Settling in</button><button data-state="several">Three at once</button><button data-state="priority">A priority</button><button data-state="later">A later version</button></div>
+<p id="words" aria-live="polite"></p>
+<div class="row"><button id="next">Next day</button><button id="dark">Dark theme</button></div>
+<div id="stage"><div id="map" role="img" aria-label="The game's map"></div><div id="panels"><div id="date" class="panel"></div><div id="guidance" class="panel left" role="region" aria-label="Guidance" tabindex="0"></div></div></div>
+<p class="soft">The panel works here, with the game's own rule for how a change settles in. The map is only a picture.</p>
+<h2>What is new</h2>
+<table><tbody>
+<tr><th scope="row">An answer</th><td>Appears below the choice you changed, with a bar that fills over the 15 days. It then says “Settled in” for three days and goes away.</td></tr>
+<tr><th scope="row">“Counts later”</th><td>On the six priorities, and on Learning, Newcomers and Neighbours. You can still set them. Each mark goes away when its part of the game is built.</td></tr>
+<tr><th scope="row">Lower edge</th><td>Fades while there is more below, as in the settlement panel.</td></tr>
+</tbody></table>
+<h2>A closer start on phones</h2>
+<p>People are drawn only when you are close enough. Phones start just too far away, so the camp looks empty. Starting as close as on a computer fixes that.</p>
+<div class="phones"><figure><img id="now" alt="The game on a phone today: tents and a fire, but no people"><figcaption>Now</figcaption></figure><figure><img id="new" alt="The same camp, closer, with its people at work"><figcaption>With this step</figcaption></figure></div>
+</main><script>/*code*/</script></body></html>
