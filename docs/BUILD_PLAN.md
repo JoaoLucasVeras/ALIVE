@@ -762,15 +762,16 @@ the world responds within 5 game days.
 **Needs:** C09. **Done when:** a 10-year game produces readable messages
 that explain what happened and why.
 
-#### C37 · Save and load screen
-1. [ ] Buttons to save and to load, and a list of saves.
-2. [ ] Automatic saving.
-3. [ ] A save that cannot be loaded says why, in the words of `SaveError`.
+#### C37 · Save and load screen ✅
+1. [x] Buttons to save and to load, and a list of saves.
+2. [x] Automatic saving.
+3. [x] A save that cannot be loaded says why, in the words of `SaveError`.
 
-**Look:** needs a mockup.
+**Look:** [its mockup](approvals/059-save-and-load/mockup/saves.html), approved 2027-01-01.
 
-**Decide with Lucas first:** how often the game saves by itself, how many saves it keeps, and
-where they are kept.
+**Decided with Lucas 2027-01-01:** a game saves by itself every five minutes of play and when it is left. The last three
+automatic saves of each game stay, and the player's own until they delete them. They are kept in the browser, with files
+to download. See report 059.
 
 **Needs:** A11, A19, C06. **Done when:** a game that was closed goes on from the list exactly where
 it was.

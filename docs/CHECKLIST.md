@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 63 done, 1 now, 73 left to do (137 items).
+Count on 2027-01-01: 64 done, 0 now, 73 left to do (137 items).
 
 ## Done
 
@@ -189,14 +189,14 @@ Count on 2027-01-01: 63 done, 1 now, 73 left to do (137 items).
 - [x] **57. Advisors, first version:** the Steward says what your people do and why, urgent news stays on top until the
   danger is over, and a click leads to the place. The other three say what they wait for. Report 058, approved
   2027-01-01. (C11)
+- [x] **136. The save and load screen:** buttons to save and load, a list of saves, automatic saving, files to download, and a
+  button that saves a recording. A loaded game keeps its messages and its recording. Report 059, approved 2027-01-01.
+  (C37)
 
 ## Now
 
-- [ ] **136. The save and load screen:** buttons to save and load, a list of saves and automatic saving, and a
-  button that saves a recording of the game (report 050). Added 2026-12-22 with the go-ahead for item 32. Started
-  2027-01-01; the mockup was approved the same day. Report 059 is waiting for approval. (C37)
-
-Item 53, the first speed check, is postponed.
+Nothing. Version 0.4 is complete besides item 53, the first speed check, which is postponed. The next item is 60, research;
+it needs a breakdown and a go-ahead first.
 
 ## Left to do
 
