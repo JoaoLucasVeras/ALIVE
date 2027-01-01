@@ -825,3 +825,5 @@ To settle in the design document:
 | 2026-12-30 | From far away the map shows a mark for each place, and names only for cities from farthest away | As in mockup 0.2. Report 051 |
 | 2026-12-31 | The map draws one hut for each real house. The first two of the first camp stay as large as in mockup 0.1, and houses may stand a little outside their region | So you see what your people really built. Report 052 |
 | 2026-12-31 | Buildings are seen going up in steps, with two people at work. The drawing takes longer than the fastest real work: 7 seconds for a house, 10 for a workshop, 12 for a farm | Lucas: "I think it would look better rather than them popping up". The rules stay the same. Report 052 |
+| 2026-12-31 | Dashes on the map mean only that a road is being laid, and paved roads have slabs of stone | Replaces the dashes of a tribe and the light middle line of an empire in mockup 0.2. The drawing takes about 9 seconds for each region, the rules stay the same. Report 053 |
+| 2026-12-31 | A player sees the roads that join their own places, and others only where they can see them today | So the map does not give away what rivals build out of sight. Report 053 |
