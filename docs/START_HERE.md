@@ -1,6 +1,6 @@
 # Start here: the newest version of everything
 
-Updated 2026-12-31. If another file disagrees with this page, this page is right.
+Updated 2027-01-01. If another file disagrees with this page, this page is right.
 
 | What | Newest | Where |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Updated 2026-12-31. If another file disagrees with this page, this page is right
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.3** | [versions/0.3](versions/0.3/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.3** is finished, **0.4** is next | [`game/`](../game/README.md), started with `npm run dev` |
-| **The completion checklist** | Done, Now and Left to do, of 2026-12-31. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
+| **The completion checklist** | Done, Now and Left to do, of 2027-01-01. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
@@ -77,7 +77,7 @@ Updated 2026-12-31. If another file disagrees with this page, this page is right
 | [049](approvals/049-building/index.html) | Building houses, storehouses and workshops | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/X7LGss6DGS8JQNcEDqRQiR)) |
 | [050](approvals/050-replays/index.html) | Replays and the replay checker | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/B631TMwr4PXNtNKAh3ZHXP)) |
 | [051](approvals/051-changing-map/index.html) | A map that follows the changing world | Approved, December 30, 2026 (revision 1, [online page](https://claude.ai/artifact/BLLagHer52JdKJ1Qr7VnNk)) |
-| [052](approvals/052-settlement-layouts/index.html) | Places that fill up house by house | **Lucas asked for a change**: buildings seen going up. Its mockup waits for approval (revision 1, [online page](https://claude.ai/artifact/4xKnvEsU6qLUZbugkb2ogT)) |
+| [052](approvals/052-settlement-layouts/index.html) | Places that fill up house by house | **Waiting for Lucas's decision** (revision 2, [online page](https://claude.ai/artifact/4xKnvEsU6qLUZbugkb2ogT)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

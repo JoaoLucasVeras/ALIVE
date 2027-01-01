@@ -24,7 +24,10 @@ if (!only) {
 const shot = async (name, options, zoom, acts) => { if (only && !only.includes(name)) return; const p = await open({ scale: 2, ...options }); await p.addStyleTag({ content: 'form{display:none!important}' }); if (zoom) await level(p, zoom); await acts?.(p); await p.mouse.move(p.viewportSize().width / 2, 12); await p.waitForTimeout(500); await p.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 80 }); assert.deepEqual(p.faults, []); await p.close(); console.log(name); };
 /** Drags the map, so that the second place comes to the middle. */
 const wheel = (steps, by) => async (p) => { await p.mouse.move((p.viewportSize().width) / 2, p.viewportSize().height / 2); for (let i = 0; i < steps; i++) { await p.mouse.wheel(0, by); await p.waitForTimeout(300); } };
+/** Time runs at normal speed for a while, so that buildings are seen going up. */
+const watch = (seconds) => async (p) => { const play = p.game.locator('.top').getByRole('button'); await p.evaluate(() => set(1)); await play.nth(1).click(); await p.waitForTimeout(seconds * 1000); await play.first().click(); await p.waitForTimeout(300); };
 await Promise.all([shot('early', { people: 28 }), shot('grown', { year: 5 })]);
+await Promise.all([shot('building', { people: 24 }, '', async (p) => { await wheel(3, -100)(p); await watch(9)(p); })]);
 await Promise.all([shot('regional', { year: 5 }, 'Regional'), shot('dark', { year: 5, dark: true })]);
 await Promise.all([shot('far', { year: 5 }, 'Strategic'), shot('phone', { year: 5, width: 390, height: 844 }, '', wheel(3, 100))]);
 // The approved look of a village, from mockup 0.2. Its own panels are left out.

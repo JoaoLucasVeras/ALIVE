@@ -15,13 +15,17 @@ import type { MapHome, SampleMap, SampleRegion, Terrain } from './sample-map.ts'
 
 /** Where the buildings of a place stand, measured from its fire. */
 export interface Layout {
-  /** In the order they were built. */
-  buildings: Placed[];
-  fields: Placed[];
+  /** In the order they were begun. */
+  buildings: Part[];
+  fields: Part[];
   /** Ground where no tree, hill or mountain stands. */
   kept: Circle[];
   /** How far down the lowest building reaches. */
   bottom: number;
+}
+/** A building, or one field of a farm. `of` is its place in the list of buildings. */
+export interface Part extends Placed {
+  of: number;
 }
 export type Circle = readonly [x: number, y: number, radius: number];
 
@@ -118,19 +122,19 @@ function plan(home: MapHome, map: SampleMap): Layout {
   const spots = spotsAround(cell);
   let huts = 0;
 
-  const put = (look: BuildingLook, [x, y]: readonly [number, number], size: number): void => {
-    if (look.name) layout.buildings.push({ name: look.name, x, y, size });
+  const put = (of: number, look: BuildingLook, [x, y]: Spot, size: number): void => {
+    if (look.name) layout.buildings.push({ of, name: look.name, x, y, size });
     taken.push([x, y, look.room]);
     layout.kept.push([x, y, look.room + 5]);
     layout.bottom = Math.max(layout.bottom, y + 11 * size);
   };
-  for (const building of buildings) {
+  for (const [i, building] of buildings.entries()) {
     if (building === 'farm') {
       const farm = farms.find((each) => each.every((at) => isFieldFree(at, land, taken)));
       if (!farm) continue;
       farms.splice(farms.indexOf(farm), 1);
       for (const { x, y, turn } of farm) {
-        layout.fields.push({ name: 'field', x, y, size: FIELD.size, flat: true, turn });
+        layout.fields.push({ of: i, name: 'field', x, y, size: FIELD.size, flat: true, turn });
         taken.push([x, y, FIELD.room]);
         layout.kept.push([x, y, FIELD.room + 7]);
       }
@@ -139,7 +143,7 @@ function plan(home: MapHome, map: SampleMap): Layout {
     const look = lookOf(building);
     const hut = first && building === 'house' ? FIRST_HUTS[huts++] : undefined;
     if (hut) {
-      put(look, hut, 1);
+      put(i, look, hut, 1);
       continue;
     }
     const [toX, toY] = look.towards ? land.towards(look.towards) : [0, 0];
@@ -152,7 +156,7 @@ function plan(home: MapHome, map: SampleMap): Layout {
       best = spot;
       least = away;
     }
-    if (best) put(look, best, look.size);
+    if (best) put(i, look, best, look.size);
   }
   return layout;
 }

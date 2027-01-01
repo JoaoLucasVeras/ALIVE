@@ -90,7 +90,8 @@ boxes. A new layer should work this way too: `update` only marks, `redrawNext` d
 `homes-view.ts` draws where people live: the first camp from `camp-view.ts`, and `small-camp.ts` for every other place.
 `settlement-layout.ts` gives each of a home's buildings its spot, from the land and the order of the buildings alone, so what
 stands never moves. `building-looks.ts` says which drawing a building has and which ground it leans to, and `built.ts` puts
-them on the map. `home-labels.ts` writes their names with tier and people, and draws their marks from
+them on the map. It lets a building rise in the steps of `sprites/going-up.ts`, never faster than somebody can follow, and
+`builders.ts` sends two people there. `building-order.ts` keeps the order in which work was begun. `home-labels.ts` writes their names with tier and people, and draws their marks from
 far away, by the rules of [mockup 0.2](../docs/mockups/README.md).
 
 ## Setting up a game

@@ -11,6 +11,9 @@ let world: Worker | undefined, showParts = false;
 globalThis.Worker = class extends RealWorker { constructor(_url: string | URL, set?: WorkerOptions) { super(code, { name: set?.name ?? '' }); world = this; } };
 
 const lit = new Map<Piece<never>, number>(), marks = new Graphics(), SHOWN = 900;
+/** The drawing keeps to the time of the game, also when it runs fast. */
+let times = 1; const animate = MapView.prototype.animate;
+MapView.prototype.animate = function (this: MapView, seconds: number) { animate.call(this, seconds * times); };
 let parts = new Set<Piece<never>>(), last = 0;
 const follow = MapView.prototype.follow;
 MapView.prototype.follow = function (this: MapView, camera: Camera) {
@@ -24,7 +27,7 @@ MapView.prototype.follow = function (this: MapView, camera: Camera) {
 // build.mjs lets the layers of the map call this for every part they draw again.
 Object.assign(globalThis, {
   DREW(piece: Piece<never>) { const now = performance.now(); if (now - last > 400) parts = new Set(); last = now; parts.add(piece); lit.set(piece, now); Object.assign(globalThis, { parts: parts.size }); },
-  fast(times: number) { world?.postMessage({ type: 'fast', fast: times }); },
+  fast(now: number) { times = now; world?.postMessage({ type: 'fast', fast: now }); },
   light(on: boolean) { showParts = on; },
 });
 if (ASKED.includes('still')) Ticker.prototype.start = () => undefined;

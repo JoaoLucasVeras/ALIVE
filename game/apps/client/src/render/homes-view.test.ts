@@ -69,6 +69,7 @@ it('adds a new building and leaves those that stand there alone', () => {
     ]);
   const before = all();
   view.update(built('house', 'storehouse'));
+  view.keepUp();
   expect(all()).toHaveLength(before.length + 2);
   for (const sprite of before) expect(all()).toContain(sprite);
   view.update(built('house', 'storehouse'));

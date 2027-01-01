@@ -261,7 +261,8 @@ function start(place: HTMLElement, panels: HTMLElement, game: Game, stage: Stage
     followMouse?.(ticker.elapsedMS / 1000);
     const { speed, decision } = session?.getState() ?? { speed: 1 };
     const pace = decision ? 0 : speed;
-    if (camera.smooth && pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);
+    if (!camera.smooth) view.keepUp();
+    else if (pace > 0) view.animate(Math.min(0.05, ticker.elapsedMS / 1000) * pace);
     view.follow(camera);
     smallMap?.follow(camera, view.busy);
   });

@@ -22,7 +22,7 @@ function apart(a: ImageData, b: ImageData): [count: number, most: number] {
 async function run(seed: number, size: 'small' | 'medium', dark: boolean, days: number[]) {
   const theme = THEMES[dark ? 'dark' : 'light'], app = new Application(); await app.init({ preference: 'webgl', width: 1000, height: 700, background: theme.fog, antialias: true, preserveDrawingBuffer: true }); app.ticker.stop();
   const atlas = createAtlas(theme), world = startGame({ seed, civilisations: 1, size }, data), feed = new ViewFeed(world, 0, data), known = new KnownMap(feed.told, 'Ashvale');
-  const camera = new Camera({ left: 0, top: 0, right: 1e5, bottom: 1e5 }), view = new MapView(known.map, atlas, theme, 1), corner = document.createElement('canvas'), small = new SmallMap(corner, known.map, atlas, theme); camera.resize(1000, 700);
+  const camera = new Camera({ left: 0, top: 0, right: 1e5, bottom: 1e5 }), view = new MapView(known.map, atlas, theme, 1), corner = document.createElement('canvas'), small = new SmallMap(corner, known.map, atlas, theme); camera.resize(1000, 700); camera.lookAt(known.map.start.x, known.map.start.y);
   const copy = (canvas: HTMLCanvasElement): ImageData => { const c = new OffscreenCanvas(canvas.width, canvas.height).getContext('2d')!; c.drawImage(canvas, 0, 0); return c.getImageData(0, 0, canvas.width, canvas.height); };
   const look = (shown: MapView, zoom: number): ImageData => { app.stage.removeChildren(); app.stage.addChild(shown.root); camera.zoomTo(zoom); camera.lookAt(known.map.start.x + 60, known.map.start.y - 40); shown.showLevel(camera.level); do shown.follow(camera); while (shown.busy); shown.follow(camera); app.render(); return copy(app.canvas); };
   const out: string[] = [];
@@ -31,7 +31,10 @@ async function run(seed: number, size: 'small' | 'medium', dark: boolean, days: 
     const next = known.update(feed.told); if (next) { view.update(next); small.update(next); }
     // A few pictures a day, as in the game, at a zoom that changes, so that drawings are kept and thrown away.
     camera.zoomTo([1.45, 0.9, 0.42][day % 3]!); view.showLevel(camera.level); view.follow(camera); small.follow(camera, view.busy);
+    for (let i = 0; i < 4; i++) view.animate(0.5);
     if (!days.includes(day)) continue;
+    // The drawing of a building may be a few seconds behind the real work, and people are somewhere on their way.
+    view.startAt(0); view.animate(0); view.keepUp();
     const fresh = new MapView(known.map, atlas, theme, 1);
     for (const zoom of [0.31, 0.42, 0.55, 0.9, 1.45]) out.push(`day ${day} zoom ${zoom}: ${apart(look(view, zoom), look(fresh, zoom))}`);
     for (let i = 0; i < 60; i++) small.follow(camera);

@@ -258,7 +258,6 @@ const FIELD_STEPS: Sprite[] = [0, 1, 2].map((step) => ({
   },
 }));
 
-export const STEPS = 5;
 type Rising = keyof typeof PLANS;
 type Step = 1 | 2 | 3 | 4 | 5;
 export type RisingName = `${Rising}:${Step}` | `field:${1 | 2 | 3}`;
@@ -270,3 +269,10 @@ export const GOING_UP = Object.fromEntries(
     field: FIELD_STEPS,
   }).flatMap(([name, steps]) => steps.map((sprite, i) => [`${name}:${i + 1}`, sprite])),
 ) as Record<RisingName, Sprite>;
+
+/** The steps of a building on its way up. Empty where no look for them is approved yet. */
+export function stepsOfRising(name: string): RisingName[] {
+  if (name !== 'field' && !(name in PLANS)) return [];
+  const count = name === 'field' ? FIELD_STEPS.length : 5;
+  return Array.from({ length: count }, (_, i) => `${name}:${i + 1}` as RisingName);
+}

@@ -5,6 +5,7 @@ import type { Land, Terrain as Ground } from '@alive/mapgen';
 import type { RegionView } from '@alive/sim';
 import type { PlayerView } from '../session/player-view.ts';
 import { sameData } from '../session/same-data.ts';
+import { beginOrder, carryOn } from './building-order.ts';
 import { looksSame, regionsAround } from './changes.ts';
 import { centre } from './map-units.ts';
 import { keepRivers } from './rivers.ts';
@@ -101,33 +102,35 @@ function changesRivers(old: SampleMap, map: SampleMap, id: number): boolean {
 }
 
 function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
-  return settlements.flatMap(({ id, name, civ, tier, people: count, regions, buildings }, i) => {
-    const [middle] = regions;
-    if (middle === undefined || civ === null) return [];
-    return {
-      id,
-      name: name || people,
-      civ,
-      tier,
-      people: Math.floor(toNumber(count)),
-      cell: idToCell(size, middle),
-      regions: regions.length,
-      first: i === 0,
-      buildings,
-    };
-  });
+  return settlements.flatMap(
+    ({ id, name, civ, tier, people: count, regions, buildings, sites }, i) => {
+      const [middle] = regions;
+      if (middle === undefined || civ === null) return [];
+      return {
+        id,
+        name: name || people,
+        civ,
+        tier,
+        people: Math.floor(toNumber(count)),
+        cell: idToCell(size, middle),
+        regions: regions.length,
+        first: i === 0,
+        ...beginOrder(buildings, sites),
+      };
+    },
+  );
 }
 
 /** The old list when nothing in it changed, and else the new one with the old rows that did not. */
 function keepSame(old: readonly MapHome[], homes: readonly MapHome[]): readonly MapHome[] {
-  if (sameData(old, homes)) return old;
   const byId = new Map(old.map((home) => [home.id, home]));
-  return homes.map((home) => {
+  const next = homes.map((home) => {
     const before = byId.get(home.id);
-    if (!before || !sameData(before.buildings, home.buildings)) return home;
-    // The number of people changes nearly every day, and what stands there does not.
-    return sameData(before, home) ? before : { ...home, buildings: before.buildings };
+    if (!before) return home;
+    const kept = carryOn(before, home);
+    return sameData(before, kept) ? before : kept;
   });
+  return next.length === old.length && next.every((home, i) => home === old[i]) ? old : next;
 }
 
 function knownRegion(size: GridSize, region: RegionView | null, id: number): SampleRegion {

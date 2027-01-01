@@ -4,7 +4,9 @@ import type { Spot, WayOfLife } from './camp-life.ts';
 import { MIDDLE_WAY, placeOf, propsOf, SCHOOL, seatOf, TRADER, visitorsOf } from './camp-life.ts';
 import { centre } from './map-units.ts';
 import { cosmeticRandom } from './sample-map.ts';
+import { Builders } from './builders.ts';
 import { Built } from './built.ts';
+import type { Underway } from './sample-map.ts';
 import type { Layout } from './settlement-layout.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
@@ -71,8 +73,7 @@ export class CampView {
   /** People and buildings, so that people pass behind and in front. */
   #crowd = new Container({ sortableChildren: true });
   #built: Built;
-  #behind: Built;
-  #fields: Built;
+  #builders: Builders;
 
   constructor(cell: Cell, atlas: Atlas) {
     this.#atlas = atlas;
@@ -80,9 +81,14 @@ export class CampView {
     this.root.position.set(x, y);
     const add = (name: SpriteName, at: Spot, size?: number): Sprite =>
       this.root.addChild(this.#sprite(name, at, size));
-    this.#fields = new Built(this.root.addChild(new Container()), atlas);
+    const fields = this.root.addChild(new Container());
     const back = this.root.addChild(new Container({ sortableChildren: true }));
-    this.#behind = new Built(back, atlas);
+    // What stands behind the tents is drawn behind them, as the mockup's huts are.
+    this.#built = new Built(
+      ({ flat, y }) => (flat ? fields : y < BEHIND ? back : this.#crowd),
+      atlas,
+    );
+    this.#builders = new Builders(this.#crowd, atlas, { size: 1, first: 1 });
     this.#huts = HUTS.map((spot) => add('hut', spot));
     this.#tents = TENTS.map(([left, top, size]) => add('tent', [left, top], size));
     this.#fire = {
@@ -97,7 +103,6 @@ export class CampView {
     );
     this.#carried = add('basket', [0, 0]);
     this.#torch = add('torchGlow', [0, 0]);
-    this.#built = new Built(this.#crowd, atlas);
     this.root.addChild(this.#crowd);
     this.#people = Array.from({ length: PEOPLE }, (_, i) => {
       const [left, top] = placeOf(i, 0, this.#way);
@@ -114,12 +119,15 @@ export class CampView {
     this.#furnish();
   }
 
-  /** Shows what was built. Whatever stood there already stays. */
-  build({ fields, buildings }: Layout): void {
-    this.#fields.show(fields);
-    // What stands behind the tents is drawn behind them, as the mockup's huts are.
-    this.#behind.show(buildings.filter(({ y }) => y < BEHIND));
-    this.#built.show(buildings.filter(({ y }) => y >= BEHIND));
+  /** Takes in what stands there and what goes up. Whatever stood there already stays. */
+  build(layout: Layout, underway: readonly Underway[] = []): void {
+    this.#built.show(layout, underway);
+  }
+
+  /** Shows every building as far as it really is, and nobody at work. */
+  keepUp(): void {
+    this.#built.keepUp();
+    this.#builders.leave();
   }
 
   showHuts(progress: HutProgress): void {
@@ -159,6 +167,8 @@ export class CampView {
 
   /** `time` is how long the camp has been shown, in seconds. With `seconds` 0 everybody is there at once. */
   animate(time: number, seconds: number): void {
+    this.#builders.animate(this.#built.open, time, seconds);
+    this.#built.animate(seconds);
     const flicker = 1 + Math.sin(time * 9) * 0.12;
     const { glow, flame } = this.#fire;
     glow.scale.set(flicker / ATLAS_SCALE);

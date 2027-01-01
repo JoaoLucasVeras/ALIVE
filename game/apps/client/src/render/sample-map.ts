@@ -39,8 +39,16 @@ export interface MapHome {
   regions: number;
   /** The first home of its people, which is always shown. */
   first: boolean;
-  /** What stands there, in the order it was built. Ids from the design data. */
+  /** What stands there or is going up, in the order it was begun. Ids from the design data. */
   buildings: readonly string[];
+  /** Those that are going up. Left out when there are none. */
+  underway?: readonly Underway[];
+}
+export interface Underway {
+  /** Its place in the list of buildings. */
+  at: number;
+  /** How much of the work is done, from 0 to 1. */
+  done: number;
 }
 
 /** A place of the mockup's mid game, which is only a picture. */

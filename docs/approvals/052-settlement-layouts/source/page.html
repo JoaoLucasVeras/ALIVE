@@ -13,7 +13,7 @@ input,button,select{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;bo
 const INSIDE=/*inside*/;
 // This row uses the same letters.
 document.head.insertAdjacentHTML('beforeend',INSIDE.match(/<style id="letters">[^<]*<\/style>/)[0].replace('id="letters"',''));
-const $=(id)=>document.getElementById(id),frame=$('frame'),inside=()=>frame.contentWindow;let pace=4,on=false;
+const $=(id)=>document.getElementById(id),frame=$('frame'),inside=()=>frame.contentWindow;let pace=1,on=false;
 function show(asked){frame.onload=()=>frame.focus();frame.srcdoc=INSIDE.replace('/*asked*/""',()=>JSON.stringify(asked));}
 function set(fast){pace=fast;inside().fast?.(fast);for(const b of document.querySelectorAll('[data-fast]'))b.setAttribute('aria-pressed',Number(b.dataset.fast)===fast);}
 function light(yes){on=yes;inside().light?.(yes);$('light').setAttribute('aria-pressed',yes);}
@@ -22,5 +22,5 @@ $('light').onclick=()=>light(!on);const again=()=>show('?world=7');
 $('again').onclick=again;document.querySelector('form').onsubmit=(e)=>e.preventDefault();
 // The game takes a moment to begin, so it is told a few times.
 let was=0;setInterval(()=>{const w=inside();if(!w?.fast)return;w.fast(pace);w.light(on);if(w.parts&&w.parts!==was)$('count').textContent=`Last drawn again: ${was=w.parts} ${w.parts===1?'part':'parts'} of the map`;},700);
-again();set(4);
+again();set(1);
 </script></body></html>

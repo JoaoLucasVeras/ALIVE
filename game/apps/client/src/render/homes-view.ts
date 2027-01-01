@@ -45,7 +45,10 @@ export class HomesView {
       const what = `${cellToId(size, home.cell)} ${home.first}`;
       const old = this.#homes.get(home.id);
       if (old?.what === what) {
-        if (old.home.buildings !== home.buildings) old.view.build(layoutOf(home, map));
+        const { buildings, underway } = old.home;
+        if (buildings !== home.buildings || underway !== home.underway) {
+          old.view.build(layoutOf(home, map), home.underway);
+        }
         old.home = home;
         gone.delete(home.id);
         continue;
@@ -54,7 +57,9 @@ export class HomesView {
       gone.delete(home.id);
       const view = home.first ? this.#firstCamp(home) : this.#smallCamp(home);
       this.#homes.set(home.id, { what, home, view });
-      view.build(layoutOf(home, map));
+      view.build(layoutOf(home, map), home.underway);
+      // What was there before we looked is not built before our eyes.
+      view.keepUp();
       this.root.addChild(view.root);
     }
     for (const id of gone) {
@@ -93,9 +98,15 @@ export class HomesView {
 
   animate(time: number, seconds: number): void {
     for (const { view } of this.#homes.values()) {
-      // People who are not on the screen walk on when it shows them again.
+      // People who are not on the screen walk on when it shows them again. Their buildings go on.
       if (view.root.visible) view.animate(time, seconds);
+      else view.keepUp();
     }
+  }
+
+  /** Shows every building as far as it really is, for somebody who wants no movement. */
+  keepUp(): void {
+    for (const { view } of this.#homes.values()) view.keepUp();
   }
 
   get #first(): CampView | undefined {

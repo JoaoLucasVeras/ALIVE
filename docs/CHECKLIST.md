@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-31. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2027-01-01. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-31: 56 done, 1 now, 80 left to do (137 items).
+Count on 2027-01-01: 56 done, 1 now, 80 left to do (137 items).
 
 ## Done
 
@@ -172,8 +172,8 @@ Count on 2026-12-31: 56 done, 1 now, 80 left to do (137 items).
 ## Now
 
 - [ ] **50. Settlement layouts** generated from the simulation, on one region. Several regions are item 109.
-  Lucas asked to see
-  buildings go up. The mockup of that waits for approval, then report 052 gets revision 2. (B11)
+  Report 052,
+  revision 2, waits for Lucas's decision. (B11)
 
 ## Left to do
 
