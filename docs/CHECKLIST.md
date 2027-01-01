@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-31: 58 done, 1 now, 78 left to do (137 items).
+Count on 2026-12-31: 59 done, 0 now, 78 left to do (137 items).
 
 ## Done
 
@@ -174,11 +174,13 @@ Count on 2026-12-31: 58 done, 1 now, 78 left to do (137 items).
 - [x] **51. Roads on the map.** Dirt and paved roads from the world's own roads, around houses and over rivers on bridges. A
   new road is laid bit by bit, and a cut one fades. Report 053, approved 2026-12-31. How many days of work a road takes stays
   open until before item 63. (B13)
+- [x] **52. A living map.** People walk to their real jobs and bring home what they found, carriers go from store to store,
+  homes and kilns smoke, and the land goes through four seasons. Report 054, approved 2026-12-31. People at jobs show in the
+  real game with item 55, carriers with item 63. (B12)
 
 ## Now
 
-- [ ] **52. A living map:** people, smoke and caravans that show real work. Started 2026-12-31; the look
-  was approved the same day. Report 054 waits for Lucas's decision. (B12)
+Nothing. The next item is 53, the first speed check; it needs a breakdown and a go-ahead first.
 
 ## Left to do
 
