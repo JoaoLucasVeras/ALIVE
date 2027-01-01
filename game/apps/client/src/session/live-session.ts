@@ -1,7 +1,8 @@
 import type { PlayerCommand } from '@alive/sim';
-import { checkCommand } from '@alive/sim';
+import { checkCommand, TICKS_PER_DAY } from '@alive/sim';
 import { describeGame } from './describe-game.ts';
 import { describeRegion } from './describe-region.ts';
+import { StoreHistory } from './describe-stores.ts';
 import { sameData } from './same-data.ts';
 import type { GameState, RegionState, SessionView } from './session-view.ts';
 import type { WorkerSession } from './worker-session.ts';
@@ -14,11 +15,12 @@ import type { WorkerSession } from './worker-session.ts';
 export class LiveSession implements SessionView {
   readonly #world: WorkerSession;
   readonly #listeners = new Set<() => void>();
+  readonly #history = new StoreHistory();
   #state: GameState;
 
   constructor(world: WorkerSession) {
     this.#world = world;
-    this.#state = describeGame(world.getState());
+    this.#state = this.#describe();
     world.subscribe(({ regions }) => this.#read(regions !== undefined));
   }
 
@@ -39,9 +41,15 @@ export class LiveSession implements SessionView {
     if (!checkCommand(command, this.#state.guidance)) this.#world.send(command);
   }
 
+  #describe(): GameState {
+    const world = this.#world.getState();
+    this.#history.note(Math.floor(world.tick / TICKS_PER_DAY), world.stores);
+    return describeGame(world, this.#history);
+  }
+
   /** `land` is true when regions changed. Those are not in the state, but panels may show one. */
   #read(land: boolean): void {
-    const next = keepSame(this.#state, describeGame(this.#world.getState()));
+    const next = keepSame(this.#state, this.#describe());
     if (next === this.#state && !land) return;
     this.#state = next;
     for (const listener of this.#listeners) listener();

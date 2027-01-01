@@ -723,20 +723,21 @@ get the places of others before version 0.6.
 **Needs:** C02, C12, A17. **Done when:** it matches the concept's panel using the real
 game.
 
-#### C09 · Civilisation AI v1
-1. [ ] `sim/src/ai/assess.ts`: needs (days of food, housing room, tool days,
-   materials for the next tier).
-2. [ ] Candidate actions: labour shares, build (house, storehouse,
-   production buildings), research choice (placeholder).
-3. [ ] Score = need × focus weight × personality weight; take the best
-   within the worker and goods budget.
-4. [ ] Store a reason with every chosen action.
-5. [ ] Read the way of life as in [AI_DESIGN.md](AI_DESIGN.md), section 6. A change
+#### C09 · Civilisation AI v1 ✅
+1. [x] `sim/src/ai/look.ts` and `goals.ts`: needs (days of food, housing room, tool days,
+   room in the storehouse, materials for the next tier).
+2. [x] What can be done: gathering, crafting, building (house, storehouse, workshops),
+   worked out backward from what is needed in `supplies.ts`. Research choice moved to C13.
+3. [x] Score = need × weight × keep going; shared out within the workers and goods there
+   are. Every goal so far is one of the basics, so the focus weight comes with C13.
+4. [x] Store a reason with every chosen action.
+5. [x] Read the way of life as in [AI_DESIGN.md](AI_DESIGN.md), section 6. A change
    takes one season to settle in.
-6. [ ] Deterministic: fixed point, stable sort with id tie-breaks.
+6. [x] Deterministic: fixed point, stable sort with id tie-breaks.
 
 **Needs:** A13–A17, C04. **Done when:** a civilisation left alone survives
-and grows for 10 years on 20 seeds, and changing focus changes its work.
+and grows for 10 years on 20 seeds, and changing the way of life changes its work.
+Priorities moved to C13 (agreed with Lucas 2027-01-01), as no goal of theirs exists yet.
 
 #### C10 · Guidance panel
 1. [ ] Focus priorities (Low, Normal, High; at most two High) sending
@@ -781,6 +782,9 @@ it was.
 The base game. Everything a single people does in the Stone era works here, up to the first step into the Bronze era.
 
 #### A20 · Research and technology effects
+Every people knows Flint knapping from the start until this is built
+(`KNOWN_AT_START`, report 056). Look at it again with Lucas.
+
 1. [ ] Research per day from people, Learning role and knowledge goods; cost
    per technology from the data; needed goods used up.
 2. [ ] One handler per effect type (yield, recipe, building, fewer inputs,
@@ -905,6 +909,7 @@ Bronze era across 50 seeds.
    area is High.
 3. [ ] Village and first role; the step to a tribe is always the player's.
 4. [ ] Follow orders; the three best suggestions fill the order box.
+5. [ ] Changing a focus priority changes the people's work (moved here from C09).
 
 **Needs:** C09, A20–A24, A35, A38–A40, A25. **Done when:** the harness shows the way into the Bronze era in 15–25
 minutes at normal speed on a medium game, with no stalls.

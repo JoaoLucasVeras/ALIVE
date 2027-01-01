@@ -274,6 +274,7 @@ function readDefaults(defaults: Reader): T.Defaults {
       stonePerRegion: roads.amount('stonePerRegion'),
       pavedCutStonePerRegion: roads.amount('pavedCutStonePerRegion'),
     },
+    gathering: { regionsAround: section('gathering').whole('regionsAround') },
     sight: {
       ownedRegion: section('sight').whole('ownedRegion'),
       settlement: section('sight').whole('settlement'),

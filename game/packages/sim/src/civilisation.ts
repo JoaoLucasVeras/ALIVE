@@ -1,5 +1,7 @@
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
+import type { Habits } from './ai/way-of-life.ts';
+import { habitsOf } from './ai/way-of-life.ts';
 import type { Guidance } from './guidance.ts';
 import { startingGuidance } from './guidance.ts';
 import type { OpeningChoices } from './opening.ts';
@@ -13,6 +15,8 @@ export interface Civilisation {
   focus: Guidance['focus'];
   wayOfLife: Guidance['wayOfLife'];
   orders: Guidance['orders'];
+  /** How its people really live. A change to the way of life takes a season to settle in. */
+  habits: Habits;
   /** Ids of the technologies it knows, sorted. */
   technologies: string[];
   research: { technology: string | null; done: Fx };
@@ -34,6 +38,7 @@ export function createCivilisation(id: number, choices: OpeningChoices = {}): Ci
     focus,
     wayOfLife,
     orders: [],
+    habits: habitsOf(wayOfLife),
     technologies: [],
     research: { technology: null, done: fx(0) },
     trust: [],

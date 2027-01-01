@@ -10,6 +10,7 @@ import { createSettlement } from '../settlement.ts';
 import { step } from '../step.ts';
 import type { World } from '../world.ts';
 import { createWorld } from '../world.ts';
+import { WITHOUT_AI } from './index.ts';
 
 const data = loadGameData(gameData);
 const plan = (): WorkPlan => [
@@ -32,33 +33,33 @@ const jobs = (world: World) => world.settlements.map((home) => home.jobs.map((jo
 
 it('gives six of ten people a job on the first tick of the day', () => {
   const world = places(10, 20.9, 1);
-  step(world, data);
+  step(world, data, [], WITHOUT_AI);
   expect(jobs(world)).toEqual([[4, 2], [8, 4], []]);
 });
 
 it('follows a new plan, and more or fewer people, the next day and not before', () => {
   const world = places(10);
-  step(world, data);
+  step(world, data, [], WITHOUT_AI);
   const [home] = world.settlements;
   if (!home) throw new Error('no place');
   home.plan = [{ kind: 'learn', share: fx(1) }];
   home.people = fx(5);
-  for (let i = 1; i < 20; i++) step(world, data);
+  for (let i = 1; i < 20; i++) step(world, data, [], WITHOUT_AI);
   expect(jobs(world)).toEqual([[4, 2]]);
-  step(world, data);
+  step(world, data, [], WITHOUT_AI);
   expect(home.jobs).toEqual([{ kind: 'learn', workers: 3 }]);
 });
 
 it('leaves a place without a plan without jobs', () => {
   const world = places(10);
   for (const home of world.settlements) home.plan = [];
-  step(world, data);
+  step(world, data, [], WITHOUT_AI);
   expect(jobs(world)).toEqual([[]]);
 });
 
 it('is part of the saved world and its fingerprint', () => {
   const world = places(10);
-  step(world, data);
+  step(world, data, [], WITHOUT_AI);
   const back = deserialize(serialize(world));
   expect(back.settlements).toEqual(world.settlements);
   const [home] = back.settlements;

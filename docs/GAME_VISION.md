@@ -104,7 +104,7 @@ economy and the technology eras. Each settlement shows what it still needs
 
 | Tier | Population | Also needs | Claim reach | Can send settlers |
 | --- | --- | --- | --- | --- |
-| Camp | Starts with 10 | Founded by settlers | Its own region | No |
+| Camp | Starts with 10 | Founded by settlers | Its own region. Its people gather up to 2 regions away | No |
 | Village | 50 | A storehouse; food stores for one season | Neighbouring regions (1 ring) | Yes, 10 people each |
 | Town | 150 | A market; one claimed neighbouring region; a technology from the second era | 2 rings | Yes |
 | City | 400 | A landmark; buildings for two roles; a technology from the fourth era | 2 rings | Yes |
@@ -175,8 +175,9 @@ stages:
 #### Claiming
 
 A band claims only the regions it stands on. From the tribe on, a settlement's
-reach grows with its tier: a camp works only its own region, a village
-reaches neighbouring regions, a town and a city reach further. Claims grow
+reach grows with its tier: a camp claims only its own region, a village
+reaches neighbouring regions, a town and a city reach further. People also gather
+on land up to two regions away that nobody else holds, without claiming it. Claims grow
 toward wherever the player's orders point ("expand toward this valley").
 
 #### Founding
@@ -830,3 +831,5 @@ To settle in the design document:
 | 2026-12-31 | The map draws everybody up to 30 people, and above that one more for every five, at most 60, with the same mix of jobs. Goods go in baskets and bundles until the wheel is known, then by cart | So a village looks busy and the game stays fast. Only the picture, the rules stay the same. Report 054 |
 | 2026-12-31 | The land shows the four seasons. Each comes in over its first 5 days, summer has the colours of mockup 0.1, and warm and tropical land gets no snow. More homes smoke in the cold, all of them in winter | So you feel winter coming. Only the picture, the rules stay the same. Report 054 |
 | 2027-01-01 | The settlement panel shows everything in store in three groups, food, materials, and tools and goods, the largest amount first. What a place lacks is hidden | The full store in one place, without empty boxes. A good is a material when a recipe or a building uses it. Report 055 |
+| 2027-01-01 | People gather food, wood and stone up to two regions away, on land that nobody else holds. Borders do not change | Chosen by Lucas from a card. Of 450 first camps, 353 have no stone and 271 lack food or wood in their own region, while all have the three within two. Replaces "a camp works only its own region". Report 056 |
+| 2027-01-01 | Every people can make flint tools from the start, until research is built | Chosen by Lucas from a card. Without tools the first camps go hungry in some winters. Looked at again with research, checklist item 60. Report 056 |

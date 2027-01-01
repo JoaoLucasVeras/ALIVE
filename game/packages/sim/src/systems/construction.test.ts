@@ -14,6 +14,7 @@ import { roomOf } from '../storage.ts';
 import { amountOf, createStore, putIn } from '../store.ts';
 import { createWorld } from '../world.ts';
 import { construct } from './construction.ts';
+import { WITHOUT_AI } from './index.ts';
 
 const data = loadGameData(gameData);
 const everything = data.technologies.map(({ id }) => id);
@@ -300,7 +301,7 @@ function village(years: number, builds: boolean) {
       { kind: 'gather', resource: 'wood', share: fx(workers - food - build) },
       { kind: 'build', share: fx(build) },
     ];
-    for (let tick = 0; tick < TICKS_PER_DAY; tick++) step(world, mild);
+    for (let tick = 0; tick < TICKS_PER_DAY; tick++) step(world, mild, [], WITHOUT_AI);
     hungry += home.hungryDays > 0 ? 1 : 0;
     const houses = home.buildings.length;
     seen.push({ people: toNumber(home.people), houses, room: toNumber(roomFor(home, data)) });

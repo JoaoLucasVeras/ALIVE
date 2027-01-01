@@ -2,6 +2,8 @@ import type { Civilisation } from '@alive/sim';
 import { guidanceOf, TICKS_PER_DAY } from '@alive/sim';
 import { dateAfter } from './calendar.ts';
 import { describeSettlement } from './describe-settlement.ts';
+import type { StoreHistory } from './describe-stores.ts';
+import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
 import { NAME_IDEAS } from './story.ts';
 import type { GameState, ResearchState } from './session-view.ts';
@@ -13,18 +15,21 @@ const USUAL_NAME = NAME_IDEAS[0];
 /**
  * What the panels show of the real world. It has only what the player's people knows, because the
  * screen is told nothing else. What the world does not keep yet, such as orders, is left out rather
- * than made up; the step that adds it to the world adds it here.
+ * than made up; the step that adds it to the world adds it here. With the `history` of its stores it can
+ * also say when one runs out.
  */
-export function describeGame(world: WorldState): GameState {
+export function describeGame(world: WorldState, history?: StoreHistory): GameState {
   const { civilisation, tick, speed, stopped } = world;
   const civ = civilisation.name || USUAL_NAME;
   const research = researchOf(civilisation);
+  const stores = describeStores(world.stores, world.settlements, history);
   return {
     civ,
     era: eraOf(civilisation),
     date: dateAfter(Math.floor(tick / TICKS_PER_DAY)),
     speed,
     settlements: world.settlements.map((home) => describeSettlement(world, home, civ)),
+    ...(stores && { stores }),
     ...(research && { research }),
     guidance: guidanceOf(civilisation),
     orders: [],

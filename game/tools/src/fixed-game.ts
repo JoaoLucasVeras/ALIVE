@@ -18,6 +18,7 @@ import {
   rng,
   step,
   TICKS_PER_DAY,
+  WITHOUT_AI,
 } from '@alive/sim';
 
 export interface FixedGame {
@@ -31,7 +32,8 @@ export interface FixedGame {
 
 /**
  * Plays a whole game from a seed, on the test map. Generated maps have their own test, maps.ts. The
- * commands come from the seed too. `overnight` may put another world in its place after each day.
+ * commands come from the seed too, and the plans of the camps are made by hand, to reach work that the AI
+ * does not choose. The AI plays in the recorded games of `tools/replays`. `overnight` may put another world in its place after each day.
  */
 export function playFixedGame(
   seed = 2027,
@@ -50,7 +52,7 @@ export function playFixedGame(
       wander(world, walkLuck);
       changeRoad(world);
     }
-    step(world, data, randomCommands(commandLuck));
+    step(world, data, randomCommands(commandLuck), WITHOUT_AI);
     const day = fingerprint.afterStep(world);
     if (day === undefined) continue;
     days.push(day);

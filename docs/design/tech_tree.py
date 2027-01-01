@@ -276,6 +276,7 @@ DEFAULTS = {
     'research': {'perPersonPerDay': 0.05, 'learningRoleMultiplier': 1.5, 'knowledgeGoodsPerDay': 1,
                  'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
     'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
+    'gathering': {'regionsAround': 2},   # in steps on land from the regions a place covers
     'sight': {'ownedRegion': 1, 'settlement': 2, 'scout': 2},   # regions around it
     'landmarksPerCity': 1,
 }
@@ -678,6 +679,7 @@ def numbers_md():
     o += ['', '### Gathering\n', 'Units gathered per worker per day, before the tool multiplier.\n',
           '| Resource | Per worker per day |\n| --- | --- |']
     o += [f"| {r.capitalize()} | {'not decided' if YIELD[r] is None else YIELD[r]}{f', brought along by whoever gathers {COMES_WITH[r]}' if r in COMES_WITH else ''} |" for r in RAW]
+    o += ['', f"People gather on the regions their place covers and on land up to {DEFAULTS['gathering']['regionsAround']} regions around it, as long as no other people or place holds it."]
     o += ['', '### Where resources lie\n', 'How many of the regions that fit have the resource. Patches count where it says so; '
           'otherwise the main ground of the region decides.\n', '| Resource | Regions |\n| --- | --- |']
     o += [f"| {r.capitalize()} | {'; '.join(map(place_text, ways))} |" for r, ways in PLACES.items()]

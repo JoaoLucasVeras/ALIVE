@@ -186,7 +186,7 @@ The environment system runs once a day, after gathering: living deposits regrow,
 ### People, food and winter
 
 A settlement with a `store` eats once a day (`systems/eating.ts`), and then grows or shrinks (`systems/population.ts`). One
-without a store does neither: that is every camp in the game until its AI is built. `world.stores` has a row
+without a store does neither. The AI opens a store on the first day. `world.stores` has a row
 for each store, with its `goods` sorted by id. Change it with `putIn` and `takeOut`.
 
 | Function                       | What it does                                                              |
@@ -203,7 +203,7 @@ too little. The numbers are `people`, `foodSettings` and `winter` in `DEFAULTS` 
 ### Who does which job
 
 Every settlement has a `plan`: what its people want done, with a share for each job, the most important first. The AI fills
-it in once it is built; until then every plan in the game is empty and nobody works. Each morning `systems/labour.ts` turns
+it in once a day. Each morning `systems/labour.ts` turns
 the plan into `jobs`, with whole workers, before anything else of the day happens. There are five kinds of job: `gather` one
 `resource`, `craft` one `recipe`, `build`, `haul` and `learn`.
 
@@ -214,14 +214,15 @@ One more worker never takes somebody away from another job.
 ### Gathering and tools
 
 Once the jobs are given out, `systems/tools.ts` hands out tools and `systems/gathering.ts` brings things home. Both leave a
-settlement without a `store` alone, which is every camp in the game until its AI is built.
+settlement without a `store` alone.
 
 - **Tools.** Everyone with a job wears out a part of a tool, so that it lasts its `lifetimeDays`. The best kind in the store
   goes first. `workRate` of a settlement says how fast it works that day: 1 by hand, 1.25 with flint for everybody, and
   something between when there are too few. Crafting and building use it too. Tools in the store are new ones: those in
   people's hands are not counted, so one flint tool keeps six workers going for five days.
-- **Gathering.** Workers times `yieldOn` times `workRate`, from the regions the settlement covers, and never more than the
-  store has room for. What runs down never gives more than it has left, and the fullest region is used first. A people needs the resource's `technology` first.
+- **Gathering.** Workers times `yieldOn` times `workRate`, from the land in `workedLand`, and never more than the
+  store has room for. That is the land the settlement covers, and land up to `regionsAround` away that its people see and
+  nobody else holds. What runs down never gives more than it has left, and the fullest region is used first. A people needs the resource's `technology` first.
 - **What comes along.** A resource with `comesWith` comes home with another, in the proportion of the two yields: one of
   `hides` for every four of `game`. It is `COMES_WITH` in `docs/design/tech_tree.py`.
 
@@ -245,7 +246,7 @@ data, and each belongs to one kind of building. A settlement without a `store` d
 ### Building
 
 After crafting, `systems/construction.ts` lets everyone with a `build` job work through the list of their settlement, `sites`,
-the most important first. `planBuilding(home, id)` adds one. Nothing is on a list in the game until its AI is built, and a
+the most important first. `planBuilding(home, id)` adds one. The AI keeps the list, and a
 settlement without a `store` does not build.
 
 - **Work.** `days` of a building are days of one person's work, before tools. Up to `buildersPerBuilding` people build one
@@ -261,8 +262,8 @@ settlement without a `store` does not build.
 
 ### Stores, roads and spoiling
 
-`openStore(world, settlement)` gives a settlement a store, and from then on its people eat. No camp in the game has one
-until the AI is built, because nobody would fill it.
+`openStore(world, settlement)` gives a settlement a store, and from then on its people eat. The AI does this
+on its first day.
 
 - **Roads.** `buildRoad(world, a, b)` lays a road between two land regions that touch, and `cutRoad` takes it away. A long
   road is several of these, one row each in `world.roads`. `roadNetworks(world)` says what can be reached from where.
@@ -274,6 +275,24 @@ until the AI is built, because nobody would fill it.
   so 3 times together. Gatherers leave on the land what does not fit. Use `spaceFor` before anything else is put in: what is over the
   room is lost the same day.
 - **Spoiling.** After the meal `systems/spoilage.ts` takes `spoilsPercentPerDay` of each food, half of it with pottery.
+
+### The civilisation's AI
+
+Once a day `planDay` (`sim/src/ai/plan-day.ts`) plans the work of every place, for your people and for rivals alike. The
+design is [docs/AI_DESIGN.md](../docs/AI_DESIGN.md). So far it knows the basics: food, homes, tools and storage.
+
+| File             | What it does                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| `look.ts`        | What a place has and needs today: people, stores, land, rates                                      |
+| `goals.ts`       | The goals with their need from 0 to 1, and whether food or tools are in danger                     |
+| `supplies.ts`    | Works backward from a good or a building to what can be done today                                 |
+| `work-day.ts`    | Hands out the workers of the day                                                                   |
+| `plan-day.ts`    | Food for today, then danger, then the goals by score, then daily work. Fills `plan` and `sites`    |
+| `way-of-life.ts` | What each way of life asks for. A change settles in over one season, kept in `civilisation.habits` |
+| `reason.ts`      | Why, as data: `settlement.reasons`. The advisors will turn it into words                           |
+
+Tests that plan by hand give `step` the systems `WITHOUT_AI`, as the AI would replace their plans. Until research is built,
+`start-game.ts` lets every people know `flint_knapping`.
 
 ### What each people sees
 
@@ -464,7 +483,7 @@ commands. `LiveSession` stands behind it, or `MockSession` for the sample game. 
 part of the game and draws it again only when that part is different.
 
 The top bar shows `stores` and `research` of the game as boxes, in `store-box.tsx`, and leaves them out while the world has
-none. A step that adds stores to the world fills them in `describe-game.ts`. `box-row.tsx` shows the boxes that fit, by the
+none. `describe-stores.ts` fills the boxes: food, wood, stone and tools. `box-row.tsx` shows the boxes that fit, by the
 rules of `fit-boxes.ts`, and puts the rest behind a button.
 
 The settlement panel, `settlement-panel.tsx` with `settlement.css`, shows one place of your own, as in the mockup of report 055. `describe-settlement.ts` turns the world into its words and numbers, and a part without anything to say is left out.
