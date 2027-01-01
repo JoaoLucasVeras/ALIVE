@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2026-12-31. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2027-01-01. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-31: 57 done, 0 now, 80 left to do (137 items).
+Count on 2026-12-31: 57 done, 1 now, 79 left to do (137 items).
 
 ## Done
 
@@ -174,7 +174,8 @@ Count on 2026-12-31: 57 done, 0 now, 80 left to do (137 items).
 
 ## Now
 
-Nothing. The next step waits for Lucas's go-ahead.
+- [ ] **51. Roads on the map.** The mockup of the look waits for approval. Then roads are built, for report 053.
+  How many days of work a road takes stays open until before item 63. (B13)
 
 ## Left to do
 
@@ -182,7 +183,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.4, A living camp
 
-- [ ] **51. Roads on the map.** (B13)
 - [ ] **52. A living map:** people, smoke and caravans that show real work. (B12)
 - [ ] **53. First speed check.** (B10)
 - [ ] **54. The settlement panel with real data.** (C07)

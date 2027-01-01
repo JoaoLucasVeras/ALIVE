@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Roads on the map, a mockup for ALIVE</title><meta name="claude:search" content="A mockup for the browser game ALIVE in which roads join four Stone era places on a hex map. Dirt roads are laid bit by bit, one is paved with cut stone, and one crosses a river on a bridge. It can be paused, sped up, dragged and zoomed, in light and dark themes."><style>/*fonts*/
+:root{--bg:#fff;--ink:#1d2622;--soft:#5d6a64;--line:#d5dcd8;--green:#0f6e56;--tag:rgba(255,255,255,.9)}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--ink:#e4ece8;--soft:#a3b1aa;--line:#33403a;--green:#5fd3ac;--tag:rgba(24,30,27,.9)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0;text-wrap:balance}h1{font-size:30px}h2{font-size:21px;margin-top:36px}h3{font-size:17px}p{margin:8px 0 0;max-width:70ch}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#stage{position:relative;height:min(68vh,640px);min-height:380px;border:1px solid var(--line);border-radius:12px;overflow:hidden}#map{position:absolute;inset:0;touch-action:none;cursor:grab}[hidden]{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px;margin-top:16px}.cards canvas{width:100%;border-radius:10px;display:block;margin-bottom:10px}.cards p{margin-top:3px;font-size:15px}
+</style></head><body><main>
+<h1>Roads on the map</h1>
+<p>A mockup for your approval. People lay a road bit by bit from one place to the next. Dashes show where it will go.</p>
+<div class="row"><button id="again">Start again</button><button id="pause" aria-pressed="false">Pause</button><button id="fast" aria-pressed="false">3×</button><button id="cut" aria-pressed="false">Cut a road</button><button data-view="Strategic">Strategic</button><button data-view="Regional">Regional</button><button data-view="Close">Close</button><button data-view="Nearest">Nearest</button><button id="dark" aria-pressed="false">Dark theme</button></div>
+<div id="stage"><div id="map" role="application" aria-label="Map of four places that are being joined by roads. Drag to move, and use the wheel or plus and minus to zoom."></div></div>
+<p class="soft">One team lays a road from Ashvale to Riverbend, over the river. The other lays one to Oakridge and then paves it. The road from Oakridge to Stonegate is there from the start. The places are made up, and so is the time: 9 seconds for each region.</p>
+<h2>Each look up close</h2>
+<div class="cards">
+<div><canvas data-card="dirt" role="img" aria-label="A finished dirt road"></canvas><h3>Dirt road</h3><p class="soft">The colour and curve of mockup 0.2, with small stones along the edges when you are close.</p></div>
+<div><canvas data-card="laying" role="img" aria-label="A dirt road that is half finished, with dashes ahead"></canvas><h3>Dirt road being laid</h3><p class="soft">Solid as far as it is finished, and dashed from there on.</p></div>
+<div><canvas data-card="paved" role="img" aria-label="A finished paved road"></canvas><h3>Paved road</h3><p class="soft">Two rows of cut slabs, wider and greyer. The colours are those of the stone streets in mockup 0.2.</p></div>
+<div><canvas data-card="paving" role="img" aria-label="A dirt road that is half paved"></canvas><h3>Dirt road being paved</h3><p class="soft">The slabs cover the dirt road from one end to the other. Until then it stays in use.</p></div>
+<div><canvas data-card="bridge" role="img" aria-label="A plank bridge where a road crosses a river"></canvas><h3>Bridge</h3><p class="soft">The plank bridge of mockup 0.2, wherever a road crosses a river. Its planks are laid one by one.</p></div>
+</div>
+<h2>How roads behave</h2>
+<p>Roads bend around houses, tents and workshops, and end at the edge of a place. Trees make room for them. When a road is cut, it fades from the map within about a second.</p>
+<h2>What differs from mockup 0.2</h2>
+<p>There, a tribe's roads were dashed even when finished. Here dashes always mean that work is still going on, so a finished road is solid at every stage. Its largest empires had a thin light line along their roads. The slabs replace that line. From farthest away, roads are also a little wider than there, so that you can still see them.</p>
+</main><script>/*code*/</script></body></html>
