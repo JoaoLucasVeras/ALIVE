@@ -402,9 +402,6 @@
 .msg b {
   font-weight: 600;
 }
-.msg.warn .text b {
-  color: var(--warn);
-}
 .decision {
   left: 50%;
   transform: translateX(-50%);

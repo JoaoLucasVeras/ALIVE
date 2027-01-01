@@ -3,7 +3,7 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Selection } from '../session/selection.ts';
 import { nextSettlement } from '../session/selection.ts';
-import type { SessionView } from '../session/session-view.ts';
+import type { Message, SessionView } from '../session/session-view.ts';
 import { AdvisorsFeed } from './advisors-feed.tsx';
 import { DecisionCard } from './decision-card.tsx';
 import { GuidancePanel } from './guidance-panel.tsx';
@@ -33,6 +33,17 @@ function App({ session, map, selection }: Props) {
   const [composing, setComposing] = useState(false);
   const speedBefore = useRef<Speed>(1);
 
+  /** Takes the map to the place of a message. On a phone no panel opens, so that the map stays in sight. */
+  const onlyMap = useRef(false);
+  const jump = ({ settlement, region }: NonNullable<Message['place']>): void => {
+    if (selection.picked?.settlement !== settlement) {
+      onlyMap.current = true;
+      selection.pick({ settlement, region });
+    }
+    setSide(undefined);
+    map.showRegion(region);
+  };
+
   const openComposer = (): void => {
     speedBefore.current = session.getState().speed;
     session.send({ type: 'SetSpeed', speed: 0 });
@@ -55,7 +66,8 @@ function App({ session, map, selection }: Props) {
 
   // On a phone, what was tapped opens its panel.
   useEffect(() => {
-    if (picked) setSide('settlement');
+    if (picked && !onlyMap.current) setSide('settlement');
+    onlyMap.current = false;
   }, [picked]);
   // The panel must not hide the land it is about.
   useEffect(() => {
@@ -125,7 +137,7 @@ function App({ session, map, selection }: Props) {
           }
         />
       )}
-      <AdvisorsFeed session={session} />
+      <AdvisorsFeed session={session} onPlace={jump} />
       {composing && <OrderComposer session={session} onClose={closeComposer} />}
       {!composing && <DecisionCard session={session} />}
       <StoppedCard session={session} />

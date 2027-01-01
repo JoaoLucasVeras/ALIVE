@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The advisors</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac)}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,sans-serif}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}label{color:var(--soft)}
+input,button,select{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px}input{width:112px}button{cursor:pointer}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#count{color:var(--soft);font-size:13.5px;font-variant-numeric:tabular-nums;margin-left:auto}.set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#stage{flex:1;display:flex;min-height:0}#why{width:330px;overflow:auto;border-left:1px solid var(--line);padding:12px 14px;font-size:14px}#why h3{margin:0 0 8px;font-size:15px}#why div{padding:8px 0;border-top:1px solid var(--line)}#why b{display:flex;justify-content:space-between;gap:8px}#why p{margin:2px 0 0;color:var(--soft)}#why .off{opacity:.62}#why .danger b{color:light-dark(#8a5710,#f0b95c)}iframe{flex:1;border:0;width:100%;min-height:0}
+#cap{pointer-events:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 20px/1.3 "Space Grotesk","Segoe UI",sans-serif;padding:10px 20px;border-radius:12px;width:max-content;max-width:450px;text-align:center;z-index:3}[hidden]{display:none!important}
+@media(max-width:860px){#stage{flex-direction:column}#why{width:auto;max-height:32%;border:0;border-top:1px solid var(--line)}}@media(max-width:760px){form{gap:6px;padding:6px 8px}input{width:92px}#count{margin:0;width:100%;font-size:12.5px}}
+</style></head><body>
+<form><span class="set"><label for="number">World</label><input id="number" inputmode="numeric" value="7"><button id="new">Start</button><button type="button" id="dice">Another</button><button type="button" id="whole">New game</button></span><span class="set"><label>Time</label><button type="button" data-fast="1">Normal</button><button type="button" data-fast="4">4×</button><button type="button" data-fast="10">10×</button><button type="button" data-fast="40">40×</button></span><button type="button" id="ask" aria-pressed="true" aria-controls="why">Why they do it</button><span id="count">This row and the list of reasons belong to the report</span></form>
+<div id="stage"><iframe id="frame" title="ALIVE"></iframe><aside id="why" aria-label="Why your people do what they do"></aside></div><div id="cap" hidden></div>
+<script>
+const INSIDE=/*inside*/;
+// This row uses the same letters.
+document.head.insertAdjacentHTML('beforeend',INSIDE.match(/<style id="letters">[^<]*<\/style>/)[0].replace('id="letters"',''));
+const $=(id)=>document.getElementById(id),frame=$('frame'),inside=()=>frame.contentWindow;let pace=1,told='';
+function show(asked){frame.onload=()=>frame.focus();frame.srcdoc=INSIDE.replace('/*asked*/""',()=>JSON.stringify(asked));}
+function set(fast){pace=fast;inside().fast?.(fast);for(const b of document.querySelectorAll('[data-fast]'))b.setAttribute('aria-pressed',Number(b.dataset.fast)===fast);}
+for(const b of document.querySelectorAll('[data-fast]'))b.onclick=()=>set(Number(b.dataset.fast));
+function begin(world){$('number').value=world;$('why').innerHTML=told='';show('?world='+world);}
+$('dice').onclick=()=>begin(Math.floor(Math.random()*999999)+1);
+// From the first screen, as a player begins: the setup and the opening story.
+$('whole').onclick=()=>{$('why').innerHTML=told='';set(1);show('');};
+$('ask').onclick=()=>{const off=$('why').toggleAttribute('hidden');$('ask').setAttribute('aria-pressed',!off);};
+// The reasons as the game saves them, to lay beside what the advisors say.
+const NAMES={meals:'Food for today',food:'Fill the food store',homes:'Homes',tools:'Tools',storage:'A storehouse','daily work':'Daily work'},
+THINGS={house:'a house',storehouse:'a storehouse',knappers_hut:'a knapper’s hut',wild_grain:'wild grain',flint_tools:'flint tools'},thing=(id)=>THINGS[id]??id,
+days=(n)=>{const d=Math.round(n/1000);return d===1?'1 day':d+' days'};
+function sentence(r){
+  if(r.goal==='daily work')return 'Nothing else needs them, so they work as your way of life has it.';
+  const out=[];
+  if(r.goal==='meals'||r.goal==='food')out.push(r.cause==='danger'?'Danger: food runs out within 5 days at this pace.':r.cause==='way of life'?`Food lasts ${days(r.days)}. Your people save for winter.`:`Food lasts ${days(r.days)}.`);
+  if(r.goal==='homes')out.push('Too little room for the children to come.');
+  if(r.goal==='tools')out.push(r.cause==='danger'?`Danger: tools last ${days(r.days)}.`:r.days?`Tools last ${days(r.days)}.`:'They have no tools yet.');
+  if(r.goal==='storage')out.push(r.need>=1000?'The food they want does not fit.':r.need>=600?'A food store is full.':'Needed to become a village.');
+  if(r.building)out.push(r.workers?`Next: ${thing(r.building)}.`:`They want ${thing(r.building)}.`);
+  if(r.waitsFor.length)out.push(`Still missing: ${r.waitsFor.map(thing).join(' and ')}.`);
+  if(!r.workers&&r.goal!=='meals')out.push('Waits for what matters more.');
+  return out.join(' ');
+}
+addEventListener('message',({data,source})=>{if(source!==inside()||!data.home)return;const {reasons}=data.home,html='<h3>Why they do it</h3>'+reasons.map((r)=>`<div class="${r.workers?'':'off'} ${r.cause==='danger'?'danger':''}"><b><span>${NAMES[r.goal]}</span><span>${r.workers?r.workers+(r.workers===1?' person':' people'):'nobody'}</span></b><p>${sentence(r)}</p></div>`).join('');if(html!==told&&reasons.length)$('why').innerHTML=told=html;});
+document.querySelector('form').onsubmit=(e)=>{e.preventDefault();begin(Number($('number').value.replace(/\D/g,''))||7);};
+// The game takes a moment to begin, so it is told a few times.
+setInterval(()=>inside()?.fast?.(pace),700);
+if(innerWidth<860)$('ask').click();
+begin(7);set(1);
+</script></body></html>

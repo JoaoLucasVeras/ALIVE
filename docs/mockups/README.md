@@ -43,6 +43,9 @@ groups. Lucas approved the look on 2027-01-01: see [its page](../approvals/055-s
 **The guidance panel** differs from mockup 0.1: it answers a change, and marks what counts later. Phones start closer to the
 camp. Lucas approved the look on 2027-01-01: see [its page](../approvals/057-guidance-panel/mockup/guidance.html).
 
+**The advisors** differ from mockup 0.1: a line from each, three levels of news with the urgent on top, and a click that leads
+to the place. Lucas approved the look on 2027-01-01: see [its page](../approvals/058-advisors/mockup/advisors.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

@@ -1,5 +1,6 @@
 import type { Civilisation } from '@alive/sim';
 import { guidanceOf, TICKS_PER_DAY } from '@alive/sim';
+import type { AdvisorNews } from './advisor-news.ts';
 import { dateAfter } from './calendar.ts';
 import { describeSettlement } from './describe-settlement.ts';
 import type { StoreHistory } from './describe-stores.ts';
@@ -7,27 +8,38 @@ import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
 import { FOLLOWED_FOCUS, FOLLOWED_LIFE } from './followed.ts';
 import { NAME_IDEAS } from './story.ts';
-import type { GameState, ResearchState } from './session-view.ts';
+import { stewardStatus } from './steward-says.ts';
+import type { AdvisorStatus, GameState, ResearchState } from './session-view.ts';
 import type { WayHistory } from './way-changes.ts';
 import { describeChanges } from './way-changes.ts';
 import type { WorldState } from './worker-session.ts';
 
 /** A quick start asks for no name, so the people gets the first one the opening story suggests. */
 const USUAL_NAME = NAME_IDEAS[0];
+export const nameOfPeople = ({ name }: Civilisation): string => name || USUAL_NAME;
+
+/** A step that gives one of these advisors work replaces its line here. */
+const WAITING = {
+  Pathfinder: { text: 'Waits until you can claim land.', waits: true },
+  Scholar: { text: 'Waits until research begins.', waits: true },
+  Envoy: { text: 'Waits to meet other peoples.', waits: true },
+} satisfies Record<string, AdvisorStatus>;
 
 /**
  * What the panels show of the real world. It has only what the player's people knows, because the
  * screen is told nothing else. What the world does not keep yet, such as orders, is left out rather
  * than made up; the step that adds it to the world adds it here. With the `history` of its stores it can
- * also say when one runs out, and with that of its `ways` when a new way of life has settled in.
+ * also say when one runs out, with that of its `ways` when a new way of life has settled in, and with
+ * its `news` what the advisors said.
  */
 export function describeGame(
   world: WorldState,
   history?: StoreHistory,
   ways?: WayHistory,
+  news?: AdvisorNews,
 ): GameState {
   const { civilisation, tick, speed, stopped } = world;
-  const civ = civilisation.name || USUAL_NAME;
+  const civ = nameOfPeople(civilisation);
   const day = Math.floor(tick / TICKS_PER_DAY);
   const research = researchOf(civilisation);
   const stores = describeStores(world.stores, world.settlements, history);
@@ -45,7 +57,8 @@ export function describeGame(
     orders: [],
     offers: [],
     ordersFinished: 0,
-    messages: [],
+    messages: news?.messages ?? [],
+    advisors: { Steward: { text: stewardStatus(world) }, ...WAITING },
     ...(stopped !== undefined && { stopped }),
   };
 }

@@ -374,6 +374,10 @@ const file = await session.save();
 | `live-session.ts`        | The real game for the panels. It calls them only when something they show is different       |
 | `design-data.ts`         | The design data for the screen: names, eras and prices                                       |
 | `describe-game.ts`       | What the panels show of the world. What the world does not have yet is left out              |
+| `advisor-news.ts`        | Picks what the advisors say: urgent at once, the rest at most one a minute                   |
+| `steward-says.ts`        | What the Steward could say today, and about what is in danger                                |
+| `advisor-words.ts`       | Small words for the advisors: numbers, names, who does what                                  |
+| `supplies-left.ts`       | How many days food and tools last                                                            |
 | `describe-settlement.ts` | What the settlement panel shows: next tier, food, homes, buildings, work and stores          |
 | `messages.ts`            | Everything the two sides can say to each other                                               |
 | `worker.ts`              | The thread itself: only a clock, the design data and a `GameHost`                            |

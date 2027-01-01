@@ -751,12 +751,13 @@ Priorities moved to C13 (agreed with Lucas 2027-01-01), as no goal of theirs exi
 **Needs:** C03, A19, C09. **Done when:** every control sends a valid command and
 the world responds within 5 game days.
 
-#### C11 · Advisors v1
-1. [ ] Turn AI reasons and system warnings into messages from the Steward,
-   Pathfinder, Scholar and Envoy.
-2. [ ] Levels (note, warning, urgent) and rate limits (one per advisor per
+#### C11 · Advisors v1 ✅
+1. [x] Turn AI reasons and system warnings into messages from the Steward,
+   Pathfinder, Scholar and Envoy (as built: only the Steward has news yet, and
+   the others say what they wait for, see report 058).
+2. [x] Levels (note, warning, urgent) and rate limits (one per advisor per
    minute, urgent immediately).
-3. [ ] Feed with newest first; click a message to jump to the place.
+3. [x] Feed with newest first; click a message to jump to the place.
 
 **Needs:** C09. **Done when:** a 10-year game produces readable messages
 that explain what happened and why.
