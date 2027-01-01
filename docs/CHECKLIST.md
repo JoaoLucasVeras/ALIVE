@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2026-12-31: 59 done, 1 now, 77 left to do (137 items).
+Count on 2027-01-01: 60 done, 0 now, 77 left to do (137 items).
 
 ## Done
 
@@ -177,11 +177,14 @@ Count on 2026-12-31: 59 done, 1 now, 77 left to do (137 items).
 - [x] **52. A living map.** People walk to their real jobs and bring home what they found, carriers go from store to store,
   homes and kilns smoke, and the land goes through four seasons. Report 054, approved 2026-12-31. People at jobs show in the
   real game with item 55, carriers with item 63. (B12)
+- [x] **54. The settlement panel with real data.** What a place needs to grow, its food, homes, buildings and work, and
+  everything in store in three groups. Report 055, approved 2027-01-01. Work and goods fill it in the real game with item 55,
+  roles come with item 61, and the places of other peoples with item 72. (C07)
 
 ## Now
 
-- [ ] **54. The settlement panel with real data.** Go-ahead from Lucas on 2026-12-31: a mockup first, and everything in
-  store shown in groups. (C07)
+Nothing. The next item is 55, the first version of the civilisation's AI; it needs a breakdown and a go-ahead first. Item 53,
+the first speed check, is postponed.
 
 ## Left to do
 
@@ -232,7 +235,8 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **125. The civilisation's AI in the Bronze era.** (C29)
 - [ ] **74. Rival personalities.** (C17)
 - [ ] **79. Decisions, second version:** offers from rivals. (C19)
-- [ ] **72. Every panel complete for the Stone and Bronze eras.** (C15)
+- [ ] **72. Every panel complete for the Stone and Bronze eras.** Also shows what you know of the places of other peoples,
+  moved here from item 54. (C15)
 - [ ] **75. Diplomacy on the map.** Embargoes and alliances need a mockup. (B19)
 - [ ] **76. The diplomacy screen.** Needs a mockup. (C18)
 - [ ] **110. Ordering growth onto contested land:** selecting a striped region opens an order card with

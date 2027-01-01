@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 055 · Revision 1</div>
 <h1>The settlement panel with real data</h1>
 <p>The mockup you approved is now in the game. Click one of your places and the panel on the right tells you how it is doing: what it needs to grow into the next size, what people eat, whether there is room for more, who does which work, and everything in store.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>1,083 of 1,083</dd></div><div><dt>Known problems</dt><dd>6, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 54, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,083 of 1,083</dd></div><div><dt>Known problems</dt><dd>6, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 54, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>63 seconds, without sound</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -74,11 +74,11 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <h2>What matches the plan, and what is new</h2>
 <ul><li><b>Matches the plan:</b> name, size, people and regions, the next size with what is missing in words, food groups, workers by job, store amounts and who shares the store.</li>
 <li><b>From your answers:</b> a mockup first, everything in store shown in groups, and goods a place lacks hidden.</li>
-<li><b>Left for later, other peoples’ places:</b> the plan also wants a short panel with only what you know of them, and the mockup shows its look. The game does not send their places to your screen yet, and that begins with neighbours in version 0.6. With your approval this part moves to item 72.</li>
+<li><b>Left for later, other peoples’ places:</b> the plan also wants a short panel with only what you know of them, and the mockup shows its look. The game does not send their places to your screen yet, and that begins with neighbours in version 0.6. With your approval this part moved to item 72.</li>
 <li><b>Left for later, roles and the city:</b> a place has no role yet, which comes with item 61. What a town needs to become a city is not shown, because landmarks do not exist yet.</li>
 <li><b>Filled in by me:</b> a good counts as a material when a recipe or a building uses it, and all other goods are tools and goods. “Full” shows from 99 of 100.</li>
 <li><b>New rules and new software:</b> none.</li>
-<li><b>Checklist:</b> item 54 moved from Left to do to Now when it began. Item 53, the speed check, is marked as postponed without a date, as you said. No items were added. Now 59 are done, 1 is in Now and 77 are left. With your approval it is 60 done, 0 now and 77 left, 137 in all.</li></ul>
+<li><b>Checklist:</b> item 54 moved from Left to do to Now when it began. Item 53, the speed check, is marked as postponed without a date, as you said. No items were added. With your approval item 54 moved to Done. That makes 60 done, 0 now and 77 left, 137 in all.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>In the real game nobody works yet</td><td>The panel says “Nobody has a job yet” and “Nothing in store yet”</td><td>Item 55, the next step</td></tr>
@@ -88,10 +88,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>“Food for one season” with a shared store</td><td>Two places with one store both count all of it, as in the mockup. No rule says how to divide it</td><td>Your decision in item 61, where places grow</td></tr>
 <tr><td>A settled people shows “1 region”</td><td>The village on this page owns land around it, but stands on one region</td><td>Item 109, places over several regions</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Decision</h2>
-<p>Choose one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 055</kbd> I record your decision, move item 54 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 055 with changes</kbd> Tell me what to change, for example a fixed order of goods. I change it and test again.</li><li><kbd>Reject 055</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Mockup</th><td>“Approve the look”, January 1, 2027. <a href="https://claude.ai/artifact/A9N4LH8QaRoX3cuyzgMvyr">The mockup of the settlement panel</a></td></tr><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td></td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>7ee0708</code></td></tr><tr><th>Next if approved</th><td>Item 55: the first version of your civilisation’s AI, which gives people work. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Mockup</th><td>“Approve the look”, January 1, 2027. <a href="https://claude.ai/artifact/A9N4LH8QaRoX3cuyzgMvyr">The mockup of the settlement panel</a></td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 1, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 055”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>7ee0708</code> and saved in the commit <code>43a444f</code>. Afterwards only the records were added</td></tr><tr><th>Next if approved</th><td>Item 55: the first version of your civilisation’s AI, which gives people work. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
