@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 058 · Revision 1</div>
 <h1>The advisors tell you what happened</h1>
 <p>Your people save a reason for everything they do. The Steward now turns those reasons into messages, such as “We want room for children, so two of us are fetching wood for our first house.” Urgent news stays on top until the danger is over, and a click on a message takes you to the place. The other three advisors say what they are waiting for.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>1,173 of 1,173</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 57, under Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,173 of 1,173</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 57, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>About a minute, without sound. The real game, world 7, partly sped up</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -105,7 +105,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Different from the mockup:</b> between 861 and 1100 points wide, the panel keeps its present width of 300 instead of 360, so that it leaves room for decision cards.</li>
 <li><b>Small numbers I chose:</b> a danger is over after three days, something has to wait five days before it is news, and news of a finished building is dropped after five days. They change only what is said.</li>
 <li><b>New rules for the world and new software:</b> none.</li>
-<li><b>Checklist:</b> item 57 moved from Left to do to Now. No items were added. With your approval it moves to Done. That makes 63 done, 0 now and 74 left, 137 in all.</li></ul>
+<li><b>Checklist:</b> item 57 moved from Left to do to Now. No items were added. With your approval it moved to Done. That makes 63 done, 0 now and 74 left, 137 in all.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Two ways to count food</td><td>The top bar says when food runs out at this pace, and the Steward how long the store lasts without new food. In winter they can say 5 days and 2 days</td><td>Tell me if it confuses you. One of them could change its words</td></tr>
@@ -114,9 +114,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Messages are not saved</td><td>A game that is loaded would start with an empty list. There is no button to load yet</td><td>Item 136, the save and load screen</td></tr>
 <tr><td>Nothing about a varied diet</td><td>What people eat changes almost daily, so it would fill the list</td><td>Item 93 looks at food</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 058</kbd> I record your decision, move item 57 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 058 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 058</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, and “Approve the look” on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>61e963f</code></td></tr><tr><th>Next if approved</th><td>Item 136: the save and load screen, the last one of version 0.4 besides the postponed speed check. It needs a breakdown, your go-ahead and a mockup first</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, and “Approve the look” on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 1, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 058”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, built on commit <code>61e963f</code> and saved in the commit <code>829a681</code>. Afterwards only the records were added</td></tr><tr><th>Next if approved</th><td>Item 136: the save and load screen, the last one of version 0.4 besides the postponed speed check. It needs a breakdown, your go-ahead and a mockup first</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
