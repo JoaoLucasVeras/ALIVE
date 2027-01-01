@@ -5,6 +5,7 @@ import { describeRegion } from './describe-region.ts';
 import { StoreHistory } from './describe-stores.ts';
 import { sameData } from './same-data.ts';
 import type { GameState, RegionState, SessionView } from './session-view.ts';
+import { WayHistory } from './way-changes.ts';
 import type { WorkerSession } from './worker-session.ts';
 
 /**
@@ -16,6 +17,7 @@ export class LiveSession implements SessionView {
   readonly #world: WorkerSession;
   readonly #listeners = new Set<() => void>();
   readonly #history = new StoreHistory();
+  readonly #ways = new WayHistory();
   #state: GameState;
 
   constructor(world: WorkerSession) {
@@ -43,8 +45,10 @@ export class LiveSession implements SessionView {
 
   #describe(): GameState {
     const world = this.#world.getState();
-    this.#history.note(Math.floor(world.tick / TICKS_PER_DAY), world.stores);
-    return describeGame(world, this.#history);
+    const day = Math.floor(world.tick / TICKS_PER_DAY);
+    this.#history.note(day, world.stores);
+    this.#ways.note(day, world.civilisation.habits);
+    return describeGame(world, this.#history, this.#ways);
   }
 
   /** `land` is true when regions changed. Those are not in the state, but panels may show one. */

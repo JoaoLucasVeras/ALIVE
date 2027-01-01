@@ -1,6 +1,8 @@
+import { useRef } from 'preact/hooks';
 import type { SessionView } from '../session/session-view.ts';
 import { FocusPriorities } from './focus-priorities.tsx';
 import { OrderList } from './order-list.tsx';
+import { useShowMore } from './use-show-more.ts';
 import { WayOfLife } from './way-of-life.tsx';
 
 interface Props {
@@ -10,8 +12,11 @@ interface Props {
 }
 
 export function GuidancePanel({ session, open, onGiveOrder }: Props) {
+  const panel = useRef<HTMLDivElement>(null);
+  useShowMore(panel);
   return (
     <div
+      ref={panel}
       id="guidance"
       class={`panel left ${open ? 'open' : ''}`}
       role="region"

@@ -5,8 +5,11 @@ import { describeSettlement } from './describe-settlement.ts';
 import type { StoreHistory } from './describe-stores.ts';
 import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
+import { FOLLOWED_FOCUS, FOLLOWED_LIFE } from './followed.ts';
 import { NAME_IDEAS } from './story.ts';
 import type { GameState, ResearchState } from './session-view.ts';
+import type { WayHistory } from './way-changes.ts';
+import { describeChanges } from './way-changes.ts';
 import type { WorldState } from './worker-session.ts';
 
 /** A quick start asks for no name, so the people gets the first one the opening story suggests. */
@@ -16,22 +19,29 @@ const USUAL_NAME = NAME_IDEAS[0];
  * What the panels show of the real world. It has only what the player's people knows, because the
  * screen is told nothing else. What the world does not keep yet, such as orders, is left out rather
  * than made up; the step that adds it to the world adds it here. With the `history` of its stores it can
- * also say when one runs out.
+ * also say when one runs out, and with that of its `ways` when a new way of life has settled in.
  */
-export function describeGame(world: WorldState, history?: StoreHistory): GameState {
+export function describeGame(
+  world: WorldState,
+  history?: StoreHistory,
+  ways?: WayHistory,
+): GameState {
   const { civilisation, tick, speed, stopped } = world;
   const civ = civilisation.name || USUAL_NAME;
+  const day = Math.floor(tick / TICKS_PER_DAY);
   const research = researchOf(civilisation);
   const stores = describeStores(world.stores, world.settlements, history);
   return {
     civ,
     era: eraOf(civilisation),
-    date: dateAfter(Math.floor(tick / TICKS_PER_DAY)),
+    date: dateAfter(day),
     speed,
     settlements: world.settlements.map((home) => describeSettlement(world, home, civ)),
     ...(stores && { stores }),
     ...(research && { research }),
     guidance: guidanceOf(civilisation),
+    followed: { focus: FOLLOWED_FOCUS, life: FOLLOWED_LIFE },
+    wayChanges: describeChanges(civilisation.wayOfLife, civilisation.habits, day, ways),
     orders: [],
     offers: [],
     ordersFinished: 0,

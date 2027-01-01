@@ -82,6 +82,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [054](approvals/054-living-map/index.html) | A living map: people at work, carriers, smoke and seasons | Approved, December 31, 2026 (revision 1, [online page](https://claude.ai/artifact/Sg7gARKZ4CjErQkZjet1tF)) |
 | [055](approvals/055-settlement-panel/index.html) | The settlement panel with real data | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/U1oFsa1dHTUz2jAM6VFj4o)) |
 | [056](approvals/056-first-ai/index.html) | Your people choose their own work | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/8HqokbUVJ443agCQuiafQ5)) |
+| [057](approvals/057-guidance-panel/index.html) | The guidance panel answers | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/XEa1eER6dvz7rVTLXvxnfD)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

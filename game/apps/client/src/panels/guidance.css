@@ -1,0 +1,40 @@
+/* The answers of the guidance panel, from the mockup of report 057. Works together with panels.css. */
+.answer {
+  margin: -1px 0 9px;
+  padding: 6px 9px 7px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.answer .prog {
+  height: 4px;
+  margin: 6px 0 4px;
+}
+.answer span {
+  font-size: 11.5px;
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.answer b {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+#guidance small.later {
+  display: block;
+  font: 400 11px/1.2 var(--body);
+  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+#guidance h3 small.later {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1px 7px;
+  border: 1px dashed var(--muted);
+  border-radius: 999px;
+}
+#guidance .focus + .note {
+  margin-top: 5px;
+}

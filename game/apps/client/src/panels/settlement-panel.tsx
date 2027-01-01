@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import { Fragment } from 'preact';
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useRef } from 'preact/hooks';
 import type { SessionView, SettlementState } from '../session/session-view.ts';
 import { Gain } from './gain.tsx';
 import { useGame } from './use-session.ts';
+import { useShowMore } from './use-show-more.ts';
 
 interface Props {
   session: SessionView;
@@ -212,23 +213,3 @@ const Bar = ({ share }: { share: number }) => (
 const Filled = ({ share }: { share: number }) => (
   <div style={{ width: `${Math.min(1, share) * 100}%` }} />
 );
-
-/** Fades the panel's lower edge while there is more below it. */
-function useShowMore(panel: { current: HTMLDivElement | null }): void {
-  // Runs after every change of the panel, as its height may be another one then.
-  useLayoutEffect(() => {
-    const box = panel.current;
-    if (!box) return;
-    const look = (): void => {
-      const below = box.scrollHeight - box.clientHeight - box.scrollTop > 6;
-      box.classList.toggle('below', below);
-    };
-    look();
-    box.addEventListener('scroll', look);
-    addEventListener('resize', look);
-    return () => {
-      box.removeEventListener('scroll', look);
-      removeEventListener('resize', look);
-    };
-  });
-}
