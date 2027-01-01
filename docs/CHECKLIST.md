@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 62 done, 0 now, 75 left to do (137 items).
+Count on 2027-01-01: 62 done, 1 now, 74 left to do (137 items).
 
 ## Done
 
@@ -189,8 +189,9 @@ Count on 2027-01-01: 62 done, 0 now, 75 left to do (137 items).
 
 ## Now
 
-Nothing. The next item is 57, the advisors' first version; it needs a breakdown and a go-ahead first. Item 53,
-the first speed check, is postponed.
+- [ ] **57. Advisors, first version.** Started 2027-01-01; its mockup is waiting for approval. (C11)
+
+Item 53, the first speed check, is postponed.
 
 ## Left to do
 
@@ -200,7 +201,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 - [ ] **53. First speed check.** Postponed, with no date: on 2026-12-31 Lucas said "We will push the speed check for
   later". Later items do not wait for it. (B10)
-- [ ] **57. Advisors, first version.** (C11)
 - [ ] **136. The save and load screen:** buttons to save and load, a list of saves and automatic saving, and a
   button that saves a recording of the game (report 050). Needs a mockup. Added 2026-12-22 with the go-ahead for item 32. (C37)
 
