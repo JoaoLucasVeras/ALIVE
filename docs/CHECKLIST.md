@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 65 done, 1 now, 72 left to do (138 items).
+Count on 2027-01-01: 66 done, 0 now, 72 left to do (138 items).
 
 ## Done
 
@@ -195,11 +195,14 @@ Count on 2027-01-01: 65 done, 1 now, 72 left to do (138 items).
 - [x] **138. Version 0.4 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j), with
   notes on what changed, how to send a recording of a bug, and a question about speed, as item 53 is postponed.
   Report 060, approved 2027-01-01.
+- [x] **60. Research, and what the Stone technologies do:** people learn by themselves, farms, and the Scholar. Flint
+  knapping stays known from the start. Four technologies wait for the steps that use them. Report 061, approved
+  2027-01-01. (A20, A21)
 
 ## Now
 
-- [ ] **60. Research, and what the Stone technologies do.** Report 061. Until then every people knew Flint knapping from
-  the start, as Lucas chose with item 55. With this item Lucas chose to keep it so. (A20, A21)
+Nothing. The next item is 118, droughts and floods. It needs a breakdown, a go-ahead, rules decided with Lucas and a
+mockup first.
 
 ## Left to do
 

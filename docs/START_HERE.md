@@ -86,7 +86,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [058](approvals/058-advisors/index.html) | The advisors tell you what happened | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/UyzLF3PMNQa54ZkLE8j7AT)) |
 | [059](approvals/059-save-and-load/index.html) | The save and load screen | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/M6c5iCL2gPq5rEj6woR1bT)) |
 | [060](approvals/060-version-0-4/index.html) | Version 0.4 for teammates | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/5HusVpNVbesKS7muDhy9nV)) |
-| [061](approvals/061-research/index.html) | Research, and what the Stone technologies do | Waiting for Lucas (revision 1, [online page](https://claude.ai/artifact/4XYRBiRvR17M84NgfbDfNh)) |
+| [061](approvals/061-research/index.html) | Research, and what the Stone technologies do | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/4XYRBiRvR17M84NgfbDfNh)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
