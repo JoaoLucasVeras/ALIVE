@@ -15,7 +15,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 10,
+    schemaVersion: 11,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -109,6 +109,19 @@ export function smallGameData() {
       { id: 'none', good: null, workMultiplier: 1, lifetimeDays: null },
       { id: 'flint', good: 'flint', workMultiplier: 1.25, lifetimeDays: 30 },
     ],
+    tiers: [
+      {
+        ...{ id: 'camp', name: 'Camp', people: 10, buildings: [] as string[], foodDays: 0 },
+        ...{ besideOwned: 0, era: null as string | null, roles: 0 },
+      },
+    ],
+    roles: [
+      {
+        ...{ id: 'timber', name: 'Timber', gathers: ['wood'], work: 1.25, building: 1.25 },
+        ...{ growth: 1, research: 1, land: [{ terrain: 'forest', counts: 2 }], rivers: 0 },
+        technology: null as string | null,
+      },
+    ],
     knowledgeGoods: [{ id: 'flint', researchPerDay: 2 }],
     defaults: {
       time: {
@@ -146,13 +159,14 @@ export function smallGameData() {
       },
       construction: { buildersPerBuilding: 5 },
       research: {
-        ...{ perPersonPerDay: 0.05, learningRoleMultiplier: 1.5, knowledgeGoodsPerDay: 1 },
+        ...{ perPersonPerDay: 0.05, knowledgeGoodsPerDay: 1 },
         ...{ taughtCostMultiplier: 0.5, signatureAfterTechnologies: 6 },
       },
       roads: { stonePerRegion: 2, pavedCutStonePerRegion: 5 },
       gathering: { regionsAround: 2 },
       sight: { ownedRegion: 1, settlement: 2, scout: 2 },
       landmarksPerCity: 1,
+      roleChangeDays: 60,
     },
   };
 }

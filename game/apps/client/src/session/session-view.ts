@@ -87,6 +87,10 @@ export interface SettlementState {
   /** Ids of the regions it covers. The first is its centre. */
   regions: readonly number[];
   next?: NextTier;
+  /** What it is good at. Empty for a camp. */
+  roles: RoleState[];
+  /** That it is giving up a role for another, in words. */
+  roleChange?: string;
   /** Left out for a place that has no store to eat from yet. */
   food?: FoodState;
   homes: { room: number; words: string; full: boolean };
@@ -111,6 +115,12 @@ export interface NextTier {
   people: number;
   /** What else it takes. */
   needs: { what: string; done: boolean }[];
+}
+
+export interface RoleState {
+  name: string;
+  /** What it gives, and why the place has it. */
+  words: string;
 }
 
 export interface FoodState {

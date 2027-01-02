@@ -61,6 +61,49 @@ describe('the next tier', () => {
   });
 });
 
+describe('what a place is good at', () => {
+  const shown = (change: Partial<Settlement>, high = false) => {
+    const { world } = camp({}, change);
+    const [civ] = world.civilisations;
+    if (civ && high) civ.focus.technology = 'high';
+    const { roles, roleChange } = show(world);
+    return { roles, roleChange };
+  };
+
+  it('is nothing for a camp', () => {
+    expect(shown({})).toEqual({ roles: [], roleChange: undefined });
+  });
+
+  it.each([
+    [
+      'farming',
+      'Food work brings 25% more, and 25% more children are born. The plains around it suit this.',
+    ],
+    ['mining', 'Work on stone and ore brings 25% more. The hills around it suit this.'],
+    [
+      'timber',
+      'Cutting wood brings 25% more, and building goes 25% faster. The forests around it suit this.',
+    ],
+    ['learning', 'Its people find out 50% more. The land around it suits nothing better.'],
+  ])('says what %s gives, and why', (role, words) => {
+    const name = role.charAt(0).toUpperCase() + role.slice(1);
+    expect(shown({ tier: 'village', roles: [role] }).roles).toEqual([{ name, words }]);
+  });
+
+  it('says how long a change still takes, and why', () => {
+    const roles = ['farming'];
+    const newRole = { from: 'farming', to: 'learning', days: 43 };
+    expect(shown({ tier: 'village', roles, newRole }, true).roleChange).toBe(
+      'Technology is High, so it changes to learning in 43 days.',
+    );
+    const back = { from: 'learning', to: 'farming', days: 1 };
+    expect(shown({ tier: 'village', roles: ['learning'], newRole: back })).toEqual({
+      roles: [{ name: 'Learning', words: 'Its people find out 50% more.' }],
+      roleChange: 'Technology is not High any more, so it changes to farming in 1 day.',
+    });
+  });
+});
+
 describe('food', () => {
   it('says how long it lasts for everybody who shares it', () => {
     const { world, home } = camp({ berries: 40, wood: 30 });

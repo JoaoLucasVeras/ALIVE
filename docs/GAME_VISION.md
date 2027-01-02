@@ -157,7 +157,10 @@ priorities and the land around it. The player can steer it with an order
 | Culture | Influence | Special sites such as a sacred grove |
 
 Roles show on the map (fields, quarries, docks, schools) and change slowly:
-switching role takes time, so it is a commitment, not a toggle.
+switching role takes a year, so it is a commitment, not a toggle. Until then the
+old role counts. A village turns to Learning where Technology is High, and
+otherwise to what the land around it suits best. Trade port and Culture wait
+for trade and influence. The numbers are in [TECH_TREE.md](TECH_TREE.md#tiers-and-roles).
 
 ### How territory spreads
 
@@ -839,3 +842,7 @@ To settle in the design document:
 | 2027-01-01 | Charcoal burning, Hide working, Slash-and-burn and Storytelling cannot be learned until they do something | "Yes, hold them back", chosen by Lucas from a card. Nobody learns something that does nothing. The steps that use them open them. Report 061 |
 | 2027-01-01 | A drought takes all food of its land for one season, in autumn, right before winter | "No food for one season, in autumn", chosen by Lucas from a card. With half the food, as first agreed, nobody went hungry in 30 test games. Report 062 |
 | 2027-01-01 | A place has a bad year about every 5 years, and the Steward warns 5 days before. A flood takes half the food for 8 days and leaves richer soil for a year. None comes in the first year, and land that was hit has two quiet years | Lucas's "Yes" to the breakdown; the details were settled by tests and approved with report 062 |
+| 2027-01-01 | Every people saves food for a season once that is all a camp needs to become a village | Lucas's "Yes" to the breakdown. So any way of life can reach a village. Report 063 |
+| 2027-01-01 | Farming, Timber, Mining and Learning come first. Trade port and Culture wait until trade and influence are built | Lucas's "Yes" to the breakdown. Nobody takes a role that does nothing. Report 063 |
+| 2027-01-01 | Changing a role takes one year | Lucas's "Yes" to the breakdown. It is a real commitment. Report 063 |
+| 2027-01-01 | A role gives a quarter more: Farming on food and births, Timber on wood and building speed, Mining on stone and ores. Learning keeps its half more research | "A quarter more", chosen by Lucas from a card. Report 063 |

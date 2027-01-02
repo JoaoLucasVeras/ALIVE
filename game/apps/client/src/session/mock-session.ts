@@ -256,6 +256,7 @@ export class MockSession implements SessionView {
           id: 0,
           name: this.#civ,
           tier: 'Camp',
+          roles: [],
           title: 'first home',
           people: PEOPLE,
           regions: [HOME],

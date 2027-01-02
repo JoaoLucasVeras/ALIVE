@@ -126,6 +126,9 @@ area is High. Otherwise an advisor suggests them, and the three best suggestions
 **War is never started by the player's own people.** It is always the player's decision. How rivals
 decide on war is in [WAR_DESIGN.md](WAR_DESIGN.md).
 
+**A settlement's role, as built (report 063):** a new village takes a role by itself. Later only the Technology
+priority changes it: High turns it to Learning, and anything else turns it back to what the land suits. That takes a year.
+
 ### When you change something
 
 New guidance is used the next time the civilisation plans, at most one game day later. Workers

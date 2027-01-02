@@ -33,7 +33,7 @@ export const FOCUS_DOES: Partial<
   technology: {
     low: 'Your people get what the next technology needs when little else is to be done.',
     normal: 'Your people get what the next technology needs after homes and tools.',
-    high: 'Your people get what the next technology needs before most other work.',
+    high: 'Your people get what the next technology needs before most other work, and a village turns to learning.',
   },
 };
 

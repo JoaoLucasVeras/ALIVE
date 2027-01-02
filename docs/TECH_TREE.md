@@ -410,6 +410,25 @@ Technology cost: the era base below, +10% for each column deeper in its era, and
 | Industrial | 800 | 60 |
 | Modern | 1200 | 80 |
 
+### Tiers and roles
+
+What a place needs to become larger. It never drops a tier. A city joins this table once landmarks are built.
+
+| Tier | People | Also needs | Roles |
+| --- | --- | --- | --- |
+| Camp | 10 | — | 0 |
+| Village | 50 | a storehouse, food for 15 days | 1 |
+| Town | 150 | a market, 1 claimed region beside it, a technology of the Bronze era or later | 2 |
+
+A place takes a role from the land around it, or Learning when Technology is High. Changing it takes 60 days.
+
+| Role | What it gives | Land that speaks for it |
+| --- | --- | --- |
+| Farming | +25% food from the same work, +25% births | plains x1, rivers x0.1 |
+| Learning | +50% research | Any |
+| Mining | +25% stone and ores from the same work | hills x3, mountain x3 |
+| Timber | +25% wood from the same work, +25% building speed | forest x2 |
+
 ## Technologies by era
 
 "Needs" are goods that must be in your stores to research it, on top of research. The era's signature technology (marked ★) opens that era and becomes available once six technologies of the previous era are known.

@@ -51,6 +51,7 @@ export function SettlementPanel({ session, picked, open, onLand }: Props) {
         )}
       </div>
       <Next settlement={settlement} />
+      <Roles settlement={settlement} />
       <Food settlement={settlement} />
       <Homes settlement={settlement} />
       <Work settlement={settlement} />
@@ -86,6 +87,22 @@ function Next({ settlement: { next, people } }: Part) {
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+/** What a village is good at. A town has two of these. */
+function Roles({ settlement: { roles, roleChange } }: Part) {
+  if (roles.length === 0) return null;
+  return (
+    <>
+      <Head side={roles.map(({ name }) => name).join(' and ')}>Good at</Head>
+      {roles.map(({ name, words }) => (
+        <div key={name} class="note">
+          {words}
+        </div>
+      ))}
+      {roleChange && <div class="note change">{roleChange}</div>}
     </>
   );
 }

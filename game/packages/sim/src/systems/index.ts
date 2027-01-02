@@ -13,6 +13,7 @@ import { updatePopulation } from './population.ts';
 import { research } from './research.ts';
 import { spoil } from './spoilage.ts';
 import { keepStores } from './stores.ts';
+import { growTiers } from './tiers.ts';
 import { handOutTools } from './tools.ts';
 
 const AI = 'civilisation AI';
@@ -37,6 +38,7 @@ export const SYSTEMS: readonly System[] = [
   { name: 'eating', every: 'day', run: eat },
   { name: 'spoilage', every: 'day', run: spoil },
   { name: 'population', every: 'day', run: updatePopulation },
+  { name: 'tiers', every: 'day', run: growTiers },
   { name: 'research', every: 'day', run: research },
   { name: 'territory', every: 'day', run: notBuiltYet },
   { name: 'diplomacy', every: 'day', run: notBuiltYet },

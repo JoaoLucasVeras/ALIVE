@@ -296,7 +296,7 @@ DEFAULTS = {
     'crafting': {'workersPerBuilding': 5, 'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
                  'factory': {'batchDays': 0.5, 'batchesPerMachine': 100, 'coalPerBatch': 1}},
     'construction': {'buildersPerBuilding': 5},
-    'research': {'perPersonPerDay': 0.05, 'learningRoleMultiplier': 1.5, 'knowledgeGoodsPerDay': 1,
+    'research': {'perPersonPerDay': 0.05, 'knowledgeGoodsPerDay': 1,
                  'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
     'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
     'gathering': {'regionsAround': 2},   # in steps on land from the regions a place covers
@@ -433,9 +433,10 @@ TOOLS = [  # tier, work multiplier, lifetime in days
     ('Precision', 2.4, 120), ('Electronics', 3.0, 180),
 ]
 TOOL_GOODS = [None, 'flint tools', 'bronze tools', 'iron tools', 'steel tools', 'precision tools', 'electronics']
+LEARNING_ROLE = 1.5
 RESEARCH = [
     ('Base research', f"{_R['perPersonPerDay']} per person per day"),
-    ('Learning role', f"+{_R['learningRoleMultiplier'] - 1:.0%} research in that settlement"),
+    ('Learning role', f'+{LEARNING_ROLE - 1:.0%} research in that settlement'),
     ('Knowledge goods', 'A research building uses {} knowledge good per day (tablets, scrolls, books, printed books, journals or data) for +{}, +{}, +{}, +{}, +{} or +{} research'.format(_R['knowledgeGoodsPerDay'], *KNOWLEDGE.values())),
     ('Research boosts', 'Technologies such as Writing (+50%) and Universities (x2) multiply the total'),
     ('Teaching', 'A technology costs half as much research when a neighbour teaches it'),
@@ -474,6 +475,29 @@ BUILD_RULES = [
 ERA_COST = [30, 80, 160, 300, 500, 800, 1200]   # research for a first-column technology
 NEED_QTY = [10, 20, 30, 40, 50, 60, 80]          # units of each listed good to experiment
 PROJECT_TIMES = 3                                # a great project costs this many times its era's base and goods
+
+
+# What a place needs to become each tier, and how many roles it has from then on. A city needs landmarks, so it
+# joins with the step that builds them. `foodDays` is one season. `besideOwned` are regions next to it.
+TIERS = {
+    'Camp': {'people': 10, 'buildings': [], 'foodDays': 0, 'besideOwned': 0, 'era': None, 'roles': 0},
+    'Village': {'people': 50, 'buildings': ['Storehouse'], 'foodDays': TIME['daysPerSeason'], 'besideOwned': 0, 'era': None, 'roles': 1},
+    'Town': {'people': 150, 'buildings': ['Market'], 'foodDays': 0, 'besideOwned': 1, 'era': 1, 'roles': 2},
+}
+# What a place is good at. `work` is how much more its people bring home of `gathers`. `land`: how much each kind of
+# ground near it speaks for the role, next to the others. Plains lie around almost every start, and the others count
+# for more, so that not every place farms.
+ROLE_CHANGE_DAYS = TIME['daysPerYear']
+ROLES = {
+    'Farming': {'gathers': [r for r, v in RAW.items() if v[0].startswith('Food')], 'work': 1.25, 'building': 1, 'growth': 1.25, 'research': 1,
+                'land': {'plains': 1}, 'rivers': 0.1, 'technology': 'agri'},
+    'Learning': {'gathers': [], 'work': 1, 'building': 1, 'growth': 1, 'research': LEARNING_ROLE,
+                 'land': {}, 'rivers': 0, 'technology': None},
+    'Mining': {'gathers': ['stone', 'copper ore', 'tin ore', 'iron ore', 'gold'], 'work': 1.25, 'building': 1, 'growth': 1, 'research': 1,
+               'land': {'hills': 3, 'mountain': 3}, 'rivers': 0, 'technology': None},
+    'Timber': {'gathers': ['wood'], 'work': 1.25, 'building': 1.25, 'growth': 1, 'research': 1,
+               'land': {'forest': 2}, 'rivers': 0, 'technology': None},
+}
 
 
 def era_depth(t):
@@ -563,7 +587,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -708,7 +732,12 @@ def game_data():
         'tools': [{'id': slug(tier), 'good': slug(good) if good else None, 'workMultiplier': mult, 'lifetimeDays': days}
                   for (tier, mult, days), good in zip(TOOLS, TOOL_GOODS, strict=True)],
         'knowledgeGoods': by_id({'id': material(g), 'researchPerDay': r} for g, r in KNOWLEDGE.items()),
-        'defaults': DEFAULTS,
+        'tiers': [{**row, 'id': slug(name), 'name': name, 'buildings': [building_id(b) for b in row['buildings']],
+                   'era': None if row['era'] is None else era_ids[row['era']]} for name, row in TIERS.items()],
+        'roles': by_id({**row, 'id': slug(name), 'name': name, 'gathers': sorted(slug(r) for r in row['gathers']),
+                        'land': [{'terrain': t, 'counts': c} for t, c in sorted(row['land'].items())],
+                        'technology': slug(TECH[row['technology']][0]) if row['technology'] else None} for name, row in ROLES.items()),
+        'defaults': {**DEFAULTS, 'roleChangeDays': ROLE_CHANGE_DAYS},
     }
 
 
@@ -722,6 +751,27 @@ def place_text(way):
     if way['overseas']: parts.append('across the ocean')
     text = ' '.join(parts)
     return text + (f", at least {way['apart']} regions apart" if way['apart'] else '')
+
+
+def tier_text(t):
+    parts = [f'a {b.lower()}' for b in t['buildings']]
+    if t['foodDays']: parts.append(f"food for {t['foodDays']} days")
+    if t['besideOwned']: parts.append(f"{t['besideOwned']} claimed region beside it")
+    if t['era'] is not None: parts.append(f"a technology of the {ERAS[t['era']]} era or later")
+    return ', '.join(parts) or '—'
+
+
+def role_text(r):
+    more = lambda x: f'+{x - 1:.0%}'
+    what = 'food' if 'berries' in r['gathers'] else 'wood' if r['gathers'] == ['wood'] else 'stone and ores'
+    parts = [f"{more(r['work'])} {what} from the same work"] if r['gathers'] else []
+    parts += [f'{more(r[key])} {word}' for key, word in [('building', 'building speed'), ('growth', 'births'), ('research', 'research')] if r[key] != 1]
+    return ', '.join(parts)
+
+
+def role_land(r):
+    parts = [f'{t} x{c}' for t, c in r['land'].items()] + ([f"rivers x{r['rivers']}"] if r['rivers'] else [])
+    return ', '.join(parts) or 'Any'
 
 
 def numbers_md():
@@ -763,6 +813,12 @@ def numbers_md():
           f'The World knowledge project is a great project: it costs {PROJECT_TIMES} times the base and the amount of its era.\n',
           '| Era | Base research | Amount of each needed good |\n| --- | --- | --- |']
     o += [f'| {ERAS[e]} | {ERA_COST[e]} | {NEED_QTY[e]} |' for e in range(len(ERAS))]
+    o += ['', '### Tiers and roles\n', 'What a place needs to become larger. It never drops a tier. A city joins this table once landmarks are built.\n',
+          '| Tier | People | Also needs | Roles |\n| --- | --- | --- | --- |']
+    o += [f"| {name} | {t['people']} | {tier_text(t)} | {t['roles']} |" for name, t in TIERS.items()]
+    o += ['', f'A place takes a role from the land around it, or Learning when Technology is High. Changing it takes {ROLE_CHANGE_DAYS} days.\n',
+          '| Role | What it gives | Land that speaks for it |\n| --- | --- | --- |']
+    o += [f'| {name} | {role_text(r)} | {role_land(r)} |' for name, r in ROLES.items()]
     o.append('')
     return '\n'.join(o)
 

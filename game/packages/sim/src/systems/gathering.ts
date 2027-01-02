@@ -6,6 +6,7 @@ import type { Fx } from '../fx.ts';
 import { add, div, fx, min, mul, sub } from '../fx.ts';
 import { yieldWith } from '../gathering.ts';
 import { knowledgeIn } from '../knowledge.ts';
+import { strengthsOf } from '../roles.ts';
 import { dayOf } from '../season.ts';
 import type { Settlement } from '../settlement.ts';
 import { spaceFor, storesWithRoom } from '../storage.ts';
@@ -21,7 +22,7 @@ import type { World } from '../world.ts';
  */
 export function gather(
   world: World,
-  data: Pick<GameData, 'resources' | 'goods' | 'technologies' | 'deposits' | 'defaults'>,
+  data: Pick<GameData, 'resources' | 'goods' | 'technologies' | 'deposits' | 'roles' | 'defaults'>,
 ): void {
   const day = dayOf(world);
   const foodLeft = foodLeftOn(world, day, data);
@@ -35,25 +36,27 @@ export function gather(
     const { store, room } = shared;
     const land = workedLand(world, home, data);
     const knowledge = knowledgeIn(world, home.civ, data);
+    const strengths = strengthsOf(home, data);
     for (const job of home.jobs) {
       if (job.kind !== 'gather') continue;
       const resource = resources.get(job.resource);
       if (!resource) throw new RangeError(`No such resource: ${job.resource}`);
       const each = yieldWith(knowledge, day, resource, data);
       if (each === null || !knowsHow(world, home.civ, resource)) continue;
+      const rate = mul(home.workRate, strengths.work(resource.id));
       if (resource.raisedIn) {
         let left = job.workers;
         for (const field of fieldsOf(world, home, land, resource, knowledge, data, foodLeft)) {
           const workers = Math.min(left, field.workers);
           if (workers === 0) continue;
           left -= workers;
-          const grown = mul(mul(mul(each, fx(workers)), home.workRate), field.fertility);
+          const grown = mul(mul(mul(each, fx(workers)), rate), field.fertility);
           putIn(store, resource.id, min(grown, spaceFor(store, resource.id, room)));
           workField(world, field, data, knowledge);
         }
         continue;
       }
-      const usual = mul(mul(each, fx(job.workers)), home.workRate);
+      const usual = mul(mul(each, fx(job.workers)), rate);
       const carried = mul(usual, shareOf(whereFound(world, land, resource), foodLeft));
       const wanted = min(carried, spaceFor(store, resource.id, room));
       const found = runsDown.has(resource.id)

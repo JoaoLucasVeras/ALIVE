@@ -123,8 +123,11 @@
   text-align: right;
   color: var(--warn);
 }
-.note.rest {
+#settlement :is(.rest, .change) {
   margin-top: 4px;
+}
+#settlement .change {
+  color: var(--ink);
 }
 .stores .full {
   font-style: normal;

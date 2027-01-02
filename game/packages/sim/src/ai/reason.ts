@@ -11,8 +11,11 @@ export type GoalName = (typeof GOALS)[number];
 export interface Reason {
   /** `meals` is the food people eat every day, and `daily work` what is left to do after all goals. */
   goal: 'meals' | GoalName | 'daily work';
-  /** `priority` only when it would have gone differently with that area at Normal. */
-  cause: 'danger' | 'priority' | 'way of life' | 'need';
+  /**
+   * `priority` only when it would have gone differently with that area at Normal. `growing` is food that
+   * is all a place still needs to become larger.
+   */
+  cause: 'danger' | 'priority' | 'growing' | 'way of life' | 'need';
   /** How much it is needed, from 0 to 1. */
   need: Fx;
   /** What it was compared by. 0 for what is done in any case. */

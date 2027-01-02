@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 67 done, 0 now, 71 left to do (138 items).
+Count on 2027-01-01: 67 done, 1 now, 70 left to do (138 items).
 
 ## Done
 
@@ -204,7 +204,9 @@ Count on 2027-01-01: 67 done, 0 now, 71 left to do (138 items).
 
 ## Now
 
-Nothing. The next step is item 61, after a breakdown and Lucas's go-ahead.
+- [ ] **61. Villages, towns and roles:** a camp becomes a village with 50 people, a storehouse and food for a season, and
+  is then good at farming, timber, mining or learning. The rule for towns is built and tested, and a town can be reached in
+  play from item 122. Report 063 waits for Lucas's decision. (A22)
 
 ## Left to do
 
@@ -217,8 +219,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **61. Settlement tiers and roles.** Found with report 056: a village needs 15 days of food, and only a people
-  that saves for winter aims for that many. (A22)
 - [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
 - [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)

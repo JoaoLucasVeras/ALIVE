@@ -9,6 +9,13 @@ import type { Reason } from './ai/reason.ts';
 export const TIERS = ['camp', 'village', 'town', 'city'] as const;
 export type Tier = (typeof TIERS)[number];
 
+export interface RoleChange {
+  from: string;
+  to: string;
+  /** Days until it is done. */
+  days: number;
+}
+
 /** One place where people live. The systems that fill in the empty fields come in later steps. */
 export interface Settlement {
   id: number;
@@ -19,7 +26,10 @@ export interface Settlement {
   /** The regions it covers, oldest first. The first is its centre. */
   regions: number[];
   people: Fx;
+  /** What it is good at, the most important first. Ids from the design data. */
   roles: string[];
+  /** The role it is giving up for another. Until then the old one counts. */
+  newRole: RoleChange | null;
   /** Ids from the design data. Two of the same building are listed twice. */
   buildings: string[];
   /** What it wants to build, the most important first. A finished one moves to `buildings`. */
@@ -52,6 +62,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     regions: [region],
     people: fx(0),
     roles: [],
+    newRole: null,
     buildings: [],
     sites: [],
     plan: [],
