@@ -29,7 +29,7 @@ export interface Region extends Land {
   claims: Claim[];
   /** One entry for each civilisation, in id order. */
   fog: Fog[];
-  /** How good its soil is for farming, from 0 to 1. Always 0 for water. */
+  /** How good its soil is for farming, from 0 to 1, or more after a flood. Always 0 for water. */
   fertility: Fx;
   /** Whether it was farmed today. Set by `farm`, and cleared when the day ends. */
   farmed: boolean;

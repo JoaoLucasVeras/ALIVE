@@ -34,6 +34,9 @@ const FULL_BANDS = 0.6;
 const NO_PATCHES = 0.6;
 const FULL_PATCHES = 0.7;
 
+/** What droughts and floods lay under and over the rivers. */
+type HardLayers = Record<'under' | 'over', Container>;
+
 interface DrawnPiece {
   piece: Piece<SampleRegion>;
   /** Its land changed since it was drawn. */
@@ -76,12 +79,16 @@ export class Terrain implements RedrawsInPieces {
   #strength = -1;
 
   /** The palette has the colours of the ground and the roads. */
-  constructor(map: SampleMap, theme: Theme, palette: GroundPalette) {
+  constructor(map: SampleMap, theme: Theme, palette: GroundPalette, hard?: HardLayers) {
     this.#map = map;
     this.#theme = theme;
     this.#palette = palette;
     const { water, bands, ground, patches, rivers, shine, roads } = this.#layers;
-    this.root.addChild(water, ...bands, ground, patches, rivers, shine, roads.near, roads.far);
+    this.root.addChild(water, ...bands, ground, patches);
+    if (hard) this.root.addChild(hard.under);
+    this.root.addChild(rivers, shine);
+    if (hard) this.root.addChild(hard.over);
+    this.root.addChild(roads.near, roads.far);
     this.#pieces = cutIntoPieces(map.regions, PIECE).map((piece) => ({
       piece,
       stale: false,

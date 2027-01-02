@@ -127,6 +127,18 @@ export function smallGameData() {
         ...{ storehouseHoldsOfEachGood: 200, placeHoldsOfEachGood: 50 },
       },
       farmland: { fertilityLossPercentPerDay: 0.1, fertilityRestPercentPerDay: 0.1 },
+      disasters: {
+        ...{ quietYears: 1, restYears: 2, warningDays: 5 },
+        drought: {
+          ...{ percentPerYear: 16, regions: 24, firstDay: 15, lastDay: 15 },
+          ...{ days: 15, foodMultiplier: 0.5 },
+        },
+        flood: {
+          ...{ percentPerYear: 8, regions: 10, firstDay: 5, lastDay: 11 },
+          ...{ days: 8, foodMultiplier: 0.5 },
+        },
+        floodSoil: { fertility: 1.25, days: 60 },
+      },
       crafting: {
         ...{ workersPerBuilding: 5, byHandTimeMultiplier: 4 },
         ...{ halvedWorkersMultiplier: 0.5, guildInputsMultiplier: 0.75 },

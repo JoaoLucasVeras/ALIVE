@@ -15,6 +15,9 @@ import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
 import { GroundPalette } from './ground-palette.ts';
 import { Fog } from './fog.ts';
+import type { Look } from './hard-land.ts';
+import { HardLand } from './hard-land.ts';
+import { keepRivers } from './rivers.ts';
 import { Outline } from './outline.ts';
 import { drawContested } from './overlay.ts';
 import { RoadsView } from './roads-view.ts';
@@ -70,6 +73,7 @@ export class MapView {
   #roads: RoadsView;
   #carriers: Carriers;
   #palette: GroundPalette;
+  #hard: HardLand;
   #season = ALWAYS_SUMMER;
   #smokeFar: FarSmoke | undefined;
   #atlas: Atlas;
@@ -88,14 +92,16 @@ export class MapView {
     this.#homeLabels = new HomeLabels(map, theme, sharpness);
     this.#names.addChild(this.#labels.root, this.#homeLabels.root);
     this.#palette = new GroundPalette(theme);
-    this.#standing = new Standing(map, atlas);
-    this.#camps = new HomesView(map, atlas, (region) => this.#standing.near(region));
+    this.#hard = new HardLand(map, atlas, theme);
+    const look: Look = (name, at) => this.#hard.look(name, at);
+    this.#standing = new Standing(map, atlas, look);
+    this.#camps = new HomesView(map, atlas, (region) => this.#standing.near(region), look);
     this.#roads = new RoadsView(map, atlas, theme, this.#palette);
     this.#carriers = new Carriers(map, atlas);
     this.#fog = new Fog(map, theme);
     this.#outline = new Outline(map.size, theme);
     this.#theme = theme;
-    this.#land = new Terrain(map, theme, this.#palette);
+    this.#land = new Terrain(map, theme, this.#palette, this.#hard);
     this.#territory = new Territory(map, theme);
     const { houses, walkers } = decorate(map);
     this.#world.addChild(
@@ -179,6 +185,7 @@ export class MapView {
     if (theme !== this.#theme) {
       this.#palette.paint(theme, this.#season);
       this.#land.paint(theme);
+      this.#hard.paint(theme);
     }
     this.#theme = theme;
     this.#territory.paint(theme);
@@ -200,7 +207,8 @@ export class MapView {
    */
   update(map: SampleMap): void {
     const sameLand = map.regions === this.#map.regions;
-    this.#map = map;
+    this.#hard.update(map);
+    this.#map = map = this.#withWater(map);
     // Trees make room for a new home, so this one also looks at those.
     this.#standing.update(map);
     if (!sameLand) {
@@ -212,6 +220,7 @@ export class MapView {
     this.#camps.update(map);
     this.#carriers.update(map);
     this.#homeLabels.update(map);
+    this.#dressPlants();
     this.#busy = this.#news = true;
   }
 
@@ -242,10 +251,34 @@ export class MapView {
   showDay(days: number): void {
     const moment = seasonAt(days);
     this.showSeason(moment);
+    this.#hard.showDay(days);
+    this.#dressPlants();
     if (moment.along < 1) return;
     // The next season is drawn ahead of time, a little in each picture.
     const until = performance.now() + SEASON_MS;
     this.#atlas.prepareSeason(nextSeason(moment), () => performance.now() < until);
+  }
+
+  /** Plants that dried, drowned or came back are drawn anew, and people keep out of the water. */
+  #dressPlants(): void {
+    const changed = this.#hard.takeChanged();
+    if (changed.size === 0) return;
+    this.#standing.redress(changed);
+    this.#camps.redress();
+    const map = this.#withWater(this.#map);
+    if (map !== this.#map) this.#camps.update((this.#map = map));
+    this.#busy = true;
+  }
+
+  /** The map with where the water of a flood stands now. */
+  #withWater(map: SampleMap): SampleMap {
+    const { flooded } = this.#hard;
+    if (flooded === map.flooded) return map;
+    const next = { ...map };
+    delete next.flooded;
+    if (flooded) next.flooded = flooded;
+    keepRivers(map, next);
+    return next;
   }
 
   showSeason(moment: SeasonMoment): void {
@@ -293,6 +326,7 @@ export class MapView {
     this.#contested.near.visible = !far;
     this.#contested.far.visible = far;
     this.#standing.showLevel(level);
+    this.#hard.showFar(far);
     this.#tinLayer.visible = !far;
     for (const sprite of this.#homes) sprite.visible = !far;
     this.#life.visible = close;
@@ -348,6 +382,7 @@ export class MapView {
     }
     if (!this.#life.visible) return;
     this.#standing.animate(time);
+    this.#hard.animate(time);
     for (const { sprite, walk } of this.#walkers) {
       const { from, to, speed, start } = walk;
       const along = (Math.sin(time * speed + start) + 1) / 2;

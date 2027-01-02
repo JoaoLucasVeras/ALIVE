@@ -1,7 +1,7 @@
 import type { GameData } from '@alive/data';
 import type { GridSize } from '@alive/hex';
 import type { Civilisation, Mover, RegionView, Road, Settlement, Store, World } from '@alive/sim';
-import { knownRoads, viewRegion } from '@alive/sim';
+import { dayOf, hardshipsOn, knownRoads, viewRegion } from '@alive/sim';
 
 /**
  * Everything the screen gets of the world: what one people knows, and nothing more. Plain data.
@@ -51,12 +51,13 @@ export interface RowChanges<T> {
 export function viewWorld(world: World, people: number, data: GameData): PlayerView {
   const civilisation = world.civilisations[people];
   if (!civilisation) throw new RangeError(`No people ${people}`);
+  const hardships = hardshipsOn(world, dayOf(world), data);
   return structuredClone({
     people,
     tick: world.tick,
     size: world.size,
     start: world.starts[people] ?? null,
-    regions: world.regions.map(({ id }) => viewRegion(world, people, id, data)),
+    regions: world.regions.map(({ id }) => viewRegion(world, people, id, data, hardships)),
     civilisation,
     settlements: world.settlements.filter(({ civ }) => civ === people),
     stores: storesOf(world, people),

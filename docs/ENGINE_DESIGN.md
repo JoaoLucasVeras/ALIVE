@@ -111,7 +111,7 @@ Plain data, easy to save and compare:
 | Stores | One store per road-connected group of settlements: amounts of every good. Named after the first settlement in it |
 | Movers | Caravans, settlers, scouts: route, cargo, arrival tick |
 | Deals | Trade agreements, knowledge agreements, treaties, alliances |
-| Events | Pending decisions, active droughts and other events |
+| Events | Pending decisions; droughts and floods of this year and of the last two: kind, regions, first and last day |
 
 Villagers and carts drawn on the map are **not** in the state. The client
 derives them from the state (workers by job, routes) so the map looks alive

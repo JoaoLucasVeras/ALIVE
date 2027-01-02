@@ -15,6 +15,7 @@ import { amountOf, createStore, putIn } from '../store.ts';
 import { createWorld } from '../world.ts';
 import { construct } from './construction.ts';
 import { WITHOUT_AI } from './index.ts';
+import { withoutDisasters } from '../test-people.ts';
 
 const data = loadGameData(gameData);
 const everything = data.technologies.map(({ id }) => id);
@@ -276,10 +277,11 @@ function village(years: number, builds: boolean) {
   const { world, home } = place([], { goods: { berries: 40 }, known: [] });
   Object.assign(home, { people: fx(10), jobs: [] });
   // Berries and wood are on this land; a mild year keeps the test about houses.
+  const calm = withoutDisasters(data);
   const mild = {
-    ...data,
+    ...calm,
     defaults: {
-      ...data.defaults,
+      ...calm.defaults,
       winter: {
         ...{ plantFoodMultiplier: fx(1), animalFoodMultiplier: fx(1) },
         regrowthMultiplier: fx(1),

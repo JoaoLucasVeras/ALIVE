@@ -238,6 +238,21 @@ export interface FoodSetting {
   foodWorkMultiplier: Fx;
 }
 
+/** Days count from the first day of a year, which is 0. */
+export interface DisasterRules {
+  /** How much of the land that it can hit it hits in a year. */
+  percentPerYear: Fx;
+  /** How many regions one of them covers. */
+  regions: number;
+  /** It strikes on a day from the first to the last. */
+  firstDay: number;
+  lastDay: number;
+  /** How many days it lasts. */
+  days: number;
+  /** What is left of the food its land gives. */
+  foodMultiplier: Fx;
+}
+
 export interface Defaults {
   time: {
     secondsPerDay: number;
@@ -270,6 +285,18 @@ export interface Defaults {
   };
   /** Lost on a day of farming, and won back on a day of rest. */
   farmland: { fertilityLossPercentPerDay: Fx; fertilityRestPercentPerDay: Fx };
+  disasters: {
+    /** Years at the start of a game without any. */
+    quietYears: number;
+    /** Land that was hit is left alone for so many years. */
+    restYears: number;
+    /** People see it coming so many days before. */
+    warningDays: number;
+    drought: DisasterRules;
+    flood: DisasterRules;
+    /** What the soil is worth once the water is gone, and the days until it is as before. */
+    floodSoil: { fertility: Fx; days: number };
+  };
   crafting: {
     /** How many people can work in one building at the same time. */
     workersPerBuilding: number;

@@ -5,6 +5,8 @@ import type { Spot, WayOfLife } from './camp-life.ts';
 import { MIDDLE_WAY, placeOf, propsOf, SCHOOL, seatOf, TRADER, visitorsOf } from './camp-life.ts';
 import { centre } from './map-units.ts';
 import { cosmeticRandom } from './sample-map.ts';
+import type { Look } from './hard-land.ts';
+import { USUAL_LOOK } from './hard-land.ts';
 import { Builders } from './builders.ts';
 import { Built } from './built.ts';
 import type { Underway } from './sample-map.ts';
@@ -60,6 +62,7 @@ export class CampView {
   readonly root = new Container();
   #atlas: Atlas;
   #climate: Climate | undefined;
+  #look: Look;
   #way: WayOfLife = MIDDLE_WAY;
   /** Whether people go about their day. Before that they sit around the fire. */
   #living = true;
@@ -71,6 +74,7 @@ export class CampView {
   #tents: Sprite[];
   #fire: { glow: Sprite; wood: Sprite; flame: Sprite };
   #props = new Container();
+  #growing: { sprite: Sprite; name: SpriteName }[] = [];
   #sparks: Sprite[];
   #visitors: Sprite[];
   #carried: Sprite;
@@ -81,10 +85,11 @@ export class CampView {
   #built: Built;
   #builders: Builders;
 
-  constructor(cell: Cell, atlas: Atlas, climate?: Climate) {
+  constructor(cell: Cell, atlas: Atlas, climate?: Climate, look = USUAL_LOOK) {
     this.#atlas = atlas;
     this.#climate = climate;
     const { x, y } = centre(cell);
+    this.#look = (name, at) => look(name, { x: x + at.x, y: y + at.y });
     this.root.position.set(x, y);
     const add = (name: SpriteName, at: Spot, size?: number): Sprite =>
       this.root.addChild(this.#sprite(name, at, size));
@@ -95,6 +100,7 @@ export class CampView {
       ({ flat, y }) => (flat ? fields : y < BEHIND ? back : this.#crowd),
       atlas,
       climate,
+      this.#look,
     );
     this.#builders = new Builders(this.#crowd, atlas, { size: 1, first: 1 });
     this.#huts = HUTS.map((spot) => add('hut', spot));
@@ -156,6 +162,14 @@ export class CampView {
   keepUp(): void {
     this.#built.keepUp();
     this.#builders.leave();
+  }
+
+  /** Its fields and bushes dry out or drown, and come back. */
+  redress(): void {
+    this.#built.redress();
+    for (const { sprite, name } of this.#growing) {
+      sprite.texture = this.#atlas.textures[this.#look(inClimate(name, this.#climate), sprite)];
+    }
   }
 
   showHuts(progress: HutProgress): void {
@@ -256,8 +270,11 @@ export class CampView {
     const way = this.#way;
     for (const old of this.#props.removeChildren()) old.destroy();
     this.#props.visible = this.#living;
-    for (const { name, at, size } of propsOf(way))
-      this.#props.addChild(this.#sprite(name, at, size));
+    this.#growing = propsOf(way).map(({ name, at, size }) => ({
+      sprite: this.#props.addChild(this.#sprite(name, at, size)),
+      name,
+    }));
+    this.redress();
     const acted = this.#living && this.#ten;
     const visitors = visitorsOf(way);
     this.#visitors.forEach((sprite, i) => (sprite.visible = acted && i < visitors));

@@ -203,7 +203,8 @@ Count on 2027-01-01: 66 done, 1 now, 71 left to do (138 items).
 
 - [ ] **118. Droughts and floods.** Started 2027-01-01. Agreed with Lucas that day, to be tested before the report: a place has
   a bad year about every 5 years, with half the food for one season; a flood is shorter and leaves richer soil; a warning
-  comes about 5 days before. The mockup waits for approval. (A37)
+  comes about 5 days before. The look was approved the same day. Tests showed that half the food leaves nobody hungry, so how
+  hard a drought hits was asked again. Built and tested: report 062 waits for approval. (A37)
 
 ## Left to do
 

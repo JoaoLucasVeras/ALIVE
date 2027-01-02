@@ -1,8 +1,10 @@
 import type { GameData, Resource } from '@alive/data';
 import type { Civilisation } from '../civilisation.ts';
 import { canFind, depositsIn, kindsByResource, regrowth } from '../deposit.ts';
+import type { DisasterKind } from '../disasters.ts';
+import { foodLeftOn, shareOf, whereFound } from '../disasters.ts';
 import type { Fx } from '../fx.ts';
-import { add, div, fx, max, min, mul } from '../fx.ts';
+import { add, div, fx, max, min, mul, sub } from '../fx.ts';
 import { farmlandOf, fieldsOf } from '../farms.ts';
 import { yieldWith } from '../gathering.ts';
 import type { FocusLevel } from '../guidance.ts';
@@ -26,6 +28,17 @@ export interface Source {
   each: Fx;
   /** What the land gives today at most. Null when it never runs out. */
   most: Fx | null;
+}
+
+/** What people can tell of a drought or flood near them. */
+export interface HardTime {
+  kind: DisasterKind;
+  /** Days until it strikes. 0 once it is here. */
+  until: number;
+  /** Days it still lasts, from today or from when it strikes. */
+  lasts: number;
+  /** How much of its food the land near them loses meanwhile, from 0 to 1. */
+  loses: Fx;
 }
 
 /** What a place knows of itself this morning. Where places share a store, this is the part of one. */
@@ -56,6 +69,8 @@ export interface Look {
     /** What today's workers bring in, before any change. */
     coming: Fx;
   };
+  /** A drought or flood on land where it finds food, from the warning on. Null on most days. */
+  hardTime: HardTime | null;
   /** Days until winter is over. 0 outside winter. */
   winterLeft: number;
 }
@@ -109,7 +124,27 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
         }),
       ),
     },
+    hardTime: hardTimeOf(world, land, data),
     winterLeft: isWinter(day, data) ? daysPerYear - (day % daysPerYear) : 0,
+  };
+}
+
+/** The hard time that comes first, by what people see on the land around them. */
+function hardTimeOf(world: World, land: readonly number[], data: GameData): HardTime | null {
+  const day = dayOf(world);
+  const { disasters } = data.defaults;
+  const [next] = world.events
+    .filter(({ starts, ends }) => day >= starts - disasters.warningDays && day < ends)
+    .filter(({ regions }) => regions.some((id) => land.includes(id)))
+    .sort((a, b) => a.starts - b.starts || a.id - b.id);
+  if (!next) return null;
+  const { kind, regions, starts, ends } = next;
+  const left = new Map(regions.map((id) => [id, disasters[kind].foodMultiplier]));
+  return {
+    kind,
+    until: Math.max(0, starts - day),
+    lasts: ends - Math.max(day, starts),
+    loses: sub(fx(1), shareOf(land, left)),
   };
 }
 
@@ -122,6 +157,7 @@ function sourcesOf(
   data: GameData,
 ): Source[] {
   const day = dayOf(world);
+  const foodLeft = foodLeftOn(world, day, data);
   const deposits = land.flatMap((id) => depositsIn(world, id));
   const kinds = kindsByResource(data);
   const sources = data.resources.flatMap((resource): Source[] => {
@@ -130,7 +166,7 @@ function sourcesOf(
     const knows = technology === null || people.technologies.includes(technology);
     if (usual === null || !knows) return [];
     if (resource.raisedIn) {
-      const fields = fieldsOf(world, home, land, resource, knowledge, data);
+      const fields = fieldsOf(world, home, land, resource, knowledge, data, foodLeft);
       const [best] = fields;
       if (!best) return [];
       const harvest = mul(mul(usual, home.workRate), best.fertility);
@@ -138,7 +174,8 @@ function sourcesOf(
       return [{ resource, each: harvest, most }];
     }
     if (!lying.has(id) || !canFind(people, id, data)) return [];
-    const each = mul(usual, home.workRate);
+    const share = shareOf(whereFound(world, land, resource), foodLeft);
+    const each = mul(mul(usual, home.workRate), share);
     const kind = kinds.get(id);
     if (!kind) return [{ resource, each, most: null }];
     const here = deposits.filter((row) => row.resource === id);

@@ -7185,6 +7185,31 @@
       "fertilityLossPercentPerDay": 0.1,
       "fertilityRestPercentPerDay": 0.1
     },
+    "disasters": {
+      "quietYears": 1,
+      "restYears": 2,
+      "warningDays": 5,
+      "drought": {
+        "percentPerYear": 10,
+        "regions": 50,
+        "firstDay": 30,
+        "lastDay": 30,
+        "days": 15,
+        "foodMultiplier": 0
+      },
+      "flood": {
+        "percentPerYear": 8,
+        "regions": 10,
+        "firstDay": 5,
+        "lastDay": 11,
+        "days": 8,
+        "foodMultiplier": 0.5
+      },
+      "floodSoil": {
+        "fertility": 1.25,
+        "days": 60
+      }
+    },
     "crafting": {
       "workersPerBuilding": 5,
       "byHandTimeMultiplier": 4,

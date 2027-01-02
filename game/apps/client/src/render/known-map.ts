@@ -163,6 +163,7 @@ function drawnRegion({ land, now }: RegionView): SampleRegion {
     ...drawnLand(land),
     // A forest that was cleared for farms has no size left.
     ...(wood && { wood: wood.size > 0 ? wood.left / wood.size : 0 }),
+    ...(now?.hardship && { hard: now.hardship }),
     owner: now?.owner ?? undefined,
     fog: now ? 'clear' : 'dimmed',
   };

@@ -181,6 +181,16 @@ region, its resource, what is `left` and its full `size`. How much each holds an
 | `canFind(people, id, data)` | Whether a people can see a resource. `region.resources` lists the hidden ones too |
 
 The environment system runs once a day, after gathering: living deposits regrow, and soil that was not farmed recovers.
+
+### Droughts and floods
+
+On the last day of a year the environment system settles the droughts and floods of the next one, in `sim/src/disasters.ts`.
+They use the `events` random stream, which no choice of a player touches, so the same world always has the same ones. Nobody knows of them until the warning:
+`hardshipsOn` gives what people can tell of the land today, and `viewRegion` passes it on as `hardship`. The numbers are
+`disasters` in `DEFAULTS` of `docs/design/tech_tree.py`. Tests of other things use `withoutDisasters` of `test-people.ts`.
+
+On the map, `render/hard-land.ts` draws them, and `render/hard-times.ts` says how dry or wet the land is on each day. What the
+Steward says is in `session/hardship-news.ts`.
 `step(world, data)` gives every system the design data.
 
 ### People, food and winter
@@ -396,6 +406,7 @@ const file = await session.save();
 | `describe-game.ts`       | What the panels show of the world. What the world does not have yet is left out              |
 | `advisor-news.ts`        | Picks what the advisors say: urgent at once, the rest at most one a minute                   |
 | `steward-says.ts`        | What the Steward could say today, and about what is in danger                                |
+| `hardship-news.ts`       | What the Steward says of a drought or flood, on the day it happens                           |
 | `advisor-words.ts`       | Small words for the advisors: numbers, names, who does what                                  |
 | `supplies-left.ts`       | How many days food and tools last                                                            |
 | `describe-settlement.ts` | What the settlement panel shows: next tier, food, homes, buildings, work and stores          |

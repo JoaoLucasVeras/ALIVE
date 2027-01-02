@@ -6,6 +6,7 @@ export * from './commands.ts';
 export * from './construction.ts';
 export * from './crafting.ts';
 export * from './deposit.ts';
+export * from './disasters.ts';
 export * from './farmland.ts';
 export * from './first-camps.ts';
 export * from './farms.ts';

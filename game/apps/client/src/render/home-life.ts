@@ -85,7 +85,10 @@ export class HomeLife {
 
   #lookAround(): readonly unknown[] {
     const regions = regionsFor(this.#here, true);
-    return regions.flatMap((region) => [region.terrain, region.rivers?.join(), this.#on(region)]);
+    return [
+      this.#map.flooded,
+      ...regions.flatMap((region) => [region.terrain, region.rivers?.join(), this.#on(region)]),
+    ];
   }
 
   #count(): void {

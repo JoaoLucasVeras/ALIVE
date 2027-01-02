@@ -4,6 +4,8 @@ import type { Camera } from './camera.ts';
 import type { WayOfLife } from './camp-life.ts';
 import type { HutProgress } from './camp-view.ts';
 import { CampView } from './camp-view.ts';
+import type { Look } from './hard-land.ts';
+import { USUAL_LOOK } from './hard-land.ts';
 import { centre, RADIUS } from './map-units.ts';
 import type { MapHome, SampleMap } from './sample-map.ts';
 import { hasJobs, HomeLife } from './home-life.ts';
@@ -36,6 +38,7 @@ export class HomesView {
   readonly root = new Container();
   #atlas: Atlas;
   #on: StandingOn;
+  #look: Look;
   #map: SampleMap;
   #season = ALWAYS_SUMMER;
   #time = 0;
@@ -45,8 +48,9 @@ export class HomesView {
   #way: WayOfLife | undefined;
   #huts: HutProgress | undefined;
 
-  /** `on` tells what stands on a region. */
-  constructor(map: SampleMap, atlas: Atlas, on: StandingOn) {
+  /** `on` tells what stands on a region, and `look` how it looks in a drought or flood. */
+  constructor(map: SampleMap, atlas: Atlas, on: StandingOn, look = USUAL_LOOK) {
+    this.#look = look;
     this.#map = map;
     this.#atlas = atlas;
     this.#on = on;
@@ -83,6 +87,11 @@ export class HomesView {
       this.#homes.get(id)?.view.root.destroy({ children: true });
       this.#homes.delete(id);
     }
+  }
+
+  /** Fields and bushes dry out or drown, and come back. */
+  redress(): void {
+    for (const { view } of this.#homes.values()) view.redress();
   }
 
   /** The first camp acts out how its people live. */
@@ -166,7 +175,7 @@ export class HomesView {
   }
 
   #firstCamp(home: MapHome): CampView {
-    const camp = new CampView(home.cell, this.#atlas, this.#climateOf(home));
+    const camp = new CampView(home.cell, this.#atlas, this.#climateOf(home), this.#look);
     camp.showTen(!hasJobs(home));
     if (this.#way) camp.showLife(this.#way);
     if (this.#huts) camp.showHuts(this.#huts);
@@ -174,7 +183,7 @@ export class HomesView {
   }
 
   #smallCamp(home: MapHome): SmallCamp {
-    return new SmallCamp(home.id, home.cell, this.#atlas, this.#climateOf(home));
+    return new SmallCamp(home.id, home.cell, this.#atlas, this.#climateOf(home), this.#look);
   }
 
   #climateOf({ cell }: MapHome): Climate | undefined {

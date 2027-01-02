@@ -303,6 +303,7 @@ describe('what a people may be told about a region', () => {
       owner: 1,
       claims: [{ civ: 1, strength: 5000 }],
       fertility: fx(1),
+      hardship: null,
       deposits: [expect.objectContaining({ resource: 'stone', left: fx(2000) })],
     });
   });
