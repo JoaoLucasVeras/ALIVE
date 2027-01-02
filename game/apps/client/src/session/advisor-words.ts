@@ -16,7 +16,11 @@ export const nameOf = (id: string): string => NAMES.get(id) ?? id;
 export const listOf = (goods: readonly string[]): string => goods.map(nameOf).join(' and ');
 export const withArticle = (name: string): string =>
   `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
-export const ordinal = (n: number): string => ORDINALS[n - 1] ?? `${n}th`;
+/** "third", and from eleven on "11th", "21st", "42nd". */
+export function ordinal(n: number): string {
+  const last = Math.trunc((n % 100) / 10) === 1 ? 0 : n % 10;
+  return ORDINALS[n - 1] ?? `${n}${['th', 'st', 'nd', 'rd'][last] ?? 'th'}`;
+}
 export const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 export const days = (n: number): string => (n === 1 ? '1 day' : `${n} days`);
 

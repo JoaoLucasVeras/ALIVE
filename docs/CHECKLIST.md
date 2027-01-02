@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 68 done, 0 now, 70 left to do (138 items).
+Count on 2027-01-01: 68 done, 1 now, 69 left to do (138 items).
 
 ## Done
 
@@ -207,7 +207,9 @@ Count on 2027-01-01: 68 done, 0 now, 70 left to do (138 items).
 
 ## Now
 
-Nothing. The next step is item 119, after a breakdown and Lucas's go-ahead.
+- [ ] **119. Places spread over regions,** by the rules of item 18. A village with more than 100 people takes the best
+  free region beside it. Until item 62 builds borders, that is any land nobody owns. Report 064 waits for Lucas's
+  decision. (A38)
 
 ## Left to do
 
@@ -220,7 +222,9 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
+- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
+  region needs a mockup. Moved here on 2027-01-01, right after item 119, so that a village is soon drawn on all its
+  land. (B25)
 - [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
 - [ ] **120. Scouts.** (A40)
@@ -233,8 +237,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
   do from here on, as agreed with item 55. Technology does since item 60. Slash-and-burn opens here, for places without
   plains. (C13)
 - [ ] **59. Order cards and the order box,** working with suggestions only. (C26)
-- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
-  region needs a mockup. (B25)
 - [ ] **65. Territory on the map,** with the border of a tribe. Look: mockup 0.2. (B16)
 - [ ] **73. First-time hints.** (C16)
 

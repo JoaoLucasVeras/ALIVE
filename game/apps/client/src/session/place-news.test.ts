@@ -78,7 +78,12 @@ describe('what the Steward tells of a village', () => {
 });
 
 it('tells nothing while nothing changes', () => {
-  const home = { tier: 'village', roles: ['timber'], newRole: null } as unknown as Settlement;
+  const home = {
+    tier: 'village',
+    roles: ['timber'],
+    newRole: null,
+    regions: [7],
+  } as unknown as Settlement;
   const { civ } = play();
   expect(placeNews(home, placeNow(home), civ)).toBeUndefined();
 });

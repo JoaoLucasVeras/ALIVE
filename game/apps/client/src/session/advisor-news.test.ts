@@ -51,8 +51,8 @@ function play({
 describe('the advisors over ten years', () => {
   const game = play();
   game.pass(600);
-  // Droughts, floods and a new village are told on their day, and have their own tests.
-  const ofLand = /rain|drought|river|water|We are a village now/;
+  // Droughts, floods, a new village and new land are told on their day, and have their own tests.
+  const ofLand = /rain|drought|river|water|We are a village now|We have spread to/;
   const calm = game.said().filter(({ level, text }) => level !== 'urgent' && !ofLand.test(text));
 
   it('say what happened and why, in whole sentences', () => {

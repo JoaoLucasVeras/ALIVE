@@ -414,11 +414,13 @@ Technology cost: the era base below, +10% for each column deeper in its era, and
 
 What a place needs to become larger. It never drops a tier. A city joins this table once landmarks are built.
 
-| Tier | People | Also needs | Roles |
-| --- | --- | --- | --- |
-| Camp | 10 | — | 0 |
-| Village | 50 | a storehouse, food for 15 days | 1 |
-| Town | 150 | a market, 1 claimed region beside it, a technology of the Bronze era or later | 2 |
+| Tier | People | Also needs | Regions at most | Roles |
+| --- | --- | --- | --- | --- |
+| Camp | 10 | — | 1 | 0 |
+| Village | 50 | a storehouse, food for 15 days | 2 | 1 |
+| Town | 150 | a market, 1 claimed region beside it, a technology of the Bronze era or later | 4 | 2 |
+
+One region has room for 100 people. A place with more takes the best free region beside it in 10 days, at most 2 regions from its centre and never water or mountains. Points: plains 2, forest 1, wetland 1, desert 1, tundra 1; a river or the coast 1; 1 for each region of the place it touches; 3 toward an order; 1 less for a step further out; 1 less where people farm or cut wood. With nowhere to go it is crowded and grows 0.5 times as fast. Fields and forest it covers give 0.5 times as much.
 
 A place takes a role from the land around it, or Learning when Technology is High. Changing it takes 60 days.
 

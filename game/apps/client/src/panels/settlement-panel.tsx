@@ -52,6 +52,7 @@ export function SettlementPanel({ session, picked, open, onLand }: Props) {
       </div>
       <Next settlement={settlement} />
       <Roles settlement={settlement} />
+      <Land settlement={settlement} />
       <Food settlement={settlement} />
       <Homes settlement={settlement} />
       <Work settlement={settlement} />
@@ -103,6 +104,22 @@ function Roles({ settlement: { roles, roleChange } }: Part) {
         </div>
       ))}
       {roleChange && <div class="note change">{roleChange}</div>}
+    </>
+  );
+}
+
+/** How many people its regions have room for, and where more of them go. */
+function Land({ settlement: { land } }: Part) {
+  if (!land) return null;
+  return (
+    <>
+      <Head side={`room for ${land.room}`}>Land</Head>
+      {land.spreading !== undefined && (
+        <div class="prog">
+          <Filled share={land.spreading} />
+        </div>
+      )}
+      <div class={land.crowded ? 'note warn' : 'note'}>{land.words}</div>
     </>
   );
 }

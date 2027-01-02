@@ -7,6 +7,7 @@ import type { StoreHistory } from './describe-stores.ts';
 import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
 import { hardshipNews } from './hardship-news.ts';
+import { landSayings, spreadText } from './land-words.ts';
 import { learnedText, scholarSayings } from './scholar-says.ts';
 import type { PlaceBefore } from './place-news.ts';
 import { placeNews, placeNow } from './place-news.ts';
@@ -166,8 +167,12 @@ export class AdvisorNews {
       this.#watchLand(world, home);
       this.#watchPlace(world, home);
       for (const basic of BASICS) this.#watchDanger(world, home, basic, past);
-      const both = [...sayings(world, home, runsOut), ...scholarSayings(world, home)];
-      const calm = both.filter(({ topic }) => !this.#isUrgent(home, topic));
+      const everybody = [
+        ...sayings(world, home, runsOut),
+        ...landSayings(world, home),
+        ...scholarSayings(world, home),
+      ];
+      const calm = everybody.filter(({ topic }) => !this.#isUrgent(home, topic));
       all.push(...calm.map((saying) => ({ ...saying, home: home.id })));
     }
     this.#watchWays(world);
@@ -243,11 +248,14 @@ export class AdvisorNews {
     }
   }
 
-  /** That a place has become larger is told at once. News of its role waits for its turn. */
-  #watchPlace({ civilisation }: WorldState, home: Settlement): void {
+  /** That a place has become larger, or covers more land, is told at once. News of its role waits for its turn. */
+  #watchPlace(world: WorldState, home: Settlement): void {
     const before = this.#places.get(home.id);
     this.#places.set(home.id, placeNow(home));
-    const news = before && placeNews(home, before, civilisation);
+    if (before && home.regions.length > before.regions) {
+      this.#add('note', spreadText(world, home), home, 'Pathfinder');
+    }
+    const news = before && placeNews(home, before, world.civilisation);
     if (!news) return;
     const topic = 'role';
     this.#events = this.#events.filter((one) => one.topic !== topic || one.home !== home.id);
