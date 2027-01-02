@@ -29,7 +29,7 @@ await Promise.all([['light', 1280], ['dark', 1280], ['light', 390], ['light', 82
       const [a, b] = await Promise.all(pages.map((p) => p.locator(part).first().screenshot())), diff = await same(mock, a, b), name = `${theme}${width}-${day}-${pressed ?? 'none'}${part}`;
       if (diff !== 0) bad += 1; console.log(name, diff, 'pixels differ');
       if (diff !== 0 && process.argv[2]) { writeFileSync(`${process.argv[2]}/${name}-a.png`, a); writeFileSync(`${process.argv[2]}/${name}-b.png`, b); }
-      if (part === '.tree' && theme === 'light' && width === 1280 && pressed === 'basket_weaving' && day === 'middle') { writeFileSync('screen-mockup.png', a); writeFileSync('screen-game.png', b); }
+      if (part === '.tree' && theme === 'light' && width === 1280 && pressed === 'basket_weaving' && day === 'middle') { writeFileSync('/tmp/screen-mockup.png', a); writeFileSync('/tmp/screen-game.png', b); }
     }
   }
 }));
