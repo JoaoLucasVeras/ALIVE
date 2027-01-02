@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 12,
+  "schemaVersion": 13,
   "eras": [
     {
       "id": "stone",
@@ -7133,6 +7133,7 @@
     {
       "people": 10,
       "regions": 1,
+      "claimReach": 0,
       "buildings": [],
       "foodDays": 0,
       "besideOwned": 0,
@@ -7144,6 +7145,7 @@
     {
       "people": 50,
       "regions": 2,
+      "claimReach": 1,
       "buildings": [
         "storehouse"
       ],
@@ -7157,6 +7159,7 @@
     {
       "people": 150,
       "regions": 4,
+      "claimReach": 2,
       "buildings": [
         "market"
       ],
@@ -7401,6 +7404,12 @@
         "stepOut": 1,
         "worked": 1
       }
+    },
+    "claims": {
+      "full": 30,
+      "perDay": 1,
+      "workedPerDay": 2,
+      "orderedMultiplier": 2
     },
     "sight": {
       "ownedRegion": 1,

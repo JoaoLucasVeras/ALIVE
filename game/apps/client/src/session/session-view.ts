@@ -208,8 +208,11 @@ export interface RegionState {
   resources: { name: string; left?: number; size?: number }[];
   /** Null for nobody. Left out where it is not known. */
   owner?: Holder | null;
-  /** Left out where it is not known. `percent` is a claim's part of all of them, together 100. */
-  claims?: { by: Holder; strength: number; percent: number }[];
+  /**
+   * Left out where it is not known. `percent` is how far a claim is: at 100 the land is theirs, unless
+   * others claim it too. That of whoever holds it is left out when nobody else has one.
+   */
+  claims?: { by: Holder; percent: number }[];
 }
 
 export interface RunningOrder {

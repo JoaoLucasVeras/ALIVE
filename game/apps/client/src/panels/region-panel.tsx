@@ -64,7 +64,7 @@ export function RegionPanel({ session, region: id, open, onClose, onSettlement }
           )}
           {claims.length > 0 && (
             <div class="jobs land">
-              {claims.map(({ by, percent, strength }) => (
+              {claims.map(({ by, percent }) => (
                 <Bar
                   key={by.civ}
                   name={
@@ -75,7 +75,7 @@ export function RegionPanel({ session, region: id, open, onClose, onSettlement }
                   }
                   share={percent / 100}
                   colour={colourOf(by)}
-                  value={amount(strength)}
+                  value={`${percent}%`}
                 />
               ))}
             </div>
