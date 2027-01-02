@@ -88,7 +88,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [060](approvals/060-version-0-4/index.html) | Version 0.4 for teammates | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/5HusVpNVbesKS7muDhy9nV)) |
 | [061](approvals/061-research/index.html) | Research, and what the Stone technologies do | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/4XYRBiRvR17M84NgfbDfNh)) |
 | [062](approvals/062-droughts-floods/index.html) | Droughts and floods | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/Fm9WR9JDZV4svyaSc9aUdR)) |
-| [063](approvals/063-villages/index.html) | Villages and what each place is good at | **Waiting for your decision** (revision 1, [online page](https://claude.ai/artifact/Efwi8SYAGqRRrDxJ9e5qQV)) |
+| [063](approvals/063-villages/index.html) | Villages and what each place is good at | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/Efwi8SYAGqRRrDxJ9e5qQV)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

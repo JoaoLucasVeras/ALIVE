@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 063 · Revision 1</div>
 <h1>A camp becomes a village</h1>
 <p>With 50 people, a storehouse and food for 15 days, a camp is now a village. It then becomes good at something. Plains make it a farming village, forests a timber village and hills a mining village. Set Technology to High and it becomes a place of learning. Changing takes a year, so it is a real choice.</p>
-<dl class="facts"><div><dt>Status</dt><dd class=wait>Waiting for your decision</dd></div><div><dt>Tests</dt><dd>1,326 of 1,326</dd></div><div><dt>Known problems</dt><dd>6, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 61, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,326 of 1,326</dd></div><div><dt>Known problems</dt><dd>6, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 61, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>62 seconds, without sound. The real game in worlds 12, 13 and 6. The years of waiting are sped up</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -85,7 +85,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Choices I made, so please check them:</b>
 <ul><li>A region of hills or mountains counts three times as much as one of plains, and a forest twice, because plains are so common. A river adds a little to farming.</li><li>Farming needs agriculture to be learned first.</li><li>Land that suits nothing gives a place of learning.</li><li>The role never changes because the land does, only because of your Technology priority.</li><li>People fetch the materials of their role first.</li><li>They save one day of food more than they need, so they do not miss it by a meal.</li></ul></li>
 <li><b>New software:</b> none.</li>
-<li><b>Checklist:</b> item 61 moved from Left to do to Now. No items were added: 67 done, 1 now, 70 left, 138 in all. With your approval it moves to Done: 68 done, 0 now, 70 left.</li></ul>
+<li><b>Checklist:</b> item 61 moved from Left to do to Now. No items were added: 67 done, 1 now, 70 left, 138 in all. With your approval it moved to Done: 68 done, 0 now, 70 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Timber and Mining change little</td><td>Stores are full at 200 by then, so working faster hardly shows. In tests it made almost no difference at any strength</td><td>More to build and make comes with later steps, and item 93 balances the numbers</td></tr>
@@ -95,10 +95,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Roles look the same on the map</td><td>A timber village looks like a farming village. Only the panel and the Steward say it</td><td>A new look needs a mockup first. Tell me if you want one</td></tr>
 <tr><td>Old saves and recordings do not open</td><td>The rules changed, so games saved in 0.4 are refused with a plain message. Version 0.4 itself still opens them</td><td>As you decided on December 30, 2026</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Decision</h2>
-<p>Answer in the project thread with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 063</kbd> I record your decision, move item 61 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 063 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 063</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, January 1, 2027</td></tr><tr><th>While building</th><td>“A quarter more”, chosen on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, saved in the commit <code>76d973a</code></td></tr><tr><th>Next if approved</th><td>Item 119: places that spread over several regions. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, January 1, 2027</td></tr><tr><th>While building</th><td>“A quarter more”, chosen on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 1, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 063”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, saved in the commit <code>76d973a</code>. Afterwards only the records were added</td></tr><tr><th>Next if approved</th><td>Item 119: places that spread over several regions. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

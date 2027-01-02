@@ -819,10 +819,11 @@ Report 061.
 **Needs:** A09, A12. **Done when:** the same seed gives the same disasters, and a drought can be
 seen in the harvest.
 
-#### A22 · Tiers and roles
-1. [ ] Tier check daily: population plus requirements from the data; upgrade when
+#### A22 · Tiers and roles ✅
+1. [x] Tier check daily: population plus requirements from the data; upgrade when
    met; never demote.
-2. [ ] Roles from village tier on; a second role at town; changing role takes time.
+2. [x] Roles from village tier on; a second role at town; changing role takes time.
+   Trade port and Culture wait for trade and influence.
 
 **Needs:** A17, A20. **Done when:** a camp becomes a village in play, and a test place goes on to
 town with the right requirements.
