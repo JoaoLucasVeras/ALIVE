@@ -35,6 +35,8 @@ export interface GameState {
   speed: Speed;
   /** The people's own, oldest first. Empty for a people without a home. */
   settlements: readonly SettlementState[];
+  /** How many more people are on the way to a new home. Left out when nobody is. */
+  walking?: number;
   /** What the whole people has, in the order to show it. Left out while the world keeps no stores. */
   stores?: readonly StoreState[];
   /** Left out while nothing is being learned. */

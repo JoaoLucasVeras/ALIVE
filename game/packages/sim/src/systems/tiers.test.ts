@@ -298,6 +298,6 @@ describe('in a game', () => {
     play(again, 20);
     expect(hashWorld(again)).toBe(hashWorld(world));
     // The same on every computer. Change this on purpose only.
-    expect(hashWorld(world)).toBe('aff6619c4b0951c8');
+    expect(hashWorld(world)).toBe('c44319b4cdcfcf54');
   });
 });

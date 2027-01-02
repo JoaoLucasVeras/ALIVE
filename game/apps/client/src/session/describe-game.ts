@@ -1,4 +1,4 @@
-import type { Civilisation } from '@alive/sim';
+import type { Civilisation, Mover } from '@alive/sim';
 import { guidanceOf, TICKS_PER_DAY, toNumber } from '@alive/sim';
 import type { AdvisorNews } from './advisor-news.ts';
 import { dateAfter } from './calendar.ts';
@@ -44,12 +44,17 @@ export function describeGame(
   const research = researchOf(civilisation);
   const learning = learningOf(world);
   const stores = describeStores(world.stores, world.settlements, history);
+  const walking = world.movers.reduce(
+    (sum, mover) => sum + (mover.kind === 'settlers' ? Math.floor(toNumber(mover.people)) : 0),
+    0,
+  );
   return {
     civ,
     era: eraOf(civilisation),
     date: dateAfter(day),
     speed,
     settlements: world.settlements.map((home) => describeSettlement(world, home, civ)),
+    ...(walking > 0 && { walking }),
     ...(stores && { stores }),
     ...(research && { research }),
     ...(learning && { learning }),
@@ -70,10 +75,20 @@ export function describeGame(
   };
 }
 
-/** The line of the Pathfinder: the land, and whether somebody explores. */
+/** The line of the Pathfinder: the land, and who is on the way or lays a road. */
 function pathfinderLine(world: WorldState): AdvisorStatus {
   const status = pathfinderStatus(world);
-  return world.movers.length > 0 ? { ...status, text: `${status.text} A scout is out.` } : status;
+  const isOut = (kind: Mover['kind']): boolean => world.movers.some((mover) => mover.kind === kind);
+  const road = world.settlements.find((home) => home.road);
+  const end = world.settlements.find(({ id }) => id === road?.road?.to);
+  const more = isOut('settlers')
+    ? 'Settlers are on the way.'
+    : end
+      ? `A road to ${end.name} is being laid.`
+      : isOut('scout')
+        ? 'A scout is out.'
+        : undefined;
+  return more ? { ...status, text: `${status.text} ${more}` } : status;
 }
 
 /** The latest era whose opening technology the people knows. The first era needs none. */

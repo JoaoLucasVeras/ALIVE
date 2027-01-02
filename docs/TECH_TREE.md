@@ -358,7 +358,7 @@ A building costs what its era of technology can make.
 | Pasture | 30 wood; 8 days |
 | Plantation | 30 planks; 12 days |
 | Coal mine | 30 planks, 30 cut stone; 12 days |
-| Roads | 2 stone per region crossed; paved roads 5 cut stone per region |
+| Roads | 2 stone and 50 days of one person's work per region crossed; paved roads 5 cut stone per region |
 
 ### Spoilage
 
@@ -425,6 +425,10 @@ What a place needs to become larger. It never drops a tier. A city joins this ta
 One region has room for 100 people. A place with more takes the best free region beside it in 10 days, at most 2 regions from its centre and never water or mountains. Points: plains 2, forest 1, wetland 1, desert 1, tundra 1; a river or the coast 1; 1 for each region of the place it touches; 3 toward an order; 1 less for a step further out; 1 less where people farm or cut wood. With nowhere to go it is crowded and grows 0.5 times as fast. Fields and forest it covers give 0.5 times as much.
 
 A band holds only the regions it stands on. From the tribe on, the land in reach of its places becomes its own: after 15 days where its people gather or farm, and after 30 days elsewhere, 2 times as fast toward an order. Never water, land it does not see, or land that somebody holds. Where two peoples claim the same land, it is nobody's until that is settled.
+
+10 people leave a village to found a new place, with food for the way and 15 days more: with Expansion on High as soon as 50 stay behind, and otherwise when the village is crowded. Nobody leaves while food is in danger, and a people sends one group in 60 days at most. They go to known, free land within 20 days on foot, at least 4 regions from the centre of their people's other places, where they can gather at least 2 kinds of food. Never to mountains, and to cold land only with Hide working. Points: enough food 2, wood 1, a river or the coast 1, toward an order 3, and 1 less for each region further away. Once the new place feeds itself and has food for 8 days, people lay a road to it: 50 days of one person's work for each region.
+
+Each stage of a people holds so many places well: band 2, tribe 5, chiefdom 10, kingdom 20, empire 20. The places beyond that, furthest from the first home, grow 0.5 times as fast, and only High makes people found them by themselves.
 
 A place takes a role from the land around it, or Learning when Technology is High. Changing it takes 60 days.
 

@@ -185,8 +185,9 @@ function note(home: Settlement, reason: Reason): Saying[] {
   const say = (key: string, rank: number, text: string): Saying[] => [
     { topic: goal, key, level: 'note', rank, text },
   ];
-  // The Scholar tells about learning.
-  if (goal === 'meals' || goal === 'daily work' || goal === 'learning') return [];
+  // The Scholar tells about learning, and the Pathfinder about roads.
+  if (goal === 'meals' || goal === 'daily work' || goal === 'learning' || goal === 'road')
+    return [];
   if (workers === 0) {
     if (!building || waitsFor.length === 0) return [];
     const wanted = `${capital(withArticle(nameOf(building)))} waits for ${listOf(waitsFor)}`;

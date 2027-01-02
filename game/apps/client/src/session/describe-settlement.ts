@@ -30,6 +30,7 @@ const KINDS: Readonly<Record<JobKind, string>> = {
   craft: 'Crafting',
   build: 'Building',
   haul: 'Hauling',
+  road: 'Road building',
   learn: 'Learning',
 };
 const FOOD_NAMES: readonly [FoodGroup, string][] = [

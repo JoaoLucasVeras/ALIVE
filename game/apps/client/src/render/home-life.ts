@@ -104,7 +104,8 @@ export class HomeLife {
     const counts = countsOf(atHome(home), jobs).filter(({ key, drawn }) => {
       if (key === 'build') resting += Math.max(0, drawn - building);
       if (key === REST) resting += drawn;
-      return key !== REST && key !== 'build' && !(key === 'haul' && onRoads);
+      const elsewhere = key === 'build' || key === 'road' || (key === 'haul' && onRoads);
+      return key !== REST && !elsewhere;
     });
     this.#crowd.show([...counts, { key: REST, drawn: resting }]);
   }

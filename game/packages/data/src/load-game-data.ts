@@ -309,6 +309,10 @@ function readDefaults(defaults: Reader): T.Defaults {
   const spreading = section('spreading');
   const scouts = section('scouts');
   const points = spreading.at.field('points');
+  const settlers = section('settlers');
+  const worth = settlers.at.field('points');
+  const places = section('places');
+  const held = places.at.field('heldWell');
   return {
     time: {
       secondsPerDay: time.whole('secondsPerDay'),
@@ -389,6 +393,8 @@ function readDefaults(defaults: Reader): T.Defaults {
     roads: {
       stonePerRegion: roads.amount('stonePerRegion'),
       pavedCutStonePerRegion: roads.amount('pavedCutStonePerRegion'),
+      workPerRegion: roads.amount('workPerRegion'),
+      foodDaysFirst: roads.whole('foodDaysFirst'),
     },
     gathering: { regionsAround: section('gathering').whole('regionsAround') },
     claims: {
@@ -433,6 +439,32 @@ function readDefaults(defaults: Reader): T.Defaults {
         normal: scouts.at.field('everyDays').field('normal').whole(),
         high: scouts.at.field('everyDays').field('high').whole(),
       },
+    },
+    settlers: {
+      people: settlers.whole('people'),
+      peopleAtHome: settlers.whole('peopleAtHome'),
+      regionsApart: settlers.whole('regionsApart'),
+      mostDays: settlers.whole('mostDays'),
+      everyDays: settlers.whole('everyDays'),
+      foodDays: settlers.whole('foodDays'),
+      foodKinds: settlers.whole('foodKinds'),
+      points: {
+        food: worth.field('food').whole(),
+        wood: worth.field('wood').whole(),
+        water: worth.field('water').whole(),
+        ordered: worth.field('ordered').whole(),
+        farther: worth.field('farther').whole(),
+      },
+    },
+    places: {
+      heldWell: {
+        band: held.field('band').whole(),
+        tribe: held.field('tribe').whole(),
+        chiefdom: held.field('chiefdom').whole(),
+        kingdom: held.field('kingdom').whole(),
+        empire: held.field('empire').whole(),
+      },
+      farGrowthMultiplier: places.amount('farGrowthMultiplier'),
     },
     landmarksPerCity: defaults.field('landmarksPerCity').whole(),
     roleChangeDays: defaults.field('roleChangeDays').whole(),

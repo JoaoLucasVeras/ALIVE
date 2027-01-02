@@ -129,6 +129,19 @@ for it; clear (0.6), something would clearly improve; strong (1), another goal i
 Big steps are hard to undo: founding a settlement, claiming land another civilisation also claims,
 a lasting trade agreement, a treaty, changing a settlement's role. They start alone only when their
 area is High. Otherwise an advisor suggests them, and the three best suggestions fill the order box.
+One exception, decided by Lucas on 2027-01-01: settlers also leave by themselves when their village is full.
+
+**Settlers, as built (report 069).** Once a day, before work is handed out, `foundFarther` looks at the villages with at
+least 60 people. Ten leave on High as soon as good land is known. On Low and Normal they leave only when the village is
+crowded, and only while the people hold fewer places than their stage holds well. At most one group leaves a year, food
+must not be in danger, and enough has to stay in store for those at home. When something holds them back, the people keep
+what it is, and the Pathfinder says it. They look for free land they know, at least 4 regions from their other places and
+at most 20 days on foot, with at least two kinds of food. Food, wood, water and a short way make land better.
+
+**Roads, as built (report 069).** People lay a road to a new place by themselves, once it has food for 8 days and
+gathers what it eats. It is clearly needed work, weighed by the Expansion priority, for at most five people at a time.
+Each region takes 2 stone and 50 days of one person's work, so a road takes about 23 days (chosen by Lucas). Only one road
+is laid at a time.
 
 **War is never started by the player's own people.** It is always the player's decision. How rivals
 decide on war is in [WAR_DESIGN.md](WAR_DESIGN.md).

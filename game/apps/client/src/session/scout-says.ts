@@ -1,5 +1,5 @@
 import type { Terrain } from '@alive/mapgen';
-import type { Mover, Settlement } from '@alive/sim';
+import type { Scout, Settlement } from '@alive/sim';
 import { days, nameOf } from './advisor-words.ts';
 import { directionTo, GROUND } from './land-words.ts';
 import type { Saying } from './steward-says.ts';
@@ -11,7 +11,7 @@ const MOST_NAMED = 3;
 type Known = Pick<WorldState, 'size' | 'regions'>;
 
 /** That a scout has left home. True for as long as they are out. */
-export function leftText({ size }: Known, { region, to, cause }: Mover): string {
+export function leftText({ size }: Known, { region, to, cause }: Scout): string {
   const way = directionTo(size, region, to);
   return cause === 'priority'
     ? `Exploration is High, so another scout has gone to the ${way}.`
@@ -19,7 +19,7 @@ export function leftText({ size }: Known, { region, to, cause }: Mover): string 
 }
 
 /** What a scout who is home again has seen on a way that took so many days. */
-export function backText(world: Known, home: Settlement, { found }: Mover, took: number): string {
+export function backText(world: Known, home: Settlement, { found }: Scout, took: number): string {
   const back = `Our scout is back after ${days(took)}`;
   if (found.length === 0) return `${back} and saw nothing new.`;
   const many = `${found.length} new ${found.length === 1 ? 'region' : 'regions'}`;

@@ -28,7 +28,7 @@ export function TopBar({ session, held, tree, onSaves }: Props) {
       era: game.era,
       date: game.date,
       speed: game.speed,
-      people: settlements.reduce((sum, { people }) => sum + people, 0),
+      people: settlements.reduce((sum, { people }) => sum + people, game.walking ?? 0),
       stores: game.stores,
       research: game.research,
       learning: game.learning,

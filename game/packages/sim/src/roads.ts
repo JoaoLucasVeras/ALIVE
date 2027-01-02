@@ -31,7 +31,8 @@ export function cutRoad(world: World, a: number, b: number): boolean {
   return at >= 0;
 }
 
-function roadBetween({ size }: World, a: number, b: number): Road {
+/** The road between two regions that touch, whether it is there or not. */
+export function roadBetween({ size }: Pick<World, 'size'>, a: number, b: number): Road {
   const [from, to] = a < b ? [a, b] : [b, a];
   const edge = edgeBetween(idToCell(size, from), idToCell(size, to));
   if (edge === undefined) throw new RangeError(`Regions ${a} and ${b} do not touch`);

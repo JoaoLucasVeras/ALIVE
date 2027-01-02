@@ -867,9 +867,11 @@ through fog.
 are missing at home.
 
 #### A24 · Founding settlements
-1. [ ] Settlers (10 people) travel as a mover to a known, unclaimed region,
+1. [x] Settlers (10 people) travel as a mover to a known, unclaimed region,
    at least 4 regions from the centre of the civilisation's other places.
-2. [ ] On arrival they found a camp with starting stores.
+2. [x] On arrival they found a camp with starting stores: what is left of the food they carry.
+3. [x] They leave on High, or when their village is full, and people lay a road to the new camp by
+   themselves. Hide working lets them settle cold land (Lucas, 2027-01-01).
 
 **Needs:** A23. **Done when:** the AI can found a camp at least 4 regions away.
 

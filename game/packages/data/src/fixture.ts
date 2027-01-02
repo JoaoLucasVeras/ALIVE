@@ -170,7 +170,10 @@ export function smallGameData() {
         ...{ perPersonPerDay: 0.05, knowledgeGoodsPerDay: 1 },
         ...{ taughtCostMultiplier: 0.5, signatureAfterTechnologies: 6 },
       },
-      roads: { stonePerRegion: 2, pavedCutStonePerRegion: 5 },
+      roads: {
+        ...{ stonePerRegion: 2, pavedCutStonePerRegion: 5 },
+        ...{ workPerRegion: 10, foodDaysFirst: 8 },
+      },
       gathering: { regionsAround: 2 },
       claims: { full: 30, perDay: 1, workedPerDay: 2, orderedMultiplier: 2 },
       spreading: {
@@ -185,6 +188,15 @@ export function smallGameData() {
       scouts: {
         ...{ daysPerRegion: 2, daysPerMountain: 4, tripDays: 30, firstDay: 20, peopleAtHome: 10 },
         everyDays: { normal: 60, high: 30 },
+      },
+      settlers: {
+        ...{ people: 10, peopleAtHome: 50, regionsApart: 4, mostDays: 20 },
+        ...{ everyDays: 60, foodDays: 10, foodKinds: 2 },
+        points: { food: 2, wood: 1, water: 1, ordered: 3, farther: 1 },
+      },
+      places: {
+        heldWell: { band: 2, tribe: 5, chiefdom: 10, kingdom: 20, empire: 20 },
+        farGrowthMultiplier: 0.5,
       },
       landmarksPerCity: 1,
       roleChangeDays: 60,

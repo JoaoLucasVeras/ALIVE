@@ -1,4 +1,5 @@
 import type { GameData, Resource } from '@alive/data';
+import { isWater } from '@alive/mapgen';
 import type { Civilisation } from '../civilisation.ts';
 import { canFind, depositsIn, kindsByResource, regrowth } from '../deposit.ts';
 import type { DisasterKind } from '../disasters.ts';
@@ -13,6 +14,7 @@ import { knowledgeOf } from '../knowledge.ts';
 import { workersOf } from '../population.ts';
 import type { Strengths } from '../roles.ts';
 import { strengthsOf } from '../roles.ts';
+import { FOG } from '../region.ts';
 import { dayOf, isWinter } from '../season.ts';
 import type { Settlement } from '../settlement.ts';
 import type { Room } from '../storage.ts';
@@ -53,6 +55,8 @@ export interface Look {
   research: Civilisation['research'] | null;
   /** How much they care about learning. */
   technology: FocusLevel;
+  /** How much they care about new land. */
+  expansion: FocusLevel;
   workers: number;
   /** How fast everybody works. */
   rate: Fx;
@@ -63,6 +67,8 @@ export interface Look {
   sources: Source[];
   /** Everything that lies near, also what people cannot gather yet. */
   lying: ReadonlySet<string>;
+  /** Whether its people know of cold land. */
+  seesCold: boolean;
   /** What one worker on a farm here brings on a usual day. 0 where there is no land for farms. */
   farming: Fx;
   food: {
@@ -91,12 +97,17 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
   const all = sharing.reduce((sum, place) => add(sum, place.people), fx(0));
   const part = (amount: Fx): Fx =>
     sharing.length > 1 && all > 0 ? div(mul(amount, home.people), all) : amount;
-  const held = (good: string): Fx => (store ? part(amountOf(store, good)) : fx(0));
+  const foods = [...data.resources, ...data.goods].filter((row) => row.food !== null);
+  const isFood = new Set(foods.map(({ id }) => id));
+  // Food is shared by people. Of everything else a small place can count on as much as a large one, as its
+  // first houses cost the same.
+  const partOf = (good: string, amount: Fx): Fx =>
+    isFood.has(good) ? part(amount) : max(part(amount), div(amount, fx(sharing.length)));
+  const held = (good: string): Fx => (store ? partOf(good, amountOf(store, good)) : fx(0));
   const wholeRoom = roomOf(world, sharing, data);
   const day = dayOf(world);
   const land = workedLand(world, home, data);
   const lying = new Set(land.flatMap((id) => world.regions[id]?.resources ?? []));
-  const foods = [...data.resources, ...data.goods].filter((row) => row.food !== null);
   const knowledge = knowledgeOf(people.technologies, data);
   const bad = (amount: Fx, percent: Fx | null): Fx =>
     div(mul(mul(amount, percent ?? fx(0)), knowledge.spoilage), fx(100));
@@ -115,13 +126,18 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
     research:
       world.settlements.find(({ civ }) => civ === people.id) === home ? people.research : null,
     technology: people.focus.technology,
+    expansion: people.focus.expansion,
     workers: workersOf(home, data),
     rate: home.workRate,
     buildRate: mul(home.workRate, strengths.building),
     held,
-    room: (good) => part(wholeRoom(good)),
+    room: (good) => partOf(good, wholeRoom(good)),
     sources,
     lying,
+    seesCold: world.regions.some(
+      (region) =>
+        region.temperature === 'cold' && !isWater(region) && region.fog[people.id] !== FOG.unknown,
+    ),
     farming: farmYield(world, home, land, knowledge, strengths, data),
     food: {
       sources: food,

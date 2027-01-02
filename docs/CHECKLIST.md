@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 73 done, 0 now, 65 left to do (138 items).
+Count on 2027-01-01: 73 done, 1 now, 64 left to do (138 items).
 
 ## Done
 
@@ -221,8 +221,8 @@ Count on 2027-01-01: 73 done, 0 now, 65 left to do (138 items).
 
 ## Now
 
-Nothing. The next step in the game's rules is item 63. Item 68 can run beside it. Each needs a breakdown and
-Lucas's go-ahead first.
+- [ ] **63. Founding new settlements:** ten people leave a village for good free land, found a camp and get a road home.
+  Hide working opens here, for cold land. Report 069 is being made. (A24)
 
 ## Left to do
 
@@ -235,7 +235,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **121. From band to tribe,** the first step of item 19. (A39)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
@@ -353,10 +352,10 @@ One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each
 ### Across several versions
 
 - [ ] **105. Numbers the design does not give yet:** whether bread should feed more people than the grain in
-  it, because four grain make one bread now (before farms and milling); how many days of work a road takes,
-  beside its 2 stone for each region (before item 63); how fast coffee, sugar, and potatoes and maize spoil
+  it, because four grain make one bread now (before farms and milling); how fast coffee, sugar, and potatoes and maize spoil
   (with the Renaissance); how long a road can be for places to share a store before the wheel (before item
   122); the food group of canned food, how long a batch takes in the Industrial and Modern eras, and how
   their first buildings are paid for, decided in item 22 and still to go into the data (with those eras). The
   size of forests, game herds and fishing grounds was decided on 2026-12-22, for item 29. What fire keeping and
-  baskets do was decided on 2027-01-01, for item 60.
+  baskets do was decided on 2027-01-01, for item 60. That each region of a road takes 50 days of work was decided on
+  2027-01-01, for item 63.

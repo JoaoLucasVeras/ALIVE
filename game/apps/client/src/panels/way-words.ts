@@ -30,6 +30,12 @@ export const DOES: Partial<Readonly<Record<LifeArea, Words>>> = {
 export const FOCUS_DOES: Partial<
   Readonly<Record<FocusArea, Readonly<Record<FocusLevel, string>>>>
 > = {
+  expansion: {
+    low: 'Your people found a new camp only when their village has no room left, and lay roads when little else is to be done.',
+    normal:
+      'Your people found a new camp only when their village has no room left, and no more than they hold well.',
+    high: 'Ten of your people leave to found a new camp once a year, as soon as sixty live in a village. Roads to new camps come early.',
+  },
   exploration: {
     low: 'Your people send out no scouts. One who is on the way still comes home.',
     normal: 'Your people send out a scout once a year, when nothing is in danger at home.',

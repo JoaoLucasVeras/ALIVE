@@ -4,6 +4,7 @@ import { costOf } from '../construction.ts';
 import type { Fx } from '../fx.ts';
 import { add, fx, max, min, mul, sub } from '../fx.ts';
 import { partsFor, totalOf } from '../materials.ts';
+import { layRoads } from '../road-plan.ts';
 import { strengthsOf } from '../roles.ts';
 import type { Settlement } from '../settlement.ts';
 import type { Store } from '../store.ts';
@@ -22,7 +23,9 @@ export function construct(world: World, data: GameData): void {
   const kinds = new Map(data.buildings.map((row) => [row.id, row]));
   const known = new Map(world.civilisations.map((row) => [row.id, new Set(row.technologies)]));
   const stores = new Map(world.stores.map((store) => [store.id, { store, kept: new Map() }]));
-  for (const home of world.settlements) {
+  // Where places share a store, the smallest takes its materials first. It needs the fewest.
+  const homes = [...world.settlements].sort((a, b) => a.people - b.people || a.id - b.id);
+  for (const home of homes) {
     const shared = home.store === null ? undefined : stores.get(home.store);
     if (!shared || home.sites.length === 0) continue;
     // Independent peoples know nothing yet.
@@ -51,6 +54,7 @@ export function construct(world: World, data: GameData): void {
     }
     home.sites = unfinished;
   }
+  layRoads(world, data);
 }
 
 const buildersAt = ({ jobs }: Settlement): number =>

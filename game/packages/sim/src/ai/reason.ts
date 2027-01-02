@@ -1,7 +1,7 @@
 import type { Fx } from '../fx.ts';
 
 /** What people want: the basics, and to learn. Later steps add expansion, trade and the others. */
-export const GOALS = ['food', 'farms', 'homes', 'tools', 'storage', 'learning'] as const;
+export const GOALS = ['food', 'farms', 'homes', 'tools', 'storage', 'road', 'learning'] as const;
 export type GoalName = (typeof GOALS)[number];
 
 /**
