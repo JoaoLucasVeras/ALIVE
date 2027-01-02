@@ -10,6 +10,8 @@ import {
 } from './changes.ts';
 import type { Decoration } from './decoration.ts';
 import { decorate } from './decoration.ts';
+import type { Look } from './hard-land.ts';
+import { USUAL_LOOK } from './hard-land.ts';
 import { centre } from './map-units.ts';
 import type { Placed } from './dress.ts';
 import { treesLeft } from './nature.ts';
@@ -54,8 +56,11 @@ export class Standing implements RedrawsInPieces {
   #placed = { near: new Map<number, Placed[]>(), far: new Map<number, Placed[]>() };
   #pieces: StandingPiece[];
   #level: ZoomLevel = 'Regional';
+  #look: Look;
 
-  constructor(map: SampleMap, atlas: Atlas) {
+  /** `look` says how something looks that grows in land that is dry or flooded. */
+  constructor(map: SampleMap, atlas: Atlas, look = USUAL_LOOK) {
+    this.#look = look;
     this.#map = map;
     this.#atlas = atlas;
     this.#decoration = decorate(map);
@@ -94,6 +99,16 @@ export class Standing implements RedrawsInPieces {
     for (const id of forget) for (const placed of Object.values(this.#placed)) placed.delete(id);
     for (const here of this.#pieces) {
       if (here.piece.regions.some((region) => redraw.has(region))) here.stale = true;
+    }
+  }
+
+  /** Draws the land of these regions again, where plants dried, drowned or came back. */
+  redress(regions: ReadonlySet<SampleRegion>): void {
+    if (regions.size === 0) return;
+    const ids = new Set([...regions].map(({ cell }) => cellToId(this.#map.size, cell)));
+    for (const here of this.#pieces) {
+      if (here.piece.regions.some(({ cell }) => ids.has(cellToId(this.#map.size, cell))))
+        here.stale = true;
     }
   }
 
@@ -144,10 +159,11 @@ export class Standing implements RedrawsInPieces {
 
   #draw(here: StandingPiece): Container {
     const all = new Container();
+    const look = this.#look;
     const { regions } = here.piece;
     if (this.#level === 'Strategic') {
       const far = regions.flatMap((region) => this.#placedOn(region, 'far'));
-      all.addChild(drawTogether(backToFront(far), this.#atlas));
+      all.addChild(drawTogether(backToFront(far), this.#atlas, look));
       return all;
     }
     const close = this.#level === 'Close';
@@ -157,7 +173,7 @@ export class Standing implements RedrawsInPieces {
     }
     const placed = regions.flatMap((region) => this.#placedOn(region, 'near'));
     const seen = close ? placed : placed.filter((each) => !each.close);
-    all.addChild(drawTogether(backToFront(seen), this.#atlas));
+    all.addChild(drawTogether(backToFront(seen), this.#atlas, look));
     return all;
   }
 
@@ -191,13 +207,13 @@ const backToFront = (placed: readonly Placed[]): Placed[] =>
   [...placed].sort((a, b) => Number(!a.flat) - Number(!b.flat) || a.y - b.y);
 
 /** Many sprites as one shape with the atlas on it. Later ones lie on top. */
-function drawTogether(placed: readonly Placed[], atlas: Atlas): Container {
+function drawTogether(placed: readonly Placed[], atlas: Atlas, look: Look): Container {
   if (placed.length === 0) return new Container();
   const positions = new Float32Array(placed.length * 8);
   const uvs = new Float32Array(placed.length * 8);
   const indices = new Uint32Array(placed.length * 6);
   placed.forEach(({ name, x, y, size, turn = 0 }, i) => {
-    const { frame, defaultAnchor, uvs: on } = atlas.textures[name];
+    const { frame, defaultAnchor, uvs: on } = atlas.textures[look(name, { x, y })];
     const scale = size / ATLAS_SCALE;
     const left = -(defaultAnchor?.x ?? 0) * frame.width * scale;
     const top = -(defaultAnchor?.y ?? 0) * frame.height * scale;

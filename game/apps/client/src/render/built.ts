@@ -1,5 +1,7 @@
-import type { Container } from 'pixi.js';
+import type { Container, Texture } from 'pixi.js';
 import { Sprite } from 'pixi.js';
+import type { Look } from './hard-land.ts';
+import { USUAL_LOOK } from './hard-land.ts';
 import type { Climate } from './season-colours.ts';
 import type { Underway } from './sample-map.ts';
 import type { Layout, Part } from './settlement-layout.ts';
@@ -42,11 +44,21 @@ export class Built {
   #parentOf: (part: Part) => Container;
   #atlas: Atlas;
   #climate: Climate | undefined;
+  #look: Look;
   #works = new Map<string, Drawing>();
   #fading: { sprite: Sprite; left: number }[] = [];
 
-  /** The parents sort what stands on them, if they are crowds that people walk through. */
-  constructor(parentOf: (part: Part) => Container, atlas: Atlas, climate?: Climate) {
+  /**
+   * `look` says how a field looks in a drought or flood, by where it lies from the middle. The parents sort what stands on them, if they are crowds
+   * that people walk through.
+   */
+  constructor(
+    parentOf: (part: Part) => Container,
+    atlas: Atlas,
+    climate?: Climate,
+    look: Look = USUAL_LOOK,
+  ) {
+    this.#look = look;
     this.#parentOf = parentOf;
     this.#climate = climate;
     this.#atlas = atlas;
@@ -127,6 +139,20 @@ export class Built {
     this.#fading = [];
   }
 
+  /** Fields dry out or drown, and come back. */
+  redress(): void {
+    for (const { parts, sprites } of this.#works.values()) {
+      sprites.forEach(({ now, name }, i) => {
+        const part = parts[i];
+        if (now && name && part) now.texture = this.#textureOf(name, part);
+      });
+    }
+  }
+
+  #textureOf(name: SpriteName, at: Part): Texture {
+    return this.#atlas.textures[this.#look(inClimate(name, this.#climate), at)];
+  }
+
   #draw({ parts, shown, sprites }: Drawing, fade: number): void {
     parts.forEach((part, i) => {
       const drawn = sprites[i];
@@ -142,8 +168,13 @@ export class Built {
 
   #add(name: SpriteName, part: Part, alpha: number): Sprite {
     const { x, y, size, flat, turn = 0 } = part;
-    const texture = this.#atlas.textures[inClimate(name, this.#climate)];
-    const sprite = new Sprite({ texture, x, y, rotation: turn, alpha });
+    const sprite = new Sprite({
+      texture: this.#textureOf(name, part),
+      x,
+      y,
+      rotation: turn,
+      alpha,
+    });
     sprite.scale.set(size / ATLAS_SCALE);
     sprite.zIndex = flat ? GROUND : y + FOOT * size;
     return this.#parentOf(part).addChild(sprite);

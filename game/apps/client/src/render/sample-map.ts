@@ -1,6 +1,6 @@
 import type { Cell, GridSize, Point } from '@alive/hex';
 import { distance, idToCell } from '@alive/hex';
-import type { Tier, Workers } from '@alive/sim';
+import type { Hardship, Tier, Workers } from '@alive/sim';
 import type { Climate } from './season-colours.ts';
 
 /**
@@ -24,6 +24,8 @@ export interface SampleRegion {
   climate?: Climate;
   /** How much of its forest is left, from 0 to 1. Left out where nobody sees it today. */
   wood?: number;
+  /** A drought or flood that shows here. Left out on most land. */
+  hard?: Hardship;
   fog: 'clear' | 'dimmed' | 'hidden';
 }
 
@@ -112,6 +114,8 @@ export interface SampleMap {
   meter?: Cell;
   /** Where the people of the opening will make their camp. Nothing but grass grows there. */
   campToCome?: Cell;
+  /** Where flood water stands now. Left out while there is none. */
+  flooded?: (at: Point) => boolean;
   /** Where smoke from an unknown camp rises out of the fog. */
   smoke?: Cell;
   /** Names of places, which may lie between cells. */

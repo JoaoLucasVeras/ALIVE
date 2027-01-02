@@ -3,6 +3,7 @@ import { LOADS, TOOLS } from './carried.ts';
 import { GOING_UP } from './going-up.ts';
 import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
+import { IN_HARD_TIMES } from './hard-times.ts';
 import { LOOKS, PEOPLE, personAt } from './people.ts';
 import { RESOURCE_ICONS } from './resource-icons.ts';
 import { ROLE_ICONS, STAGE_ICONS, TIER_ICONS } from './settlement-icons.ts';
@@ -32,6 +33,7 @@ export const SPRITE_GROUPS = {
   'New: tools and loads': { ...prefixed('tool', TOOLS), ...prefixed('load', LOADS) },
   'New: villages and towns': TOWNS,
   'Trees, hills and mountains': { ...WILD, ...NATURE },
+  'New: droughts and floods': IN_HARD_TIMES,
   'New: for later steps': BUILDINGS,
   Resources: prefixed('resource', RESOURCE_ICONS),
   'Settlement tiers': prefixed('tier', TIER_ICONS),
@@ -49,6 +51,7 @@ export const SPRITES = {
   ...WORKSHOPS,
   ...GOING_UP,
   ...IN_WARM_LAND,
+  ...IN_HARD_TIMES,
   ...SPRITE_GROUPS['New: tools and loads'],
   ...SPRITE_GROUPS.Resources,
   ...SPRITE_GROUPS['Settlement tiers'],

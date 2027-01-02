@@ -51,7 +51,9 @@ function play({
 describe('the advisors over ten years', () => {
   const game = play();
   game.pass(600);
-  const calm = game.said().filter(({ level }) => level !== 'urgent');
+  // Droughts and floods are told on their day, and have their own tests.
+  const ofLand = /rain|drought|river|water/;
+  const calm = game.said().filter(({ level, text }) => level !== 'urgent' && !ofLand.test(text));
 
   it('say what happened and why, in whole sentences', () => {
     expect(game.said().length).toBeGreaterThan(15);
@@ -68,7 +70,7 @@ describe('the advisors over ten years', () => {
     expect(Math.min(...gaps)).toBeGreaterThanOrEqual(MINUTE);
     const fast = play({ speed: SPEEDS[2] ?? 2 });
     fast.pass(300);
-    const notes = fast.said().filter(({ level }) => level !== 'urgent');
+    const notes = fast.said().filter(({ level, text }) => level !== 'urgent' && !ofLand.test(text));
     expect(notes.length).toBeLessThanOrEqual(5);
   });
 

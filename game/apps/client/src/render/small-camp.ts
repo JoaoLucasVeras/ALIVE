@@ -1,6 +1,7 @@
 import type { Cell } from '@alive/hex';
 import { Container, Sprite } from 'pixi.js';
 import { Built } from './built.ts';
+import { USUAL_LOOK } from './hard-land.ts';
 import { centre } from './map-units.ts';
 import { Builders } from './builders.ts';
 import type { Underway } from './sample-map.ts';
@@ -31,11 +32,16 @@ export class SmallCamp {
   /** So that no two fires flicker together. */
   #phase: number;
 
-  constructor(id: number, cell: Cell, atlas: Atlas, climate?: Climate) {
+  constructor(id: number, cell: Cell, atlas: Atlas, climate?: Climate, look = USUAL_LOOK) {
     this.#phase = id;
-    this.#built = new Built(() => this.root, atlas, climate);
-    this.#builders = new Builders(this.root, atlas, { size: BUILDER, first: id });
     const { x, y } = centre(cell);
+    this.#built = new Built(
+      () => this.root,
+      atlas,
+      climate,
+      (name, at) => look(name, { x: x + at.x, y: y + at.y }),
+    );
+    this.#builders = new Builders(this.root, atlas, { size: BUILDER, first: id });
     this.root.position.set(x, y);
     const add = (name: SpriteName, left: number, top: number, size = 1, depth = top): Sprite => {
       const texture = atlas.textures[inClimate(name, climate)];
@@ -64,6 +70,11 @@ export class SmallCamp {
   /** Takes in what stands there and what goes up. Whatever stood there already stays. */
   build(layout: Layout, underway: readonly Underway[] = []): void {
     this.#built.show(layout, underway);
+  }
+
+  /** Its fields dry out or drown, and come back. */
+  redress(): void {
+    this.#built.redress();
   }
 
   /** Shows every building as far as it really is, and nobody at work. */

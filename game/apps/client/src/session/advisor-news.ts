@@ -6,6 +6,7 @@ import { dateAfter } from './calendar.ts';
 import type { StoreHistory } from './describe-stores.ts';
 import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
+import { hardshipNews } from './hardship-news.ts';
 import { learnedText, scholarSayings } from './scholar-says.ts';
 import type { Advisor, Message } from './session-view.ts';
 import type { Basic, Past, Saying } from './steward-says.ts';
@@ -68,6 +69,7 @@ export interface KeptNews {
   tools: number[];
   ways?: Partial<Record<LifeArea, number>>;
   known?: readonly string[];
+  hardships?: readonly string[];
   events: readonly Event[];
 }
 
@@ -90,6 +92,8 @@ export class AdvisorNews {
   #people = '';
   #ways: Partial<Record<LifeArea, number>> | undefined;
   #known: readonly string[] | undefined;
+  /** What was told about droughts and floods. */
+  #hardships: readonly string[];
   #events: readonly Event[];
 
   /** For a game that was saved, give what `kept` was then. */
@@ -105,6 +109,7 @@ export class AdvisorNews {
     this.#tools = new Set(kept?.tools);
     this.#ways = kept?.ways;
     this.#known = kept?.known;
+    this.#hardships = kept?.hardships ?? [];
     this.#events = kept?.events ?? [];
   }
 
@@ -123,6 +128,7 @@ export class AdvisorNews {
       tools: [...this.#tools],
       ...(this.#ways && { ways: this.#ways }),
       ...(this.#known && { known: this.#known }),
+      hardships: this.#hardships,
       events: this.#events,
     };
   }
@@ -150,6 +156,7 @@ export class AdvisorNews {
     for (const home of world.settlements) {
       this.#watchBuildings(home, first);
       const past: Past = { hadTools: this.#hadTools(world, home, first), firstDay: day === 0 };
+      this.#watchLand(world, home);
       for (const basic of BASICS) this.#watchDanger(world, home, basic, past);
       const both = [...sayings(world, home, runsOut), ...scholarSayings(world, home)];
       const calm = both.filter(({ topic }) => !this.#isUrgent(home, topic));
@@ -216,6 +223,15 @@ export class AdvisorNews {
         over ? { text: danger.text, over } : { text: calmText(world, home, basic) },
       );
       if (over) this.#dangers.delete(key);
+    }
+  }
+
+  /** The land does not wait until an advisor may speak again, so this is told at once. */
+  #watchLand(world: WorldState, home: Settlement): void {
+    const isTold = (key: string): boolean => this.#hardships.includes(key);
+    for (const { key, level, text } of hardshipNews(world, home, this.#day, isTold)) {
+      this.#hardships = [...this.#hardships, key].slice(-MESSAGES_KEPT);
+      this.#add(level, text, home);
     }
   }
 

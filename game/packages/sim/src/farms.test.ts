@@ -96,7 +96,9 @@ describe('a farm', () => {
 describe('land for farms', () => {
   const land = (...args: Parameters<typeof place>): number[] => {
     const { world, home, known } = place(...args);
-    return farmlandOf(world, home.regions, grain, knowledgeOf(known, data)).map(({ id }) => id);
+    return farmlandOf(world, home.regions, grain, knowledgeOf(known, data)).map(
+      ({ region }) => region,
+    );
   };
 
   it('is plains', () => {

@@ -71,9 +71,10 @@ export class PlaceGround {
     return this.layout.buildings.filter(({ of }) => this.home.buildings[of] === id);
   }
 
-  /** How far the middle of the nearest river is. */
+  /** How far the middle of the nearest river is. Flood water counts as the river. */
   toRiver({ x, y }: Point): number {
-    return this.#toRiver({ x: x + this.middle.x, y: y + this.middle.y });
+    const at = { x: x + this.middle.x, y: y + this.middle.y };
+    return this.map.flooded?.(at) ? 0 : this.#toRiver(at);
   }
 
   ground({ x, y }: Point): Terrain | undefined {

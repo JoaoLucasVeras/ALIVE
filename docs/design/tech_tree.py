@@ -286,6 +286,13 @@ DEFAULTS = {
     'winter': {'plantFoodMultiplier': 0.25, 'animalFoodMultiplier': 0.5, 'regrowthMultiplier': 0.5},
     'storage': {'storehouseHoldsOfEachGood': 200, 'placeHoldsOfEachGood': 50},
     'farmland': {'fertilityLossPercentPerDay': 0.1, 'fertilityRestPercentPerDay': 0.1},
+    # Each `regions` large, hitting about so much of the land it can hit in a year. Days count from the first day
+    # of the year; it strikes on one from `firstDay` to `lastDay`.
+    'disasters': {
+        'quietYears': 1, 'restYears': 2, 'warningDays': 5,
+        'drought': {'percentPerYear': 10, 'regions': 50, 'firstDay': 30, 'lastDay': 30, 'days': 15, 'foodMultiplier': 0},
+        'flood': {'percentPerYear': 8, 'regions': 10, 'firstDay': 5, 'lastDay': 11, 'days': 8, 'foodMultiplier': 0.5},
+        'floodSoil': {'fertility': 1.25, 'days': 60}},
     'crafting': {'workersPerBuilding': 5, 'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
                  'factory': {'batchDays': 0.5, 'batchesPerMachine': 100, 'coalPerBatch': 1}},
     'construction': {'buildersPerBuilding': 5},
@@ -357,6 +364,9 @@ KNOWLEDGE = {'clay tablets': 2, 'scrolls': 3, 'books': 5, 'printed books': 8, 'j
 MILL_WORKERS, OTHER_WORKERS = 2, 1
 
 _P, _S, _C, _R, _W = (DEFAULTS[k] for k in ('people', 'storage', 'crafting', 'research', 'winter'))
+_D = DEFAULTS['disasters']
+_SEASONS = ('spring', 'summer', 'autumn', 'winter')
+_LEFT = {0: 'no', 0.5: 'half the'}
 TIME = DEFAULTS['time']
 _FOOD_SETTINGS = '; '.join(f"eat {s['foodPerDay']}" + (f" and all food work brings {s['foodWorkMultiplier']} times as much" if s['foodWorkMultiplier'] != 1 else '')
                           for s in DEFAULTS['foodSettings'][1:])
@@ -369,6 +379,10 @@ PEOPLE = [
     ('Hunger', f"Without food, growth stops at once; after {_P['hungryDaysBeforeLoss']} hungry days, {_P['hungerLossPercentPerDay']}% of people leave or die each day"),
     ('Winter', f"The last season. Berries, grain and fruit bring {_W['plantFoodMultiplier']:.0%}, hunting, fishing and herds {_W['animalFoodMultiplier']:.0%}, and deposits regrow at {_W['regrowthMultiplier']:.0%}. Other work is the same all year"),
     ('Storage', f"A storehouse holds {_S['storehouseHoldsOfEachGood']} of each good, a place without one {_S['placeHoldsOfEachGood']}; pottery doubles food storage, baskets add {PARAMS['baskets']['storage']['foodRoomMultiplier'] - 1:.0%}"),
+    ('Drought', f"Strikes about {_D['drought']['regions']} regions at once, on the first day of {_SEASONS[_D['drought']['firstDay'] // 15]}, for {_D['drought']['days']} days. The land gives {_LEFT[_D['drought']['foodMultiplier']]} food"),
+    ('Flood', f"Strikes about {_D['flood']['regions']} regions along a river in {_SEASONS[_D['flood']['firstDay'] // 15]}, for {_D['flood']['days']} days. The land gives {_LEFT[_D['flood']['foodMultiplier']]} food, and afterwards its farms have {_D['floodSoil']['fertility'] - 1:.0%} more fertility, which fades over {_D['floodSoil']['days']} days"),
+    ('How often', f"In a year, droughts hit about {_D['drought']['percentPerYear']}% of the land and floods {_D['flood']['percentPerYear']}% of the land beside rivers, so a place has a bad year about every 5 years. None comes in the first {_D['quietYears'] * 60} days, and land that was hit is spared for {_D['restYears']} years"),
+    ('Warning', f"People can tell {_D['warningDays']} days before"),
 ]
 # raw resource: units gathered per worker per day, before tools
 YIELD = {

@@ -261,6 +261,19 @@ function readDefaults(defaults: Reader): T.Defaults {
   const winter = section('winter');
   const storage = section('storage');
   const crafting = section('crafting');
+  const disasters = section('disasters');
+  const disaster = (kind: string): T.DisasterRules => {
+    const at = disasters.at.field(kind);
+    return {
+      percentPerYear: at.field('percentPerYear').positive(),
+      regions: at.field('regions').whole(),
+      firstDay: at.field('firstDay').whole(),
+      lastDay: at.field('lastDay').whole(),
+      days: at.field('days').whole(),
+      foodMultiplier: at.field('foodMultiplier').amount(),
+    };
+  };
+  const floodSoil = disasters.at.field('floodSoil');
   const factory = crafting.at.field('factory');
   const research = section('research');
   const roads = section('roads');
@@ -309,6 +322,17 @@ function readDefaults(defaults: Reader): T.Defaults {
     farmland: {
       fertilityLossPercentPerDay: section('farmland').amount('fertilityLossPercentPerDay'),
       fertilityRestPercentPerDay: section('farmland').amount('fertilityRestPercentPerDay'),
+    },
+    disasters: {
+      quietYears: disasters.whole('quietYears'),
+      restYears: disasters.whole('restYears'),
+      warningDays: disasters.whole('warningDays'),
+      drought: disaster('drought'),
+      flood: disaster('flood'),
+      floodSoil: {
+        fertility: floodSoil.field('fertility').positive(),
+        days: floodSoil.field('days').whole(),
+      },
     },
     crafting: {
       workersPerBuilding: crafting.whole('workersPerBuilding'),

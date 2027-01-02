@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 66 done, 0 now, 72 left to do (138 items).
+Count on 2027-01-01: 67 done, 0 now, 71 left to do (138 items).
 
 ## Done
 
@@ -198,11 +198,13 @@ Count on 2027-01-01: 66 done, 0 now, 72 left to do (138 items).
 - [x] **60. Research, and what the Stone technologies do:** people learn by themselves, farms, and the Scholar. Flint
   knapping stays known from the start. Four technologies wait for the steps that use them. Report 061, approved
   2027-01-01. (A20, A21)
+- [x] **118. Droughts and floods:** a place has a bad year about every 5 years. A drought takes all food for one season, in
+  autumn; a flood takes half for 8 days and leaves richer soil. The Steward warns five days before, and people gather more.
+  Report 062, approved 2027-01-01. (A37)
 
 ## Now
 
-Nothing. The next item is 118, droughts and floods. It needs a breakdown, a go-ahead, rules decided with Lucas and a
-mockup first.
+Nothing. The next step is item 61, after a breakdown and Lucas's go-ahead.
 
 ## Left to do
 
@@ -215,7 +217,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **118. Droughts and floods.** Needs a mockup, and rules decided with Lucas. (A37)
 - [ ] **61. Settlement tiers and roles.** Found with report 056: a village needs 15 days of food, and only a people
   that saves for winter aims for that many. (A22)
 - [ ] **119. Places spread over regions,** by the rules of item 18. (A38)

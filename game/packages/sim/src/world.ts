@@ -6,6 +6,7 @@ import type { Civilisation } from './civilisation.ts';
 import { createCivilisation } from './civilisation.ts';
 import type { Deposit } from './deposit.ts';
 import { createDeposits } from './deposit.ts';
+import type { Disaster } from './disasters.ts';
 import type { Fx } from './fx.ts';
 import { fx } from './fx.ts';
 import type { Mover } from './mover.ts';
@@ -68,7 +69,8 @@ export interface World {
   stores: Store[];
   movers: Mover[];
   deals: Row[];
-  events: Row[];
+  /** The droughts and floods of these years. Sorted by id. */
+  events: Disaster[];
   /** Used only by the dummy system. Goes away with it. */
   dummy: Fx[];
 }

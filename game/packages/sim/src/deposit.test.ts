@@ -10,14 +10,16 @@ import type { Fx } from './fx.ts';
 import { add, div, fx, mul, sub, toNumber } from './fx.ts';
 import { hashWorld } from './hash-world.ts';
 import { step, TICKS_PER_DAY } from './step.ts';
+import { withoutDisasters } from './test-people.ts';
 import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
 const data = loadGameData(gameData);
-/** Winter, when less grows back, has its own tests. */
+const calm = withoutDisasters(data);
+/** Winter, when less grows back, has its own tests, and so have droughts and floods. */
 const noWinter = {
-  ...data,
-  defaults: { ...data.defaults, winter: { ...data.defaults.winter, regrowthMultiplier: fx(1) } },
+  ...calm,
+  defaults: { ...calm.defaults, winter: { ...data.defaults.winter, regrowthMultiplier: fx(1) } },
 };
 const newWorld = (seed = 1): World => createWorld({ seed, civilisations: 3 }, data, testMap());
 const generated = (seed: number): World =>

@@ -1,6 +1,6 @@
 import type { FoodGroup, GameData } from '@alive/data';
 import type { Fx } from '../fx.ts';
-import { add, div, fx, max, SCALE, sub } from '../fx.ts';
+import { add, div, fx, max, mul, SCALE, sub } from '../fx.ts';
 import type { Civilisation } from '../civilisation.ts';
 import type { WorkPlan } from '../jobs.ts';
 import { shareWorkers } from '../jobs.ts';
@@ -17,7 +17,7 @@ import { look } from './look.ts';
 import type { Reason } from './reason.ts';
 import type { Steps } from './supplies.ts';
 import { Supplies } from './supplies.ts';
-import { gatherersOf, settleIn } from './way-of-life.ts';
+import { foodDaysOf, gatherersOf, settleIn } from './way-of-life.ts';
 import { WorkDay } from './work-day.ts';
 
 /** People do one more thing at a time for so many free workers. */
@@ -139,14 +139,19 @@ const isDanger = ({ cause }: Goal): boolean => cause === 'danger';
 
 /**
  * Food for today comes first of all. In winter the store helps, as much as it can until spring, so
- * that it is not empty halfway.
+ * that it is not empty halfway. In a drought or flood it gives what was gathered for it.
  */
 function feedEverybody(here: Look, day: WorkDay): Reason {
-  const { food, winterLeft } = here;
+  const { food, winterLeft, hardTime, habits } = here;
   const gone = add(food.eaten, food.spoiled);
   // One day's food stays, for the first morning of spring.
   const spare = max(fx(0), sub(food.held, food.eaten));
-  const fromStore = winterLeft > 0 ? div(spare, fx(winterLeft)) : fx(0);
+  let fromStore = winterLeft > 0 ? div(spare, fx(winterLeft)) : fx(0);
+  if (hardTime?.until === 0 && winterLeft === 0) {
+    // What was gathered for it beyond the usual, a little every day.
+    const extra = sub(food.held, mul(food.eaten, foodDaysOf(habits)));
+    fromStore = div(max(fx(0), extra), fx(hardTime.lasts));
+  }
   const want = { food: max(fx(0), sub(gone, fromStore)) };
   return {
     goal: 'meals',

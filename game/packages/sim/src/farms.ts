@@ -2,7 +2,7 @@ import type { GameData, Resource } from '@alive/data';
 import { depositsIn } from './deposit.ts';
 import { farm } from './farmland.ts';
 import type { Fx } from './fx.ts';
-import { fx } from './fx.ts';
+import { fx, mul } from './fx.ts';
 import type { Knowledge } from './knowledge.ts';
 import type { Region } from './region.ts';
 import type { Settlement } from './settlement.ts';
@@ -11,11 +11,14 @@ import type { World } from './world.ts';
 /** The land that one farm works today. */
 export interface Field {
   region: number;
-  /** How much of a full harvest the soil gives. */
+  /** How much of a full harvest the land gives: its soil, and what a drought or flood leaves. */
   fertility: Fx;
   /** How many people can work there. */
   workers: number;
 }
+
+/** A day without a drought or a flood. */
+const USUAL: ReadonlyMap<number, Fx> = new Map();
 
 /** Whether there can be fields in a region: it has the right ground, or ground that can be cleared. */
 function canFarm(
@@ -27,21 +30,28 @@ function canFarm(
   return mix.some(({ terrain }) => clears.has(terrain)) ? 'cleared' : undefined;
 }
 
-/** The regions near a place that can have fields, the most fertile first. Nobody clears land needlessly. */
+/**
+ * The land near a place that can have fields, the best harvest first. Nobody clears land needlessly.
+ * `foodLeft` is what a drought or a flood leaves today.
+ */
 export function farmlandOf(
   { regions }: Pick<World, 'regions'>,
   land: readonly number[],
   { raisedIn }: Pick<Resource, 'raisedIn'>,
   knowledge: Pick<Knowledge, 'clears'>,
-): Region[] {
+  foodLeft: ReadonlyMap<number, Fx> = USUAL,
+): Omit<Field, 'workers'>[] {
   if (!raisedIn) return [];
   const near = land.flatMap((id) => regions[id] ?? []);
   const which = (how: 'now' | 'cleared'): Region[] =>
     near.filter((region) => canFarm(region, raisedIn.ground, knowledge) === how);
   const open = which('now');
-  return (open.length > 0 ? open : which('cleared')).sort(
-    (a, b) => b.fertility - a.fertility || a.id - b.id,
-  );
+  return (open.length > 0 ? open : which('cleared'))
+    .map(({ id, fertility }) => ({
+      region: id,
+      fertility: mul(fertility, foodLeft.get(id) ?? fx(1)),
+    }))
+    .sort((a, b) => b.fertility - a.fertility || a.region - b.region);
 }
 
 /**
@@ -55,13 +65,14 @@ export function fieldsOf(
   resource: Pick<Resource, 'raisedIn'>,
   knowledge: Pick<Knowledge, 'clears'>,
   { defaults }: Pick<GameData, 'defaults'>,
+  foodLeft: ReadonlyMap<number, Fx> = USUAL,
 ): Field[] {
-  const farmland = farmlandOf(world, land, resource, knowledge);
+  const farmland = farmlandOf(world, land, resource, knowledge, foodLeft);
   const farms = buildings.filter((id) => id === resource.raisedIn?.building).length;
   if (farmland.length === 0) return [];
   return Array.from({ length: farms }, (_, i) => {
-    const { id, fertility } = farmland[i % farmland.length] as Region;
-    return { region: id, fertility, workers: defaults.crafting.workersPerBuilding };
+    const field = farmland[i % farmland.length] as (typeof farmland)[number];
+    return { ...field, workers: defaults.crafting.workersPerBuilding };
   });
 }
 

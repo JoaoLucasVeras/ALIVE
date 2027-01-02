@@ -207,6 +207,10 @@ Starting values for balancing. Time is in game days: one day lasts 2 seconds at 
 | Hunger | Without food, growth stops at once; after 5 hungry days, 1% of people leave or die each day |
 | Winter | The last season. Berries, grain and fruit bring 25%, hunting, fishing and herds 50%, and deposits regrow at 50%. Other work is the same all year |
 | Storage | A storehouse holds 200 of each good, a place without one 50; pottery doubles food storage, baskets add 50% |
+| Drought | Strikes about 50 regions at once, on the first day of autumn, for 15 days. The land gives no food |
+| Flood | Strikes about 10 regions along a river in spring, for 8 days. The land gives half the food, and afterwards its farms have 25% more fertility, which fades over 60 days |
+| How often | In a year, droughts hit about 10% of the land and floods 8% of the land beside rivers, so a place has a bad year about every 5 years. None comes in the first 60 days, and land that was hit is spared for 2 years |
+| Warning | People can tell 5 days before |
 
 ### Gathering
 

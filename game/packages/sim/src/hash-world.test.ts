@@ -100,7 +100,10 @@ describe('the fingerprint of a world', () => {
 
   it.each<[string, (world: World) => void]>([
     ['a row is gone', (world) => world.deposits.pop()],
-    ['a row is new', (world) => world.events.push({ id: 0 })],
+    [
+      'a row is new',
+      (world) => world.events.push({ id: 0, kind: 'flood', regions: [3], starts: 70, ends: 78 }),
+    ],
     ['a list inside a row grows', (world) => world.regions[30]?.fog.push(0)],
     ['two regions trade places', (world) => swapFields(world, 'temperature', 'rainfall')],
     ['a field is new', (world) => Object.assign(world.regions[5] ?? {}, { extra: 0 })],

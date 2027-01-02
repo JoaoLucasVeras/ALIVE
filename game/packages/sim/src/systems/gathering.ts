@@ -1,5 +1,6 @@
 import type { GameData, Resource } from '@alive/data';
 import { depositsIn, kindsByResource, takeFrom } from '../deposit.ts';
+import { foodLeftOn, shareOf, whereFound } from '../disasters.ts';
 import { fieldsOf, workField } from '../farms.ts';
 import type { Fx } from '../fx.ts';
 import { add, div, fx, min, mul, sub } from '../fx.ts';
@@ -23,6 +24,7 @@ export function gather(
   data: Pick<GameData, 'resources' | 'goods' | 'technologies' | 'deposits' | 'defaults'>,
 ): void {
   const day = dayOf(world);
+  const foodLeft = foodLeftOn(world, day, data);
   const resources = new Map(data.resources.map((row) => [row.id, row]));
   const runsDown = kindsByResource(data);
   const alongside = data.resources.filter(({ comesWith }) => comesWith !== null);
@@ -41,7 +43,7 @@ export function gather(
       if (each === null || !knowsHow(world, home.civ, resource)) continue;
       if (resource.raisedIn) {
         let left = job.workers;
-        for (const field of fieldsOf(world, home, land, resource, knowledge, data)) {
+        for (const field of fieldsOf(world, home, land, resource, knowledge, data, foodLeft)) {
           const workers = Math.min(left, field.workers);
           if (workers === 0) continue;
           left -= workers;
@@ -51,7 +53,8 @@ export function gather(
         }
         continue;
       }
-      const carried = mul(mul(each, fx(job.workers)), home.workRate);
+      const usual = mul(mul(each, fx(job.workers)), home.workRate);
+      const carried = mul(usual, shareOf(whereFound(world, land, resource), foodLeft));
       const wanted = min(carried, spaceFor(store, resource.id, room));
       const found = runsDown.has(resource.id)
         ? takeFromLand(world, land, resource.id, wanted)

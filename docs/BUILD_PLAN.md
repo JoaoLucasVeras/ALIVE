@@ -807,10 +807,10 @@ Report 061.
 
 **Needs:** A20, A03. **Done when:** all 12 load and apply in tests.
 
-#### A37 · Droughts and floods
-1. [ ] Droughts and floods from the events stream: where, how long, and what they
+#### A37 · Droughts and floods ✅
+1. [x] Droughts and floods from the events stream: where, how long, and what they
    harm.
-2. [ ] Data for warnings and for the hardship decision.
+2. [x] Data for warnings and for the hardship decision.
 
 **Look:** a dry and a flooded region need a mockup.
 

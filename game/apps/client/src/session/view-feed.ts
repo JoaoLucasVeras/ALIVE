@@ -1,6 +1,6 @@
 import type { GameData } from '@alive/data';
-import type { Region, RegionView, World } from '@alive/sim';
-import { canFind, FOG, knownRoads, viewRegion } from '@alive/sim';
+import type { Hardship, Region, RegionView, World } from '@alive/sim';
+import { canFind, dayOf, FOG, hardshipsOn, knownRoads, viewRegion } from '@alive/sim';
 import type { PlayerView, RowChanges, ViewChanges } from './player-view.ts';
 import { applyChanges, storesOf, viewWorld } from './player-view.ts';
 import { sameData } from './same-data.ts';
@@ -59,6 +59,7 @@ export class ViewFeed {
     const { people, regions: told } = this.#told;
     // A new technology can show ore in land that did not change itself.
     const learned = this.#learn(world);
+    const hardships = hardshipsOn(world, dayOf(world), this.#data);
     const changed: RegionView[] = [];
     let deposit = 0;
     for (const region of world.regions) {
@@ -67,8 +68,14 @@ export class ViewFeed {
       const before = told[region.id] ?? null;
       const known = region.fog[people] !== FOG.unknown;
       if (!known && !before) continue;
-      if (!learned && known && before && this.#isSame(world, region, before, deposit)) continue;
-      const now = viewRegion(world, people, region.id, this.#data);
+      if (
+        !learned &&
+        known &&
+        before &&
+        this.#isSame(world, region, before, deposit, hardships.get(region.id))
+      )
+        continue;
+      const now = viewRegion(world, people, region.id, this.#data, hardships);
       if (now && !(learned && sameData(before, now))) changed.push(now);
     }
     return changed.length > 0 ? changed : undefined;
@@ -78,11 +85,18 @@ export class ViewFeed {
    * Whether the screen already knows this region as it is. The land under it never changes in a
    * game. `deposit` is where the region's deposits begin.
    */
-  #isSame({ deposits }: World, region: Region, told: RegionView, deposit: number): boolean {
+  #isSame(
+    { deposits }: World,
+    region: Region,
+    told: RegionView,
+    deposit: number,
+    hardship?: Hardship,
+  ): boolean {
     const { now } = told;
     const visible = region.fog[this.#told.people] === FOG.visible;
     if (!now || !visible) return !now && !visible;
     if (now.owner !== region.owner || now.fertility !== region.fertility) return false;
+    if (!sameData(now.hardship, hardship ?? null)) return false;
     if (!sameData(now.claims, region.claims)) return false;
     let found = 0;
     for (let i = deposit; deposits[i]?.region === region.id; i++) {

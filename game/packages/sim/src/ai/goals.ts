@@ -67,18 +67,22 @@ export function foodInDanger({ food }: Look): boolean {
 
 function foodGoal(look: Look): Goal {
   const { eaten, held } = look.food;
+  const { hardTime } = look;
+  // They see it coming, and want to have what the land will not give.
+  const ahead = hardTime?.until ? mul(fx(hardTime.lasts), hardTime.loses) : fx(0);
   const danger = foodInDanger(look);
-  const wanted = foodDaysOf(look.habits);
+  const usual = foodDaysOf(look.habits);
+  const wanted = add(usual, ahead);
   const target = mul(eaten, danger ? fx(DANGER_DAYS) : wanted);
   const days = eaten > 0 ? div(held, eaten) : fx(0);
   // People who lived in the usual way would stop here, and these go on.
-  const saving = days >= USUAL_FOOD_DAYS && wanted > USUAL_FOOD_DAYS;
+  const saving = days >= USUAL_FOOD_DAYS && usual > USUAL_FOOD_DAYS;
   return {
     goal: 'food',
     cause: danger ? 'danger' : saving ? 'way of life' : 'need',
     ...weigh(lacking(held, target), danger, false),
     days,
-    food: div(max(fx(0), sub(target, held)), fx(FILL_DAYS)),
+    food: div(max(fx(0), sub(target, held)), fx(hardTime?.until || FILL_DAYS)),
     steps: () => together([]),
   };
 }
@@ -189,7 +193,7 @@ function storageGoal(look: Look): Goal {
   const { home, food, habits, held, room } = look;
   const wanted = mul(food.eaten, foodDaysOf(habits));
   const fits = food.sources.reduce((sum, { resource }) => add(sum, room(resource.id)), fx(0));
-  const isFull = food.sources.some(({ resource: { id } }) => held(id) >= mul(room(id), fx(0.95)));
+  const isFull = food.sources.some(({ resource: { id } }) => held(id) >= mul(room(id), fx(0.85)));
   const first = !home.buildings.includes('storehouse');
   const planned = home.sites.some(({ building }) => building === 'storehouse');
   let need = first || planned ? SOME : fx(0);
