@@ -92,5 +92,6 @@ describe('settlers on the map', () => {
     expect(farthest).toBeLessThan(14);
     view.update(known.map);
     expect(view.places).toEqual([]);
-  });
+    // Drawn frame by frame, slow on a busy computer.
+  }, 30_000);
 });

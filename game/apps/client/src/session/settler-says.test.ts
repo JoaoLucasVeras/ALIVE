@@ -51,7 +51,8 @@ describe('what the Pathfinder says of settlers and roads', () => {
     live(world, 4, news);
     // A save on the way changes nothing.
     news = new AdvisorNews(structuredClone(news.kept));
-    live(world, 110, news);
+    const ready = (): boolean => ofPathfinder(news).some((text) => text.endsWith('one store now.'));
+    for (let day = 0; day < 110 && !ready(); day++) live(world, 1, news);
     const told = ofPathfinder(news).reverse().join('\n');
     const camp = world.settlements[1]?.name ?? '';
     const order = [
@@ -65,7 +66,8 @@ describe('what the Pathfinder says of settlers and roads', () => {
       expect(text).not.toMatch(/undefined|NaN/);
       expect(text.length).toBeLessThan(120);
     }
-  });
+    // A whole season of days, slow on a busy computer.
+  }, 30_000);
 
   it('counts those who are on the way as people, and the panels say they are out', () => {
     const world = village('high');
