@@ -14,12 +14,14 @@ interface Props {
   session: SessionView;
   /** True while the order box or the saves keep the game still. */
   held: boolean;
+  /** The technology tree, which the research box opens. */
+  tree: { open: boolean; toggle: () => void };
   /** Left out for a game that cannot be saved. */
   onSaves?: (() => void) | undefined;
 }
 
-export function TopBar({ session, held, onSaves }: Props) {
-  const { civ, era, date, speed, people, stores, research, stopped, deciding } = useGame(
+export function TopBar({ session, held, tree, onSaves }: Props) {
+  const { civ, era, date, speed, people, stores, research, learning, stopped, deciding } = useGame(
     session,
     ({ settlements, ...game }) => ({
       civ: game.civ,
@@ -29,6 +31,7 @@ export function TopBar({ session, held, onSaves }: Props) {
       people: settlements.reduce((sum, { people }) => sum + people, 0),
       stores: game.stores,
       research: game.research,
+      learning: game.learning,
       stopped: game.stopped !== undefined,
       deciding: game.decision !== undefined,
     }),
@@ -41,8 +44,9 @@ export function TopBar({ session, held, onSaves }: Props) {
       colour: 'var(--accent)',
       content: `People ${people.toLocaleString('en')}`,
     },
+    // First of all, as boxes at the end are the first to go when there is little room.
+    ...researchBox(research, learning, tree),
     ...(stores ?? []).map(storeBox),
-    ...(research ? [researchBox(research)] : []),
   ];
   return (
     <div class="panel top">

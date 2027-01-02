@@ -12,6 +12,8 @@ export interface Box {
   /** Orange, and the last to go when there is little room. */
   warning?: boolean;
   content: ComponentChildren;
+  /** Makes it a button that opens and closes something. */
+  opens?: { name: string; open: boolean; toggle: () => void };
 }
 
 /** Space between two boxes, as in `panels.css`. */
@@ -72,12 +74,36 @@ export function BoxRow({ boxes }: { boxes: readonly Box[] }) {
     };
   }, [open, rest.length === 0]);
 
-  const draw = ({ id, colour, title, warning, content }: Box, unseen = false) => (
-    <div key={id} class={`${warning ? 'low' : ''} ${unseen ? 'unseen' : ''}`} title={title}>
-      <i style={{ background: colour }} />
-      {content}
-    </div>
-  );
+  const draw = ({ id, colour, title, warning, content, opens }: Box, unseen = false) => {
+    const inside = (
+      <>
+        <i style={{ background: colour }} />
+        {content}
+      </>
+    );
+    if (!opens) {
+      return (
+        <div key={id} class={`${warning ? 'low' : ''} ${unseen ? 'unseen' : ''}`} title={title}>
+          {inside}
+        </div>
+      );
+    }
+    const press = (): void => {
+      setOpen(false);
+      opens.toggle();
+    };
+    return (
+      <button
+        key={id}
+        class={`${opens.name} ${unseen ? 'unseen' : ''}`}
+        title={title}
+        aria-expanded={opens.open}
+        onClick={press}
+      >
+        {inside}
+      </button>
+    );
+  };
   return (
     <div class="boxes">
       <div ref={row} class="res" role="group" aria-label="People, stores and research">

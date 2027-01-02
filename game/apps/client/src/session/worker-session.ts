@@ -1,4 +1,4 @@
-import type { Speed, WorldSettings } from '@alive/sim';
+import type { LearningOutlook, Speed, WorldSettings } from '@alive/sim';
 import { SaveError } from '@alive/sim';
 import type { DayCode, FromWorker, Reason, ScreenCommand, ToWorker } from './messages.ts';
 import type { PlayerView, ViewChanges } from './player-view.ts';
@@ -11,6 +11,8 @@ export interface WorldState extends PlayerView {
   speed: Speed;
   /** The fingerprint of the last day that was followed from its beginning. */
   dayCode?: DayCode;
+  /** What its people would learn from here on. Left out while they have no home. */
+  learning?: LearningOutlook;
   /** Why the game cannot go on, after a fault in the simulation. */
   stopped?: string;
 }
@@ -87,13 +89,13 @@ export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
 
   private constructor(
     thread: Thread,
-    { view, speed, screen }: FromWorker & { type: 'ready' },
+    { view, speed, learning, screen }: FromWorker & { type: 'ready' },
     page?: Page,
   ) {
     this.kept = screen;
     this.#thread = thread;
     this.#page = page;
-    this.#state = { ...view, speed };
+    this.#state = { ...view, speed, ...(learning && { learning }) };
     thread.onmessage = ({ data }: MessageEvent<FromWorker>) => this.#hear(data);
     thread.onerror = ({ message }) => this.#stop(message || 'The world stopped.');
     page?.addEventListener('visibilitychange', this.#look);
@@ -156,12 +158,13 @@ export class WorkerSession implements Omit<SessionView<WorldState>, 'region'> {
     if (this.#ended !== undefined) return;
     switch (message.type) {
       case 'changed': {
-        const { changes, speed, dayCode } = message;
+        const { changes, speed, dayCode, learning } = message;
         this.#state = {
           ...this.#state,
           ...applyChanges(this.#state, changes),
           speed,
           ...(dayCode && { dayCode }),
+          ...(learning && { learning }),
         };
         return this.#announce(changes);
       }

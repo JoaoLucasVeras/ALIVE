@@ -207,8 +207,8 @@ Count on 2027-01-02: 68 done, 1 now, 69 left to do (138 items).
 
 ## Now
 
-- [ ] **66. The technology tree screen.** Started 2027-01-02, beside item 119. First a mockup for Lucas to approve, then
-  the build and report 065. (B17)
+- [ ] **66. The technology tree screen.** Started 2027-01-02, beside item 119. Lucas approved the mockup the same
+  day, with all seven eras shown. Built, and waiting for approval in report 065. (B17)
 
 ## Left to do
 

@@ -1,4 +1,5 @@
-import type { ResearchState, StoreState } from '../session/session-view.ts';
+import type { LearningState, ResearchState, StoreState } from '../session/session-view.ts';
+import { technologyName } from '../session/tree-words.ts';
 import type { Box } from './box-row.tsx';
 import { Gain } from './gain.tsx';
 
@@ -45,16 +46,32 @@ export function storeBox({ id, name, amount, daysLeft, foodGroups, gained }: Sto
   };
 }
 
-export function researchBox({ technology, percent }: ResearchState): Box {
-  return {
-    id: 'research',
-    colour: 'var(--rival2)',
-    title: `Your people are learning ${technology}: ${percent}% done`,
-    content: (
-      <span>
-        {`Research: ${technology} `}
-        <small>{percent}%</small>
-      </span>
-    ),
-  };
+/** What people are learning, or will learn next. Always there, as it opens the technology tree. */
+export function researchBox(
+  research: ResearchState | undefined,
+  learning: LearningState | undefined,
+  tree?: { open: boolean; toggle: () => void },
+): Box[] {
+  if (!research && !learning) return [];
+  const next = learning?.next ?? learning?.line[0];
+  const waits = next === undefined ? 'all learned' : `${technologyName(next)} next`;
+  const about = research
+    ? `Your people are learning ${research.technology}: ${research.percent}% done`
+    : 'Your people are not learning anything now';
+  return [
+    {
+      id: 'research',
+      colour: 'var(--rival2)',
+      title: tree ? `${about}. Opens the technology tree` : about,
+      content: research ? (
+        <span>
+          {`Research: ${research.technology} `}
+          <small>{research.percent}%</small>
+        </span>
+      ) : (
+        <span>{`Research: ${waits}`}</span>
+      ),
+      ...(tree && learning && { opens: { ...tree, name: 'toTree' } }),
+    },
+  ];
 }

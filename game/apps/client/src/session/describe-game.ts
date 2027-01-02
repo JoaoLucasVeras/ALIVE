@@ -1,5 +1,5 @@
 import type { Civilisation } from '@alive/sim';
-import { guidanceOf, TICKS_PER_DAY } from '@alive/sim';
+import { guidanceOf, TICKS_PER_DAY, toNumber } from '@alive/sim';
 import type { AdvisorNews } from './advisor-news.ts';
 import { dateAfter } from './calendar.ts';
 import { describeSettlement } from './describe-settlement.ts';
@@ -10,7 +10,7 @@ import { FOLLOWED_FOCUS, FOLLOWED_LIFE } from './followed.ts';
 import { scholarStatus } from './scholar-says.ts';
 import { NAME_IDEAS } from './story.ts';
 import { stewardStatus } from './steward-says.ts';
-import type { AdvisorStatus, GameState, ResearchState } from './session-view.ts';
+import type { AdvisorStatus, GameState, LearningState, ResearchState } from './session-view.ts';
 import type { WayHistory } from './way-changes.ts';
 import { describeChanges } from './way-changes.ts';
 import type { WorldState } from './worker-session.ts';
@@ -42,6 +42,7 @@ export function describeGame(
   const civ = nameOfPeople(civilisation);
   const day = Math.floor(tick / TICKS_PER_DAY);
   const research = researchOf(civilisation);
+  const learning = learningOf(world);
   const stores = describeStores(world.stores, world.settlements, history);
   return {
     civ,
@@ -51,6 +52,7 @@ export function describeGame(
     settlements: world.settlements.map((home) => describeSettlement(world, home, civ)),
     ...(stores && { stores }),
     ...(research && { research }),
+    ...(learning && { learning }),
     guidance: guidanceOf(civilisation),
     followed: { focus: FOLLOWED_FOCUS, life: FOLLOWED_LIFE },
     wayChanges: describeChanges(civilisation.wayOfLife, civilisation.habits, day, ways),
@@ -80,4 +82,23 @@ function researchOf({ research }: Civilisation): ResearchState | undefined {
   if (!technology) return undefined;
   const percent = Math.floor((research.done * 100) / technology.research);
   return { technology: technology.name, percent: Math.min(100, percent) };
+}
+
+function learningOf({
+  civilisation,
+  settlements,
+  learning,
+}: WorldState): LearningState | undefined {
+  if (!learning) return undefined;
+  const { technologies, research } = civilisation;
+  const reasons = settlements.flatMap((home) => home.reasons);
+  return {
+    ...learning,
+    known: technologies,
+    technology: research.technology,
+    next: research.next,
+    done: research.done,
+    waitsFor: reasons.find(({ goal }) => goal === 'learning')?.waitsFor ?? [],
+    people: settlements.reduce((sum, { people }) => sum + Math.floor(toNumber(people)), 0),
+  };
 }
