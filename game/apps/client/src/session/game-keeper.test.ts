@@ -96,7 +96,7 @@ describe('a loaded game is exactly where it was', () => {
     whole.session.send({ type: 'SetSpeed', speed: 0 });
     await whole.keeper.save('Test');
     const [save] = whole.shelf.list;
-    expect(save).toMatchObject({ name: 'Test', people: 'Ashvale', tick: 980, version: '0.3.0' });
+    expect(save).toMatchObject({ name: 'Test', people: 'Ashvale', tick: 980, version: '0.4.0' });
 
     const loaded = await play(await whole.shelf.file(save?.id ?? 0));
     loaded.session.send({ type: 'SetSpeed', speed: 0 });

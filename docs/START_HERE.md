@@ -8,8 +8,8 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | **The mockup of war on the map** | **0.3**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.3.html](mockups/ALIVE-mockup-0.3.html) |
 | **The mockup of setting up a game** | **0.5**, approved 2026-12-21 | [mockups/ALIVE-mockup-0.5.html](mockups/ALIVE-mockup-0.5.html) |
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
-| **The version teammates play** | **0.3** | [versions/0.3](versions/0.3/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
-| **The real game** | **0.3** is finished, **0.4** is next | [`game/`](../game/README.md), started with `npm run dev` |
+| **The version teammates play** | **0.4** | [versions/0.4](versions/0.4/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
+| **The real game** | **0.4** is finished besides the postponed speed check, **0.5** is next | [`game/`](../game/README.md), started with `npm run dev` |
 | **The completion checklist** | Done, Now and Left to do, of 2027-01-01. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
@@ -85,6 +85,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [057](approvals/057-guidance-panel/index.html) | The guidance panel answers | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/XEa1eER6dvz7rVTLXvxnfD)) |
 | [058](approvals/058-advisors/index.html) | The advisors tell you what happened | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/UyzLF3PMNQa54ZkLE8j7AT)) |
 | [059](approvals/059-save-and-load/index.html) | The save and load screen | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/M6c5iCL2gPq5rEj6woR1bT)) |
+| [060](approvals/060-version-0-4/index.html) | Version 0.4 for teammates | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/5HusVpNVbesKS7muDhy9nV)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

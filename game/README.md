@@ -350,6 +350,9 @@ and its replay meets the same fault. The button is in the saved games, and on th
 
 - **Older versions.** A recording from another version is refused, like a save, because other rules would play it out
   differently.
+- **From a teammate.** Play it with the code of the version they had, because the rules change before the version number
+  does: 0.4 is the commit that added `docs/versions/0.4`. If they sent text instead of a file,
+  `docs/approvals/060-version-0-4/source/recording.mjs` makes the file.
 - **Speed and pauses** are not in it. They never change the world.
 - **A game that was loaded** keeps its recording since the first day, because the save holds it.
 - **The day that is named** can be one too late: a fingerprint is read in twenty parts during the day.

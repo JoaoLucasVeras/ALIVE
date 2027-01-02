@@ -1,5 +1,5 @@
 /** The version of the game this code belongs to. A test keeps it equal to `package.json`. */
-export const GAME_VERSION = '0.3.0';
+export const GAME_VERSION = '0.4.0';
 
 /** Below zero when `a` came before `b`, zero when they are the same, above zero otherwise. */
 export function compareVersions(a: string, b: string): number {

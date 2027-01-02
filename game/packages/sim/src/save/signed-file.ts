@@ -12,7 +12,7 @@ declare const TextDecoder: new () => { decode(bytes: Uint8Array): string };
  *
  *     ALIVE save
  *     <fingerprint of everything after this line>
- *     {"game":"0.3.0","data":"<fingerprint of the design data>"}
+ *     {"game":"0.4.0","data":"<fingerprint of the design data>"}
  *     <the content>
  */
 const PRINT_LENGTH = 16;

@@ -4,7 +4,7 @@ import { AUTOMATIC_KEPT, replacedBy } from './save-list.ts';
 
 const MINUTE = 60_000;
 const at = (minutes: number, more: Partial<NewSave> = {}): NewSave => ({
-  ...{ game: 'a', course: 'a1', people: 'Ashvale', count: 10, size: 1, version: '0.3.0' },
+  ...{ game: 'a', course: 'a1', people: 'Ashvale', count: 10, size: 1, version: '0.4.0' },
   ...{ date: { year: 1, season: 'Spring', day: 1 }, tick: minutes * 600, at: minutes * MINUTE },
   ...more,
 });

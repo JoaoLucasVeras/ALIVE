@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 060</title>
+<meta name="claude:search" content="Approval report for sharing version 0.4 of the ALIVE browser game with teammates. Holds a preview of the updated versions page, a clip, test results, known problems and a decision. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+.shots .ph{max-width:300px}@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 060 · Revision 1</div>
+<h1>Version 0.4 for your teammates</h1>
+<p>This is the next version of the page your teammates use, with version 0.4 on it: the first one where the people live by themselves. It has notes on what is new, what to try, how to send a recording of a bug, and a question about speed. You approved it, and it is now on <a href="https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j">the page your teammates use</a>.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>59 of 59 for the page, and 1,197 of 1,197 for the game</dd></div><div><dt>Known problems</dt><dd>6, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 138, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="page/v04-clip.mp4" poster="page/v04-winter.jpg" controls muted playsinline preload="metadata"></video><figcaption>82 seconds, without sound. This is the clip your teammates will see. Time runs faster between the scenes than it can in the game</figcaption></figure>
+<h2>Try it yourself</h2>
+<p style="display:flex;flex-wrap:wrap;gap:10px"><button id="open">Open the page as teammates will see it</button><button id="game">Open only the game</button><button id="guest">Open the game without files</button></p>
+<p class="soft">Each fills this window, and a bar at the top closes it. The third one shows what somebody sees to whom the page cannot give files: press “Saves”, then “Save a recording”. Games you save here stay in this report and do not move to the real page.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody>
+<tr><td>The game</td><td>Version 0.4 as it is in <code>main</code>, with everything from report 043 and reports 045 to 059</td><td>Teammates can say whether it is fun and clear before more is built on it</td></tr>
+<tr><td>The version number</td><td>The top bar now says “Version 0.4”, and saves and recordings are marked 0.4</td><td>A report from a teammate names the right version. The rules did not change</td></tr>
+<tr><td>Recordings as text, new</td><td>claude.ai gives files only to some visitors, and never to people from outside who open a link. They now get the recording as text, with a button that copies it</td><td>Without it, the teammates who most need to send you a bug could not. I can turn that text into a file again and play it</td></tr>
+<tr><td>How to send a recording</td><td>Three steps on the page, and what a recording holds: the world, the people’s name and the choices</td><td>Your teammates can show a bug instead of describing it</td></tr>
+<tr><td>Does it feel slow?</td><td>Asks teammates to say so, and to press F3 and send a picture of the numbers</td><td>It replaces part of the postponed speed check, on real computers</td></tr>
+<tr><td>Four questions</td><td>Was it clear, was it fun and when did they stop, did choices matter, did it run smoothly</td><td>Answers we can use for version 0.5</td></tr>
+<tr><td>Versions 0.3, 0.2 and 0.1</td><td>Their whole pages stay, behind buttons at the bottom</td><td>Nothing your teammates had goes away</td></tr>
+</tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Is the page honest enough about how little there is to decide?</b> The first paragraph says it, and “What is not playable yet” lists the rest.</li>
+<li><b>Is the box with the recording as text clear?</b> It had no mockup, as I only found out now that it is needed. It is on this page only, not in the game itself, and uses the game’s colours and letters.</li>
+<li><b>May your first name be on the public page?</b> The game says “Found a bug? Send Lucas a recording”, as you approved in report 059. Anyone with the link can read it. I suggest keeping it. The page’s own notes say “the person who shared this page with you”.</li></ol>
+<h2>How it looks</h2>
+<p>There is no mockup for this page. It keeps the style of the page your teammates already have. The game’s own look was compared with the mockups in its earlier reports and has not changed.</p>
+<div class="shots"><figure><img src="old.jpg" alt="The page now, version 0.3"><figcaption>The page now, version 0.3</figcaption></figure><figure><img src="new.jpg" alt="The new page, version 0.4"><figcaption>The new page, version 0.4</figcaption></figure><figure><img src="dark.jpg" alt="Dark theme"><figcaption>Dark theme</figcaption></figure><figure><img src="copy.jpg" alt="The recording as text"><figcaption>The recording as text</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="Phone size"><figcaption>Phone size</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody>
+<tr><td>Everything opens and closes</td><td>The game, the larger world, and versions 0.3, 0.2 and 0.1, with real clicks, at 1440 × 860 in light, and 1000 × 700 and 390 × 844 in dark. The games of 0.3 and 0.2 were opened from their own pages too</td><td class=ok>Passed</td></tr>
+<tr><td>The game starts from the page</td><td>A people was named and its camp shown at all three sizes, the label says 0.4, and the saved games fit the screen</td><td class=ok>Passed</td></tr>
+<tr><td>The game does what the notes say</td><td>Days pass at double speed, the Steward speaks, a changed food choice gets its answer, and F3 shows its numbers</td><td class=ok>Passed</td></tr>
+<tr><td>Closing and coming back</td><td>The game was closed with the bar on day 12 and came back on day 11, with the same choice. A save under a name was still there after the page was loaded again</td><td class=ok>Passed</td></tr>
+<tr><td>Somebody who played 0.3</td><td>Version 0.3 was played first in the same browser. Version 0.4 starts and saves as usual</td><td class=ok>Passed</td></tr>
+<tr><td>A recording as text</td><td>It was copied, broken into lines as a message may do, and made into a file again. The replay checker played it: “The replay is the same as the game.”</td><td class=ok>Passed</td></tr>
+<tr><td>A recording as a file</td><td>With a stand-in for claude.ai: it gives the file, the visitor says no, it fails, and it never answers. The last two show the text</td><td class=ok>Passed</td></tr>
+<tr><td>Five years</td><td>In the world of the clip the camp had 49 people after five years, as the notes say</td><td class=ok>Passed</td></tr>
+<tr><td>Nothing broken or missing</td><td>No errors, every picture loads, the clip plays, nothing scrolls sideways, and nothing is stopped by rules like the online page’s</td><td class=ok>Passed</td></tr>
+<tr><td>The older versions are untouched</td><td>Their pages and games are the same, byte for byte, as those online now</td><td class=ok>Passed</td></tr>
+<tr><td>The game itself</td><td>1,197 tests, code style, types and the build. One test expected version 0.3 and was corrected for the new number, then passed</td><td class=ok>Passed</td></tr>
+<tr><td>The rules did not change</td><td>The fixed game and both recorded games come to the same fingerprints as before. The two recordings were only marked 0.4</td><td class=ok>Passed</td></tr>
+</tbody></table></div>
+<p class="soft" style="margin-top:12px">Tested in Chromium on Linux only. Not tested: your laptop, Windows, Firefox, Safari, a real phone, a screen reader, a large world’s speed, or the buttons of the online page, which I am not able to press. So whether claude.ai really gives a file, and the text to others, is only tested with a stand-in.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> each version ends with you approving it, and then teammates get it on the versions page with notes on what changed. You said “Yes” to sharing it before the speed check.</li>
+<li><b>New:</b> the page’s words, four pictures, the clip, and the box with the recording as text.</li>
+<li><b>New game rules and new software:</b> none.</li>
+<li><b>To know for later:</b> the public page must be allowed to offer files. That is a setting of the page, which I turned on with your approval.</li>
+<li><b>Checklist, added:</b> item 138, version 0.4 for teammates, in Now. That makes 64 done, 1 now and 73 left, 138 in all. Item 53, the speed check, stays in Left to do. With your approval item 138 moved to Done: 65 done, 0 now and 73 left.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>The speed was not measured</td><td>Somebody with a slow computer may find out first</td><td>The page asks them to tell you. Item 53 when you want it</td></tr>
+<tr><td>Saves and recordings belong to one version</td><td>Those of 0.4 will not open in 0.5. I can only play a recording with the code of 0.4, which stays in <code>main</code>’s history</td><td>The page says so. Item 98 makes old saves load</td></tr>
+<tr><td>Some visitors cannot download a save</td><td>It stays in their browser, and the game says so. Only recordings come as text, as saves are much larger</td><td>Listed on the page</td></tr>
+<tr><td>The camp stops at about 100 people and stays a camp</td><td>After about ten years little is new</td><td>Listed on the page. Items 61, 63 and 119</td></tr>
+<tr><td>Other browsers are untested</td><td>Someone with Safari or Firefox may see faults first</td><td>The page asks them to tell you</td></tr>
+<tr><td>Feedback has no fixed place</td><td>It goes to whoever shared the link, which is you</td><td>Tell me if you want one, such as a form or a group chat</td></tr>
+</tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 060</kbd> I update the page your teammates use, record your decision and merge this into <code>main</code>. The link stays the same, so they only need to open it again.</li><li><kbd>Approve 060 with changes</kbd> List the changes. I make them, then do the same.</li><li><kbd>Reject 060</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 1, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 060”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game and the page of revision 1, built on commit <code>5829bfc</code> and saved in the commit <code>e7a4857</code>. Afterwards only the records were added</td></tr><tr><th>Next</th><td>Your teammates play 0.4. I suggest item 60 next: research, and what the Stone technologies do. It begins with a breakdown and your go-ahead</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','page/index.html','the versions page');show('game','page/v04.html','version 0.4');show('guest','page/v04.html#guest','version 0.4, without files');
+</script></body></html>

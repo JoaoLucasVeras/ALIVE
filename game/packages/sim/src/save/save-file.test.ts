@@ -190,7 +190,7 @@ describe('a file from another version is refused', () => {
   it.each([
     ['0.2.9', 'older version'],
     ['0.0.30', 'older version'],
-    ['0.3.1', 'newer version'],
+    ['0.4.1', 'newer version'],
     ['0.10.0', 'newer version'],
     ['1.0.0', 'newer version'],
   ])('version %s: %s', async (game, problem) => {
