@@ -12,8 +12,12 @@ export function roomFor({ buildings }: Settlement, { defaults }: PeopleRules): F
   return fx(peopleInTents + houses * peoplePerHouse);
 }
 
-/** How many can work, as whole people. The rest are children and elders. */
-export function workersOf({ people }: Settlement, { defaults }: PeopleRules): number {
+/** How many can work, as whole people. The rest are children and elders, or away. */
+export function workersOf(
+  { people, away }: Pick<Settlement, 'people' | 'away'>,
+  { defaults }: PeopleRules,
+): number {
   const whole = fx(Math.trunc(people / SCALE));
-  return Math.trunc(div(mul(whole, defaults.people.workersPercent), fx(100)) / SCALE);
+  const grown = Math.trunc(div(mul(whole, defaults.people.workersPercent), fx(100)) / SCALE);
+  return Math.max(0, grown - away);
 }

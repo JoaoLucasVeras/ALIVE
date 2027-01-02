@@ -28,6 +28,7 @@ import type { Atlas } from './sprites/atlas.ts';
 import { ATLAS_SCALE } from './sprites/atlas.ts';
 import type { SpriteName } from './sprites/catalogue.ts';
 import { personAt } from './sprites/people.ts';
+import { ScoutsView } from './scouts-view.ts';
 import { Standing } from './standing.ts';
 import { Terrain } from './terrain.ts';
 import { Territory } from './territory.ts';
@@ -72,6 +73,7 @@ export class MapView {
   #camps: HomesView;
   #roads: RoadsView;
   #carriers: Carriers;
+  #scouts: ScoutsView;
   #palette: GroundPalette;
   #hard: HardLand;
   #season = ALWAYS_SUMMER;
@@ -98,6 +100,7 @@ export class MapView {
     this.#camps = new HomesView(map, atlas, (region) => this.#standing.near(region), look);
     this.#roads = new RoadsView(map, atlas, theme, this.#palette);
     this.#carriers = new Carriers(map, atlas);
+    this.#scouts = new ScoutsView(map, atlas);
     this.#fog = new Fog(map, theme);
     this.#outline = new Outline(map.size, theme);
     this.#theme = theme;
@@ -110,6 +113,7 @@ export class MapView {
       this.#standing.root,
       this.#roads.people,
       this.#carriers.root,
+      this.#scouts.root,
       ...(map.bands ? [] : [this.#territory.tints]),
       this.#tinLayer,
       this.#streets,
@@ -219,6 +223,7 @@ export class MapView {
     this.#roads.update(map);
     this.#camps.update(map);
     this.#carriers.update(map);
+    this.#scouts.update(map);
     this.#homeLabels.update(map);
     this.#dressPlants();
     this.#busy = this.#news = true;
@@ -252,6 +257,7 @@ export class MapView {
     const moment = seasonAt(days);
     this.showSeason(moment);
     this.#hard.showDay(days);
+    this.#scouts.showDay(days);
     this.#dressPlants();
     if (moment.along < 1) return;
     // The next season is drawn ahead of time, a little in each picture.
@@ -293,7 +299,8 @@ export class MapView {
   #findWays(): void {
     const until = performance.now() + WAYS_MS;
     const goOn = (): boolean => performance.now() < until;
-    if (this.#camps.prepare(goOn)) this.#carriers.prepare(this.#seconds, goOn);
+    if (!this.#scouts.prepare(goOn) || !this.#camps.prepare(goOn)) return;
+    this.#carriers.prepare(this.#seconds, goOn);
   }
 
   /** Draws a line around the regions the player picked, and around the one under the mouse. */
@@ -345,6 +352,7 @@ export class MapView {
     this.#roads.follow(camera);
     this.#camps.follow(camera);
     this.#carriers.follow(camera);
+    this.#scouts.follow(camera);
     this.#labels.follow(camera);
     this.#homeLabels.follow(camera);
     this.#redraw();
@@ -362,6 +370,7 @@ export class MapView {
     this.#camps.keepUp();
     this.#roads.keepUp();
     this.#carriers.animate(0, 0, true);
+    this.#scouts.animate(0, 0, true);
   }
 
   /** Moves people, carts, smoke and waves on. */
@@ -370,6 +379,7 @@ export class MapView {
     this.#camps.animate(time, seconds);
     this.#roads.animate(time, seconds);
     this.#carriers.animate(time, seconds);
+    this.#scouts.animate(time, seconds);
     this.#smokeFar?.animate(time);
     for (const { sprite, road, speed, start } of this.#carts) {
       const along = (time * speed + start) % 2;

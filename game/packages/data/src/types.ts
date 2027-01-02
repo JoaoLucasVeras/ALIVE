@@ -397,6 +397,20 @@ export interface Defaults {
   };
   /** How many regions around it a people sees from each of these. */
   sight: { ownedRegion: number; settlement: number; scout: number };
+  /** How people explore. One scout of a people is out at a time. */
+  scouts: {
+    /** How long it takes to walk into a region, and into one that is mostly mountains. */
+    daysPerRegion: number;
+    daysPerMountain: number;
+    /** A scout is home again within so many days. */
+    tripDays: number;
+    /** The first day on which one may leave. */
+    firstDay: number;
+    /** A smaller place sends nobody. */
+    peopleAtHome: number;
+    /** From the day one sets off to the day the next one may, by the Exploration priority. On Low nobody goes. */
+    everyDays: { normal: number; high: number };
+  };
   landmarksPerCity: number;
   /** How long it takes until a place has given up one role for another. */
   roleChangeDays: number;

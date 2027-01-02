@@ -316,6 +316,8 @@ How far a people sees. What it no longer sees stays on its map, without who hold
 | A settlement | 2 regions around every region it covers |
 | A scout | 2 regions around it |
 
+With Exploration on Normal a scout sets off every 60 days, on High every 30 days, and on Low never. The first one goes after 20 days. Scouts go only from a place with at least 10 people where nothing is in danger, and a people has one on the way at a time. They cross a region in 2 days and a mountain in 4, go only over land, and are home again within 30 days. Until then their home has one worker fewer.
+
 ### Making goods
 
 Recipe amounts are listed with each good below (for example "clay x2, charcoal").

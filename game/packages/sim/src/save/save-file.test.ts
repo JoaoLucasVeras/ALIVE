@@ -1,3 +1,4 @@
+import { createScout } from '../mover.ts';
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { fnv1a64Bytes } from '@alive/data/hash';
@@ -43,7 +44,7 @@ function livedIn(settings: Partial<WorldSettings> = {}, map = testMap()): World 
     home.owner = civ;
     setClaim(home, civ, fx(3.5));
     world.settlements.push({ ...createSettlement(civ, civ, region), people: fx(31.25) });
-    world.movers.push({ id: civ, civ, kind: 'scout', region });
+    world.movers.push(createScout(civ, civ, region));
   });
   world.civilisations[0]?.mapsFrom.push(1);
   return world;

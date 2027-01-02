@@ -1,6 +1,6 @@
 import type { Container } from 'pixi.js';
 import { TEAMS } from './builders.ts';
-import { countsOf, REST } from './crowd-counts.ts';
+import { atHome, countsOf, REST } from './crowd-counts.ts';
 import { Crowd } from './crowd.ts';
 import { HearthSmoke } from './hearth-smoke.ts';
 import { PlaceGround } from './place-ground.ts';
@@ -100,7 +100,7 @@ export class HomeLife {
     const onRoads = tradeWays(this.#map).has(home.id);
     const building = 2 * Math.min(TEAMS, home.underway?.length ?? 0);
     let resting = 0;
-    const counts = countsOf(home.people, jobs).filter(({ key, drawn }) => {
+    const counts = countsOf(atHome(home), jobs).filter(({ key, drawn }) => {
       if (key === 'build') resting += Math.max(0, drawn - building);
       if (key === REST) resting += drawn;
       return key !== REST && key !== 'build' && !(key === 'haul' && onRoads);

@@ -28,7 +28,8 @@ function begin(
     seed,
     civilisations: 1,
     size: 'small',
-    openings: [{ wayOfLife: life }],
+    // Scouts have tests of their own.
+    openings: [{ wayOfLife: life, focus: { exploration: 'low' } }],
   } as const;
   const world = startGame(settings, data);
   const [home] = world.settlements;

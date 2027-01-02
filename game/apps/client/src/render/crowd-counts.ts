@@ -1,6 +1,7 @@
 import type { Workers } from '@alive/sim';
 import { shareWorkers } from '@alive/sim';
 import { fx } from '@alive/data/fx';
+import type { MapHome } from './sample-map.ts';
 
 /** Up to this many people everybody is drawn. Above it one more for every five. */
 const EVERYBODY = 30;
@@ -12,6 +13,10 @@ export const drawnOf = (people: number): number =>
   people <= EVERYBODY
     ? people
     : Math.min(MOST, EVERYBODY + Math.round((people - EVERYBODY) / ONE_OF));
+
+/** Those of a place who are not on the way somewhere. */
+export const atHome = ({ people, away = 0 }: Pick<MapHome, 'people' | 'away'>): number =>
+  Math.max(0, people - away);
 
 /** A job by one word: the resource, the recipe, or the kind of work. */
 export const keyOf = (job: Workers): string =>

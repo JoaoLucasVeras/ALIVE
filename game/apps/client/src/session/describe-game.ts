@@ -62,12 +62,18 @@ export function describeGame(
     messages: news?.messages ?? [],
     advisors: {
       Steward: { text: stewardStatus(world) },
-      Pathfinder: pathfinderStatus(world),
+      Pathfinder: pathfinderLine(world),
       Scholar: scholarStatus(world),
       ...WAITING,
     },
     ...(stopped !== undefined && { stopped }),
   };
+}
+
+/** The line of the Pathfinder: the land, and whether somebody explores. */
+function pathfinderLine(world: WorldState): AdvisorStatus {
+  const status = pathfinderStatus(world);
+  return world.movers.length > 0 ? { ...status, text: `${status.text} A scout is out.` } : status;
 }
 
 /** The latest era whose opening technology the people knows. The first era needs none. */

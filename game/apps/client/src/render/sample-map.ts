@@ -37,6 +37,8 @@ export interface MapHome {
   tier: Tier;
   /** Whole people. */
   people: number;
+  /** How many of them are on the way somewhere, so not seen at home. Left out when nobody is. */
+  away?: number;
   /** Its centre, and how many regions it covers. */
   cell: Cell;
   regions: number;
@@ -54,6 +56,18 @@ export interface Underway {
   at: number;
   /** How much of the work is done, from 0 to 1. */
   done: number;
+}
+
+/** Somebody who explores, on the way from one region to the next. */
+export interface MapScout {
+  id: number;
+  /** The id of their home. */
+  home: number;
+  from: Cell;
+  to: Cell;
+  /** When they set off from there, and when they arrive, in days since the game began. */
+  left: number;
+  arrives: number;
 }
 
 /** A road between two regions that touch, or one that is being laid there. */
@@ -98,6 +112,8 @@ export interface SampleMap {
   bands?: boolean;
   /** The settlements, the first home first. */
   homes: readonly MapHome[];
+  /** Who explores, sorted by id. */
+  scouts?: readonly MapScout[];
   /** The mockup's own villages and towns. */
   settlements: SampleSettlement[];
   /** A light band along the coast, seen from far away. From mockup 0.2, as 0.1 has none. */

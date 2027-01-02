@@ -10,7 +10,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | **The mockup of the opening, camp and panels** | **0.1**, approved 2026-12-18, still current for these | [mockups/ALIVE-mockup-0.1.html](mockups/ALIVE-mockup-0.1.html) |
 | **The version teammates play** | **0.4** | [versions/0.4](versions/0.4/index.html) and the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j) |
 | **The real game** | **0.4** is finished besides the postponed speed check, **0.5** is next | [`game/`](../game/README.md), started with `npm run dev` |
-| **The completion checklist** | Done, Now and Left to do, of 2027-01-01. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
+| **The completion checklist** | Done, Now and Left to do, of 2027-01-02. No fixed release date | [CHECKLIST.md](CHECKLIST.md) |
 | **The plan** | Build order of 2026-12-21, 13 versions, approved the same day | [BUILD_PLAN.md](BUILD_PLAN.md#build-order) |
 | **How we work** | Rules and the report format | [WORKFLOW.md](WORKFLOW.md) |
 | **Brainstorm** | Ideas not yet in the design | [BRAINSTORM.md](BRAINSTORM.md) |
@@ -92,6 +92,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [064](approvals/064-spreading/index.html) | Places that spread over several regions | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/V899133mokhxacxoEAp5qT)) |
 | [065](approvals/065-technology-tree/index.html) | The technology tree, in the game | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/AwZYpUbLmMvhMLb7iVpGod)) |
 | [067](approvals/067-claims/index.html) | Claims and borders | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/RQpH2RuvJ4cjn2cFDN179V)) |
+| [068](approvals/068-scouts/index.html) | Scouts | Waiting for Lucas's decision |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

@@ -1,3 +1,4 @@
+import type { GameData } from '@alive/data';
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { neighbourIds } from '@alive/hex';
@@ -16,6 +17,7 @@ import {
   planBuilding,
   putIn,
   rng,
+  sendScout,
   step,
   TICKS_PER_DAY,
   WITHOUT_AI,
@@ -49,7 +51,7 @@ export function playFixedGame(
   const walkLuck = rng.createStream(seed, 'test scouts');
   for (let i = 0; i < ticks; i++) {
     if (world.tick % TICKS_PER_DAY === 0) {
-      wander(world, walkLuck);
+      explore(world, data, walkLuck);
       changeRoad(world);
     }
     step(world, data, randomCommands(commandLuck), WITHOUT_AI);
@@ -94,7 +96,7 @@ const CAMPS: readonly { plan: WorkPlan; tools: Fx }[] = [
   },
 ];
 
-/** A camp and a scout for each people, until the game makes its own. The first two share maps. */
+/** A camp for each people. The first two share maps. */
 function settle(world: World): void {
   world.starts.forEach((region, civ) => {
     const store = createStore(civ);
@@ -108,7 +110,6 @@ function settle(world: World): void {
       ...{ ...camp, people: fx(10), store: civ, buildings },
       plan: plan.map((row) => ({ ...row })),
     });
-    world.movers.push({ id: civ, civ, kind: 'scout', region });
     const start = world.regions[region];
     if (start) start.owner = civ;
   });
@@ -143,11 +144,10 @@ function changeRoad(world: World): void {
 const nextTo = ({ size, regions }: World, home: number): number =>
   neighbourIds(size, home).find((id) => regions[id]?.mix[0]?.terrain !== 'sea') ?? home;
 
-/** Each scout takes one step a day in any direction. */
-function wander(world: World, luck: rng.RngStream): void {
-  for (const mover of world.movers) {
-    const near = neighbourIds(world.size, mover.region);
-    mover.region = near[rng.int(luck, near.length)] ?? mover.region;
+/** Each camp sends a scout on some days, drawn by luck, also when one of its own is still on the way. */
+function explore(world: World, data: GameData, luck: rng.RngStream): void {
+  for (const home of world.settlements) {
+    if (rng.chance(luck, fx(0.05))) sendScout(world, home, data);
   }
 }
 

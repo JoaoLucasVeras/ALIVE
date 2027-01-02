@@ -172,8 +172,13 @@ function describeOthers(home: Settlement, people: number): string | undefined {
   if (busy === 0) return undefined;
   const able = workersOf(home, DESIGN);
   const free = able - busy;
-  const idle = free > 0 ? `, and ${free} ${free === 1 ? 'has' : 'have'} no work` : '';
-  return `${people - able} are children and elders${idle}.`;
+  const parts = [
+    `${people - able - home.away} are children and elders`,
+    ...(home.away > 0 ? [`${home.away} ${home.away === 1 ? 'is' : 'are'} out scouting`] : []),
+    ...(free > 0 ? [`${free} ${free === 1 ? 'has' : 'have'} no work`] : []),
+  ];
+  const last = parts.length > 1 ? `, and ${parts.pop()}` : '';
+  return `${parts.join(', ')}${last}.`;
 }
 
 function describeStores(

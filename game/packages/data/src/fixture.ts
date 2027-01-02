@@ -182,6 +182,10 @@ export function smallGameData() {
         },
       },
       sight: { ownedRegion: 1, settlement: 2, scout: 2 },
+      scouts: {
+        ...{ daysPerRegion: 2, daysPerMountain: 4, tripDays: 30, firstDay: 20, peopleAtHome: 10 },
+        everyDays: { normal: 60, high: 30 },
+      },
       landmarksPerCity: 1,
       roleChangeDays: 60,
     },

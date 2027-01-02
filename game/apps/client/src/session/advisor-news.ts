@@ -1,4 +1,4 @@
-import type { LifeArea, Settlement } from '@alive/sim';
+import type { LifeArea, Mover, Settlement } from '@alive/sim';
 import { LIFE_AREAS, TICKS_PER_DAY } from '@alive/sim';
 import { LIFE } from '../panels/words.ts';
 import { NEW_WAYS } from './advisor-words.ts';
@@ -9,6 +9,7 @@ import { DESIGN } from './design-data.ts';
 import { hardshipNews } from './hardship-news.ts';
 import { landSayings, spreadText } from './land-words.ts';
 import { learnedText, scholarSayings } from './scholar-says.ts';
+import { backText, leftText, scoutSayings } from './scout-says.ts';
 import type { PlaceBefore } from './place-news.ts';
 import { placeNews, placeNow } from './place-news.ts';
 import type { Advisor, Message } from './session-view.ts';
@@ -74,6 +75,7 @@ export interface KeptNews {
   known?: readonly string[];
   hardships?: readonly string[];
   places?: [number, PlaceBefore][];
+  scouts?: [number, Mover][];
   events: readonly Event[];
 }
 
@@ -100,6 +102,8 @@ export class AdvisorNews {
   #hardships: readonly string[];
   /** How large each place was yesterday, and its roles. */
   readonly #places: Map<number, PlaceBefore>;
+  /** Who was out on the last day, by id. */
+  #scouts: Map<number, Mover>;
   #events: readonly Event[];
 
   /** For a game that was saved, give what `kept` was then. */
@@ -117,6 +121,7 @@ export class AdvisorNews {
     this.#known = kept?.known;
     this.#hardships = kept?.hardships ?? [];
     this.#places = new Map(kept?.places);
+    this.#scouts = new Map(kept?.scouts);
     this.#events = kept?.events ?? [];
   }
 
@@ -137,6 +142,7 @@ export class AdvisorNews {
       ...(this.#known && { known: this.#known }),
       hardships: this.#hardships,
       places: [...this.#places],
+      scouts: [...this.#scouts],
       events: this.#events,
     };
   }
@@ -177,8 +183,9 @@ export class AdvisorNews {
     }
     this.#watchWays(world);
     this.#watchLearning(world);
+    this.#watchScouts(world);
     this.#events = this.#events.filter(({ until }) => day <= until);
-    this.#tell(world, [...this.#events, ...all]);
+    this.#tell(world, [...this.#events, ...scoutSayings(world), ...all]);
   }
 
   /** Says the one thing that matters most, when it is time again and it is new. */
@@ -340,6 +347,31 @@ export class AdvisorNews {
         text: learnedText(id),
         until: this.#day + 2 * ANSWER_DAYS,
       });
+    }
+  }
+
+  /** When a scout leaves and what they have seen. What they bring home keeps for two minutes. */
+  #watchScouts(world: WorldState): void {
+    const before = this.#scouts;
+    this.#scouts = new Map(world.movers.map((mover) => [mover.id, mover]));
+    const isOut = ({ id, since }: Mover, list: typeof before): boolean =>
+      list.get(id)?.since === since;
+    const tell = (key: number, rank: number, text: string, until: number, home: number): void => {
+      this.#events = this.#events.filter(({ topic }) => topic !== 'scout');
+      const news = { advisor: 'Pathfinder', topic: 'scout', level: 'note' } as const;
+      this.#tellLater({ ...news, key: `${key} ${rank}`, rank, text, until, home });
+    };
+    for (const scout of before.values()) {
+      const home = world.settlements.find(({ id }) => id === scout.home);
+      if (isOut(scout, this.#scouts) || !home || home.people === 0) continue;
+      const text = backText(world, home, scout, this.#day - scout.since);
+      tell(scout.since, 4, text, this.#day + 2 * ANSWER_DAYS, home.id);
+    }
+    for (const scout of this.#scouts.values()) {
+      if (isOut(scout, before)) continue;
+      // What the one before them saw matters more than that somebody left again.
+      if (this.#events.some(({ topic }) => topic === 'scout')) continue;
+      tell(scout.since, 3, leftText(world, scout), this.#day + ANSWER_DAYS, scout.home);
     }
   }
 

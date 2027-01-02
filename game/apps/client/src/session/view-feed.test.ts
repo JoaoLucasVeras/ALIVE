@@ -4,6 +4,7 @@ import { neighbourIds } from '@alive/hex';
 import { isWater, testMap } from '@alive/mapgen';
 import type { System, World } from '@alive/sim';
 import {
+  createScout,
   buildRoad,
   createSettlement,
   createWorld,
@@ -35,7 +36,7 @@ function camps(seed = 5): World {
   const world = createWorld({ seed, civilisations: 3 }, data, testMap());
   world.starts.forEach((region, civ) => {
     world.settlements.push(createSettlement(civ, civ, region));
-    world.movers.push({ id: civ, civ, kind: 'scout', region });
+    world.movers.push(createScout(civ, civ, region));
     const home = world.regions[region];
     if (home) home.owner = civ;
   });
@@ -102,12 +103,7 @@ const stir: System = {
       }
       case 11:
         world.movers = world.movers.filter(({ id }) => id !== rng.int(luck, 40));
-        world.movers.push({
-          id: (world.movers.at(-1)?.id ?? -1) + 1,
-          civ: people.id,
-          kind: 'scout',
-          region: region.id,
-        });
+        world.movers.push(createScout((world.movers.at(-1)?.id ?? -1) + 1, people.id, region.id));
         break;
       case 12: {
         const next = world.regions[any(neighbourIds(world.size, region.id))];

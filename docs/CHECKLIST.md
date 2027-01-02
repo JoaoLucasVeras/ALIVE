@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2027-01-01. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2027-01-02. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 71 done, 0 now, 67 left to do (138 items).
+Count on 2027-01-02: 71 done, 1 now, 66 left to do (138 items).
 
 ## Done
 
@@ -216,7 +216,9 @@ Count on 2027-01-01: 71 done, 0 now, 67 left to do (138 items).
 
 ## Now
 
-Nothing in the game's rules. The next step there is item 63. Each step needs a breakdown and Lucas's go-ahead first.
+- [ ] **120. Scouts:** one of your people walks out, lifts the fog two regions around them and comes home, as Exploration
+  says. The Pathfinder tells what they found. Lucas moved it before item 63 on 2027-01-02, so that new camps have known
+  land to go to. Report 068 waits for Lucas's decision. (A40)
 
 ## Left to do
 
@@ -233,7 +235,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
   region needs a mockup. Moved here on 2027-01-01, right after item 119, so that a village is soon drawn on all its
   land. (B25)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
-- [ ] **120. Scouts.** (A40)
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **121. From band to tribe,** the first step of item 19. (A39)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)

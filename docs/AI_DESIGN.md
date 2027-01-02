@@ -69,6 +69,13 @@ already proves that no chain is endless.
 - **Stopgap:** if every way arrives after the store runs out, a simpler replacement is made
   meanwhile, such as flint tools.
 
+### When scouts leave
+
+Scouting is not planned with the day's work, because one person is away for weeks. Each morning, before the work is
+handed out, a people sends a scout when Exploration allows it, no scout is out, enough days have passed since the last
+one left, and a place has enough people and nothing in danger (report 068). The scout goes where a day of walking shows
+the most unseen land. The numbers are in [TECH_TREE.md](TECH_TREE.md#sight).
+
 ### What to learn next
 
 People choose what to learn by themselves (report 061). First comes what is of use where they live: nobody makes nets
