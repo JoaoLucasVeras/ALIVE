@@ -16,7 +16,9 @@ export function nextToLearn(here: Look, data: GameData): string | null {
   // What they are learning now counts as known, as it will be by then.
   const then = [...known, ...(research.technology ? [research.technology] : [])];
   const open = data.technologies.filter(
-    (row) => canLearn(then, row, data) && row.needs.every(({ good }) => supplies.canGet(good)),
+    (row) =>
+      canLearn(then, row, data) &&
+      row.needs.every(({ good, qty }) => here.held(good) >= qty || supplies.canGet(good)),
   );
   // Nobody changes their mind while they fetch what it needs.
   if (open.some(({ id }) => id === research.next)) return research.next;
@@ -27,7 +29,11 @@ export function nextToLearn(here: Look, data: GameData): string | null {
 }
 
 /** Nets are of no use without fish. What does not ask for anything nearby always helps. */
-function helpsHere({ effects }: Technology, { lying }: Look): boolean {
+function helpsHere({ effects }: Technology, { lying, home, seesCold }: Look): boolean {
+  // Warm clothes are for those who could settle the cold land they have seen. A camp sends nobody.
+  if (effects.some((effect) => effect.type === 'land' && effect.temperatures.length > 0)) {
+    return home.tier !== 'camp' && seesCold;
+  }
   const near = (resources: readonly string[]): boolean => resources.some((id) => lying.has(id));
   return effects.some((effect) => {
     if (effect.type === 'yield') return near(effect.resources);

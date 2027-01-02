@@ -39,9 +39,8 @@ function ownEyes(world: World, sight: SightRules['defaults']['sight']): Uint8Arr
   for (const { civ, regions } of world.settlements) {
     if (civ !== null) for (const id of regions) from[civ]?.push([id, sight.settlement]);
   }
-  for (const { civ, region, kind } of world.movers) {
-    if (kind === 'scout') from[civ]?.push([region, sight.scout]);
-  }
+  // Settlers look around as scouts do.
+  for (const { civ, region } of world.movers) from[civ]?.push([region, sight.scout]);
   return from.map((places) => spread(world, places));
 }
 

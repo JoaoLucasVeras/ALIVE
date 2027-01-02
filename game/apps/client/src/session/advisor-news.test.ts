@@ -51,8 +51,9 @@ function play({
 describe('the advisors over ten years', () => {
   const game = play();
   game.pass(600);
-  // Droughts, floods, a new village and new land are told on their day, and have their own tests.
-  const ofLand = /rain|drought|river|water|We are a village now|We have spread to/;
+  // Droughts, floods, a new village, new land and settlers are told on their day, and have their own tests.
+  const ofLand =
+    /rain|drought|river|water|We are a village now|We have spread to|ten of us have left|settlers have founded/;
   const calm = game.said().filter(({ level, text }) => level !== 'urgent' && !ofLand.test(text));
 
   it('say what happened and why, in whole sentences', () => {
@@ -62,8 +63,8 @@ describe('the advisors over ten years', () => {
       expect(text).not.toMatch(/undefined|NaN|\[|\b0 /);
       expect(text.length).toBeLessThan(120);
     }
-    // What scouts do and see has its own test.
-    const others = calm.filter(({ text }) => !/scout/.test(text));
+    // What scouts do, and why nobody founds a camp, has its own tests.
+    const others = calm.filter(({ text }) => !/scout|new camp|road/.test(text));
     expect(others.length).toBeGreaterThan(5);
     const whys = others.filter(({ text }) => /, so |, though |waits for|ready/.test(text));
     expect(whys).toEqual(others);

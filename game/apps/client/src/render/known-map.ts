@@ -3,7 +3,7 @@ import type { GridSize } from '@alive/hex';
 import { idToCell } from '@alive/hex';
 import type { Land, Terrain as Ground } from '@alive/mapgen';
 import type { RegionView } from '@alive/sim';
-import { emptyRegions, TICKS_PER_DAY } from '@alive/sim';
+import { emptyRegions, roadBetween, TICKS_PER_DAY } from '@alive/sim';
 import { DESIGN } from '../session/design-data.ts';
 import type { PlayerView } from '../session/player-view.ts';
 import { sameData } from '../session/same-data.ts';
@@ -131,14 +131,31 @@ function changesRivers(old: SampleMap, map: SampleMap, id: number): boolean {
   );
 }
 
-/** The world has only finished dirt roads yet. Work on roads comes with expansion, and paving later. */
-const linksOf = ({ size, roads }: PlayerView): RoadLink[] =>
-  roads.map(({ id, from, to }) => ({ id, from: idToCell(size, from), to: idToCell(size, to) }));
+/** The finished roads, and those that people are laying, sorted by id. Paving comes later. */
+function linksOf({ size, roads, settlements }: PlayerView): RoadLink[] {
+  const links = new Map<number, RoadLink>(
+    roads.map(({ id, from, to }) => [
+      id,
+      { id, from: idToCell(size, from), to: idToCell(size, to) },
+    ]),
+  );
+  for (const { road } of settlements) {
+    road?.way.slice(1).forEach((end, i) => {
+      const { id, from, to } = roadBetween({ size }, road.way[i] ?? end, end);
+      if (links.has(id)) return;
+      const done = i === road.laid ? road.work / DESIGN.defaults.roads.workPerRegion : 0;
+      links.set(id, { id, from: idToCell(size, from), to: idToCell(size, to), done });
+    });
+  }
+  return [...links.values()].sort((a, b) => a.id - b.id);
+}
 
 const scoutsOf = ({ size, movers }: PlayerView): MapScout[] =>
-  movers.map(({ id, home, region, to, left, arrives }) => ({
-    ...{ id, home, from: idToCell(size, region), to: idToCell(size, to) },
-    ...{ left: left / TICKS_PER_DAY, arrives: arrives / TICKS_PER_DAY },
+  movers.map((mover) => ({
+    ...{ id: mover.id, home: mover.home },
+    ...(mover.kind === 'settlers' && { people: Math.floor(toNumber(mover.people)) }),
+    ...{ from: idToCell(size, mover.region), to: idToCell(size, mover.to) },
+    ...{ left: mover.left / TICKS_PER_DAY, arrives: mover.arrives / TICKS_PER_DAY },
   }));
 
 function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {

@@ -1,4 +1,4 @@
-import type { LifeArea, Mover, Settlement } from '@alive/sim';
+import type { LifeArea, Mover, Scout, Settlement, Settlers } from '@alive/sim';
 import { LIFE_AREAS, TICKS_PER_DAY } from '@alive/sim';
 import { LIFE } from '../panels/words.ts';
 import { NEW_WAYS } from './advisor-words.ts';
@@ -10,6 +10,15 @@ import { hardshipNews } from './hardship-news.ts';
 import { landSayings, spreadText } from './land-words.ts';
 import { learnedText, scholarSayings } from './scholar-says.ts';
 import { backText, leftText, scoutSayings } from './scout-says.ts';
+import {
+  foundedText,
+  roadBegunText,
+  roadReadyText,
+  roadSayings,
+  settlersLeftText,
+  settlerSayings,
+  turnedBackText,
+} from './settler-says.ts';
 import type { PlaceBefore } from './place-news.ts';
 import { placeNews, placeNow } from './place-news.ts';
 import type { Advisor, Message } from './session-view.ts';
@@ -76,6 +85,7 @@ export interface KeptNews {
   hardships?: readonly string[];
   places?: [number, PlaceBefore][];
   scouts?: [number, Mover][];
+  roads?: [number, number][];
   events: readonly Event[];
 }
 
@@ -103,7 +113,9 @@ export class AdvisorNews {
   /** How large each place was yesterday, and its roles. */
   readonly #places: Map<number, PlaceBefore>;
   /** Who was out on the last day, by id. */
-  #scouts: Map<number, Mover>;
+  #movers: Map<number, Mover>;
+  /** To which place each place was laying a road on the last day. */
+  #roads: Map<number, number> | undefined;
   #events: readonly Event[];
 
   /** For a game that was saved, give what `kept` was then. */
@@ -121,7 +133,8 @@ export class AdvisorNews {
     this.#known = kept?.known;
     this.#hardships = kept?.hardships ?? [];
     this.#places = new Map(kept?.places);
-    this.#scouts = new Map(kept?.scouts);
+    this.#movers = new Map(kept?.scouts);
+    this.#roads = kept?.roads && new Map(kept.roads);
     this.#events = kept?.events ?? [];
   }
 
@@ -142,7 +155,8 @@ export class AdvisorNews {
       ...(this.#known && { known: this.#known }),
       hardships: this.#hardships,
       places: [...this.#places],
-      scouts: [...this.#scouts],
+      scouts: [...this.#movers],
+      ...(this.#roads && { roads: [...this.#roads] }),
       events: this.#events,
     };
   }
@@ -167,6 +181,9 @@ export class AdvisorNews {
     this.#day = day;
     const runsOut = soonEmpty(world, history);
     const all: (Saying & { home?: Settlement['id'] })[] = [];
+    const before = this.#movers;
+    this.#movers = new Map(world.movers.map((mover) => [mover.id, mover]));
+    if (!first) this.#watchSettlers(world, before);
     for (const home of world.settlements) {
       this.#watchBuildings(home, first);
       const past: Past = { hadTools: this.#hadTools(world, home, first), firstDay: day === 0 };
@@ -177,15 +194,17 @@ export class AdvisorNews {
         ...sayings(world, home, runsOut),
         ...landSayings(world, home),
         ...scholarSayings(world, home),
+        ...roadSayings(world.settlements, home),
       ];
       const calm = everybody.filter(({ topic }) => !this.#isUrgent(home, topic));
       all.push(...calm.map((saying) => ({ ...saying, home: home.id })));
     }
     this.#watchWays(world);
     this.#watchLearning(world);
-    this.#watchScouts(world);
+    this.#watchScouts(world, before);
+    this.#watchRoads(world);
     this.#events = this.#events.filter(({ until }) => day <= until);
-    this.#tell(world, [...this.#events, ...scoutSayings(world), ...all]);
+    this.#tell(world, [...this.#events, ...scoutSayings(world), ...settlerSayings(world), ...all]);
   }
 
   /** Says the one thing that matters most, when it is time again and it is new. */
@@ -351,27 +370,72 @@ export class AdvisorNews {
   }
 
   /** When a scout leaves and what they have seen. What they bring home keeps for two minutes. */
-  #watchScouts(world: WorldState): void {
-    const before = this.#scouts;
-    this.#scouts = new Map(world.movers.map((mover) => [mover.id, mover]));
-    const isOut = ({ id, since }: Mover, list: typeof before): boolean =>
-      list.get(id)?.since === since;
+  #watchScouts(world: WorldState, before: ReadonlyMap<number, Mover>): void {
+    const scoutsIn = (list: Iterable<Mover>): Scout[] =>
+      [...list].filter((mover) => mover.kind === 'scout');
     const tell = (key: number, rank: number, text: string, until: number, home: number): void => {
       this.#events = this.#events.filter(({ topic }) => topic !== 'scout');
       const news = { advisor: 'Pathfinder', topic: 'scout', level: 'note' } as const;
       this.#tellLater({ ...news, key: `${key} ${rank}`, rank, text, until, home });
     };
-    for (const scout of before.values()) {
+    for (const scout of scoutsIn(before.values())) {
       const home = world.settlements.find(({ id }) => id === scout.home);
-      if (isOut(scout, this.#scouts) || !home || home.people === 0) continue;
+      if (isOut(scout, this.#movers) || !home || home.people === 0) continue;
       const text = backText(world, home, scout, this.#day - scout.since);
       tell(scout.since, 4, text, this.#day + 2 * ANSWER_DAYS, home.id);
     }
-    for (const scout of this.#scouts.values()) {
+    for (const scout of scoutsIn(this.#movers.values())) {
       if (isOut(scout, before)) continue;
       // What the one before them saw matters more than that somebody left again.
       if (this.#events.some(({ topic }) => topic === 'scout')) continue;
       tell(scout.since, 3, leftText(world, scout), this.#day + ANSWER_DAYS, scout.home);
+    }
+  }
+
+  /** People who leave for good, and a new place, are too large to wait for a turn. */
+  #watchSettlers(world: WorldState, before: ReadonlyMap<number, Mover>): void {
+    const settlersIn = (list: Iterable<Mover>): Settlers[] =>
+      [...list].filter((mover) => mover.kind === 'settlers');
+    const homeOf = ({ home }: Settlers) => world.settlements.find(({ id }) => id === home);
+    for (const settlers of settlersIn(this.#movers.values())) {
+      if (isOut(settlers, before)) continue;
+      this.#add('note', settlersLeftText(world, settlers), homeOf(settlers), 'Pathfinder');
+    }
+    for (const settlers of settlersIn(before.values())) {
+      if (isOut(settlers, this.#movers)) continue;
+      const camp = world.settlements.find(
+        ({ id, regions }) => regions[0] === settlers.goal && !this.#places.has(id),
+      );
+      const [end] = world.settlements.filter(({ regions }) => regions[0] === settlers.goal);
+      if (camp) {
+        this.#add('note', foundedText(world, camp, homeOf(settlers)), camp, 'Pathfinder');
+      } else if (end) {
+        this.#add('note', turnedBackText(end.name || this.#people), end, 'Pathfinder');
+      }
+    }
+  }
+
+  /** When work on a road begins, and when two places share a store. */
+  #watchRoads({ settlements }: WorldState): void {
+    const before = this.#roads;
+    this.#roads = new Map(settlements.flatMap(({ id, road }) => (road ? [[id, road.to]] : [])));
+    if (!before) return;
+    for (const home of settlements) {
+      const [was, is] = [before.get(home.id), this.#roads.get(home.id)];
+      if (was === is) continue;
+      const tell = (to: number, rank: number, text: (place: string) => string): void => {
+        const end = settlements.find(({ id }) => id === to);
+        if (!end) return;
+        this.#events = this.#events.filter(({ topic }) => topic !== `road ${to}`);
+        this.#tellLater({
+          ...{ advisor: 'Pathfinder', topic: `road ${to}`, key: `${rank}`, level: 'note', rank },
+          ...{ text: text(end.name || this.#people), until: this.#day + 2 * ANSWER_DAYS },
+          home: home.id,
+        });
+      };
+      const joined = settlements.find(({ id }) => id === was)?.store === home.store;
+      if (was !== undefined && joined) tell(was, 5, roadReadyText);
+      if (is !== undefined) tell(is, 4, roadBegunText);
     }
   }
 
@@ -414,6 +478,10 @@ export class AdvisorNews {
     this.#messages = this.#messages.map((one) => (one.id === message.id ? danger.message : one));
   }
 }
+
+/** Whether the same people are still on the way. An id is used again once nobody has it. */
+const isOut = ({ id, since }: Mover, list: ReadonlyMap<number, Mover>): boolean =>
+  list.get(id)?.since === since;
 
 /** In how many days food and tools run out if it goes on as now, where that is within a season. */
 function soonEmpty(

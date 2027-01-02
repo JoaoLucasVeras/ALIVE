@@ -105,11 +105,11 @@ Plain data, easy to save and compare:
 | --- | --- |
 | Map | Hex regions (axial coordinates): terrain mix, climate, rivers, special sites, owner, claim strengths, fog per civilisation |
 | Deposits | Per region: forests, game, fish, quarries, ore and tin veins, coal and oil, with what is left and the full size. Farmland fertility is kept in the region itself |
-| Civilisations | Guidance (focus, orders, way of life), how far a changed way of life has settled in, known technologies, research progress, trust with others, who shares maps with it, when the last scout left, advisor messages |
+| Civilisations | Guidance (focus, orders, way of life), how far a changed way of life has settled in, known technologies, research progress, trust with others, who shares maps with it, when the last scout and the last settlers left and what holds the next ones back, advisor messages |
 | Settlements | Region(s), tier, population, role(s) and the one it changes to, buildings, people who are away, workers by job, goods being made and why one stopped, buildings wanted and the work done on them, the AI's reasons of the day, stores link |
 | Roads | One row for each pair of neighbouring regions with a road between them |
 | Stores | One store per road-connected group of settlements: amounts of every good. Named after the first settlement in it |
-| Movers | Caravans, settlers, scouts: home, the step they are on, when it ends, cargo or what they found. Scouts choose their way step by step |
+| Movers | Caravans, settlers, scouts: home, the step they are on, when it ends, cargo or what they found. Scouts choose their way step by step, and settlers the shortest way to their goal |
 | Deals | Trade agreements, knowledge agreements, treaties, alliances |
 | Events | Pending decisions; droughts and floods of this year and of the last two: kind, regions, first and last day |
 

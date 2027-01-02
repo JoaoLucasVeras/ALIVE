@@ -1,7 +1,7 @@
 import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import { fx } from '@alive/data/fx';
-import { idToCell, neighbourIds } from '@alive/hex';
+import { cellToId, idToCell, neighbourIds } from '@alive/hex';
 import { isWater } from '@alive/mapgen';
 import type { World } from '@alive/sim';
 import { buildRoad, createWorld, cutRoad, FOG, placeFirstCamps } from '@alive/sim';
@@ -37,6 +37,36 @@ describe('the map of what a people knows', () => {
     expect(known.update(viewWorld(world, 0, data))).toBeUndefined();
     cutRoad(world, home, next);
     expect(known.update(viewWorld(world, 0, data))?.roadLinks).toEqual([]);
+  });
+
+  it('has the road that people are laying, as far as it has come', () => {
+    const world = begun();
+    const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');
+    const [home] = world.settlements;
+    if (!home) throw new Error('no home');
+    const way = [home.regions[0] ?? 0];
+    while (way.length < 4) {
+      const next = neighbourIds(world.size, way.at(-1) ?? 0).find((id) => {
+        const region = world.regions[id];
+        return region && !isWater(region) && !way.includes(id);
+      });
+      if (next === undefined) throw new Error('No land there');
+      way.push(next);
+    }
+    buildRoad(world, way[0] ?? 0, way[1] ?? 0);
+    const half = fx(data.defaults.roads.workPerRegion / 2000);
+    home.road = { to: 1, way, laid: 1, work: half };
+    const links = known.update(viewWorld(world, 0, data))?.roadLinks ?? [];
+    const doneTo = (i: number): number | undefined | string => {
+      const ends = [way[i], way[i + 1]].sort((a = 0, b = 0) => a - b);
+      const link = links.find(
+        ({ from, to }) =>
+          cellToId(world.size, from) === ends[0] && cellToId(world.size, to) === ends[1],
+      );
+      return link ? (link.done ?? 'ready') : undefined;
+    };
+    expect([0, 1, 2].map(doneTo)).toEqual(['ready', 0.5, 0]);
+    expect(links.map(({ id }) => id)).toEqual(links.map(({ id }) => id).sort((a, b) => a - b));
   });
 
   it('has the jobs of today, how warm the land is, and the wheel once it is known', () => {

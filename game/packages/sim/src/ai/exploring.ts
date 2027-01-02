@@ -12,7 +12,8 @@ import type { World } from '../world.ts';
 export function exploreFarther(world: World, people: Civilisation, data: GameData): void {
   const { focus, scouting, id } = people;
   const { everyDays, firstDay, peopleAtHome } = data.defaults.scouts;
-  if (focus.exploration === 'low' || world.movers.some(({ civ }) => civ === id)) return;
+  const isOut = world.movers.some(({ civ, kind }) => civ === id && kind === 'scout');
+  if (focus.exploration === 'low' || isOut) return;
   const today = dayOf(world);
   const isTime = (days: number): boolean =>
     today >= (scouting.left === null ? firstDay : scouting.left + days);

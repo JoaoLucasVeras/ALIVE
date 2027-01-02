@@ -134,9 +134,10 @@ export class RoadWork {
   }
 
   /** Work goes on from the end that is finished, and else from the start. */
-  #fromStart(course: Course, act: Act): boolean {
-    const [first, last] = [this.#of(course.links[0])[act], this.#of(course.links.at(-1))[act]];
-    return course.links.length === 1 || first >= 1 || last < 1;
+  #fromStart({ links }: Course, act: Act): boolean {
+    const [first, last] = [links[0], links.at(-1)];
+    if (!first || !last || links.length === 1 || this.#of(first)[act] >= 1) return true;
+    return this.#of(last)[act] < 1 && wanted(last)[act] <= wanted(first)[act];
   }
 
   #idAt({ cells }: Course, i: number): number | undefined {

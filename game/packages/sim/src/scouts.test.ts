@@ -97,7 +97,8 @@ describe('a scout on the way', () => {
     let found: number[] = [];
     while (world.movers.length > 0) {
       step(world, data, [], WALK_ONLY);
-      found = world.movers[0]?.found ?? found;
+      const [mover] = world.movers;
+      if (mover?.kind === 'scout') found = mover.found;
     }
     expect(found).toEqual(known(world).filter((id) => !before.has(id)));
   });

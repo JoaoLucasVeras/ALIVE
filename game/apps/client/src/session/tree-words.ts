@@ -233,6 +233,7 @@ export const DOES: Readonly<Record<string, string>> = {
   fishing_nets: 'They can catch fish along coasts, rivers and lakes.',
   flint_knapping: 'They can make flint tools.',
   foraging_lore: `Foragers bring ${moreOf('foraging_lore')}% more berries, grapes and olives.`,
+  hide_working: 'They can found new camps on cold land.',
   hunting_traps: `Hunters bring home ${moreOf('hunting_traps')}% more animals.`,
   prospecting: 'They can see where copper, tin, gold and iron lie.',
 };

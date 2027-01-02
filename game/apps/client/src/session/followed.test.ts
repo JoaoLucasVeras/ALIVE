@@ -18,6 +18,8 @@ const data = loadGameData(gameData);
 const WORLD = { seed: 3, civilisations: 1, size: 'small' } as const;
 /** While people look for the goods of their second technology, and when they are 25 and need wood. */
 const BEFORE = [40, 165];
+/** When a village has enough people for a new camp. */
+const GROWN = 300;
 const AFTER = 35;
 
 function live(world: World, days: number): string[] {
@@ -30,7 +32,7 @@ function live(world: World, days: number): string[] {
 describe('what the panel says people act on', () => {
   let begun: { begin: World; usual: string[] }[];
   beforeAll(() => {
-    begun = BEFORE.map((days) => {
+    begun = [...BEFORE, GROWN].map((days) => {
       const begin = startGame(WORLD, data);
       live(begin, days);
       return { begin, usual: live(structuredClone(begin), AFTER) };

@@ -119,14 +119,14 @@ the player always wins, after 15 or 30 days.
   0.2. Item 109 builds this.
 
 **New settlements start at least 4 regions from the centre of your other places (new),** as in mockup
-0.2, so both have room to grow. This is for item 63.
+0.2, so both have room to grow. Settlers keep to this since report 069, also on land they pick on the way.
 
 ## 7. Crowded
 
 A place is crowded when it has more people than room and no new region is on its way: its tier allows
 no more, nothing around it is free, or it is a city on 7 regions. Then:
 
-- it grows **half as fast**. Nothing else changes, and nobody leaves because of it. This also counts while a
+- it grows **half as fast**. Nothing else changes, except that ten people may leave to found a new place (report 069). This also counts while a
   tribe's place waits for the land beside it to become its own;
 - the Steward or the Pathfinder says why and what would help. Examples: "Cliffside is full. The sea
   and the mountains leave no room. Settlers could start a new place", or "Riverbend is full. It needs

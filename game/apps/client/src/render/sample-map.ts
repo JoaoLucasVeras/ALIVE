@@ -67,9 +67,11 @@ export interface Underway {
   done: number;
 }
 
-/** Somebody who explores, on the way from one region to the next. */
+/** Somebody who explores, or people who look for a new home, on the way from one region to the next. */
 export interface MapScout {
   id: number;
+  /** How many they are, when it is more than one. */
+  people?: number;
   /** The id of their home. */
   home: number;
   from: Cell;

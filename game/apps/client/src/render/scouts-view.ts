@@ -6,27 +6,33 @@ import { Figure } from './figure.ts';
 import { PlaceGround } from './place-ground.ts';
 import { footpath } from './road-course.ts';
 import type { Line } from './road-line.ts';
-import { measureLine, pointAt } from './road-line.ts';
+import { beside, measureLine, pointAt } from './road-line.ts';
 import type { MapScout, SampleMap } from './sample-map.ts';
 import type { Atlas } from './sprites/atlas.ts';
+import { TEN_WALKERS } from './ten-walkers.ts';
 
 /** As large as those who carry goods, which are the same people. */
 const SIZE = 0.7;
 /** Those of `LOOKS` with a pack on their back. */
 const WITH_PACK = [0, 3, 6, 9] as const;
+/** Somebody on their own walks in the middle of the way. */
+const ALONE = { side: 0, behind: 0 };
 /** How fast the drawing catches up with the world, which moves ten times a second. */
 const CATCH_UP = 9;
 
 interface Walker {
   scout: MapScout;
-  figure: Figure;
+  /** One, or all who walk together, the first in front. */
+  figures: readonly Figure[];
   /** Undefined until it is worked out. */
   line: Line | undefined;
+  /** The line to the region where this one begins. Those at the back are still on it. */
+  before: Line | undefined;
   /** How far along it they are drawn. */
   along: number;
 }
 
-/** Scouts on their way, where the world says they are. */
+/** Scouts and settlers on their way, where the world says they are. */
 export class ScoutsView {
   readonly root = new Container({ sortableChildren: true });
   #atlas: Atlas;
@@ -47,11 +53,15 @@ export class ScoutsView {
       gone.delete(scout.id);
       const old = this.#walkers.get(scout.id);
       if (old?.scout.left === scout.left) continue;
-      const figure = old?.figure ?? this.#newFigure(scout);
-      this.#walkers.set(scout.id, { scout, figure, line: undefined, along: 0 });
+      const isNew = old?.scout.home !== scout.home || old.scout.people !== scout.people;
+      if (isNew) for (const figure of old?.figures ?? []) figure.destroy();
+      const figures = isNew ? this.#newFigures(scout) : old.figures;
+      const goesOn = !isNew && sameCell(old.scout.to, scout.from);
+      const before = goesOn ? old.line : undefined;
+      this.#walkers.set(scout.id, { scout, figures, line: undefined, before, along: 0 });
     }
     for (const id of gone) {
-      this.#walkers.get(id)?.figure.destroy();
+      for (const figure of this.#walkers.get(id)?.figures ?? []) figure.destroy();
       this.#walkers.delete(id);
     }
   }
@@ -88,7 +98,9 @@ export class ScoutsView {
 
   /** For checking: where everybody is on the map. */
   get places(): Point[] {
-    return [...this.#walkers.values()].map(({ figure: { root } }) => ({ x: root.x, y: root.y }));
+    return [...this.#walkers.values()].flatMap(({ figures }) =>
+      figures.filter(({ root }) => root.visible).map(({ root: { x, y } }) => ({ x, y })),
+    );
   }
 
   /** Where on their line they should be now. */
@@ -97,21 +109,34 @@ export class ScoutsView {
     return Math.min(1, Math.max(0, share)) * (line?.length ?? 0);
   }
 
-  #show({ figure, line, along }: Walker, time: number, walking: boolean): void {
+  #show({ figures, line, before, along }: Walker, time: number, walking: boolean): void {
     if (!line) return;
-    const { x, y, turn } = pointAt(line, along);
-    figure.pose({ phase: walking ? time * 6 : undefined, left: Math.cos(turn) < 0 });
-    figure.root.visible = true;
-    figure.root.position.set(x, y);
-    figure.root.zIndex = y;
+    figures.forEach((figure, i) => {
+      const { side, behind } = (figures.length > 1 && TEN_WALKERS[i]) || ALONE;
+      const at = along - behind;
+      const [way, there] = at < 0 && before ? [before, before.length + at] : [line, at];
+      // Those who have not left the store yet are not seen on the way.
+      figure.root.visible = there >= 0;
+      const { turn } = pointAt(way, there);
+      const { x, y } = beside(way, there, side);
+      figure.pose({ phase: walking ? time * 6 + i : undefined, left: Math.cos(turn) < 0 });
+      figure.root.position.set(x, y);
+      figure.root.zIndex = y;
+    });
   }
 
-  #newFigure({ id, left }: MapScout): Figure {
-    const look = WITH_PACK[(id + Math.round(left)) % WITH_PACK.length] ?? 0;
-    const figure = new Figure(this.#atlas, look, SIZE);
-    figure.root.visible = false;
-    this.root.addChild(figure.root);
-    return figure;
+  #newFigures({ id, left, people = 1 }: MapScout): Figure[] {
+    const looks =
+      people > 1
+        ? // The same ten as in the opening.
+          TEN_WALKERS.slice(0, people).map((_, i) => i)
+        : [WITH_PACK[(id + Math.round(left)) % WITH_PACK.length] ?? 0];
+    return looks.map((look) => {
+      const figure = new Figure(this.#atlas, look, SIZE);
+      figure.root.visible = false;
+      this.root.addChild(figure.root);
+      return figure;
+    });
   }
 
   /** From the middle of one region to that of the next, and at home from and to the store. */

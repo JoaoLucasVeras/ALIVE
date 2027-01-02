@@ -58,9 +58,9 @@ describe('what the Pathfinder says of scouts', () => {
     const world = begin('normal');
     const known = new Set(see(world).regions.flatMap((region) => region?.land.resources ?? []));
     live(world, 25);
-    while (world.movers.length > 0 && (world.movers[0]?.back ?? 0) - world.tick > 40)
-      live(world, 1);
-    const [scout] = world.movers;
+    const scoutOut = () => world.movers.find((mover) => mover.kind === 'scout');
+    while ((scoutOut()?.back ?? 0) - world.tick > 40) live(world, 1);
+    const scout = scoutOut();
     const [home] = world.settlements;
     if (!scout || !home) throw new Error('nobody is out');
     const text = backText(see(world), home, scout, 28);

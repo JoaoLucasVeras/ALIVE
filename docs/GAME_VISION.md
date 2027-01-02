@@ -191,7 +191,9 @@ nobody's until that is settled. Claims grow twice as fast toward wherever the pl
 Villages and larger settlements can send settlers to found a camp in a known,
 unclaimed region beyond the border. The player chooses the direction; the AI
 picks the exact spot. Founding is how a civilisation jumps forward, and each
-new settlement starts its own growth.
+new settlement starts its own growth. Settlers also leave by themselves when
+Expansion is High or their village is full, and people lay a road to the new
+camp once it can feed itself (report 069).
 
 #### Contested regions and influence
 
@@ -861,3 +863,6 @@ To settle in the design document:
 | 2027-01-01 | Houses that a famine left empty look left behind: pale roofs with moss, boards across the doors, weeds and flowers between them | "Left behind", chosen by Lucas from a card. The houses still stand and people can move back at once. Report 066 |
 | 2027-01-01 | When a village has more houses than fit, as many as fit are drawn, and the panel shows the real number | Lucas's "Yes" to the breakdown. Report 066 |
 | 2027-01-01 | Scouts come before new settlements. They leave by themselves as Exploration says: now and then on Normal, more often on High, never on Low. Each uncovers land two regions around and comes back, and home has one worker fewer meanwhile | Lucas's "Yes" to the breakdown. New camps need known land to go to. Report 068 |
+| 2027-01-01 | Settlers leave by themselves when Expansion is High, or when their village is full. Otherwise the Pathfinder suggests it | Lucas's "Yes" to the breakdown. Widens the row of 2026-12-21 on big steps, for settlers only. Report 069 |
+| 2027-01-01 | People lay the road to a new camp by themselves, once the camp has enough food | Lucas's "Yes" to the breakdown. Report 069 |
+| 2027-01-01 | Laying a road takes 50 days of one person's work for each region, so a road to a new camp takes about 23 days | "About 23 days", chosen by Lucas from a card. Answers the open number in checklist item 105. Report 069 |

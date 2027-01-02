@@ -1,55 +1,17 @@
 import type { GameData } from '@alive/data';
-import { distance, idToCell, isInside, cellToId, neighbourIds, spiral } from '@alive/hex';
-import { isWater, mainTerrain } from '@alive/mapgen';
-import type { Mover } from './mover.ts';
+import { distance, idToCell, isInside, cellToId, spiral } from '@alive/hex';
+import type { Scout } from './mover.ts';
 import { createScout } from './mover.ts';
 import { FOG } from './region.ts';
 import type { Settlement } from './settlement.ts';
 import { lookAround } from './sight.ts';
 import { dayOf } from './season.ts';
 import { TICKS_PER_DAY } from './ticks.ts';
+import { daysInto, waysFrom } from './walking.ts';
 import type { World } from './world.ts';
 
 type Rules = { defaults: Pick<GameData['defaults'], 'scouts' | 'sight'> };
 type Lands = Pick<World, 'size' | 'regions'>;
-
-/** The quickest ways from one region: the days to each other one, and the region before it. */
-type Ways = ReadonlyMap<number, { days: number; before: number }>;
-
-/** How long it takes to walk into a region. */
-function daysInto({ regions }: Lands, id: number, { defaults }: Rules): number {
-  const land = regions[id];
-  const { daysPerRegion, daysPerMountain } = defaults.scouts;
-  return land && mainTerrain(land) === 'mountain' ? daysPerMountain : daysPerRegion;
-}
-
-/** Only over dry land that its people know, and never through `closed`. Of equal ways the one over lower ids. */
-function waysFrom(
-  world: Lands,
-  civ: number,
-  from: number,
-  most: number,
-  data: Rules,
-  closed?: number,
-): Ways {
-  const ways = new Map([[from, { days: 0, before: from }]]);
-  // Days are small whole numbers, so those who wait stand in one list for each day.
-  const waiting: number[][] = [[from]];
-  for (let day = 0; day <= most; day++) {
-    for (const id of (waiting[day] ?? []).sort((a, b) => a - b)) {
-      if (ways.get(id)?.days !== day) continue;
-      for (const next of neighbourIds(world.size, id)) {
-        const land = world.regions[next];
-        if (!land || next === closed || land.fog[civ] === FOG.unknown || isWater(land)) continue;
-        const days = day + daysInto(world, next, data);
-        if (days > most || days >= (ways.get(next)?.days ?? Infinity)) continue;
-        ways.set(next, { days, before: id });
-        (waiting[days] ??= []).push(next);
-      }
-    }
-  }
-  return ways;
-}
 
 /** The regions around one that its people has never seen, sorted. */
 function unseenAround({ size, regions }: Lands, civ: number, id: number, sight: number): number[] {
@@ -67,13 +29,13 @@ function unseenAround({ size, regions }: Lands, civ: number, id: number, sight: 
  */
 export function nextStep(
   world: Lands,
-  { civ, region }: Pick<Mover, 'civ' | 'region'>,
+  { civ, region }: Pick<Scout, 'civ' | 'region'>,
   home: number,
   days: number,
   data: Rules,
   toward?: number,
 ): number | undefined {
-  const there = waysFrom(world, civ, region, days, data, home);
+  const there = waysFrom(world, civ, region, days, data, (id) => id === home);
   const back = waysFrom(world, civ, home, days + data.defaults.scouts.daysPerMountain, data);
   const homeward = (id: number): number =>
     (back.get(id)?.days ?? Infinity) + daysInto(world, home, data) - daysInto(world, id, data);
@@ -108,7 +70,7 @@ export function sendScout(
   world: World,
   home: Settlement,
   data: Rules,
-  cause: Mover['cause'] = 'need',
+  cause: Scout['cause'] = 'need',
   toward?: number,
 ): boolean {
   const { civ } = home;
@@ -125,7 +87,7 @@ export function sendScout(
 }
 
 /** A scout has come to the next region, looks around and walks on. False when they are home, or have none. */
-export function goOn(world: World, scout: Mover, data: Rules): boolean {
+export function goOn(world: World, scout: Scout, data: Rules): boolean {
   const { civ } = scout;
   const home = world.settlements.find(({ id }) => id === scout.home);
   const [hearth] = home?.regions ?? [];
@@ -151,7 +113,7 @@ export function goOn(world: World, scout: Mover, data: Rules): boolean {
   return true;
 }
 
-const setOff = (world: World, scout: Mover, to: number, data: Rules): Mover => ({
+const setOff = (world: World, scout: Scout, to: number, data: Rules): Scout => ({
   ...scout,
   to,
   left: world.tick,

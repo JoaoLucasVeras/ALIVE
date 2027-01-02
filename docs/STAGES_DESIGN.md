@@ -57,6 +57,7 @@ half is the least. Nobody rebels because of it. Every stage holds at least the p
 needs, so nobody is stuck.
 
 The people's own AI does not found places past the limit unless ordered or Expansion is High **(new)**.
+The limit and the slower growth count since report 069. Every people is a band until item 121, so it holds 2 places well.
 
 ## 4. Taking the step
 

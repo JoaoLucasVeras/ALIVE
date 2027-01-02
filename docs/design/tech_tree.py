@@ -263,7 +263,7 @@ PARAMS = {
     'pottery': {'storage': {'foodRoomMultiplier': 2, 'spoilageMultiplier': 0.5}},
 }
 # "A technology is not offered before its effect works" (BUILD_PLAN.md). Steps add theirs.
-OFFERED = ['foraging', 'hunting', 'fishing', 'baskets', 'flint', 'fire', 'agri', 'prospect']
+OFFERED = ['foraging', 'hunting', 'fishing', 'baskets', 'flint', 'fire', 'hides', 'agri', 'prospect']
 
 
 # ---------------------------------------------------------------- default numbers
@@ -298,7 +298,9 @@ DEFAULTS = {
     'construction': {'buildersPerBuilding': 5},
     'research': {'perPersonPerDay': 0.05, 'knowledgeGoodsPerDay': 1,
                  'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
-    'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
+    # `workPerRegion` is days of one person's work, and up to five work on a road. People lay one to a new place once food
+    # there lasts `foodDaysFirst` days, as from then on both places share one store.
+    'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5, 'workPerRegion': 50, 'foodDaysFirst': 8},
     'gathering': {'regionsAround': 2},   # in steps on land from the regions a place covers
     # A place with more people than room takes one more region beside it (docs/SETTLEMENT_DESIGN.md). TIERS has how many
     # each tier can cover. The best region has the most `points`; the last two of them are taken off.
@@ -314,6 +316,13 @@ DEFAULTS = {
     # off to the day the next may. On Low nobody goes.
     'scouts': {'daysPerRegion': 2, 'daysPerMountain': 4, 'tripDays': 30, 'firstDay': 20, 'peopleAtHome': 10,
                'everyDays': {'normal': 60, 'high': 30}},
+    # Who leaves to found a new place. They carry food for so many days after the way there, and walk as fast as scouts. With
+    # Expansion on High they leave as soon as `peopleAtHome` stay behind, and otherwise once their village is crowded.
+    # The next ones leave `everyDays` later at the earliest. A place is worth its `points` (docs/AI_DESIGN.md, section 9), and one point less for each region further away.
+    'settlers': {'people': 10, 'peopleAtHome': 50, 'regionsApart': 4, 'mostDays': 20, 'everyDays': 60, 'foodDays': 15, 'foodKinds': 2,
+                 'points': {'food': 2, 'wood': 1, 'water': 1, 'ordered': 3, 'farther': 1}},
+    # How many places each stage of a people holds well (docs/STAGES_DESIGN.md). Those beyond it grow slower.
+    'places': {'heldWell': {'band': 2, 'tribe': 5, 'chiefdom': 10, 'kingdom': 20, 'empire': 20}, 'farGrowthMultiplier': 0.5},
     'landmarksPerCity': 1,
 }
 # What people raise in a building instead of finding it, and the ground that building needs. Meat, wool, coal and
@@ -483,7 +492,7 @@ BUILD_RULES = [
     ('Market', f"{_G['Market'][2][0][1]}; {_G['Market'][3]} days"),
     ('Landmark', f"{_G['Landmark'][2][0][1]}; {_G['Landmark'][3]} days; one per city"),
     *[(name, f"{cost}; {days} days") for name, (_, cost, days, _) in LAND_BUILDINGS.items()],
-    ('Roads', f"{DEFAULTS['roads']['stonePerRegion']} stone per region crossed; paved roads {DEFAULTS['roads']['pavedCutStonePerRegion']} cut stone per region"),
+    ('Roads', f"{DEFAULTS['roads']['stonePerRegion']} stone and {DEFAULTS['roads']['workPerRegion']} days of one person's work per region crossed; paved roads {DEFAULTS['roads']['pavedCutStonePerRegion']} cut stone per region"),
 ]
 ERA_COST = [30, 80, 160, 300, 500, 800, 1200]   # research for a first-column technology
 NEED_QTY = [10, 20, 30, 40, 50, 60, 80]          # units of each listed good to experiment
@@ -803,6 +812,18 @@ def scout_text():
             f"and are home again within {s['tripDays']} days. Until then their home has one worker fewer.")
 
 
+def settler_text():
+    s, r, p, h = DEFAULTS['settlers'], DEFAULTS['roads'], DEFAULTS['settlers']['points'], DEFAULTS['places']
+    return (f"{s['people']} people leave a village to found a new place, with food for the way and {s['foodDays']} days more: with Expansion on High as soon as "
+            f"{s['peopleAtHome']} stay behind, and otherwise when the village is crowded. Nobody leaves while food is in danger, and a people sends "
+            f"one group in {s['everyDays']} days at most. They go to known, free land within {s['mostDays']} days on foot, at least {s['regionsApart']} regions from the centre "
+            f"of their people's other places, where they can gather at least {s['foodKinds']} kinds of food. Never to mountains, and to cold land only with Hide working. "
+            f"Points: enough food {p['food']}, wood {p['wood']}, a river or the coast {p['water']}, toward an order {p['ordered']}, and {p['farther']} less for each region "
+            f"further away. Once the new place feeds itself and has food for {r['foodDaysFirst']} days, people lay a road to it: {r['workPerRegion']} days of one person's work for each region.\n\n"
+            'Each stage of a people holds so many places well: ' + ', '.join(f'{k} {v}' for k, v in h['heldWell'].items()) + '. '
+            f"The places beyond that, furthest from the first home, grow {h['farGrowthMultiplier']} times as fast, and only High makes people found them by themselves.")
+
+
 def role_text(r):
     more = lambda x: f'+{x - 1:.0%}'
     what = 'food' if 'berries' in r['gathers'] else 'wood' if r['gathers'] == ['wood'] else 'stone and ores'
@@ -859,7 +880,7 @@ def numbers_md():
     o += ['', '### Tiers and roles\n', 'What a place needs to become larger. It never drops a tier. A city joins this table once landmarks are built.\n',
           '| Tier | People | Also needs | Regions at most | Claims around it | Roles |\n| --- | --- | --- | --- | --- | --- |']
     o += [f"| {name} | {t['people']} | {tier_text(t)} | {t['regions']} | {t['claimReach'] or '—'} | {t['roles']} |" for name, t in TIERS.items()]
-    o += ['', spread_text(), '', claim_text()]
+    o += ['', spread_text(), '', claim_text(), '', settler_text()]
     o += ['', f'A place takes a role from the land around it, or Learning when Technology is High. Changing it takes {ROLE_CHANGE_DAYS} days.\n',
           '| Role | What it gives | Land that speaks for it |\n| --- | --- | --- |']
     o += [f'| {name} | {role_text(r)} | {role_land(r)} |' for name, r in ROLES.items()]

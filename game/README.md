@@ -340,6 +340,7 @@ design is [docs/AI_DESIGN.md](../docs/AI_DESIGN.md). So far it knows the basics:
 | `plan-day.ts`    | Food for today, then danger, then the goals by score, then daily work. Fills `plan` and `sites`    |
 | `way-of-life.ts` | What each way of life asks for. A change settles in over one season, kept in `civilisation.habits` |
 | `exploring.ts`   | Whether a scout leaves today                                                                       |
+| `founding.ts`    | Whether ten people leave today to found a new place, and if not, why                               |
 | `reason.ts`      | Why, as data: `settlement.reasons`. The advisors will turn it into words                           |
 
 Tests that plan by hand give `step` the systems `WITHOUT_AI`, as the AI would replace their plans. Until research is built,
@@ -371,6 +372,21 @@ their home is 1, and `workersOf` counts one fewer. The numbers are `scouts` in `
 
 On the map `scouts-view.ts` draws them, as the people who carry goods, and `footpath` in `road-course.ts` finds their way
 between two regions. `scout-says.ts` holds what the Pathfinder says about them.
+
+### Settlers and the roads to new camps
+
+Settlers are the other kind of `Mover`. `foundFarther` (`sim/src/ai/founding.ts`) decides once a day whether ten people leave,
+and keeps in `settling` of their people what holds them back. `newPlaces` (`sim/src/settling.ts`) lists the land where they
+could live, the best first, and `sendSettlers` takes them and their food out of their home. `goOnToSettle` brings them on, and
+founds the camp. When the land is taken meanwhile they look for other land, or go home. `walking.ts` finds ways for them,
+for scouts and for roads. `places.ts` says how many places a people holds well, and `place-names.ts` names new ones.
+
+`planRoads` (`sim/src/road-plan.ts`) begins a road when a new place can feed itself. It is `road` of the place that lays it:
+the regions it runs through, how many are laid and the work on the next. `layRoads` does the work of each day, for the job
+`road`. The numbers are `settlers`, `places` and `roads` in `DEFAULTS` of `docs/design/tech_tree.py`.
+
+`scouts-view.ts` draws settlers too, as the ten of the opening (`ten-walkers.ts`). `known-map.ts` hands a road that is being
+laid to `roads-view.ts`, and `settler-says.ts` holds what the Pathfinder says.
 
 ### Saved games
 

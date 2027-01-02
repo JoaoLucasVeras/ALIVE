@@ -19,6 +19,7 @@ export const NOW_WE: Readonly<Record<string, string>> = {
   fishing_nets: 'we can catch fish',
   flint_knapping: 'we can make flint tools',
   foraging_lore: 'we find more berries, grapes and olives',
+  hide_working: 'we can found camps on cold land',
   hunting_traps: 'our hunters bring home more game',
   prospecting: 'we can see where copper, tin, gold and iron lie',
 };

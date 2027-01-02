@@ -9,12 +9,13 @@ import { Camera } from './camera.ts';
 import type { Spot } from './camp-life.ts';
 import { seatOf } from './camp-life.ts';
 import { CampView } from './camp-view.ts';
-import { centre } from './map-units.ts';
+import { centre, HEX_WIDTH } from './map-units.ts';
 import { MapView } from './map-view.ts';
 import type { SampleMap } from './sample-map.ts';
 import { cosmeticRandom, openingMap } from './sample-map.ts';
 import { ALWAYS_SUMMER, onTheWay, SPRING, SUMMER } from './season.ts';
 import type { Stage } from './stage.ts';
+import { TEN_WALKERS } from './ten-walkers.ts';
 
 /** The way the ten people take out of the winter, from the mountains to the valley. */
 const TRAIL: readonly Point[] = (
@@ -28,6 +29,7 @@ const TRAIL: readonly Point[] = (
     [5, 6],
   ] as const
 ).map(([col, row]) => centre({ col, row }));
+const TRAIL_LENGTH = (TRAIL.length - 1) * HEX_WIDTH;
 /** Where they make their camp: the end of the way. */
 const HOME = TRAIL.at(-1) ?? { x: 0, y: 0 };
 /** Below this width the screens lie under the scene instead of beside it, as in new-game.css. */
@@ -232,8 +234,8 @@ export class OpeningScene {
     if (camp === 1) return;
     const settled = camp * camp * (3 - 2 * camp);
     const walking = story !== undefined && !calm && (walked < 1 || camp > 0);
-    WALKERS.forEach(({ side, behind }, person) => {
-      const { x, y } = pointOnTrail(walked - behind);
+    TEN_WALKERS.forEach(({ side, behind }, person) => {
+      const { x, y } = pointOnTrail(walked - behind / TRAIL_LENGTH);
       const [fromX, fromY] = [x + side - HOME.x, y + side * 0.5 - HOME.y];
       const [toX, toY] = seatOf(person);
       const at: Spot = [fromX + (toX - fromX) * settled, fromY + (toY - fromY) * settled];
@@ -409,12 +411,6 @@ export class OpeningScene {
 
 /** How much snow lies there, from 1 to 0. It is gone after three quarters of the way. */
 const winterAt = (walked: number): number => Math.max(0, 1 - walked / 0.75);
-
-/** The ten people: how far each one walks beside the way, and behind the first. */
-const WALKERS = Array.from({ length: 10 }, (_, person) => ({
-  side: (person % 2 ? 1 : -1) * (3 + cosmeticRandom(person * 77 + 5)() * 5),
-  behind: person * 0.011,
-}));
 
 function pointOnTrail(along: number): Point {
   const place = Math.max(0, along) * (TRAIL.length - 1);

@@ -73,7 +73,6 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: 'second_place',
     name: 'A second place',
-    waitsFor: 'item 63',
     reached: ({ homes }) => homes.length > 1,
   },
   {

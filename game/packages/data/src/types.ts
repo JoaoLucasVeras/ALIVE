@@ -356,7 +356,14 @@ export interface Defaults {
     /** Technologies of one era that make the next era's signature technology available. */
     signatureAfterTechnologies: number;
   };
-  roads: { stonePerRegion: Fx; pavedCutStonePerRegion: Fx };
+  roads: {
+    stonePerRegion: Fx;
+    pavedCutStonePerRegion: Fx;
+    /** Days of one person's work. */
+    workPerRegion: Fx;
+    /** People lay a road to a new place once its food lasts so many days. */
+    foodDaysFirst: number;
+  };
   /** How many steps over land people go to gather, from the regions their place covers. */
   gathering: { regionsAround: number };
   /** How land around the places of a tribe becomes its own. A claim grows every day until it is full. */
@@ -410,6 +417,30 @@ export interface Defaults {
     peopleAtHome: number;
     /** From the day one sets off to the day the next one may, by the Exploration priority. On Low nobody goes. */
     everyDays: { normal: number; high: number };
+  };
+  /** Who leaves to found a new place. They walk as fast as scouts. */
+  settlers: {
+    people: number;
+    /** With Expansion on High they leave as soon as so many stay behind. */
+    peopleAtHome: number;
+    /** At least so far from the centre of every other place of their people. */
+    regionsApart: number;
+    /** The longest way they take, in days. */
+    mostDays: number;
+    /** From the day some leave to the day the next may. */
+    everyDays: number;
+    /** They carry food for the way, and for so many days more. */
+    foodDays: number;
+    /** Land where people can gather at least so many kinds of food has enough of it. */
+    foodKinds: number;
+    /** What a region is worth, and what each region further away takes off. */
+    points: { food: number; wood: number; water: number; ordered: number; farther: number };
+  };
+  places: {
+    /** How many places each stage of a people holds well. */
+    heldWell: Record<'band' | 'tribe' | 'chiefdom' | 'kingdom' | 'empire', number>;
+    /** How fast the places beyond that grow. */
+    farGrowthMultiplier: Fx;
   };
   landmarksPerCity: number;
   /** How long it takes until a place has given up one role for another. */

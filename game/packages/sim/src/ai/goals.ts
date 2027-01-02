@@ -44,6 +44,7 @@ export function goalsOf(look: Look, supplies: Supplies, data: GameData): Goal[] 
     homesGoal(look, data),
     ...toolsGoal(look, supplies, data),
     storageGoal(look),
+    ...roadGoal(look, data),
     ...learningGoal(look, data),
   ].filter(({ need }) => need > 0);
 }
@@ -108,6 +109,33 @@ function farmsGoal({ home, food, farming }: Look, data: GameData): Goal[] {
       days: null,
       food: fx(0),
       steps: (supplies) => together(Array.from({ length: missing }, () => supplies.build('farm'))),
+    },
+  ];
+}
+
+/** A road to another place of theirs, so that both share what they have. */
+function roadGoal(look: Look, data: GameData): Goal[] {
+  const { road } = look.home;
+  if (!road) return [];
+  const { stonePerRegion } = data.defaults.roads;
+  const toPay = road.way.length - 1 - road.laid - (road.work > 0 ? 1 : 0);
+  return [
+    {
+      goal: 'road',
+      cause: 'need',
+      need: CLEAR,
+      score: mul(CLEAR, AREA_WEIGHT[look.expansion]),
+      days: null,
+      food: fx(0),
+      steps: (supplies) => {
+        const steps = supplies.obtain({ goods: ['stone'], qty: mul(stonePerRegion, fx(toPay)) });
+        // They begin as soon as there is stone for the first region.
+        if (road.work > 0 || look.held('stone') >= stonePerRegion) {
+          const most = data.defaults.construction.buildersPerBuilding;
+          steps.tasks.unshift({ job: { kind: 'road' }, most });
+        }
+        return steps;
+      },
     },
   ];
 }
