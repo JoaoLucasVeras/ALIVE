@@ -7,11 +7,16 @@ import { startingGuidance } from './guidance.ts';
 import type { OpeningChoices } from './opening.ts';
 import { applyOpening } from './opening.ts';
 
+/** How a whole people is organised. Everybody begins as a band, and nobody gets further yet. */
+export const STAGES = ['band', 'tribe', 'chiefdom', 'kingdom', 'empire'] as const;
+export type Stage = (typeof STAGES)[number];
+
 /** One people. The systems that fill in the empty fields come in later steps. */
 export interface Civilisation {
   id: number;
   /** Chosen in the opening story. Empty for a people that was given none. */
   name: string;
+  stage: Stage;
   focus: Guidance['focus'];
   wayOfLife: Guidance['wayOfLife'];
   orders: Guidance['orders'];
@@ -36,6 +41,7 @@ export function createCivilisation(id: number, choices: OpeningChoices = {}): Ci
   return {
     id,
     name: choices.name ?? '',
+    stage: 'band',
     focus,
     wayOfLife,
     orders: [],
@@ -51,3 +57,6 @@ export function createCivilisation(id: number, choices: OpeningChoices = {}): Ci
 export function guidanceOf({ focus, wayOfLife, orders }: Civilisation): Guidance {
   return { ...startingGuidance(), focus, wayOfLife, orders };
 }
+
+/** A band holds only the land it stands on. From the tribe on, a people has a border around its places. */
+export const hasBorder = ({ stage }: Pick<Civilisation, 'stage'>): boolean => stage !== 'band';

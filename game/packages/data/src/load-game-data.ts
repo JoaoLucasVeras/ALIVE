@@ -5,7 +5,7 @@ import type * as T from './types.ts';
 import { BRANCHES, EFFECTS, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 12;
+export const SCHEMA_VERSION = 13;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -220,6 +220,7 @@ function readTables(file: Reader): T.GameData {
       ...named(row),
       people: row.field('people').whole(),
       regions: row.field('regions').whole(),
+      claimReach: row.field('claimReach').whole(),
       buildings: refs(row.field('buildings'), buildings, 'a building'),
       foodDays: row.field('foodDays').whole(),
       besideOwned: row.field('besideOwned').whole(),
@@ -304,6 +305,7 @@ function readDefaults(defaults: Reader): T.Defaults {
   const factory = crafting.at.field('factory');
   const research = section('research');
   const roads = section('roads');
+  const claims = section('claims');
   const spreading = section('spreading');
   const points = spreading.at.field('points');
   return {
@@ -388,6 +390,12 @@ function readDefaults(defaults: Reader): T.Defaults {
       pavedCutStonePerRegion: roads.amount('pavedCutStonePerRegion'),
     },
     gathering: { regionsAround: section('gathering').whole('regionsAround') },
+    claims: {
+      full: claims.amount('full'),
+      perDay: claims.amount('perDay'),
+      workedPerDay: claims.amount('workedPerDay'),
+      orderedMultiplier: claims.amount('orderedMultiplier'),
+    },
     spreading: {
       peoplePerRegion: spreading.whole('peoplePerRegion'),
       days: spreading.whole('days'),

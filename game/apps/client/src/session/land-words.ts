@@ -1,7 +1,15 @@
 import { cellCentre, idToCell } from '@alive/hex';
 import type { Terrain } from '@alive/mapgen';
 import type { Settlement, SpreadState } from '@alive/sim';
-import { emptyRegions, isCrowded, roomOnLand, spreadState, TIERS, toNumber } from '@alive/sim';
+import {
+  emptyRegions,
+  hasBorder,
+  isCrowded,
+  roomOnLand,
+  spreadState,
+  TIERS,
+  toNumber,
+} from '@alive/sim';
 import { days, withArticle } from './advisor-words.ts';
 import { DESIGN } from './design-data.ts';
 import type { AdvisorStatus, LandState } from './session-view.ts';
@@ -11,18 +19,21 @@ import type { WorldState } from './worker-session.ts';
 
 const { spreading: RULES } = DESIGN.defaults;
 
-type Known = Pick<WorldState, 'size' | 'regions' | 'settlements'>;
+type Known = Pick<WorldState, 'size' | 'regions' | 'settlements' | 'civilisation'>;
 
 /** How a place stands with its land, by the same rule as the simulation and from what its people know. */
-export function landStateOf({ size, regions, settlements }: Known, home: Settlement): SpreadState {
+export function landStateOf(
+  { size, regions, settlements, civilisation }: Known,
+  home: Settlement,
+): SpreadState {
   const taken = new Set(
     settlements.flatMap((other) => (other.id === home.id ? [] : other.regions)),
   );
-  const ground = (id: number) => {
+  const groundOf = (id: number) => {
     const region = regions[id];
     return region?.now ? { mix: region.land.mix, ...region.now } : undefined;
   };
-  return spreadState(size, ground, home, taken, DESIGN);
+  return spreadState({ size, groundOf, taken, border: hasBorder(civilisation) }, home, DESIGN);
 }
 
 const peopleIn = ({ people }: Settlement): number => Math.floor(toNumber(people));
@@ -52,6 +63,8 @@ export function describeLand(world: Known, home: Settlement): LandState {
       };
     case 'tier':
       return { room, crowded, words: `${slower} As ${largerTier(home)} it can take more land.` };
+    case 'border':
+      return { room, crowded, words: `${slower} The land beside it is not yours yet.` };
     case 'land':
       return { room, crowded, words: `${slower} No land beside it is free.` };
     case 'largest':
@@ -76,6 +89,7 @@ export function landSayings(world: Known, home: Settlement): Saying[] {
   const full = `Our land has room for ${roomOnLand(home, DESIGN)} people and we are more, so we grow half as fast.`;
   const why: Partial<Record<SpreadState, string>> = {
     tier: `As ${largerTier(home)} we can take more land.`,
+    border: 'The land beside us is not ours yet.',
     land: 'No land beside us is free.',
     largest: 'No place gets larger than ours.',
   };

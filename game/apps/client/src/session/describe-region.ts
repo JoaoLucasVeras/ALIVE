@@ -1,3 +1,4 @@
+import type { Claim, RegionView } from '@alive/sim';
 import { toNumber } from '@alive/sim';
 import type { Rainfall, Site, Temperature, Terrain } from '@alive/mapgen';
 import { DESIGN } from './design-data.ts';
@@ -31,6 +32,7 @@ const SITE: Readonly<Record<Site, string>> = {
   mountainPass: 'Mountain pass',
   sacredGrove: 'Sacred grove',
 };
+const { full: FULL } = DESIGN.defaults.claims;
 const RESOURCES = new Map(DESIGN.resources.map(({ id, name }) => [id, name]));
 const nameOf = (resource: string): string => RESOURCES.get(resource) ?? resource;
 
@@ -55,7 +57,7 @@ export function describeRegion(
         { civ: who, name: 'Another people', you: false };
   const deposits = new Map(now?.deposits.map((deposit) => [deposit.resource, deposit]));
   const ground = percentages(land.mix.map(({ share }) => share));
-  const claimed = percentages(now?.claims.map(({ strength }) => strength) ?? []);
+  const claims = now?.claims.filter((claim) => !isSettled(claim, now)) ?? [];
   return {
     id,
     known: now ? 'now' : 'before',
@@ -78,14 +80,17 @@ export function describeRegion(
       .sort((a, b) => Number('left' in b) - Number('left' in a) || (a.name < b.name ? -1 : 1)),
     ...(now && {
       owner: now.owner === null ? null : holder(now.owner),
-      claims: now.claims.map((claim, i) => ({
+      claims: claims.map((claim) => ({
         by: holder(claim.civ),
-        strength: toNumber(claim.strength),
-        percent: claimed[i] ?? 0,
+        percent: Math.round((claim.strength * 100) / FULL),
       })),
     }),
   };
 }
+
+/** The claim of whoever holds the land, when nobody else has one. There is nothing more to say of it. */
+const isSettled = ({ civ }: Claim, { owner, claims }: NonNullable<RegionView['now']>): boolean =>
+  civ === owner && claims.length === 1;
 
 /** Whole percentages that add up to 100. What rounding leaves over goes to the largest. */
 export function percentages(parts: readonly number[]): number[] {

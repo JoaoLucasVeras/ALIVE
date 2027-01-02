@@ -56,6 +56,19 @@ describe('what is told of the land of a place', () => {
     );
   });
 
+  it('that a tribe waits until the land beside it is its own', () => {
+    const { world, all, view } = place({ tier: 'village', people: fx(101) });
+    expect(view().civilisation.stage).toBe('band');
+    expect(all().crowded).toBe(false);
+    const [people] = world.civilisations;
+    if (people) people.stage = 'tribe';
+    expect(all()).toEqual({
+      ...{ room: 100, crowded: true, words: `${SLOWER} The land beside it is not yours yet.` },
+      said: [`${FULL(100)} The land beside us is not ours yet.`],
+      status: 'Our land is too small for all of us.',
+    });
+  });
+
   it('why it is crowded, and what would help', () => {
     const status = 'Our land is too small for all of us.';
     expect(place({ people: fx(120) }).all()).toEqual({

@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>A tribe and its border</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac)}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,"Segoe UI",system-ui,sans-serif}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}label{color:var(--soft)}
+input,button,select{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px}input{width:112px}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+#count{color:var(--soft);font-size:13.5px;font-variant-numeric:tabular-nums;margin-left:auto}.set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#stage{flex:1;display:flex;min-height:0}#why{width:330px;overflow:auto;border-left:1px solid var(--line);padding:12px 14px;font-size:14px}#why h3{margin:0 0 8px;font-size:15px}#why div{padding:8px 0;border-top:1px solid var(--line)}#why b{display:flex;justify-content:space-between;gap:8px}#why p{margin:2px 0 0;color:var(--soft)}#why .know{margin:0 0 14px}#why .off{opacity:.62}#why .danger b{color:light-dark(#8a5710,#f0b95c)}iframe{flex:1;border:0;width:100%;min-height:0}
+#cap{pointer-events:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#12221c;color:#fff;font:600 20px/1.3 "Space Grotesk","Segoe UI",sans-serif;padding:10px 20px;border-radius:12px;width:max-content;max-width:450px;text-align:center;z-index:3}[hidden]{display:none!important}
+@media(max-width:860px){#stage{flex-direction:column}#why{width:auto;max-height:32%;border:0;border-top:1px solid var(--line)}}@media(max-width:760px){form{gap:6px;padding:6px 8px}input{width:92px}#count{margin:0;width:100%;font-size:12.5px}}
+</style></head><body>
+<form><span class="set"><button type="button" data-world="12">Plains</button><button type="button" data-world="13">Forest</button><button type="button" data-world="6">Hills</button><button type="button" data-world="12&near">With a neighbour</button></span><span class="set"><label>Time</label><button type="button" data-fast="1">Normal</button><button type="button" data-fast="4">4×</button><button type="button" data-fast="10">10×</button></span><span class="set"><button type="button" id="skip">Skip to 80 people</button><button type="button" id="tribe" disabled>Make them a tribe</button></span><button type="button" id="ask" aria-pressed="true" aria-controls="why">Land around them</button><span id="count">This row and the list belong to the report</span></form>
+<div id="stage"><iframe id="frame" title="ALIVE"></iframe><aside id="why" aria-label="The land around your people"></aside></div><div id="cap" hidden></div>
+<script>
+const INSIDE=/*inside*/;
+// This row uses the same letters.
+document.head.insertAdjacentHTML('beforeend',INSIDE.match(/<style id="letters">[^<]*<\/style>/)[0].replace('id="letters"',''));
+const $=(id)=>document.getElementById(id),frame=$('frame'),inside=()=>frame.contentWindow;let pace=1,told='';
+function show(asked){frame.onload=()=>frame.focus();frame.srcdoc=INSIDE.replace('/*asked*/""',()=>JSON.stringify(asked));}
+function set(fast){pace=fast;inside().fast?.(fast);for(const b of document.querySelectorAll('[data-fast]'))b.setAttribute('aria-pressed',Number(b.dataset.fast)===fast);}
+for(const b of document.querySelectorAll('[data-fast]'))b.onclick=()=>set(Number(b.dataset.fast));
+// First to the people a tribe needs, and then to where the village needs more land.
+let skipping=0,people=0,stage='band';
+const goal=()=>people<80?80:100;
+$('skip').onclick=()=>{skipping=goal();set(40);};
+function begin(world){skipping=people=0;stage='band';$('why').innerHTML=told='';for(const b of document.querySelectorAll('[data-world]'))b.setAttribute('aria-pressed',b.dataset.world===String(world));buttons();show('?world='+world);}
+for(const b of document.querySelectorAll('[data-world]'))b.onclick=()=>begin(b.dataset.world);
+$('tribe').onclick=()=>{stage='tribe';inside().tribe();buttons();};
+$('ask').onclick=()=>{const off=$('why').toggleAttribute('hidden');$('ask').setAttribute('aria-pressed',!off);};
+function buttons(){$('skip').disabled=people>100;$('skip').textContent=`Skip to ${goal()} people`;$('tribe').disabled=people<80||stage!=='band';$('tribe').textContent=stage==='band'?'Make them a tribe':'They are a tribe';}
+const GROUND={plains:'Plains',forest:'Forest',hills:'Hills',mountain:'Mountains',desert:'Desert',wetland:'Wetland',tundra:'Tundra'};
+function list({stage,tier,covered,owned,day,rows}){
+  const line=(r)=>`<div class="${r.owner===0?'':'off'}"><b><span>${GROUND[r.ground]}</span><span>${r.owner===0?'yours':r.both?'both claim it':r.owner!==null?'theirs':r.percent+'%'}</span></b><p>${r.work?'Your people work here':'Nobody works here'}</p></div>`;
+  return `<h3>Day ${day} · ${stage==='band'?'a band':'a tribe'}</h3><p class="know">${owned} ${owned===1?'region is':'regions are'} theirs. Their ${tier} covers ${covered}.</p>`+(stage==='band'?'<p class="know">A band holds only the land it stands on.</p>':rows.map(line).join(''));
+}
+addEventListener('message',({data,source})=>{if(source!==inside())return;if(data.home){if(data.home.id)return;people=Math.floor(data.home.people/1000);if(skipping&&people>=skipping+(skipping===100)){skipping=0;set(1);}buttons();}
+if(data.claims){const html=list(data.claims);if(html!==told)$('why').innerHTML=told=html;}});
+document.querySelector('form').onsubmit=(e)=>e.preventDefault();
+// The game takes a moment to begin, so it is told a few times.
+setInterval(()=>inside()?.fast?.(pace),700);
+if(innerWidth<860)$('ask').click();
+begin('12');set(1);
+</script></body></html>

@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
+Count on 2027-01-01: 70 done, 1 now, 67 left to do (138 items).
 
 ## Done
 
@@ -213,8 +213,9 @@ Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
 
 ## Now
 
-Nothing. The next step for the game's rules is item 109. Item 68 can run beside it. Each needs a breakdown and
-Lucas's go-ahead first.
+- [ ] **62. Claims and borders:** the land around the places of a tribe slowly becomes its own, and a tribe's places spread
+  only inside it. A band holds only the land it stands on. Contested land is item 124. Report 067 waits for Lucas's
+  decision. (A23)
 
 ## Left to do
 
@@ -230,7 +231,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
   region needs a mockup. Moved here on 2027-01-01, right after item 119, so that a village is soon drawn on all its
   land. (B25)
-- [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
 - [ ] **120. Scouts.** (A40)
 - [ ] **71. Decisions, first version.** (C14)
