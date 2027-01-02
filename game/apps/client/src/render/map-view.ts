@@ -19,6 +19,7 @@ import { Fog } from './fog.ts';
 import type { Look } from './hard-land.ts';
 import { HardLand } from './hard-land.ts';
 import { keepRivers } from './rivers.ts';
+import { Overgrown } from './overgrown.ts';
 import { Outline } from './outline.ts';
 import { drawContested } from './overlay.ts';
 import { RoadsView } from './roads-view.ts';
@@ -73,6 +74,7 @@ export class MapView {
   #camps: HomesView;
   #roads: RoadsView;
   #floors: PlaceFloors;
+  #overgrown: Overgrown;
   #carriers: Carriers;
   #palette: GroundPalette;
   #hard: HardLand;
@@ -100,6 +102,7 @@ export class MapView {
     this.#camps = new HomesView(map, atlas, (region) => this.#standing.near(region), look);
     this.#roads = new RoadsView(map, atlas, theme, this.#palette);
     this.#floors = new PlaceFloors(map, this.#palette);
+    this.#overgrown = new Overgrown(map, atlas);
     this.#carriers = new Carriers(map, atlas);
     this.#fog = new Fog(map, theme);
     this.#outline = new Outline(map.size, theme);
@@ -111,6 +114,7 @@ export class MapView {
       this.#land.root,
       this.#floors.root,
       this.#roads.ground,
+      this.#overgrown.root,
       this.#standing.root,
       this.#roads.people,
       this.#carriers.root,
@@ -222,6 +226,7 @@ export class MapView {
     }
     this.#roads.update(map);
     this.#floors.update(map);
+    this.#overgrown.update(map);
     this.#camps.update(map);
     this.#carriers.update(map);
     this.#homeLabels.update(map);
@@ -349,7 +354,7 @@ export class MapView {
     this.#standing.follow(camera);
     this.#roads.follow(camera);
     this.#camps.follow(camera);
-    this.#floors.root.alpha = this.#camps.root.alpha;
+    this.#floors.root.alpha = this.#overgrown.root.alpha = this.#camps.root.alpha;
     this.#carriers.follow(camera);
     this.#labels.follow(camera);
     this.#homeLabels.follow(camera);
@@ -368,6 +373,7 @@ export class MapView {
     this.#camps.keepUp();
     this.#roads.keepUp();
     this.#floors.keepUp();
+    this.#overgrown.keepUp();
     this.#carriers.animate(0, 0, true);
   }
 
@@ -377,6 +383,7 @@ export class MapView {
     this.#camps.animate(time, seconds);
     this.#roads.animate(time, seconds);
     this.#floors.animate(seconds);
+    this.#overgrown.animate(seconds);
     this.#carriers.animate(time, seconds);
     this.#smokeFar?.animate(time);
     for (const { sprite, road, speed, start } of this.#carts) {

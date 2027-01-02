@@ -1,6 +1,7 @@
 import { BUILDINGS } from './buildings.ts';
 import { LOADS, TOOLS } from './carried.ts';
 import { GOING_UP } from './going-up.ts';
+import { LEFT_EMPTY } from './left-empty.ts';
 import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
 import { IN_HARD_TIMES } from './hard-times.ts';
@@ -34,6 +35,7 @@ export const SPRITE_GROUPS = {
   'New: villages and towns': TOWNS,
   'Trees, hills and mountains': { ...WILD, ...NATURE },
   'New: droughts and floods': IN_HARD_TIMES,
+  'New: land left empty': LEFT_EMPTY,
   'New: for later steps': BUILDINGS,
   Resources: prefixed('resource', RESOURCE_ICONS),
   'Settlement tiers': prefixed('tier', TIER_ICONS),
@@ -50,6 +52,7 @@ export const SPRITES = {
   ...BUILDINGS,
   ...WORKSHOPS,
   ...GOING_UP,
+  ...LEFT_EMPTY,
   ...IN_WARM_LAND,
   ...IN_HARD_TIMES,
   ...SPRITE_GROUPS['New: tools and loads'],

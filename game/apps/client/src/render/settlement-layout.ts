@@ -5,6 +5,7 @@ import { lookOf } from './building-looks.ts';
 import { regionsAround } from './changes.ts';
 import type { Placed } from './dress.ts';
 import { luckOf } from './dress.ts';
+import { sameData } from '../session/same-data.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
 import { groundAt } from './nature.ts';
 import { measureRivers } from './near-rivers.ts';
@@ -94,6 +95,8 @@ const GOLDEN = 2.39996;
 const OUTSIDE = 46;
 /** In a region that the place took later, buildings stand no farther than this from its middle. */
 const IN_REGION = 66;
+/** Once all its land is full, a place builds on around its later regions, up to here. */
+const BEYOND = 100;
 /** The open middle of such a region, and the lane from there to the fire. Nothing is built on them. */
 const SQUARE = 13;
 /** Houses go to the other bank of a river only when there is no room this much nearer. */
@@ -142,26 +145,28 @@ function plan(home: MapHome, map: SampleMap): Layout {
     const k = more.findIndex(({ cell: { col, row } }) => at.col === col && at.row === row);
     return k + 1;
   };
-  const land = landAround(cell, map);
+  const land = knownLand(cell, map);
   const taken: Circle[] = [...roomOfCamp(home), ...(first ? FOR_FIRST_HUTS : [])];
   const layout: Layout = { buildings: [], fields: [], kept: [], bottom: 0, middles };
   let farms = farmland(cell, map, [cell]);
-  const spots = spotsAround(cell, FARTHEST);
+  const spots = land.spotsIn(cell, FARTHEST);
   /** The spots in each region it took later, the newest region first. */
-  const later: { region: number; middle: Point; spots: Spot[] }[] = [];
+  const later: { region: number; middle: Point; spots: Spot[]; beyond: Spot[] }[] = [];
   let huts = 0;
   /** Kinds of building that no spot is left for. Spots are never given up, so none comes back. */
   const noRoomFor = new Set<string>();
+  /** Spots that were too tight, with the least room that was asked for there. They stay too tight. */
+  const tight = new Map<Spot, number>();
 
   /** From here on the place has one more region: room for buildings, and more land for farms. */
   const takeRegion = (i: number): void => {
     const [region, middle] = [more[i], middles[i + 1]];
     if (!region || !middle) return;
-    const around = spotsAround(region.cell, IN_REGION);
+    const around = land.spotsIn(region.cell, BEYOND);
+    const inside = Math.ceil((IN_REGION / STEP) ** 2);
     later.unshift({
-      region: i + 1,
-      middle,
-      spots: around.map(([x, y]) => [x + middle.x, y + middle.y]),
+      ...{ region: i + 1, middle },
+      ...{ spots: around.slice(0, inside), beyond: around.slice(inside) },
     });
     taken.push([middle.x, middle.y, SQUARE]);
     layout.kept.push([middle.x, middle.y, SQUARE]);
@@ -218,7 +223,11 @@ function plan(home: MapHome, map: SampleMap): Layout {
         const [x, y] = spot;
         let away = Math.hypot(x - toX, (y - toY) * 1.15);
         if (away < least && land.isOverRiver(spot, middle)) away += OTHER_BANK;
-        if (away >= least || !hasRoom(x, y, look.room, taken) || !land.isOpen(spot)) continue;
+        if (away >= least || look.room >= (tight.get(spot) ?? Infinity)) continue;
+        if (!land.isOpen(spot) || !hasRoom(x, y, look.room, taken)) {
+          tight.set(spot, look.room);
+          continue;
+        }
         best = spot;
         least = away;
       }
@@ -228,17 +237,18 @@ function plan(home: MapHome, map: SampleMap): Layout {
       const spot = nearest(spots, middles[0] ?? { x: 0, y: 0 }, to);
       return spot && { spot };
     };
-    const inNewest = (): Found | undefined => {
-      for (const { region, middle, spots: there } of later) {
+    const inNewest = (where: 'spots' | 'beyond' = 'spots'): Found | undefined => {
+      for (const { region, middle, [where]: there } of later) {
         const spot = nearest(there, middle, [middle.x, middle.y]);
         if (spot) return { spot, region };
       }
       return undefined;
     };
     // Workshops look for their ground around the fire. The rest fills the newest region first.
-    const best = look.towards
-      ? (byFire(land.towards(look.towards)) ?? inNewest())
-      : (inNewest() ?? byFire([0, 0]));
+    const best =
+      (look.towards
+        ? (byFire(land.towards(look.towards)) ?? inNewest())
+        : (inNewest() ?? byFire([0, 0]))) ?? inNewest('beyond');
     if (best) put(i, look, best.spot, look.size, best.region);
     else noRoomFor.add(building);
   }
@@ -271,6 +281,8 @@ function spotsAround({ col, row }: Cell, farthest: number): Spot[] {
 }
 
 interface LandAround {
+  /** The places to try around the middle of a region, seen from the fire, the nearest first. */
+  spotsIn(region: Cell, farthest: number): readonly Spot[];
   /** Whether a building can stand here: on dry and level ground, and not beside the water. */
   isOpen(at: Spot): boolean;
   /** How far the nearest river is. */
@@ -279,6 +291,33 @@ interface LandAround {
   isOverRiver(at: Spot, middle: Point): boolean;
   /** A place at the edge of the settlement, on the side of the first of these that is near. */
   towards(grounds: readonly (Terrain | 'river')[]): Spot;
+}
+
+/** How far from a place its buildings can stand, with the land that reaches in there, in regions. */
+const REACHES = 4;
+/** What was found out about the land around the places that were looked at last. */
+const MOST_KNOWN = 40;
+const lands = new Map<string, { inputs: readonly unknown[]; land: LandAround }>();
+
+/** Land stays as it is while a place grows, so it is measured only once. */
+function knownLand(cell: Cell, map: SampleMap): LandAround {
+  const inputs: unknown[] = [map.river.length > 0 ? map : undefined];
+  const { cols } = map.size;
+  for (let row = cell.row - REACHES; row <= cell.row + REACHES; row++) {
+    for (let col = cell.col - REACHES; col <= cell.col + REACHES; col++) {
+      const region = map.regions[row * cols + col];
+      inputs.push(region?.terrain, region?.patches, region?.rivers);
+    }
+  }
+  const key = `${cols} ${map.size.rows} ${cell.col} ${cell.row}`;
+  const before = lands.get(key);
+  lands.delete(key);
+  const isSame = before?.inputs.every((each, i) => sameData(each, inputs[i])) ?? false;
+  const known = before && isSame ? before : { inputs, land: landAround(cell, map) };
+  lands.set(key, known);
+  const [oldest] = lands.keys();
+  if (lands.size > MOST_KNOWN && oldest !== undefined) lands.delete(oldest);
+  return known.land;
 }
 
 function landAround(cell: Cell, map: SampleMap): LandAround {
@@ -290,12 +329,24 @@ function landAround(cell: Cell, map: SampleMap): LandAround {
     groundOn({ x: middle.x + x, y: middle.y + y });
   const known = new Map<Spot, boolean>();
   const over = new Map<Spot, boolean>();
+  const tried = new Map<string, readonly Spot[]>();
   const ways = Array.from({ length: 24 }, (_, i): Spot => {
     const angle = (luckOf(cell.col, cell.row, 51) + i / 24) * 2 * Math.PI;
     return [Math.cos(angle), Math.sin(angle)];
   });
   return {
     toRiver,
+    spotsIn(region, farthest) {
+      const key = `${region.col} ${region.row} ${farthest}`;
+      let spots = tried.get(key);
+      if (!spots) {
+        const to = centre(region);
+        const [left, top] = [to.x - middle.x, to.y - middle.y];
+        spots = spotsAround(region, farthest).map(([x, y]) => [x + left, y + top]);
+        tried.set(key, spots);
+      }
+      return spots;
+    },
     isOverRiver(at, { x, y }) {
       let is = over.get(at);
       if (is === undefined) {

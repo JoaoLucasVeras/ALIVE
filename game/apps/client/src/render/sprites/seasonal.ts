@@ -4,6 +4,7 @@ import { mix, winterColours } from '../season-colours.ts';
 import type { SeasonNumber } from '../season.ts';
 import { SUMMER, WINTER } from '../season.ts';
 import { BUILDINGS } from './buildings.ts';
+import { drawDry, LEFT_EMPTY } from './left-empty.ts';
 import { FROM_MOCKUP } from './mockup.ts';
 import { NATURE } from './nature.ts';
 import { Pen } from './pen.ts';
@@ -20,6 +21,7 @@ const CHANGING = {
   ...{ peakA: WILD.peakA, peakB: WILD.peakB, peakC: WILD.peakC },
   ...{ grass: FROM_MOCKUP.grass, reeds: NATURE.reeds, field: TOWNS.field },
   ...{ tent: FROM_MOCKUP.tent, hut: FROM_MOCKUP.hut, smallHouse: FROM_MOCKUP.smallHouse },
+  ...LEFT_EMPTY,
   ...{ log: FROM_MOCKUP.log, stump: FROM_MOCKUP.stump },
   ...{ houseFrame: FROM_MOCKUP.houseFrame, housePosts: FROM_MOCKUP.housePosts },
   ...{ storehouse: BUILDINGS.storehouse, ...WORKSHOPS },
@@ -85,9 +87,17 @@ const BERRY = '#b8433a';
 
 /** How deep snow lies on each thing, in map units. */
 const DEEP: Partial<Record<SeasonalName, number>> = {
-  ...{ tent: 6, hut: 8.5, smallHouse: 3, storehouse: 4, knappersHut: 6, smokehouse: 6 },
+  ...{
+    tent: 6,
+    hut: 8.5,
+    hutLeft: 8.5,
+    smallHouse: 3,
+    storehouse: 4,
+    knappersHut: 6,
+    smokehouse: 6,
+  },
   ...{ tannery: 6, weaverHut: 6.5, charcoalKiln: 5, log: 1.1, stump: 1.4 },
-  ...{ houseFrame: 1, housePosts: 1, reeds: 1.2 },
+  ...{ houseFrame: 1, housePosts: 1, reeds: 1.2, weeds: 1, flowers: 1 },
   ...{ hillA: 4, hillB: 3.4, hillC: 4, peakA: 12, peakB: 11, peakC: 9 },
 };
 export const snowOn = (
@@ -129,6 +139,10 @@ export function drawInSeason(
       return WILD.snowFir.draw(new Pen(pen.c, { ...pen.t, snow: SNOW[theme] }));
     case 'berryBush':
       return bush(pen, season, theme);
+    case 'hutLeft':
+    case 'weeds':
+    case 'flowers':
+      return season === 0 ? usual.draw(pen) : drawDry(pen, name, theme);
     case 'grass':
       return grass(pen, season, theme);
     case 'field':

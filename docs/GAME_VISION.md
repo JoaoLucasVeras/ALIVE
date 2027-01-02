@@ -848,3 +848,5 @@ To settle in the design document:
 | 2027-01-01 | A role gives a quarter more: Farming on food and births, Timber on wood and building speed, Mining on stone and ores. Learning keeps its half more research | "A quarter more", chosen by Lucas from a card. Report 063 |
 | 2027-01-01 | Until borders are built, a place spreads onto any free land beside it that nobody owns. The region it covers becomes its people's land | Lucas's "Yes" to the breakdown. Borders are checklist item 62. Report 064 |
 | 2027-01-01 | Drawing places over several regions comes right after spreading | Lucas's "Yes" to the breakdown. Otherwise the second region would look empty for a long time. Checklist item 109. Report 064 |
+| 2027-01-01 | Houses that a famine left empty look left behind: pale roofs with moss, boards across the doors, weeds and flowers between them | "Left behind", chosen by Lucas from a card. The houses still stand and people can move back at once. Report 066 |
+| 2027-01-01 | When a village has more houses than fit, as many as fit are drawn, and the panel shows the real number | Lucas's "Yes" to the breakdown. Report 066 |

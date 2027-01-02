@@ -52,6 +52,10 @@ look on 2027-01-01: see [its page](../approvals/059-save-and-load/mockup/saves.h
 **Dry and flooded land** are not in mockup 0.1: soil and plants that dry out with cracks, a river over its banks, and the dark
 soil it leaves. Lucas approved the look on 2027-01-01: see [its page](../approvals/062-droughts-floods/mockup/hard-years.html).
 
+**Land left empty by a famine** is in no mockup: pale roofs with moss, boards across the doors, weeds and flowers. Lucas chose
+look 1, "Left behind", on 2027-01-01: see
+[its page](../approvals/066-villages-on-their-land/mockup/empty-land.html).
+
 Mockup 0.2 draws its first camp the same way as 0.1. Its source and build script are in
 [report 011](../approvals/011-larger-world/source). Older mockups are in
 [the archive](../archive/mockups/README.md).

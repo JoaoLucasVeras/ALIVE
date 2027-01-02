@@ -206,7 +206,7 @@ export class Built {
 }
 
 /** How a house looks where nobody lives. */
-const whenEmpty = ({ name }: Part): SpriteName => name;
+const whenEmpty = ({ name }: Part): SpriteName => (name === 'hut' ? 'hutLeft' : name);
 
 /** Which drawing shows a building of which this much is done. */
 function stepAt(name: SpriteName, done: number, first: boolean): SpriteName | undefined {

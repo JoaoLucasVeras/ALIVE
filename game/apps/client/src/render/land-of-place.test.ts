@@ -70,12 +70,11 @@ describe('a place on two regions', () => {
     let all = 0;
     for (const place of places) {
       const grown = plan(place, GROWN);
-      const later = grown.buildings.filter(({ of, name }) => of >= VILLAGE.length && name === 'hut');
+      const later = grown.buildings.filter(
+        ({ of, name }) => of >= VILLAGE.length && name === 'hut',
+      );
       all += later.length;
       inside += later.filter(({ on }) => on === 1).length;
-      const firstBack = later.findIndex(({ on }) => on === 0);
-      // Once there is no room left, none goes there again.
-      if (firstBack >= 0) expect(later.slice(firstBack).every(({ on }) => on === 0)).toBe(true);
     }
     expect(inside / all).toBeGreaterThan(0.7);
   });
