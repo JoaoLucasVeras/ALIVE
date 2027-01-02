@@ -22,7 +22,8 @@
     "determinism": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/determinism.ts",
     "maps": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/maps.ts",
     "replay": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/replay.ts",
-    "speed": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/speed.ts"
+    "speed": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/speed.ts",
+    "harness": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/harness.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

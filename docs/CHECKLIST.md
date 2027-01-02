@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 73 done, 0 now, 65 left to do (138 items).
+Count on 2027-01-01: 73 done, 1 now, 64 left to do (138 items).
 
 ## Done
 
@@ -221,8 +221,8 @@ Count on 2027-01-01: 73 done, 0 now, 65 left to do (138 items).
 
 ## Now
 
-Nothing. The next step in the game's rules is item 63. Item 68 can run beside it. Each needs a breakdown and
-Lucas's go-ahead first.
+- [ ] **68. The balance harness:** the computer plays 50 games by itself in one to two minutes, and charts show how fast
+  peoples grow, when they go hungry and where they get stuck. Report 070 waits for Lucas's decision. (A25)
 
 ## Left to do
 
@@ -239,7 +239,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **121. From band to tribe,** the first step of item 19. (A39)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
-- [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
 - [ ] **67. The civilisation's AI, second version,** for the whole Stone era. The six priorities change what people
   do from here on, as agreed with item 55. Technology does since item 60. Slash-and-burn opens here, for places without
   plains. (C13)
@@ -341,7 +340,8 @@ One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each
 
 ### Version 1.0, Complete
 
-- [ ] **93. Tune the numbers** with the balance harness. Report 056: the three food choices now differ little. (R01)
+- [ ] **93. Tune the numbers** with the balance harness. Report 070: with a village's crowding, "Full
+  meals always" now costs lives but brings no faster growth, and a farming village grows to nearly twice as many people. (R01)
 - [ ] **94. Playtest rounds with outside players,** fixing each round's top problems. (R02)
 - [ ] **95. Final art, colour-blind and contrast checks** in both themes. (R03)
 - [ ] **96. Final speed check** on the target laptop. (R04)
