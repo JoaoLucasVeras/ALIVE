@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Droughts and floods, a mockup for ALIVE</title><meta name="claude:search" content="A mockup for the browser game ALIVE of how the map looks in a hard year: a drought dries out the land around a Stone era camp for one season, and a flood covers the banks of a river and leaves rich soil. The day, the zoom and the theme can be changed."><style>/*fonts*/
+/*css*/
+:root{--bg:#fff;--fg:#1d2622;--soft:#5d6a64;--rule:#d5dcd8;--green:#0f6e56}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--fg:#e4ece8;--soft:#a3b1aa;--rule:#33403a;--green:#5fd3ac}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}html{overflow:auto}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow:visible;height:auto}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+main>h1,main>h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0}main>h1{font-size:30px}main>h2{font-size:21px;margin-top:36px}main p{margin:8px 0 0;max-width:70ch}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.row button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}.row button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--fg);outline-offset:1px}.gap{width:12px}#day{flex:1 1 180px;height:40px;accent-color:var(--green)}
+#stage{position:relative;height:min(74vh,700px);min-height:460px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:12px}#map{position:absolute;inset:0;touch-action:none;cursor:grab}#stage #panels{position:absolute;inset:0;pointer-events:none}#date{position:absolute;left:10px;top:10px;padding:10px 12px;font-variant-numeric:tabular-nums}#stage .advisors{pointer-events:auto;max-height:none}#stage .advisors .feed{max-height:190px;-webkit-mask-image:none;mask-image:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:14px}.cards canvas{width:100%;display:block;border-radius:8px}.cards b{font-weight:600}.cards h3{grid-column:1/-1;font:600 16px "Space Grotesk","Segoe UI",sans-serif;margin:12px 0 0}
+main table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);font-weight:400}main tbody th{font-weight:600;width:11em}
+@media(max-width:860px){#stage .advisors{width:calc(100% - 20px)}.gap{display:none}main table,main tbody,main tr,main th,main td{display:block}main tbody th{border:0;padding-bottom:0;width:auto}}
+</style></head><body><main>
+<h1>Droughts and floods</h1>
+<p>A mockup for your approval. In a bad year a drought dries out the land around your camp, or the river floods its banks. You see it on the map, and the Steward tells you.</p>
+<div class="row"><button data-kind="drought">Drought</button><button data-kind="flood">Flood</button><span class="gap"></span><button data-at="before">Before</button><button data-at="warning">The warning</button><button data-at="worst">At its worst</button><button data-at="after">Afterwards</button></div>
+<div class="row"><button id="play">Play it through</button><input id="day" type="range" step="0.1" aria-label="Day"></div>
+<div id="stage"><div id="map" role="application" aria-label="Map of a camp beside a river. Drag to move, and use the wheel or plus and minus to zoom."></div><div id="panels"><div id="date" class="panel"></div><div class="panel advisors" role="region" aria-label="Advisors"><h2>Advisors</h2><div id="feed" class="feed" role="log"></div></div></div></div>
+<div class="row"><button data-zoom="far">Far</button><button data-zoom="middle">Middle</button><button data-zoom="near">Near</button><button data-zoom="nearest">Nearest</button><button id="dark">Dark theme</button></div>
+<p class="soft">Drag to move, and scroll or pinch to zoom. The land is from a world the game made, and the camp on it is made up. Played through, time runs as in the game at normal speed.</p>
+<h2>What you see</h2>
+<table><tbody>
+<tr><th scope="row">A drought</th><td>The ground turns to dust and cracks. Trees lose most of their leaves, bushes their berries, and crops wither. The river shrinks to a stream in a pale bed. The cracks show it to players who do not see the colours apart.</td></tr>
+<tr><th scope="row">A flood</th><td>Muddy water covers both banks and the fields there. Trees and reeds stand in it. It goes around tents and huts, so nobody loses a home.</td></tr>
+<tr><th scope="row">The warning</th><td>About 5 days before, the first plants dry out and the river sinks, or the river swells. The Steward warns you then.</td></tr>
+<tr><th scope="row">Afterwards</th><td>After a drought the land turns green again. A flood leaves dark, rich soil, and fields on it stand full.</td></tr>
+</tbody></table>
+<p class="soft">Here the drought comes in summer and the flood in spring. When they come, how many regions they reach and how long they last are still to be tested in the real game.</p>
+<h2>Up close</h2>
+<div class="cards"><b>Usual</b><b>Drought</b><b>Flood</b>
+<h3>Trees</h3><canvas data-of="trees usual" role="img" aria-label="Trees in a usual year"></canvas><canvas data-of="trees dry" role="img" aria-label="Trees in a drought"></canvas><canvas data-of="trees wet" role="img" aria-label="Trees in a flood"></canvas>
+<h3>Berry bushes</h3><canvas data-of="berries usual" role="img" aria-label="Berry bushes in a usual year"></canvas><canvas data-of="berries dry" role="img" aria-label="Berry bushes in a drought"></canvas><canvas data-of="berries wet" role="img" aria-label="Berry bushes in a flood"></canvas>
+<h3>A field</h3><canvas data-of="field usual" role="img" aria-label="A field in a usual year"></canvas><canvas data-of="field dry" role="img" aria-label="A field in a drought"></canvas><canvas data-of="field wet" role="img" aria-label="A field in a flood"></canvas>
+<h3>Reeds</h3><canvas data-of="reeds usual" role="img" aria-label="Reeds in a usual year"></canvas><canvas data-of="reeds dry" role="img" aria-label="Reeds in a drought"></canvas><canvas data-of="reeds wet" role="img" aria-label="Reeds in a flood"></canvas></div>
+</main><script>/*code*/</script></body></html>

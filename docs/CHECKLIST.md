@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 66 done, 0 now, 72 left to do (138 items).
+Count on 2027-01-01: 66 done, 1 now, 71 left to do (138 items).
 
 ## Done
 
@@ -201,8 +201,9 @@ Count on 2027-01-01: 66 done, 0 now, 72 left to do (138 items).
 
 ## Now
 
-Nothing. The next item is 118, droughts and floods. It needs a breakdown, a go-ahead, rules decided with Lucas and a
-mockup first.
+- [ ] **118. Droughts and floods.** Started 2027-01-01. Agreed with Lucas that day, to be tested before the report: a place has
+  a bad year about every 5 years, with half the food for one season; a flood is shorter and leaves richer soil; a warning
+  comes about 5 days before. The mockup waits for approval. (A37)
 
 ## Left to do
 
@@ -215,7 +216,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **118. Droughts and floods.** Needs a mockup, and rules decided with Lucas. (A37)
 - [ ] **61. Settlement tiers and roles.** Found with report 056: a village needs 15 days of food, and only a people
   that saves for winter aims for that many. (A22)
 - [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
