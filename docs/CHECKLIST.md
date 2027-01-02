@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 73 done, 1 now, 64 left to do (138 items).
+Count on 2027-01-02: 74 done, 0 now, 64 left to do (138 items).
 
 ## Done
 
@@ -218,11 +218,12 @@ Count on 2027-01-01: 73 done, 1 now, 64 left to do (138 items).
 - [x] **120. Scouts:** one of your people walks out, lifts the fog two regions around them and comes home, as Exploration
   says. The Pathfinder tells what they found. Lucas moved it before item 63, so that new camps have known land to go to.
   Sending one yourself is item 58. Report 068, approved 2027-01-01. (A40)
+- [x] **68. The balance harness:** the computer plays 50 games by itself in one to two minutes, and charts show how fast
+  peoples grow, when they go hungry and where they get stuck. Report 070, approved 2027-01-02. (A25)
 
 ## Now
 
-- [ ] **68. The balance harness:** the computer plays 50 games by itself in one to two minutes, and charts show how fast
-  peoples grow, when they go hungry and where they get stuck. Report 070 waits for Lucas's decision. (A25)
+Nothing on `main`. Item 63, founding new settlements, is being built in its own thread, for report 069.
 
 ## Left to do
 

@@ -916,7 +916,7 @@ Research box of the top bar opens it. "Ask them to learn this" waits for A35. Th
 **Needs:** A06, A13, C03, A20, A24, A40. **Done when:** tests cover giving, finishing, cancelling midway and a full
 list, and replays give the same result.
 
-#### A25 · Balance harness v1
+#### A25 · Balance harness v1 ✅
 1. [x] `tools/harness.ts`: run N AI-only games headless at maximum speed.
 2. [x] Report era times, population curves, shortages, idle buildings,
    stalls, and write a CSV plus a short summary.
