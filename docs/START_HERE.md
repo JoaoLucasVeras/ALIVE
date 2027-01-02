@@ -1,6 +1,6 @@
 # Start here: the newest version of everything
 
-Updated 2027-01-01. If another file disagrees with this page, this page is right.
+Updated 2027-01-02. If another file disagrees with this page, this page is right.
 
 | What | Newest | Where |
 | --- | --- | --- |
@@ -95,6 +95,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [067](approvals/067-claims/index.html) | Claims and borders | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/RQpH2RuvJ4cjn2cFDN179V)) |
 | [068](approvals/068-scouts/index.html) | Scouts | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/13r62zTx5jt5LYNT74in7t)) |
 | [069](approvals/069-new-camps/index.html) | Founding new camps | Approved, January 2, 2027 (revision 1, [online page](https://claude.ai/artifact/WBMNR6Xr8HmLqnWPnToE9N)) |
+| [070](approvals/070-balance-harness/index.html) | A tool that plays many games | Approved, January 2, 2027 (revision 1, [online page](https://claude.ai/artifact/V89uadEjpSivCKnpi8VqYr)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

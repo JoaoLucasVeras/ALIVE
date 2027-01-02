@@ -28,6 +28,7 @@ Run these inside `game/`.
 | `npm run replay`      | Plays recorded games again and compares the results       |
 | `npm run maps`        | Makes 1,200 maps, checks and times them                   |
 | `npm run speed`       | Times the simulation on worlds of different sizes         |
+| `npm run harness`     | Plays 50 games by itself and reports how the peoples do   |
 | `npm run build`       | Builds the client into `apps/client/dist`                 |
 | `npm run dev`         | Runs the game at http://localhost:5173                    |
 
@@ -44,7 +45,7 @@ Lint, type check and tests must all pass before a task is done.
 | `packages/net`    | Multiplayer messages                                       |
 | `apps/client`     | The map and interface, in the browser                      |
 | `apps/server`     | The multiplayer server                                     |
-| `tools`           | Replay checker, fixed game, map test, speed test           |
+| `tools`           | Replay checker, fixed game, map and speed tests, harness   |
 | `test`            | Tests of the workspace itself                              |
 
 Import a package by name, for example `import { ... } from '@alive/hex'`.
@@ -519,6 +520,30 @@ resource moves none of the others.
 `npm run maps` makes 100 maps of each of the twelve kinds, checks them, times them, and compares them
 with `tools/maps.golden.json`. If you change the generator on purpose, run
 `npm run maps -- --update` and commit the new file.
+
+### Many games at once
+
+`npm run harness` plays 50 medium worlds for 20 years each, with the AI leading every people, and says how fast they grow,
+when they go hungry and where they get stuck. It takes one to two minutes. Use it before and after changing a number.
+
+| Option                       | What it changes                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `--games 50 --first 1`       | How many worlds, and the number of the first. Same worlds, same results          |
+| `--years 20`                 | How long each game is                                                            |
+| `--size medium`              | The size of the worlds. `--shape continent` is their kind of land                |
+| `--peoples 5`                | How many peoples in each, if not the usual number for the size                   |
+| `--choose food=0,trade=high` | What every people chooses: a priority, or a way of life by its place in the list |
+| `--name latest`              | The folder in `tools/results` for the files. Git leaves that folder alone        |
+
+The files are `charts.html`, `summary.txt`, `games.json` with everything, and three tables for a spreadsheet: `peoples.csv`,
+`years.csv` and `work.csv`. The code is in `tools/src/harness`.
+
+- **A new step to measure** is one row in `milestones.ts`. Those with a `waitsFor` can't be reached until that item of the
+  checklist is built. Take the word away then.
+- **A new thing that holds people back** is one word in `HOLDS`, a line in `PeopleWatcher` and its name in `words.ts`.
+- **"The middle people"** is the one with as many peoples above it as below.
+- **A game that meets a fault** is kept up to that day, the others go on, and the harness ends with an error.
+- It only looks at the world after each day and never changes it, which a test checks.
 
 ## The design data
 
