@@ -856,7 +856,7 @@ are reproduced.
 **Needs:** A08, A22, A38. **Done when:** a village's border grows as designed, and nothing is claimed
 through fog.
 
-#### A40 · Scouts
+#### A40 · Scouts ✅
 1. [x] A scout leaves as a mover, lifts fog 2 regions around it and comes home.
 2. [x] Exploration priority and orders send them.
 3. [x] What they find is reported to the Pathfinder. It opens decisions with C14, whose
