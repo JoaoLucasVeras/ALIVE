@@ -11,6 +11,7 @@ import type { Settlement } from '../settlement.ts';
 import { createSettlement } from '../settlement.ts';
 import { step, TICKS_PER_DAY } from '../step.ts';
 import { amountOf, createStore, putIn } from '../store.ts';
+import { livesByElders } from '../test-people.ts';
 import { createWorld } from '../world.ts';
 import { craft } from './crafting.ts';
 import { WITHOUT_AI } from './index.ts';
@@ -320,6 +321,7 @@ describe('who does not craft', () => {
 function rateWithOneHut(people: number): number {
   const goods = { stone: 200, wood: 200, berries: 200 };
   const { world, home, store, held } = place({}, goods, ['knappers_hut', 'storehouse']);
+  livesByElders(world);
   const workers = Math.trunc((people * 60) / 100);
   home.plan = [
     { kind: 'craft', recipe: 'flint_tools', share: fx(5) },

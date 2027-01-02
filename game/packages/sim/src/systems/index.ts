@@ -10,6 +10,7 @@ import { runEnvironment } from './environment.ts';
 import { gather } from './gathering.ts';
 import { assignLabour } from './labour.ts';
 import { updatePopulation } from './population.ts';
+import { research } from './research.ts';
 import { spoil } from './spoilage.ts';
 import { keepStores } from './stores.ts';
 import { handOutTools } from './tools.ts';
@@ -36,7 +37,7 @@ export const SYSTEMS: readonly System[] = [
   { name: 'eating', every: 'day', run: eat },
   { name: 'spoilage', every: 'day', run: spoil },
   { name: 'population', every: 'day', run: updatePopulation },
-  { name: 'research', every: 'day', run: notBuiltYet },
+  { name: 'research', every: 'day', run: research },
   { name: 'territory', every: 'day', run: notBuiltYet },
   { name: 'diplomacy', every: 'day', run: notBuiltYet },
   { name: 'sight', every: 'day', run: updateSight },

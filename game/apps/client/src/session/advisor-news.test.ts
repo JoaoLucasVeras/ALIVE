@@ -98,7 +98,7 @@ describe('urgent news', () => {
       'Nothing is in store yet, so everybody who can work is gathering food.',
     ]);
     pass(1);
-    expect(urgent()).toEqual(['Food lasts less than a day, but more comes in now.']);
+    expect(urgent()).toEqual(['Food lasts 1 day again.']);
     pass(2);
     expect(urgent()).toEqual([]);
     expect(said()[0]).toMatchObject({ level: 'urgent', over: true });
@@ -142,7 +142,7 @@ describe('urgent news', () => {
 });
 
 describe('an answer to the player', () => {
-  const choose = (area: 'food' | 'learning', after = 40) => {
+  const choose = (area: 'food' | 'learning' | 'newcomers', after = 40) => {
     const game = play();
     game.pass(after);
     applyCommands(game.world, [{ type: 'SetWayOfLife', area, choice: 0, civ: 0 }]);
@@ -160,7 +160,7 @@ describe('an answer to the player', () => {
   });
 
   it('is not given for what does nothing yet', () => {
-    expect(choose('learning')).toEqual([]);
+    expect(choose('newcomers')).toEqual([]);
   });
 });
 

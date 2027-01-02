@@ -13,6 +13,7 @@ import { amountOf, createStore } from '../store.ts';
 import type { World } from '../world.ts';
 import { createWorld } from '../world.ts';
 import { gather } from './gathering.ts';
+import { livesByElders } from '../test-people.ts';
 
 const data = loadGameData(gameData);
 const HERE = 45;
@@ -28,6 +29,7 @@ function place(gatherers: Record<string, number>, lying = Object.keys(gatherers)
   const home: Settlement = {
     ...createSettlement(0, 0, HERE),
     store: 0,
+    buildings: gatherers.grain ? ['farm'] : [],
     jobs: Object.entries(gatherers).map(([resource, workers]) => ({
       kind: 'gather',
       resource,
@@ -37,7 +39,9 @@ function place(gatherers: Record<string, number>, lying = Object.keys(gatherers)
   const store = createStore(0);
   world.settlements.push(home);
   world.stores.push(store);
-  world.civilisations[0]?.technologies.push(...data.technologies.map(({ id }) => id));
+  // Only what it takes to gather at all, and nothing that changes the numbers of the table.
+  const first = data.resources.flatMap(({ technology }) => technology ?? []);
+  world.civilisations[0]?.technologies.push(...new Set(first));
   const held = (good: string): number => toNumber(amountOf(store, good));
   return { world, home, held };
 }
@@ -203,6 +207,7 @@ describe('hides', () => {
 
 it('in a whole day people get jobs, take tools, and gather before they eat and food spoils', () => {
   const { world, home, held } = place({ berries: 1 });
+  livesByElders(world);
   home.people = fx(10);
   home.plan = [{ kind: 'gather', resource: 'berries', share: fx(1) }];
   world.stores[0]?.goods.push({ good: 'flint_tools', amount: fx(1) });
@@ -211,7 +216,6 @@ it('in a whole day people get jobs, take tools, and gather before they eat and f
   if (!berries) throw new Error('no berries');
   const each = yieldOn(0, berries, data) ?? fx(0);
   expect(home.workRate).toBe(fx(1.25));
-  // This people knows pottery, so berries lose 1% and not 2%.
-  expect(fx(held('berries'))).toBe(mul(sub(mul(mul(each, fx(6)), fx(1.25)), fx(4)), fx(0.99)));
+  expect(fx(held('berries'))).toBe(mul(sub(mul(mul(each, fx(6)), fx(1.25)), fx(4)), fx(0.98)));
   expect([held('flint_tools'), home.hungryDays]).toEqual([0.8, 0]);
 });

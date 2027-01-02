@@ -1,8 +1,10 @@
 import type { GameData, Resource } from '@alive/data';
 import { depositsIn, kindsByResource, takeFrom } from '../deposit.ts';
+import { fieldsOf, workField } from '../farms.ts';
 import type { Fx } from '../fx.ts';
 import { add, div, fx, min, mul, sub } from '../fx.ts';
-import { yieldOn } from '../gathering.ts';
+import { yieldWith } from '../gathering.ts';
+import { knowledgeIn } from '../knowledge.ts';
 import { dayOf } from '../season.ts';
 import type { Settlement } from '../settlement.ts';
 import { spaceFor, storesWithRoom } from '../storage.ts';
@@ -13,11 +15,12 @@ import type { World } from '../world.ts';
 /**
  * Gatherers bring home what they can carry in a day, faster with tools, and never more than the land
  * has left or their store has room for. What does not fit stays on the land. A place gathers in the
- * regions it covers and on free land near them. Without a store there is nowhere to bring it.
+ * regions it covers and on free land near them. Without a store there is nowhere to bring it. What grows
+ * on a farm needs a farm.
  */
 export function gather(
   world: World,
-  data: Pick<GameData, 'resources' | 'goods' | 'deposits' | 'defaults'>,
+  data: Pick<GameData, 'resources' | 'goods' | 'technologies' | 'deposits' | 'defaults'>,
 ): void {
   const day = dayOf(world);
   const resources = new Map(data.resources.map((row) => [row.id, row]));
@@ -29,12 +32,25 @@ export function gather(
     if (!shared) continue;
     const { store, room } = shared;
     const land = workedLand(world, home, data);
+    const knowledge = knowledgeIn(world, home.civ, data);
     for (const job of home.jobs) {
       if (job.kind !== 'gather') continue;
       const resource = resources.get(job.resource);
       if (!resource) throw new RangeError(`No such resource: ${job.resource}`);
-      const each = yieldOn(day, resource, data);
-      if (each === null || !knowsHow(world, home, resource)) continue;
+      const each = yieldWith(knowledge, day, resource, data);
+      if (each === null || !knowsHow(world, home.civ, resource)) continue;
+      if (resource.raisedIn) {
+        let left = job.workers;
+        for (const field of fieldsOf(world, home, land, resource, knowledge, data)) {
+          const workers = Math.min(left, field.workers);
+          if (workers === 0) continue;
+          left -= workers;
+          const grown = mul(mul(mul(each, fx(workers)), home.workRate), field.fertility);
+          putIn(store, resource.id, min(grown, spaceFor(store, resource.id, room)));
+          workField(world, field, data, knowledge);
+        }
+        continue;
+      }
       const carried = mul(mul(each, fx(job.workers)), home.workRate);
       const wanted = min(carried, spaceFor(store, resource.id, room));
       const found = runsDown.has(resource.id)
@@ -53,10 +69,13 @@ export function gather(
 }
 
 /** Some things need a technology first, such as nets for fish. Independent peoples know none yet. */
-function knowsHow(world: World, { civ }: Settlement, { technology }: Resource): boolean {
+function knowsHow(
+  { civilisations }: World,
+  civ: Settlement['civ'],
+  { technology }: Resource,
+): boolean {
   if (technology === null) return true;
-  const people = world.civilisations.find(({ id }) => id === civ);
-  return people?.technologies.includes(technology) ?? false;
+  return civilisations.some((row) => row.id === civ && row.technologies.includes(technology));
 }
 
 function liesIn({ regions }: World, land: readonly number[], resource: string): boolean {

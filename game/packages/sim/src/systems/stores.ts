@@ -9,7 +9,7 @@ import type { Store } from '../store.ts';
 import { createStore, putIn, takeOut } from '../store.ts';
 import type { World } from '../world.ts';
 
-type StorageRules = Pick<GameData, 'resources' | 'goods' | 'defaults'>;
+type StorageRules = Pick<GameData, 'resources' | 'goods' | 'technologies' | 'defaults'>;
 
 /**
  * Places of one people that a road joins share one store. When the last road between them is gone,

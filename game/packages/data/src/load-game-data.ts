@@ -2,10 +2,10 @@ import { checkRules } from './check-rules.ts';
 import { GameDataError, Reader } from './reader.ts';
 import { TEMPERATURES, TERRAINS, WATERSIDES } from './ground.ts';
 import type * as T from './types.ts';
-import { BRANCHES, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
+import { BRANCHES, EFFECTS, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -37,11 +37,66 @@ function readTables(file: Reader): T.GameData {
   const buildings = ids('buildings');
   const technologies = ids('technologies');
   const effectTypes = ids('effectTypes');
+  const deposits = ids('deposits');
 
   const technology = (at: Reader) => at.ref(technologies, 'a technology');
   const good = (at: Reader) => at.ref(storable, 'a good');
   const era = (at: Reader) => at.ref(eras, 'an era');
   const named = (row: Reader) => ({ id: row.field('id').text(), name: row.field('name').text() });
+  const refs = (at: Reader, known: ReadonlySet<string>, what: string): string[] =>
+    at.list().map((each) => each.ref(known, what));
+  const effect = (at: Reader): T.Effect => {
+    const type = at.field('type').oneOf(EFFECTS);
+    const multiplier = (name = 'multiplier') => at.field(name).positive();
+    switch (type) {
+      case 'yield':
+        return {
+          type,
+          resources: refs(at.field('resources'), resources, 'a resource'),
+          multiplier: multiplier(),
+        };
+      case 'recipe':
+        return { type, recipes: refs(at.field('recipes'), recipes, 'a recipe') };
+      case 'building':
+        return { type, buildings: refs(at.field('buildings'), buildings, 'a building') };
+      case 'reveal':
+        return { type, deposits: refs(at.field('deposits'), deposits, 'a deposit') };
+      case 'land':
+        return {
+          type,
+          resources: refs(at.field('resources'), resources, 'a resource'),
+          temperatures: at
+            .field('temperatures')
+            .list()
+            .map((word) => word.oneOf(TEMPERATURES)),
+        };
+      case 'storage':
+        return {
+          type,
+          foodRoomMultiplier: multiplier('foodRoomMultiplier'),
+          spoilageMultiplier: multiplier('spoilageMultiplier'),
+        };
+      case 'learn':
+        return {
+          type,
+          researchMultiplier: multiplier('researchMultiplier'),
+          teachingMultiplier: multiplier('teachingMultiplier'),
+        };
+      case 'environment':
+        return {
+          type,
+          steadySoil: at.field('steadySoil').flag(),
+          clears: at
+            .field('clears')
+            .list()
+            .map((word) => word.oneOf(TERRAINS)),
+        };
+      case 'victory':
+        return { type };
+      default:
+        return { type, multiplier: multiplier() };
+    }
+  };
   const ingredient = (at: Reader): T.Ingredient => ({
     goods: at.field('goods').list().map(good),
     qty: at.field('qty').positive(),
@@ -69,6 +124,13 @@ function readTables(file: Reader): T.GameData {
       technology: row.field('technology').orNull(technology),
       perWorkerPerDay: row.field('perWorkerPerDay').orNull((at) => at.positive()),
       comesWith: row.field('comesWith').orNull((at) => at.ref(resources, 'a resource')),
+      raisedIn: row.field('raisedIn').orNull((at) => ({
+        building: at.field('building').ref(buildings, 'a building'),
+        ground: at
+          .field('ground')
+          .list()
+          .map((word) => word.oneOf(TERRAINS)),
+      })),
       places: row.field('places').list().map(readPlace),
     })),
     goods: rows('goods').map((row) => ({
@@ -131,6 +193,8 @@ function readTables(file: Reader): T.GameData {
         .list()
         .map((at) => at.ref(effectTypes, 'an effect type')),
       effect: row.field('effect').text(),
+      effects: row.field('effects').list().map(effect),
+      offered: row.field('offered').flag(),
     })),
     effectTypes: rows('effectTypes').map(named),
     deposits: rows('deposits').map((row) => ({
@@ -241,9 +305,6 @@ function readDefaults(defaults: Reader): T.Defaults {
     storage: {
       storehouseHoldsOfEachGood: storage.amount('storehouseHoldsOfEachGood'),
       placeHoldsOfEachGood: storage.amount('placeHoldsOfEachGood'),
-      potteryFoodMultiplier: storage.amount('potteryFoodMultiplier'),
-      basketsFoodMultiplier: storage.amount('basketsFoodMultiplier'),
-      potterySpoilageMultiplier: storage.amount('potterySpoilageMultiplier'),
     },
     farmland: {
       fertilityLossPercentPerDay: section('farmland').amount('fertilityLossPercentPerDay'),

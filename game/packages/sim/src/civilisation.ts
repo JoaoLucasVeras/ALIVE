@@ -19,7 +19,8 @@ export interface Civilisation {
   habits: Habits;
   /** Ids of the technologies it knows, sorted. */
   technologies: string[];
-  research: { technology: string | null; done: Fx };
+  /** What it is learning, how far it is, and what comes after it, for which it gathers the goods. */
+  research: { technology: string | null; done: Fx; next: string | null };
   /** Its trust in each civilisation it has met, sorted by civilisation. */
   trust: { civ: number; value: Fx }[];
   /** Peoples who share their maps with it, sorted. An alliance fills this in for both sides. */
@@ -40,7 +41,7 @@ export function createCivilisation(id: number, choices: OpeningChoices = {}): Ci
     orders: [],
     habits: habitsOf(wayOfLife),
     technologies: [],
-    research: { technology: null, done: fx(0) },
+    research: { technology: null, done: fx(0), next: null },
     trust: [],
     mapsFrom: [],
   };

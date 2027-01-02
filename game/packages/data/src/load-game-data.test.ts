@@ -51,6 +51,21 @@ describe('loading valid data', () => {
 /** [what is wrong, how to break the data, the message it must give] */
 const BROKEN: [string, (data: Data) => void, string][] = [
   [
+    'a technology that is offered before it does anything',
+    (d) => Object.assign(at(d.technologies, 0), { offered: true, effects: [] }),
+    'technologies[bronze_working] is offered, but has no effects',
+  ],
+  [
+    'an effect that is not one of its types',
+    (d) => Object.assign(at(d.technologies, 1), { effects: [{ type: 'growth', multiplier: 1.5 }] }),
+    'technologies[knapping].effects are growth, not its effect types',
+  ],
+  [
+    'an effect that unlocks something else than the tables say',
+    (d) => Object.assign(at(d.technologies, 1), { effects: [{ type: 'recipe', recipes: [] }] }),
+    'technologies[knapping] unlocks nothing as recipe, but the tables say flint',
+  ],
+  [
     'a recipe that uses a good that does not exist',
     (d) => (input(d).goods = ['mithril']),
     'recipes[flint].ways[0].inputs[0].goods[0] names a good that does not exist: "mithril"',
@@ -236,7 +251,7 @@ describe('refusing broken data', () => {
 
   it('refuses a file from another version without a flood of messages', () => {
     const problems = problemsAfter((d) => (d.schemaVersion = 3));
-    expect(problems).toEqual(['schemaVersion is 3, but this game reads 9']);
+    expect(problems).toEqual(['schemaVersion is 3, but this game reads 10']);
   });
 
   it.each([null, undefined, 7, 'text', [], {}])('refuses %j instead of a file', (value) => {

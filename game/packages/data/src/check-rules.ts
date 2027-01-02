@@ -1,5 +1,5 @@
 import { fx } from './fx.ts';
-import type { GameData, Technology } from './types.ts';
+import type { Effect, GameData, Technology } from './types.ts';
 
 /**
  * The rules that need more than one row to check. Adds a message to `problems` for each one that
@@ -10,6 +10,7 @@ export function checkRules(data: GameData, problems: string[]): void {
   checkEras(data, problems);
   checkRecipes(data, problems);
   checkTechnologies(data, problems);
+  checkEffects(data, problems);
   for (const { id, places } of data.resources) {
     if (places.some(({ percent }) => percent > fx(100))) {
       problems.push(`resources[${id}] lies in more than 100% of a place`);
@@ -124,6 +125,40 @@ function checkTechnologies({ eras, technologies }: GameData, problems: string[])
   }
   const circle = findCircle(byId);
   if (circle) problems.push(`technologies require each other in a circle: ${circle.join(' → ')}`);
+}
+
+/** An effect says the same as its type, and as the rows that name its technology. */
+function checkEffects(data: GameData, problems: string[]): void {
+  const { recipes, buildings, resources, deposits } = data;
+  const named = (rows: readonly { id: string; technology: string | null }[], by: string) =>
+    rows.filter(({ technology }) => technology === by).map(({ id }) => id);
+  for (const { id, effects, effectTypes, offered } of data.technologies) {
+    const unlocks = (effect: Effect): [told: string[], real: string[]] | undefined => {
+      if (effect.type === 'recipe') return [effect.recipes, named(recipes, id)];
+      if (effect.type === 'building') {
+        return [effect.buildings, named(buildings, id)];
+      }
+      if (effect.type === 'land') return [effect.resources, named(resources, id)];
+      if (effect.type !== 'reveal') return undefined;
+      const shown = deposits.filter(({ revealedBy }) => revealedBy === id);
+      return [effect.deposits, shown.map((row) => row.id)];
+    };
+    const types = effects.map(({ type }) => type);
+    if (types.length > 0 && types.join() !== effectTypes.join()) {
+      problems.push(`technologies[${id}].effects are ${types.join(', ')}, not its effect types`);
+    }
+    if (offered && types.length === 0) {
+      problems.push(`technologies[${id}] is offered, but has no effects`);
+    }
+    for (const effect of effects) {
+      const [told, real] = unlocks(effect) ?? [[], []];
+      if ([...told].sort().join() !== [...real].sort().join()) {
+        problems.push(
+          `technologies[${id}] unlocks ${told.join(', ') || 'nothing'} as ${effect.type}, but the tables say ${real.join(', ') || 'nothing'}`,
+        );
+      }
+    }
+  }
 }
 
 /** The first group of technologies that can never be researched, because each waits for the next. */

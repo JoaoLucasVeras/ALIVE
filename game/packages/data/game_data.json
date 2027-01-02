@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "eras": [
     {
       "id": "stone",
@@ -76,6 +76,7 @@
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 20,
@@ -102,6 +103,7 @@
       "perWorkerPerDay": 1.2,
       "spoilsPercentPerDay": 2,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 40,
@@ -127,6 +129,7 @@
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 80,
@@ -162,6 +165,7 @@
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 15,
@@ -186,6 +190,7 @@
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 50,
@@ -213,6 +218,7 @@
       "perWorkerPerDay": 0.5,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 20,
@@ -237,6 +243,7 @@
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 50,
@@ -264,6 +271,7 @@
       "perWorkerPerDay": 0.5,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 10,
@@ -302,6 +310,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 3,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 80,
@@ -338,6 +347,7 @@
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": 3,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 50,
@@ -363,6 +373,7 @@
       "perWorkerPerDay": 0.2,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 6,
@@ -398,6 +409,12 @@
       "perWorkerPerDay": 2.0,
       "spoilsPercentPerDay": 0.5,
       "comesWith": null,
+      "raisedIn": {
+        "building": "farm",
+        "ground": [
+          "plains"
+        ]
+      },
       "places": []
     },
     {
@@ -410,6 +427,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 2,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 50,
@@ -436,6 +454,7 @@
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 8,
@@ -461,6 +480,7 @@
       "perWorkerPerDay": 0.2,
       "spoilsPercentPerDay": null,
       "comesWith": "game",
+      "raisedIn": null,
       "places": []
     },
     {
@@ -473,6 +493,7 @@
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 10,
@@ -497,6 +518,7 @@
       "perWorkerPerDay": 0.5,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 25,
@@ -521,6 +543,7 @@
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 10,
@@ -546,6 +569,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 3,
       "comesWith": null,
+      "raisedIn": null,
       "places": []
     },
     {
@@ -558,6 +582,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 4,
       "comesWith": null,
+      "raisedIn": null,
       "places": []
     },
     {
@@ -570,6 +595,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 8,
@@ -605,6 +631,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": 2,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 50,
@@ -631,6 +658,7 @@
       "perWorkerPerDay": 2.5,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 50,
@@ -658,6 +686,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 100,
@@ -693,6 +722,7 @@
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 10,
@@ -728,6 +758,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 100,
@@ -763,6 +794,7 @@
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 30,
@@ -789,6 +821,7 @@
       "perWorkerPerDay": null,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 12,
@@ -817,6 +850,7 @@
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 100,
@@ -842,6 +876,7 @@
       "perWorkerPerDay": 0.8,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 40,
@@ -871,6 +906,7 @@
       "perWorkerPerDay": 0.3,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 12,
@@ -895,6 +931,7 @@
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": 0.5,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 50,
@@ -919,6 +956,7 @@
       "perWorkerPerDay": 1.0,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": [
         {
           "percent": 100,
@@ -943,6 +981,7 @@
       "perWorkerPerDay": 0.6,
       "spoilsPercentPerDay": null,
       "comesWith": null,
+      "raisedIn": null,
       "places": []
     }
   ],
@@ -4662,9 +4701,25 @@
       "needsRegion": null,
       "effectTypes": [
         "building",
-        "growth"
+        "land"
       ],
-      "effect": "Grain farms on plains"
+      "effect": "Grain farms on plains",
+      "effects": [
+        {
+          "type": "building",
+          "buildings": [
+            "farm"
+          ]
+        },
+        {
+          "type": "land",
+          "resources": [
+            "grain"
+          ],
+          "temperatures": []
+        }
+      ],
+      "offered": true
     },
     {
       "id": "animal_domestication",
@@ -4688,7 +4743,9 @@
         "building",
         "growth"
       ],
-      "effect": "Pastures: meat, milk, wool and hides"
+      "effect": "Pastures: meat, milk, wool and hides",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "banking",
@@ -4710,7 +4767,9 @@
       "effectTypes": [
         "influence"
       ],
-      "effect": "Trade earns 50% more; treaties cost less"
+      "effect": "Trade earns 50% more; treaties cost less",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "basket_weaving",
@@ -4728,9 +4787,28 @@
       ],
       "needsRegion": null,
       "effectTypes": [
-        "storage"
+        "storage",
+        "yield"
       ],
-      "effect": "Baskets: food stores +50%"
+      "effect": "Baskets: food stores +50%; foragers carry more",
+      "effects": [
+        {
+          "type": "storage",
+          "foodRoomMultiplier": 1.5,
+          "spoilageMultiplier": 1
+        },
+        {
+          "type": "yield",
+          "resources": [
+            "berries",
+            "grapes",
+            "olives",
+            "wild_grain"
+          ],
+          "multiplier": 1.1
+        }
+      ],
+      "offered": true
     },
     {
       "id": "bookmaking",
@@ -4758,7 +4836,9 @@
         "recipe",
         "learn"
       ],
-      "effect": "Parchment and books"
+      "effect": "Parchment and books",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "brickmaking",
@@ -4785,7 +4865,9 @@
         "recipe",
         "building"
       ],
-      "effect": "Bricks; town markets can be built"
+      "effect": "Bricks; town markets can be built",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "bronze_working",
@@ -4816,7 +4898,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Bronze and bronze tools (tools tier 2)"
+      "effect": "Bronze and bronze tools (tools tier 2)",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "canning",
@@ -4843,7 +4927,9 @@
         "storage",
         "recipe"
       ],
-      "effect": "Canned food that never spoils"
+      "effect": "Canned food that never spoils",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "carpentry",
@@ -4871,7 +4957,9 @@
         "recipe",
         "growth"
       ],
-      "effect": "Furniture: happier settlements"
+      "effect": "Furniture: happier settlements",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "cartography",
@@ -4894,7 +4982,9 @@
       "effectTypes": [
         "reveal"
       ],
-      "effect": "Reveals regions along trade routes and coasts"
+      "effect": "Reveals regions along trade routes and coasts",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "charcoal_burning",
@@ -4916,7 +5006,16 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Charcoal kilns"
+      "effect": "Charcoal kilns",
+      "effects": [
+        {
+          "type": "recipe",
+          "recipes": [
+            "charcoal"
+          ]
+        }
+      ],
+      "offered": false
     },
     {
       "id": "coal_mining",
@@ -4939,7 +5038,9 @@
       "effectTypes": [
         "building"
       ],
-      "effect": "Coal mines"
+      "effect": "Coal mines",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "coinage",
@@ -4962,7 +5063,9 @@
         "recipe",
         "influence"
       ],
-      "effect": "Coins; trade earns influence in contested regions"
+      "effect": "Coins; trade earns influence in contested regions",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "coking",
@@ -4985,7 +5088,9 @@
         "fewer",
         "environment"
       ],
-      "effect": "Coke replaces charcoal; forests are spared"
+      "effect": "Coke replaces charcoal; forests are spared",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "concrete",
@@ -5012,7 +5117,9 @@
         "growth",
         "building"
       ],
-      "effect": "Dense cities hold more people per region"
+      "effect": "Dense cities hold more people per region",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "crop_rotation",
@@ -5040,7 +5147,9 @@
         "environment",
         "yield"
       ],
-      "effect": "Farmland recovers instead of wearing out"
+      "effect": "Farmland recovers instead of wearing out",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "dairy_and_brewing",
@@ -5072,7 +5181,9 @@
         "recipe",
         "growth"
       ],
-      "effect": "Cheese and beer"
+      "effect": "Cheese and beer",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "data_centres",
@@ -5099,7 +5210,9 @@
         "learn",
         "recipe"
       ],
-      "effect": "Data; research x2"
+      "effect": "Data; research x2",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "dyeing",
@@ -5121,7 +5234,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Dye and dyed cloth"
+      "effect": "Dye and dyed cloth",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "electricity",
@@ -5152,7 +5267,9 @@
         "building",
         "recipe"
       ],
-      "effect": "Power plants and copper wire"
+      "effect": "Power plants and copper wire",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "electronics",
@@ -5179,7 +5296,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Silicon and electronics (tools tier 6)"
+      "effect": "Silicon and electronics (tools tier 6)",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "factories",
@@ -5206,7 +5325,9 @@
         "fewer",
         "environment"
       ],
-      "effect": "Chosen recipes run without workers; pollution"
+      "effect": "Chosen recipes run without workers; pollution",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "fertiliser",
@@ -5230,7 +5351,9 @@
         "yield",
         "environment"
       ],
-      "effect": "Farm yields x2; runoff harms rivers"
+      "effect": "Farm yields x2; runoff harms rivers",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "fire_keeping",
@@ -5251,7 +5374,21 @@
         "recipe",
         "storage"
       ],
-      "effect": "Smoked food; food spoils more slowly"
+      "effect": "Smoked food; food spoils more slowly",
+      "effects": [
+        {
+          "type": "recipe",
+          "recipes": [
+            "smoked_food"
+          ]
+        },
+        {
+          "type": "storage",
+          "foodRoomMultiplier": 1,
+          "spoilageMultiplier": 0.75
+        }
+      ],
+      "offered": true
     },
     {
       "id": "fishing_nets",
@@ -5269,10 +5406,19 @@
       ],
       "needsRegion": null,
       "effectTypes": [
-        "land",
-        "yield"
+        "land"
       ],
-      "effect": "Fish from coasts, rivers and lakes"
+      "effect": "Fish from coasts, rivers and lakes",
+      "effects": [
+        {
+          "type": "land",
+          "resources": [
+            "fish"
+          ],
+          "temperatures": []
+        }
+      ],
+      "offered": true
     },
     {
       "id": "flint_knapping",
@@ -5296,7 +5442,16 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Flint tools (tools tier 1)"
+      "effect": "Flint tools (tools tier 1)",
+      "effects": [
+        {
+          "type": "recipe",
+          "recipes": [
+            "flint_tools"
+          ]
+        }
+      ],
+      "offered": true
     },
     {
       "id": "foraging_lore",
@@ -5311,7 +5466,19 @@
       "effectTypes": [
         "yield"
       ],
-      "effect": "Fruit and berry yield +50%"
+      "effect": "Fruit and berry yield +50%",
+      "effects": [
+        {
+          "type": "yield",
+          "resources": [
+            "berries",
+            "grapes",
+            "olives"
+          ],
+          "multiplier": 1.5
+        }
+      ],
+      "offered": true
     },
     {
       "id": "geology",
@@ -5334,7 +5501,9 @@
       "effectTypes": [
         "reveal"
       ],
-      "effect": "Coal appears on the map"
+      "effect": "Coal appears on the map",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "glassmaking",
@@ -5361,7 +5530,9 @@
         "recipe",
         "building"
       ],
-      "effect": "Glass; city landmarks"
+      "effect": "Glass; city landmarks",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "global_networks",
@@ -5387,7 +5558,9 @@
       "effectTypes": [
         "learn"
       ],
-      "effect": "Teaching is instant between connected civilisations"
+      "effect": "Teaching is instant between connected civilisations",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "goldsmithing",
@@ -5414,7 +5587,9 @@
         "recipe",
         "influence"
       ],
-      "effect": "Jewellery: luxury, trade and influence"
+      "effect": "Jewellery: luxury, trade and influence",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "guilds",
@@ -5436,7 +5611,9 @@
       "effectTypes": [
         "fewer"
       ],
-      "effect": "Made goods need 25% fewer inputs"
+      "effect": "Made goods need 25% fewer inputs",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "heavy_plough",
@@ -5464,7 +5641,9 @@
         "yield",
         "recipe"
       ],
-      "effect": "Ploughs: grain yield x2 on plains"
+      "effect": "Ploughs: grain yield x2 on plains",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "hide_working",
@@ -5487,7 +5666,23 @@
         "recipe",
         "land"
       ],
-      "effect": "Hide clothing; cold regions can be settled"
+      "effect": "Hide clothing; cold regions can be settled",
+      "effects": [
+        {
+          "type": "recipe",
+          "recipes": [
+            "hide_clothing"
+          ]
+        },
+        {
+          "type": "land",
+          "resources": [],
+          "temperatures": [
+            "cold"
+          ]
+        }
+      ],
+      "offered": false
     },
     {
       "id": "hunting_traps",
@@ -5507,7 +5702,17 @@
       "effectTypes": [
         "yield"
       ],
-      "effect": "Game yield +50%"
+      "effect": "Game yield +50%",
+      "effects": [
+        {
+          "type": "yield",
+          "resources": [
+            "game"
+          ],
+          "multiplier": 1.5
+        }
+      ],
+      "offered": true
     },
     {
       "id": "iron_working",
@@ -5537,7 +5742,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Iron and iron tools (tools tier 3)"
+      "effect": "Iron and iron tools (tools tier 3)",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "irrigation",
@@ -5564,7 +5771,9 @@
         "land",
         "growth"
       ],
-      "effect": "Farms on dry land; droughts hurt less"
+      "effect": "Farms on dry land; droughts hurt less",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "journals",
@@ -5592,7 +5801,9 @@
         "learn",
         "influence"
       ],
-      "effect": "Research +50%; influence spreads faster"
+      "effect": "Research +50%; influence spreads faster",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "machine_tools",
@@ -5618,7 +5829,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Machines"
+      "effect": "Machines",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "masonry",
@@ -5645,7 +5858,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Cut stone"
+      "effect": "Cut stone",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "mass_media",
@@ -5673,7 +5888,9 @@
         "influence",
         "recipe"
       ],
-      "effect": "Consumer goods; influence x2"
+      "effect": "Consumer goods; influence x2",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "milling",
@@ -5696,7 +5913,9 @@
         "recipe",
         "building"
       ],
-      "effect": "Flour and bread"
+      "effect": "Flour and bread",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "modern_construction",
@@ -5727,7 +5946,9 @@
         "recipe",
         "building"
       ],
-      "effect": "Cement and steel beams"
+      "effect": "Cement and steel beams",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "new_crops",
@@ -5748,7 +5969,9 @@
         "growth",
         "land"
       ],
-      "effect": "Potatoes and maize: staples that grow on poor land"
+      "effect": "Potatoes and maize: staples that grow on poor land",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "ocean_navigation",
@@ -5776,7 +5999,9 @@
         "land",
         "move"
       ],
-      "effect": "Ocean crossings to distant continents"
+      "effect": "Ocean crossings to distant continents",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "oil_drilling",
@@ -5804,7 +6029,9 @@
         "reveal",
         "recipe"
       ],
-      "effect": "Oil appears on the map; fuel"
+      "effect": "Oil appears on the map; fuel",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "optics",
@@ -5827,7 +6054,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Lenses"
+      "effect": "Lenses",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "papermaking",
@@ -5854,7 +6083,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Paper"
+      "effect": "Paper",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "patronage",
@@ -5882,7 +6113,9 @@
         "influence",
         "recipe"
       ],
-      "effect": "Art; Culture role +50%; landmarks give more influence"
+      "effect": "Art; Culture role +50%; landmarks give more influence",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "paved_roads",
@@ -5905,7 +6138,9 @@
       "effectTypes": [
         "move"
       ],
-      "effect": "Roads twice as fast; stores shared further"
+      "effect": "Roads twice as fast; stores shared further",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "plantations",
@@ -5925,7 +6160,9 @@
       "effectTypes": [
         "building"
       ],
-      "effect": "Sugar, cotton and coffee"
+      "effect": "Sugar, cotton and coffee",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "plastics",
@@ -5947,7 +6184,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Plastics"
+      "effect": "Plastics",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "pottery",
@@ -5974,7 +6213,21 @@
         "storage",
         "recipe"
       ],
-      "effect": "Food stores x2, spoilage halved"
+      "effect": "Food stores x2, spoilage halved",
+      "effects": [
+        {
+          "type": "storage",
+          "foodRoomMultiplier": 2,
+          "spoilageMultiplier": 0.5
+        },
+        {
+          "type": "recipe",
+          "recipes": [
+            "pottery"
+          ]
+        }
+      ],
+      "offered": false
     },
     {
       "id": "precision_tools",
@@ -6001,7 +6254,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Precision tools (tools tier 5)"
+      "effect": "Precision tools (tools tier 5)",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "presses",
@@ -6031,7 +6286,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Olive oil and wine"
+      "effect": "Olive oil and wine",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "printing",
@@ -6064,7 +6321,9 @@
         "learn",
         "influence"
       ],
-      "effect": "Printed books; research x2; influence travels with books"
+      "effect": "Printed books; research x2; influence travels with books",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "prospecting",
@@ -6086,7 +6345,17 @@
       "effectTypes": [
         "reveal"
       ],
-      "effect": "Copper, tin, gold and iron ore appear on the map"
+      "effect": "Copper, tin, gold and iron ore appear on the map",
+      "effects": [
+        {
+          "type": "reveal",
+          "deposits": [
+            "ore_vein",
+            "tin_vein"
+          ]
+        }
+      ],
+      "offered": true
     },
     {
       "id": "railways",
@@ -6114,7 +6383,9 @@
       "effectTypes": [
         "move"
       ],
-      "effect": "Stores shared across the whole connected map"
+      "effect": "Stores shared across the whole connected map",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "renewable_power",
@@ -6140,7 +6411,9 @@
       "effectTypes": [
         "environment"
       ],
-      "effect": "Wind, water and solar power without fuel or pollution"
+      "effect": "Wind, water and solar power without fuel or pollution",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "sailing",
@@ -6167,7 +6440,9 @@
         "land",
         "move"
       ],
-      "effect": "Coastal travel; nearby islands can be settled"
+      "effect": "Coastal travel; nearby islands can be settled",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "salt_panning",
@@ -6192,7 +6467,9 @@
         "recipe",
         "storage"
       ],
-      "effect": "Salt from coasts and deserts; salted food"
+      "effect": "Salt from coasts and deserts; salted food",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "sanitation",
@@ -6214,7 +6491,9 @@
       "effectTypes": [
         "growth"
       ],
-      "effect": "Cities grow faster; crowding harms less"
+      "effect": "Cities grow faster; crowding harms less",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "sawmills",
@@ -6237,7 +6516,9 @@
         "recipe",
         "building"
       ],
-      "effect": "Planks"
+      "effect": "Planks",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "scholarship",
@@ -6264,7 +6545,9 @@
         "learn",
         "recipe"
       ],
-      "effect": "Scrolls and schools; Learning role +50%"
+      "effect": "Scrolls and schools; Learning role +50%",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "shipbuilding",
@@ -6288,7 +6571,9 @@
         "land",
         "move"
       ],
-      "effect": "Sea crossings between continents"
+      "effect": "Sea crossings between continents",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "slash_and_burn",
@@ -6310,7 +6595,17 @@
       "effectTypes": [
         "environment"
       ],
-      "effect": "Forest cleared into farmland quickly; the forest is lost"
+      "effect": "Forest cleared into farmland quickly; the forest is lost",
+      "effects": [
+        {
+          "type": "environment",
+          "steadySoil": false,
+          "clears": [
+            "forest"
+          ]
+        }
+      ],
+      "offered": false
     },
     {
       "id": "steam_power",
@@ -6342,7 +6637,9 @@
         "fewer",
         "environment"
       ],
-      "effect": "Steam engines: mines and mills need half the workers; pollution begins"
+      "effect": "Steam engines: mines and mills need half the workers; pollution begins",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "steelmaking",
@@ -6368,7 +6665,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Steel and steel tools (tools tier 4)"
+      "effect": "Steel and steel tools (tools tier 4)",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "storytelling",
@@ -6384,7 +6683,19 @@
         "learn",
         "influence"
       ],
-      "effect": "Teaching 50% faster; first influence"
+      "effect": "Teaching 50% faster; first influence",
+      "effects": [
+        {
+          "type": "learn",
+          "researchMultiplier": 1,
+          "teachingMultiplier": 1.5
+        },
+        {
+          "type": "influence",
+          "multiplier": 1
+        }
+      ],
+      "offered": false
     },
     {
       "id": "textile_mills",
@@ -6411,7 +6722,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Mass textiles"
+      "effect": "Mass textiles",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "the_wheel",
@@ -6437,7 +6750,9 @@
       "effectTypes": [
         "move"
       ],
-      "effect": "Carts: roads 50% faster; stores shared over longer roads"
+      "effect": "Carts: roads 50% faster; stores shared over longer roads",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "universities",
@@ -6464,7 +6779,9 @@
       "effectTypes": [
         "learn"
       ],
-      "effect": "Research x2; teaching between civilisations faster"
+      "effect": "Research x2; teaching between civilisations faster",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "water_mills",
@@ -6492,7 +6809,9 @@
       "effectTypes": [
         "fewer"
       ],
-      "effect": "Milling and sawing on rivers without workers"
+      "effect": "Milling and sawing on rivers without workers",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "weaving",
@@ -6514,7 +6833,9 @@
       "effectTypes": [
         "recipe"
       ],
-      "effect": "Cloth"
+      "effect": "Cloth",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "world_knowledge_project",
@@ -6545,7 +6866,9 @@
       "effectTypes": [
         "victory"
       ],
-      "effect": "Completing it wins the Knowledge victory"
+      "effect": "Completing it wins the Knowledge victory",
+      "effects": [],
+      "offered": false
     },
     {
       "id": "writing",
@@ -6569,7 +6892,9 @@
         "learn",
         "recipe"
       ],
-      "effect": "Clay tablets; research +50%"
+      "effect": "Clay tablets; research +50%",
+      "effects": [],
+      "offered": false
     }
   ],
   "effectTypes": [
@@ -6854,10 +7179,7 @@
     },
     "storage": {
       "storehouseHoldsOfEachGood": 200,
-      "placeHoldsOfEachGood": 50,
-      "potteryFoodMultiplier": 2,
-      "basketsFoodMultiplier": 1.5,
-      "potterySpoilageMultiplier": 0.5
+      "placeHoldsOfEachGood": 50
     },
     "farmland": {
       "fertilityLossPercentPerDay": 0.1,

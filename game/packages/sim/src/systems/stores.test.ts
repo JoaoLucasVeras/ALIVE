@@ -8,7 +8,7 @@ import { buildRoad, cutRoad } from '../roads.ts';
 import { deserialize, serialize } from '../save/index.ts';
 import type { Settlement } from '../settlement.ts';
 import { createSettlement } from '../settlement.ts';
-import { BASKETS, homesByStore, openStore, POTTERY, roomOf } from '../storage.ts';
+import { homesByStore, openStore, roomOf } from '../storage.ts';
 import { amountOf, putIn } from '../store.ts';
 import type { World } from '../world.ts';
 import { createWorld } from '../world.ts';
@@ -185,9 +185,9 @@ describe('the room in a store', () => {
   it('grows for food only, by half with baskets and twice with pottery', () => {
     const foods = [...data.resources, ...data.goods].filter(({ food }) => food !== null);
     for (const [known, factor] of [
-      [[BASKETS], 1.5],
-      [[POTTERY], 2],
-      [[BASKETS, POTTERY], 3],
+      [['basket_weaving'], 1.5],
+      [['pottery'], 2],
+      [['basket_weaving', 'pottery'], 3],
     ] as const) {
       const world = knowing(places({ storehouses: 1 }), ...known);
       for (const { id } of foods) expect(room(world, id)).toBe(fx(200 * factor));
@@ -197,7 +197,7 @@ describe('the room in a store', () => {
 
   it('knows technologies that exist in the design', () => {
     const ids = data.technologies.map(({ id }) => id);
-    expect(ids).toEqual(expect.arrayContaining([BASKETS, POTTERY]));
+    expect(ids).toEqual(expect.arrayContaining(['basket_weaving', 'pottery']));
   });
 
   it('cannot be passed: what is too much is lost, for each good by itself', () => {
@@ -244,7 +244,7 @@ describe('food goes bad', () => {
 
   it('half as fast with pottery, for every food', () => {
     for (const { id, spoilsPercentPerDay } of everyFood) {
-      const world = knowing(places({ goods: { [id]: 100 } }), POTTERY);
+      const world = knowing(places({ goods: { [id]: 100 } }), 'pottery');
       spoil(world, data);
       expect(held(world, id)).toEqual([fx(100) - (spoilsPercentPerDay ?? 0) / 2]);
     }

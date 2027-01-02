@@ -9,9 +9,9 @@ its choices and explains itself. It follows [GAME_VISION.md](GAME_VISION.md) and
 57 (advisors), 58 (orders), 67 (Stone), 125 (Bronze), 74 and 131 (rivals), 82 (Medieval) and 87 (later eras) of the
 [checklist](CHECKLIST.md).
 
-**Built so far** (item 55, report 056): the basics, meaning food, homes, tools, storage and what a village needs. That
-is sections 4 to 6 without priorities, orders, learning, newcomers and neighbours, and the reasons of section 7 as data.
-The other areas come with their own steps.
+**Built so far:** the basics, meaning food, homes, tools, storage and what a village needs, with the reasons of section 7
+as data (item 55, report 056). Technology and learning, with farms (item 60, report 061). Orders, the other five
+priorities, newcomers and neighbours come with their own steps.
 
 Numbers marked **(new)** are proposals of this note. All are starting values for playtesting.
 
@@ -68,6 +68,13 @@ already proves that no chain is endless.
 - The best way starts first. If it does not cover the whole need, the next best starts too.
 - **Stopgap:** if every way arrives after the store runs out, a simpler replacement is made
   meanwhile, such as flint tools.
+
+### What to learn next
+
+People choose what to learn by themselves (report 061). First comes what is of use where they live: nobody makes nets
+where no fish lies near. Among those comes what they can begin with the least work, and they stay with that choice. What
+a technology needs is gathered like the goods of any other goal, and used up on the day they begin. Food that they need
+for it is only eaten when nothing else is left.
 
 ### How far ahead
 
@@ -134,7 +141,7 @@ it, all **(new)**:
 | Daily work | Left-over workers gather food | Half and half | Left-over workers build and craft |
 | Food: days in store to aim for | 15 | 8 | 4 |
 | Land: wood cut each day | No more than regrows | Up to twice what regrows | No limit |
-| Learning | Set by the technology rules, item 60 | | |
+| Learning | Learns 0.75 times as fast, and keeps thinking while the goods are missing | Works 1.1 times as fast | Learns 1.5 times as fast, and works 0.9 times as fast |
 | Newcomers | Advises to welcome | Welcomes those with a skill we lack | Advises to decline |
 | Neighbours | Offers knowledge freely | Offers it for something back | Never offers it |
 

@@ -6,7 +6,8 @@ import { dateAfter } from './calendar.ts';
 import type { StoreHistory } from './describe-stores.ts';
 import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
-import type { Message } from './session-view.ts';
+import { learnedText, scholarSayings } from './scholar-says.ts';
+import type { Advisor, Message } from './session-view.ts';
 import type { Basic, Past, Saying } from './steward-says.ts';
 import {
   BASICS,
@@ -66,6 +67,7 @@ export interface KeptNews {
   built: [number, readonly string[]][];
   tools: number[];
   ways?: Partial<Record<LifeArea, number>>;
+  known?: readonly string[];
   events: readonly Event[];
 }
 
@@ -87,6 +89,7 @@ export class AdvisorNews {
   readonly #tools: Set<number>;
   #people = '';
   #ways: Partial<Record<LifeArea, number>> | undefined;
+  #known: readonly string[] | undefined;
   #events: readonly Event[];
 
   /** For a game that was saved, give what `kept` was then. */
@@ -101,6 +104,7 @@ export class AdvisorNews {
     this.#built = new Map(kept?.built);
     this.#tools = new Set(kept?.tools);
     this.#ways = kept?.ways;
+    this.#known = kept?.known;
     this.#events = kept?.events ?? [];
   }
 
@@ -118,6 +122,7 @@ export class AdvisorNews {
       built: [...this.#built],
       tools: [...this.#tools],
       ...(this.#ways && { ways: this.#ways }),
+      ...(this.#known && { known: this.#known }),
       events: this.#events,
     };
   }
@@ -146,12 +151,12 @@ export class AdvisorNews {
       this.#watchBuildings(home, first);
       const past: Past = { hadTools: this.#hadTools(world, home, first), firstDay: day === 0 };
       for (const basic of BASICS) this.#watchDanger(world, home, basic, past);
-      const calm = sayings(world, home, runsOut).filter(
-        ({ topic }) => !this.#isUrgent(home, topic),
-      );
+      const both = [...sayings(world, home, runsOut), ...scholarSayings(world, home)];
+      const calm = both.filter(({ topic }) => !this.#isUrgent(home, topic));
       all.push(...calm.map((saying) => ({ ...saying, home: home.id })));
     }
     this.#watchWays(world);
+    this.#watchLearning(world);
     this.#events = this.#events.filter(({ until }) => day <= until);
     this.#tell(world, [...this.#events, ...all]);
   }
@@ -186,7 +191,7 @@ export class AdvisorNews {
     this.#said.set(name(best), { key: best.key, seen: this.#day });
     this.#events = this.#events.filter((event) => event !== best);
     const home = world.settlements.find(({ id }) => id === best.home);
-    this.#add(best.level, best.text, home);
+    this.#add(best.level, best.text, home, best.advisor);
   }
 
   #watchDanger(world: WorldState, home: Settlement, basic: Basic, past: Past): void {
@@ -272,6 +277,25 @@ export class AdvisorNews {
     }
   }
 
+  /** What people learned keeps for two minutes, so that other news cannot push it out. */
+  #watchLearning({ civilisation: { technologies } }: WorldState): void {
+    const before = this.#known;
+    this.#known = technologies;
+    if (!before) return;
+    for (const id of technologies) {
+      if (before.includes(id)) continue;
+      this.#tellLater({
+        advisor: 'Scholar',
+        topic: `learned ${id}`,
+        key: id,
+        level: 'note',
+        rank: 4,
+        text: learnedText(id),
+        until: this.#day + 2 * ANSWER_DAYS,
+      });
+    }
+  }
+
   #hadTools(world: WorldState, home: Settlement, first: boolean): boolean {
     const store = world.stores.find(({ id }) => id === home.store);
     const has = DESIGN.tools.some(({ good }) =>
@@ -282,12 +306,17 @@ export class AdvisorNews {
     return this.#tools.has(home.id);
   }
 
-  #add(level: Message['level'], text: string, home?: Settlement): Message {
+  #add(
+    level: Message['level'],
+    text: string,
+    home?: Settlement,
+    advisor: Advisor = 'Steward',
+  ): Message {
     const { season, day } = dateAfter(this.#day);
     const region = home?.regions[0];
     const message: Message = {
       id: this.#nextId++,
-      advisor: 'Steward',
+      advisor,
       level,
       text,
       when: `${season} ${day}`,

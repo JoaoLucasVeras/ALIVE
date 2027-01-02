@@ -161,13 +161,13 @@ TECH = {
  # Stone
  'foraging': ('Foraging lore', 0, L, [], [], 'Fruit and berry yield +50%', ['yield'], 0),
  'hunting': ('Hunting traps', 0, L, [], ['wood'], 'Game yield +50%', ['yield'], 0),
- 'fishing': ('Fishing nets', 0, L, [], ['reeds'], 'Fish from coasts, rivers and lakes', ['land', 'yield'], 0),
- 'baskets': ('Basket weaving', 0, C, [], ['reeds'], 'Baskets: food stores +50%', ['storage'], 0),
+ 'fishing': ('Fishing nets', 0, L, [], ['reeds'], 'Fish from coasts, rivers and lakes', ['land'], 0),
+ 'baskets': ('Basket weaving', 0, C, [], ['reeds'], 'Baskets: food stores +50%; foragers carry more', ['storage', 'yield'], 0),
  'flint': ('Flint knapping', 0, C, [], ['stone', 'wood'], 'Flint tools (tools tier 1)', ['recipe'], 0),
  'fire': ('Fire keeping', 0, C, [], ['wood'], 'Smoked food; food spoils more slowly', ['recipe', 'storage'], 0),
  'hides': ('Hide working', 0, C, ['hunting'], ['hides'], 'Hide clothing; cold regions can be settled', ['recipe', 'land'], 0),
  'story': ('Storytelling', 0, S, [], [], 'Teaching 50% faster; first influence', ['learn', 'influence'], 0),
- 'agri': ('Agriculture', 0, L, ['foraging', 'flint'], ['wild grain'], 'Grain farms on plains', ['building', 'growth'], 0),
+ 'agri': ('Agriculture', 0, L, ['foraging', 'flint'], ['wild grain'], 'Grain farms on plains', ['building', 'land'], 0),
  'slash': ('Slash-and-burn', 0, L, ['agri'], ['flint tools'], 'Forest cleared into farmland quickly; the forest is lost', ['environment'], 0),
  'prospect': ('Prospecting', 0, C, ['flint'], ['flint tools'], 'Copper, tin, gold and iron ore appear on the map', ['reveal'], 0),
  'charcoal': ('Charcoal burning', 0, C, ['fire'], ['wood'], 'Charcoal kilns', ['recipe'], 0),
@@ -248,6 +248,23 @@ EFFECTS = {'yield': 'Raise a yield', 'recipe': 'Unlock a recipe', 'building': 'U
            'reveal': 'Reveal resources', 'land': 'Open new land', 'growth': 'Grow faster', 'learn': 'Learn faster',
            'influence': 'Spread influence', 'environment': 'Change the environment', 'victory': 'Win the game'}
 
+# What the effects do in numbers, for the technologies whose step is built. Recipes, buildings, deposits and
+# new things to gather are added from the tables that name the technology, so they are not repeated here.
+FORAGED = ['berries', 'grapes', 'olives']
+PARAMS = {
+    'foraging': {'yield': {'resources': FORAGED, 'multiplier': 1.5}},
+    'hunting': {'yield': {'resources': ['game'], 'multiplier': 1.5}},
+    'baskets': {'storage': {'foodRoomMultiplier': 1.5, 'spoilageMultiplier': 1},
+                'yield': {'resources': FORAGED + ['wild grain'], 'multiplier': 1.1}},
+    'fire': {'storage': {'foodRoomMultiplier': 1, 'spoilageMultiplier': 0.75}},
+    'hides': {'land': {'temperatures': ['cold']}},
+    'story': {'learn': {'researchMultiplier': 1, 'teachingMultiplier': 1.5}, 'influence': {'multiplier': 1}},
+    'slash': {'environment': {'steadySoil': False, 'clears': ['forest']}},
+    'pottery': {'storage': {'foodRoomMultiplier': 2, 'spoilageMultiplier': 0.5}},
+}
+# "A technology is not offered before its effect works" (BUILD_PLAN.md). Steps add theirs.
+OFFERED = ['foraging', 'hunting', 'fishing', 'baskets', 'flint', 'fire', 'agri', 'prospect']
+
 
 # ---------------------------------------------------------------- default numbers
 # Placeholders for playtesting. Times are in game days; 1 day = 2 seconds at
@@ -267,8 +284,7 @@ DEFAULTS = {
                      {'id': 'gather_more', 'foodPerDay': 1, 'foodWorkMultiplier': 2.5}],
     # What is left of a day's work, and of what grows back, in the last season of the year.
     'winter': {'plantFoodMultiplier': 0.25, 'animalFoodMultiplier': 0.5, 'regrowthMultiplier': 0.5},
-    'storage': {'storehouseHoldsOfEachGood': 200, 'placeHoldsOfEachGood': 50, 'potteryFoodMultiplier': 2, 'basketsFoodMultiplier': 1.5,
-                'potterySpoilageMultiplier': 0.5},
+    'storage': {'storehouseHoldsOfEachGood': 200, 'placeHoldsOfEachGood': 50},
     'farmland': {'fertilityLossPercentPerDay': 0.1, 'fertilityRestPercentPerDay': 0.1},
     'crafting': {'workersPerBuilding': 5, 'byHandTimeMultiplier': 4, 'halvedWorkersMultiplier': 0.5, 'guildInputsMultiplier': 0.75,
                  'factory': {'batchDays': 0.5, 'batchesPerMachine': 100, 'coalPerBatch': 1}},
@@ -280,6 +296,9 @@ DEFAULTS = {
     'sight': {'ownedRegion': 1, 'settlement': 2, 'scout': 2},   # regions around it
     'landmarksPerCity': 1,
 }
+# What people raise in a building instead of finding it, and the ground that building needs. Meat, wool, coal and
+# the others come with the steps of their technologies.
+RAISED_IN = {'grain': ('Farm', ['plains'])}
 # deposit: (resources, % regrown per day, (smallest, largest) size in one region, the technology in TECH
 # that shows it on the map). None: everybody sees it from the start.
 DEPOSIT = {
@@ -349,7 +368,7 @@ PEOPLE = [
     ('Varied diet', '1 food group: growth x{}; 2 groups: x{} and happier; 3 groups: x{} and happier still'.format(*_P['growthByFoodGroups'])),
     ('Hunger', f"Without food, growth stops at once; after {_P['hungryDaysBeforeLoss']} hungry days, {_P['hungerLossPercentPerDay']}% of people leave or die each day"),
     ('Winter', f"The last season. Berries, grain and fruit bring {_W['plantFoodMultiplier']:.0%}, hunting, fishing and herds {_W['animalFoodMultiplier']:.0%}, and deposits regrow at {_W['regrowthMultiplier']:.0%}. Other work is the same all year"),
-    ('Storage', f"A storehouse holds {_S['storehouseHoldsOfEachGood']} of each good, a place without one {_S['placeHoldsOfEachGood']}; pottery doubles food storage, baskets add {_S['basketsFoodMultiplier'] - 1:.0%}"),
+    ('Storage', f"A storehouse holds {_S['storehouseHoldsOfEachGood']} of each good, a place without one {_S['placeHoldsOfEachGood']}; pottery doubles food storage, baskets add {PARAMS['baskets']['storage']['foodRoomMultiplier'] - 1:.0%}"),
 ]
 # raw resource: units gathered per worker per day, before tools
 YIELD = {
@@ -513,6 +532,9 @@ def validate():
     for row in paths['resources']:
         if RAW.get(row['name'].lower(), (None, None))[1] != row['found']:
             errs.append(f"paths.json: {row['name']} is not here, or is found somewhere else")
+    for t, params in PARAMS.items():
+        errs += [f'{t}: numbers for {ty}, which is not one of its effects' for ty in params if t not in TECH or ty not in TECH[t][6]]
+    errs += [f'offered: unknown technology {t}' for t in OFFERED if t not in TECH]
     for g in BY_HAND:
         if g not in GOODS: errs.append(f'by hand: unknown good {g}')
     # every good is used by something (input, need) or has a purpose
@@ -527,7 +549,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -613,6 +635,24 @@ def export_buildings(era_ids):
     return by_id(rows)
 
 
+def export_effects(t):
+    """The effects of a technology with their numbers. Those of a step that is not built yet have none."""
+    own = {
+        'recipe': {'recipes': sorted(slug(g) for g, v in GOODS.items() if v[2] == t)},
+        'building': {'buildings': sorted({building_id(v[1]) for v in GOODS.values() if v[2] == t}
+                                         | {building_id(b) for b, v in [*GENERAL_BUILDINGS.items(), *LAND_BUILDINGS.items()] if v[0] == t})},
+        'reveal': {'deposits': sorted(slug(d) for d, v in DEPOSIT.items() if v[3] == t)},
+        'land': {'resources': sorted(slug(r) for r, v in RAW.items() if v[2] == t), 'temperatures': []},
+    }
+    if t not in PARAMS and TECH[t][1] > 0: return []
+    rows = []
+    for ty in TECH[t][6]:
+        row = {**own.get(ty, {}), **PARAMS.get(t, {}).get(ty, {})}
+        if 'resources' in row: row['resources'] = sorted(slug(r) for r in row['resources'])
+        rows.append({'type': ty, **row})
+    return rows
+
+
 def export_technologies(era_ids):
     rows = []
     for t, (name, era, branch, pre, needs, effect, types, sig) in TECH.items():
@@ -621,7 +661,7 @@ def export_technologies(era_ids):
                      'requires': sorted(slug(TECH[p][0]) for p in pre), 'research': cost(t),
                      'needs': [{'good': material(n), 'qty': need_qty(t)} for n in needs if n not in land],
                      'needsRegion': {'continent': 'another', 'climate': LAND_NEEDS[land[0]]} if land else None,
-                     'effectTypes': types, 'effect': effect})
+                     'effectTypes': types, 'effect': effect, 'effects': export_effects(t), 'offered': t in OFFERED})
     return by_id(rows)
 
 
@@ -639,7 +679,8 @@ def game_data():
         'resources': by_id({'id': slug(r), 'name': r.capitalize(), 'group': kind(g), 'food': food(g), 'found': where,
                             'technology': slug(TECH[by][0]) if by else None, 'perWorkerPerDay': YIELD[r],
                             'spoilsPercentPerDay': spoils.get(r),
-                            'comesWith': material(COMES_WITH[r]) if r in COMES_WITH else None, 'places': PLACES.get(r, [])} for r, (g, where, by) in RAW.items()),
+                            'comesWith': material(COMES_WITH[r]) if r in COMES_WITH else None,
+                            'raisedIn': {'building': building_id(RAISED_IN[r][0]), 'ground': RAISED_IN[r][1]} if r in RAISED_IN else None, 'places': PLACES.get(r, [])} for r, (g, where, by) in RAW.items()),
         'goods': by_id({'id': slug(g), 'name': g.capitalize(), 'food': FOOD_GOODS.get(g), 'purpose': v[3],
                         'spoilsPercentPerDay': spoils.get(g)} for g, v in GOODS.items()),
         'recipes': by_id({'id': slug(g), 'makes': slug(g), 'qty': BATCH_OUTPUT.get(g, 1), 'building': building_id(b),

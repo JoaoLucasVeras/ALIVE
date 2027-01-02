@@ -13,6 +13,7 @@ const NAMES = new Map(
 );
 
 export const nameOf = (id: string): string => NAMES.get(id) ?? id;
+export const listOf = (goods: readonly string[]): string => goods.map(nameOf).join(' and ');
 export const withArticle = (name: string): string =>
   `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
 export const ordinal = (n: number): string => ORDINALS[n - 1] ?? `${n}th`;
@@ -64,5 +65,10 @@ export const NEW_WAYS: Partial<Record<LifeArea, Readonly<Record<LifeChoice, stri
     0: 'we cut no more wood than grows back',
     1: 'we cut at most twice the wood that grows back',
     2: 'we cut as much wood as we want',
+  },
+  learning: {
+    0: 'we learn more slowly, but go on thinking while we look for what we need',
+    1: 'we work a little faster, and learn at the usual pace',
+    2: 'we learn faster, and get a little less work done',
   },
 };

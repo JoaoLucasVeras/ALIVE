@@ -226,6 +226,20 @@ settlement without a `store` alone.
 - **What comes along.** A resource with `comesWith` comes home with another, in the proportion of the two yields: one of
   `hides` for every four of `game`. It is `COMES_WITH` in `docs/design/tech_tree.py`.
 
+### Research and farms
+
+`systems/research.ts` adds what a people finds out in a day to what it is learning: 0.05 for each person, more in a place
+with the role Learning and with tablets or books. The AI chooses in `ai/learning.ts`, and `beginLearning` uses up the goods.
+
+- **What a technology does** is data: `effects` in the design data, with the numbers from `PARAMS` in `docs/design/tech_tree.py`.
+  `knowledgeOf(known, data)` in `knowledge.ts` adds up everything a people knows, with one handler for each type of effect.
+  Ask it instead of asking for one technology.
+- **Only what is `offered` can be learned.** A technology whose effect is not in the game yet stays out, so nobody learns
+  something that does nothing. A step that builds the effect adds the technology to `OFFERED`, and words to
+  `session/scholar-says.ts` in the client; a test checks that none is missing.
+- **Farms.** A resource with `raisedIn` is not gathered but grown, in that building and on that ground. Up to five people
+  work on a farm, and the harvest goes with the fertility of its region (`farms.ts`), which falls with use.
+
 ### Crafting
 
 After gathering, `systems/crafting.ts` lets everyone with a `craft` job turn materials into goods. Recipes are in the design

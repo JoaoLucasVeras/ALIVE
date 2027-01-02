@@ -61,6 +61,21 @@ export const foodDaysOf = ({ food }: Habits): Fx => between(FOOD_DAYS, food.now)
 /** The part of the left-over workers who gather food. The others build and craft. */
 export const gatherersOf = ({ work }: Habits): Fx => between([fx(1), fx(0.5), fx(0)], work.now);
 
+/** What the three choices of Learning do. Times 1 is the usual pace. */
+export const LEARNING: { research: [Fx, Fx, Fx]; work: [Fx, Fx, Fx] } = {
+  research: [fx(0.75), fx(1), fx(1.5)],
+  work: [fx(1), fx(1.1), fx(0.9)],
+};
+
+/** How fast people find out new things, and how fast they work, times the usual. */
+export const learningOf = ({ learning }: Habits): { research: Fx; work: Fx } => ({
+  research: between(LEARNING.research, learning.now),
+  work: between(LEARNING.work, learning.now),
+});
+
+/** Where elders teach the young, ideas are kept while people look for the goods to try them out. */
+export const keepsIdeas = ({ learning }: Habits): boolean => learning.now < fx(0.5);
+
 /**
  * How much wood may be cut in a day when so much grows back: no more than that, up to twice as much,
  * or without a limit, which is null.

@@ -5,9 +5,11 @@ import { roomFor } from '../population.ts';
 import type { Look } from './look.ts';
 import type { GoalName, Reason } from './reason.ts';
 import type { Steps, Supplies } from './supplies.ts';
-import { together } from './supplies.ts';
+import { timesInto, together } from './supplies.ts';
 import { foodDaysOf, USUAL_FOOD_DAYS } from './way-of-life.ts';
 
+/** How much an area counts, by its priority. */
+export const AREA_WEIGHT = { low: fx(0.5), normal: fx(1), high: fx(2) } as const;
 /** People always care about the basics as much as about an area that is High. */
 const BASICS_WEIGHT = fx(2);
 /** Work that was begun is not given up for something that is only a little better. */
@@ -40,9 +42,11 @@ const lacking = (there: Fx, target: Fx): Fx =>
 export function goalsOf(look: Look, supplies: Supplies, data: GameData): Goal[] {
   return [
     foodGoal(look),
+    ...farmsGoal(look, data),
     homesGoal(look, data),
     ...toolsGoal(look, supplies, data),
     storageGoal(look),
+    ...learningGoal(look, data),
   ].filter(({ need }) => need > 0);
 }
 
@@ -77,6 +81,45 @@ function foodGoal(look: Look): Goal {
     food: div(max(fx(0), sub(target, held)), fx(FILL_DAYS)),
     steps: () => together([]),
   };
+}
+
+/** Farms to feed everybody, once people know how, and where there is land for them. */
+function farmsGoal({ home, food, farming }: Look, data: GameData): Goal[] {
+  if (farming === 0) return [];
+  const each = mul(farming, fx(data.defaults.crafting.workersPerBuilding));
+  const wanted = timesInto(food.eaten, each);
+  const there = home.buildings.filter((id) => id === 'farm').length;
+  const missing = Math.max(0, wanted - there);
+  const begun = home.sites.some(({ building, work }) => building === 'farm' && work > 0);
+  return [
+    {
+      goal: 'farms',
+      cause: 'need',
+      ...weigh(missing > 0 ? CLEAR : fx(0), false, begun),
+      days: null,
+      food: fx(0),
+      steps: (supplies) => together(Array.from({ length: missing }, () => supplies.build('farm'))),
+    },
+  ];
+}
+
+/** The goods for what people want to learn next. It is clearly needed once learning stands still. */
+function learningGoal(look: Look, data: GameData): Goal[] {
+  const technology = data.technologies.find(({ id }) => id === look.research?.next);
+  if (!technology) return [];
+  const need = look.research?.technology ? SOME : CLEAR;
+  return [
+    {
+      goal: 'learning',
+      cause: 'need',
+      need,
+      score: mul(need, AREA_WEIGHT[look.technology]),
+      days: null,
+      food: fx(0),
+      steps: (supplies) =>
+        together(technology.needs.map(({ good, qty }) => supplies.obtain({ goods: [good], qty }))),
+    },
+  ];
 }
 
 /** Room for the children of one season, and always for one more family. */

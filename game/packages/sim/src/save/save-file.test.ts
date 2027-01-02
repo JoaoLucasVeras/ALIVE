@@ -37,7 +37,7 @@ function livedIn(settings: Partial<WorldSettings> = {}, map = testMap()): World 
     if (!people || !home) return;
     people.name = ['Povo de São João', '文明 🏛', 'a "quoted"\nname\\'][civ] ?? '';
     people.technologies = ['farming', 'pottery'];
-    people.research = { technology: 'weaving', done: fx(1.234) };
+    people.research = { technology: 'weaving', done: fx(1.234), next: 'pottery' };
     people.trust = [{ civ: (civ + 1) % 3, value: fx(-12.5) }];
     people.orders = [{ id: civ, order: 'gatherFood' }];
     home.owner = civ;
