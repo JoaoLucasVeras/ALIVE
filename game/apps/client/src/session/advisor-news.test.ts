@@ -62,7 +62,11 @@ describe('the advisors over ten years', () => {
       expect(text).not.toMatch(/undefined|NaN|\[|\b0 /);
       expect(text.length).toBeLessThan(120);
     }
-    expect(calm.filter(({ text }) => /, so |, though |waits for|ready/.test(text))).toEqual(calm);
+    // What scouts do and see has its own test.
+    const others = calm.filter(({ text }) => !/scout/.test(text));
+    expect(others.length).toBeGreaterThan(5);
+    const whys = others.filter(({ text }) => /, so |, though |waits for|ready/.test(text));
+    expect(whys).toEqual(others);
   });
 
   it('say at most one thing a minute, but for what is urgent', () => {

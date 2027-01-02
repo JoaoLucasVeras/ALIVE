@@ -234,6 +234,11 @@ Unexplored regions are hidden. They are revealed by your own territory, your
 scouts, trade partners, allies who share their maps, and technologies such as
 cartography.
 
+Scouts leave by themselves, as the Exploration priority says: now and then on Normal, more often on High,
+never on Low. A scout walks over land, sees two regions around, always turns back in time, and is missing at
+home meanwhile. Nobody leaves while food or tools are in danger. The Pathfinder tells what they found. The
+numbers are in [TECH_TREE.md](TECH_TREE.md#sight).
+
 ### View
 
 Top-down 2D for now, in a clean illustrated style: flat, softly shaded shapes
@@ -855,3 +860,4 @@ To settle in the design document:
 | 2027-01-01 | Drawing places over several regions comes right after spreading | Lucas's "Yes" to the breakdown. Otherwise the second region would look empty for a long time. Checklist item 109. Report 064 |
 | 2027-01-01 | Houses that a famine left empty look left behind: pale roofs with moss, boards across the doors, weeds and flowers between them | "Left behind", chosen by Lucas from a card. The houses still stand and people can move back at once. Report 066 |
 | 2027-01-01 | When a village has more houses than fit, as many as fit are drawn, and the panel shows the real number | Lucas's "Yes" to the breakdown. Report 066 |
+| 2027-01-01 | Scouts come before new settlements. They leave by themselves as Exploration says: now and then on Normal, more often on High, never on Low. Each uncovers land two regions around and comes back, and home has one worker fewer meanwhile | Lucas's "Yes" to the breakdown. New camps need known land to go to. Report 068 |

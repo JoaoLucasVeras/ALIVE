@@ -101,7 +101,7 @@ export function landSayings(world: Known, home: Settlement): Saying[] {
   ];
 }
 
-const GROUND: Readonly<Record<Terrain, string>> = {
+export const GROUND: Readonly<Record<Terrain, string>> = {
   ...{ plains: 'plains', forest: 'forest', hills: 'hills', mountain: 'mountains' },
   ...{ desert: 'desert', wetland: 'wetland', tundra: 'tundra', lake: 'lake', sea: 'sea' },
 };
@@ -111,15 +111,21 @@ const WAYS = [
   ...['west', 'north-west', 'north', 'north-east'],
 ];
 
+/** In which direction one region lies from another, as "north-east". */
+export function directionTo(size: Known['size'], from: number, to: number): string {
+  const [here, there] = [idToCell(size, from), idToCell(size, to)].map(cellCentre);
+  const angle = Math.atan2((there?.y ?? 0) - (here?.y ?? 0), (there?.x ?? 0) - (here?.x ?? 0));
+  return (
+    WAYS[(Math.round((angle * WAYS.length) / (2 * Math.PI)) + WAYS.length) % WAYS.length] ?? ''
+  );
+}
+
 /** That a place has just taken its newest region. */
 export function spreadText({ size, regions }: Known, home: Settlement): string {
   const [centre = 0] = home.regions;
   const newest = home.regions.at(-1) ?? centre;
-  const [from, to] = [idToCell(size, centre), idToCell(size, newest)].map(cellCentre);
-  const angle = Math.atan2((to?.y ?? 0) - (from?.y ?? 0), (to?.x ?? 0) - (from?.x ?? 0));
-  const way = WAYS[(Math.round((angle * WAYS.length) / (2 * Math.PI)) + WAYS.length) % WAYS.length];
   const terrain = regions[newest]?.land.mix[0]?.terrain;
-  const where = `the ${terrain ? GROUND[terrain] : 'land'} in the ${way}`;
+  const where = `the ${terrain ? GROUND[terrain] : 'land'} in the ${directionTo(size, centre, newest)}`;
   return `We have spread to ${where}. Our land has room for ${roomOnLand(home, DESIGN)} people now.`;
 }
 

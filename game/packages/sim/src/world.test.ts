@@ -8,6 +8,7 @@ import { hashWorld } from './hash-world.ts';
 import { claimStrength, FOG, setClaim } from './region.ts';
 import { createSettlement } from './settlement.ts';
 import { step } from './step.ts';
+import { createScout } from './mover.ts';
 import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
@@ -120,7 +121,7 @@ describe('a generated world', () => {
 describe('the same settings give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld())).toBe('09b260dec988bd6b');
+    expect(hashWorld(newWorld())).toBe('e2fdbf12b261847d');
     expect(hashWorld(newWorld())).toBe(hashWorld(newWorld()));
   });
 
@@ -151,7 +152,7 @@ describe('the same settings give the same world', () => {
       (world) => world.starts.reverse(),
       (world) => world.independents.pop(),
       (world) => world.settlements.push(createSettlement(0, 0, 45)),
-      (world) => world.movers.push({ id: 0, civ: 0, kind: 'scout', region: 45 }),
+      (world) => world.movers.push(createScout(0, 0, 45)),
       (world) => world.civilisations[0]?.mapsFrom.push(1),
     ];
     const prints = changes.map((change) => {

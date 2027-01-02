@@ -3,7 +3,7 @@ import type { GridSize } from '@alive/hex';
 import { idToCell } from '@alive/hex';
 import type { Land, Terrain as Ground } from '@alive/mapgen';
 import type { RegionView } from '@alive/sim';
-import { emptyRegions } from '@alive/sim';
+import { emptyRegions, TICKS_PER_DAY } from '@alive/sim';
 import { DESIGN } from '../session/design-data.ts';
 import type { PlayerView } from '../session/player-view.ts';
 import { sameData } from '../session/same-data.ts';
@@ -11,8 +11,15 @@ import { beginOrder, carryOn, goesOnAfter } from './building-order.ts';
 import { looksSame, regionsAround } from './changes.ts';
 import { centre } from './map-units.ts';
 import { keepRivers } from './rivers.ts';
+import type {
+  MapHome,
+  MapScout,
+  RoadLink,
+  SampleMap,
+  SampleRegion,
+  Terrain,
+} from './sample-map.ts';
 import { withStreets } from './streets.ts';
-import type { MapHome, RoadLink, SampleMap, SampleRegion, Terrain } from './sample-map.ts';
 
 const DRAWN: Readonly<Record<Ground, Terrain>> = {
   plains: 'plains',
@@ -43,6 +50,7 @@ export function knownMap(view: PlayerView, name: string): SampleMap {
     // The later stages of a people are not in the world yet.
     bands: true,
     homes,
+    scouts: scoutsOf(view),
     settlements: [],
     river: [],
     roads: [],
@@ -96,13 +104,16 @@ export class KnownMap {
         : keepSame(old.homes, homesOf(view, this.#name));
     const links = withStreets(view.size, linksOf(view), homes);
     const roadLinks = sameData(links, old.roadLinks) ? old.roadLinks : links;
+    const scouts = sameData(view.movers, before.movers) ? old.scouts : scoutsOf(view);
     const wheel = knowsWheel(view);
     const sameRoads = roadLinks === old.roadLinks && wheel === old.wheel;
-    if (changed.length === 0 && homes === old.homes && sameRoads) return undefined;
+    if (changed.length === 0 && homes === old.homes && sameRoads && scouts === old.scouts)
+      return undefined;
     this.#map = {
       ...old,
       regions: changed.length > 0 ? regions : old.regions,
       homes,
+      ...(scouts && { scouts }),
       ...(roadLinks && { roadLinks }),
       wheel,
     };
@@ -124,10 +135,16 @@ function changesRivers(old: SampleMap, map: SampleMap, id: number): boolean {
 const linksOf = ({ size, roads }: PlayerView): RoadLink[] =>
   roads.map(({ id, from, to }) => ({ id, from: idToCell(size, from), to: idToCell(size, to) }));
 
+const scoutsOf = ({ size, movers }: PlayerView): MapScout[] =>
+  movers.map(({ id, home, region, to, left, arrives }) => ({
+    ...{ id, home, from: idToCell(size, region), to: idToCell(size, to) },
+    ...{ left: left / TICKS_PER_DAY, arrives: arrives / TICKS_PER_DAY },
+  }));
+
 function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
   return settlements.flatMap(
     (
-      { id, name, civ, tier, people: count, regions, buildings: finished, sites, jobs },
+      { id, name, civ, tier, people: count, away, regions, buildings: finished, sites, jobs },
       i,
     ): MapHome[] => {
       const [middle, ...later] = regions;
@@ -144,6 +161,7 @@ function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
         civ,
         tier,
         people: Math.floor(toNumber(count)),
+        ...(away > 0 && { away }),
         cell: idToCell(size, middle),
         regions: regions.length,
         ...(more.length > 0 && { more }),

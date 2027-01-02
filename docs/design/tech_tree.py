@@ -310,6 +310,10 @@ DEFAULTS = {
     # its own once it is `full`, so after 15 days where people work and after 30 elsewhere.
     'claims': {'full': 30, 'perDay': 1, 'workedPerDay': 2, 'orderedMultiplier': 2},
     'sight': {'ownedRegion': 1, 'settlement': 2, 'scout': 2},   # regions around it
+    # One scout of a people is out at a time, and is home again within `tripDays`. `everyDays` counts from the day one sets
+    # off to the day the next may. On Low nobody goes.
+    'scouts': {'daysPerRegion': 2, 'daysPerMountain': 4, 'tripDays': 30, 'firstDay': 20, 'peopleAtHome': 10,
+               'everyDays': {'normal': 60, 'high': 30}},
     'landmarksPerCity': 1,
 }
 # What people raise in a building instead of finding it, and the ground that building needs. Meat, wool, coal and
@@ -791,6 +795,14 @@ def claim_text():
             'Where two peoples claim the same land, it is nobody\'s until that is settled.')
 
 
+def scout_text():
+    s = DEFAULTS['scouts']
+    return (f"With Exploration on Normal a scout sets off every {s['everyDays']['normal']} days, on High every {s['everyDays']['high']} days, and on Low never. "
+            f"The first one goes after {s['firstDay']} days. Scouts go only from a place with at least {s['peopleAtHome']} people where nothing is in danger, "
+            f"and a people has one on the way at a time. They cross a region in {s['daysPerRegion']} days and a mountain in {s['daysPerMountain']}, go only over land, "
+            f"and are home again within {s['tripDays']} days. Until then their home has one worker fewer.")
+
+
 def role_text(r):
     more = lambda x: f'+{x - 1:.0%}'
     what = 'food' if 'berries' in r['gathers'] else 'wood' if r['gathers'] == ['wood'] else 'stone and ores'
@@ -823,6 +835,7 @@ def numbers_md():
     o += [f'| {a} | {b} |' for a, b in DEPOSITS]
     o += ['', '### Sight\n', 'How far a people sees. What it no longer sees stays on its map, without who holds it now.\n', '| From | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in SIGHT]
+    o += ['', scout_text()]
     o += ['', '### Making goods\n', 'Recipe amounts are listed with each good below (for example "clay x2, charcoal").\n',
           '| Rule | Default |\n| --- | --- |']
     o += [f'| {a} | {b} |' for a, b in CRAFT]

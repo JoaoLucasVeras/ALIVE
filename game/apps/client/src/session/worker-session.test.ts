@@ -2,6 +2,7 @@ import { loadGameData } from '@alive/data';
 import gameData from '@alive/data/game_data.json' with { type: 'json' };
 import type { DummyCommand, PlayerCommand, System, World, WorldSettings } from '@alive/sim';
 import {
+  createScout,
   createSettlement,
   createWorld,
   DailyFingerprint,
@@ -34,7 +35,7 @@ function start(chosen: WorldSettings): World {
   const world = createWorld(chosen, data);
   world.starts.forEach((region, civ) => {
     world.settlements.push(createSettlement(civ, civ, region));
-    world.movers.push({ id: civ, civ, kind: 'scout', region });
+    world.movers.push(createScout(civ, civ, region));
   });
   updateSight(world, data);
   return world;

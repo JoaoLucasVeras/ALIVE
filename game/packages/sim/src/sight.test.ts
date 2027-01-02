@@ -13,6 +13,7 @@ import { viewRegion } from './region-view.ts';
 import { createSettlement } from './settlement.ts';
 import { lookAround, reveal, updateSight } from './sight.ts';
 import { step, TICKS_PER_DAY } from './step.ts';
+import { createScout } from './mover.ts';
 import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
@@ -41,7 +42,7 @@ const own = (world: World, civ: number, ids: readonly number[]): void =>
 const camp = (world: World, civ: number | null, region: number): void =>
   void world.settlements.push(createSettlement(world.settlements.length, civ, region));
 const scout = (world: World, civ: number, region: number): void =>
-  void world.movers.push({ id: world.movers.length, civ, kind: 'scout', region });
+  void world.movers.push(createScout(world.movers.length, civ, region));
 const playDay = (world: World): void => {
   for (let i = 0; i < TICKS_PER_DAY; i++) step(world, data);
 };

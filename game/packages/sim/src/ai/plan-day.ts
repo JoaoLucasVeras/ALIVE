@@ -9,6 +9,7 @@ import { planBuilding } from '../construction.ts';
 import { beginLearning, canPayFor } from '../research.ts';
 import { openStore } from '../storage.ts';
 import type { Row, World } from '../world.ts';
+import { exploreFarther } from './exploring.ts';
 import type { Goal } from './goals.ts';
 import { foodInDanger, goalsOf } from './goals.ts';
 import { nextToLearn } from './learning.ts';
@@ -35,6 +36,7 @@ export function planDay(world: World, { id }: Row, data: GameData): void {
   const people = world.civilisations[id];
   if (!people) return;
   settleIn(people.habits, people.wayOfLife, data);
+  exploreFarther(world, people, data);
   for (const home of world.settlements) {
     if (home.civ !== id) continue;
     // Who works needs somewhere to bring it.

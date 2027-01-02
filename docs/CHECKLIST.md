@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 72 done, 0 now, 66 left to do (138 items).
+Count on 2027-01-01: 73 done, 0 now, 65 left to do (138 items).
 
 ## Done
 
@@ -215,6 +215,9 @@ Count on 2027-01-01: 72 done, 0 now, 66 left to do (138 items).
   is item 124. Report 067, approved 2027-01-01. (A23)
 - [x] **109. Places drawn over several regions:** houses fill the second region, a street joins both parts, with a bridge
   over a river, and land that a famine left empty looks left behind. Report 066, approved 2027-01-01. (B25)
+- [x] **120. Scouts:** one of your people walks out, lifts the fog two regions around them and comes home, as Exploration
+  says. The Pathfinder tells what they found. Lucas moved it before item 63, so that new camps have known land to go to.
+  Sending one yourself is item 58. Report 068, approved 2027-01-01. (A40)
 
 ## Now
 
@@ -233,7 +236,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 ### Version 0.5, The Stone era
 
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
-- [ ] **120. Scouts.** (A40)
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **121. From band to tribe,** the first step of item 19. (A39)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)

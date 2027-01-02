@@ -30,6 +30,11 @@ export const DOES: Partial<Readonly<Record<LifeArea, Words>>> = {
 export const FOCUS_DOES: Partial<
   Readonly<Record<FocusArea, Readonly<Record<FocusLevel, string>>>>
 > = {
+  exploration: {
+    low: 'Your people send out no scouts. One who is on the way still comes home.',
+    normal: 'Your people send out a scout once a year, when nothing is in danger at home.',
+    high: 'Your people send out a scout twice a year, when nothing is in danger at home.',
+  },
   technology: {
     low: 'Your people get what the next technology needs when little else is to be done.',
     normal: 'Your people get what the next technology needs after homes and tools.',

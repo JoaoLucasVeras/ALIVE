@@ -198,6 +198,11 @@ function run(
   return { ...best.line, bridges: best.bridges };
 }
 
+/** The way of somebody on foot between two regions that touch. It gives way to the same things as a road. */
+export function footpath(from: Cell, to: Cell, map: SampleMap): Line {
+  return run([from, to], homesNear([from, to], map), map);
+}
+
 /** The curve of mockup 0.2: it bends towards each region and passes halfway between them. */
 function curveThrough(cells: readonly Cell[]): Point[] {
   const middles = cells.map(centre);

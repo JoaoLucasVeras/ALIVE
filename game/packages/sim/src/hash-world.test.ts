@@ -11,6 +11,7 @@ import { setClaim } from './region.ts';
 import { deserialize, serialize } from './save/serialize.ts';
 import { createSettlement } from './settlement.ts';
 import { step, TICKS_PER_DAY } from './step.ts';
+import { createScout } from './mover.ts';
 import type { World } from './world.ts';
 import { createWorld } from './world.ts';
 
@@ -21,7 +22,7 @@ function playedWorld(days = 3): World {
   const world = createWorld({ seed: 7, civilisations: 3 }, data, testMap());
   world.starts.forEach((region, civ) => {
     world.settlements.push(createSettlement(civ, civ, region));
-    world.movers.push({ id: civ, civ, kind: 'scout', region });
+    world.movers.push(createScout(civ, civ, region));
     const start = world.regions[region];
     if (start) setClaim(start, civ, fx(2.5));
   });

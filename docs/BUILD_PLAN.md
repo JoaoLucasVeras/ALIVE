@@ -66,7 +66,7 @@ How to use this plan:
 | **0.2** Foundations | An empty game that looks like the mockup, and a simulation that always gives the same result | 15 | A01, A05, A06, A02, A07, A03, A04, B01, B03, B02, B04, C03, C01, C02, C04 |
 | **0.3** The opening on a real map | The story, your choices, and a camp on a newly made map each time | 18 | A08, B05, B06, A09, A10, A34, A11, A36, A19, C12, B07, B08, B09, C05, C08, C06, C25, C28 |
 | **0.4** A living camp | People eat, work, build and grow. Compare the three food settings here | 17 | A12, A13, A14, A15, A16, A17, A18, B14, B11, B13, B12, B10, C07, C09, C10, C11, C37 |
-| **0.5** The Stone era | The whole Stone era: learn, grow into a village, spread, found new camps, become a tribe, and give orders | 18 | A20, A21, A37, A22, A38, B25, A23, A24, A40, C14, A39, B17, A35, A25, C13, C26, B16, C16 |
+| **0.5** The Stone era | The whole Stone era: learn, grow into a village, spread, found new camps, become a tribe, and give orders | 18 | A20, A21, A37, A22, A38, B25, A23, A40, A24, C14, A39, B17, A35, A25, C13, C26, B16, C16 |
 | **0.6** Stone to Bronze, with a rival | Metal, towns and neighbours: trade, treaties, contested borders and the first crossroads | 14 | A41, A42, B15, A26, A43, A27, C29, C17, C19, C15, B19, C18, C30, B18 |
 | **0.7** Iron and Medieval eras | Four eras, ships, cities, and a people that grows into a kingdom and an empire | 11 | A44, B20, A45, A32, B22, B28, A50, B29, C24, B23, B24 |
 | **0.8** War and winning | The first whole game, from the first camp to a win: war, great projects, the council, and all four ways to win | 12 | A46, A47, A48, A49, B26, A28, A51, C31, B27, C32, C33, B30 |
@@ -857,20 +857,21 @@ are reproduced.
 **Needs:** A08, A22, A38. **Done when:** a village's border grows as designed, and nothing is claimed
 through fog.
 
+#### A40 · Scouts ✅
+1. [x] A scout leaves as a mover, lifts fog 2 regions around it and comes home.
+2. [x] Exploration priority and orders send them.
+3. [x] What they find is reported to the Pathfinder. It opens decisions with C14, whose
+   discovery trigger uses it, and orders reach scouts with A35.
+
+**Needs:** A10, A13. **Done when:** a scout finds unknown land in play, and the workers it takes
+are missing at home.
+
 #### A24 · Founding settlements
 1. [ ] Settlers (10 people) travel as a mover to a known, unclaimed region,
    at least 4 regions from the centre of the civilisation's other places.
 2. [ ] On arrival they found a camp with starting stores.
 
 **Needs:** A23. **Done when:** the AI can found a camp at least 4 regions away.
-
-#### A40 · Scouts
-1. [ ] A scout leaves as a mover, lifts fog 2 regions around it and comes home.
-2. [ ] Exploration priority and orders send them.
-3. [ ] What they find is reported to the Pathfinder and can open a decision.
-
-**Needs:** A10, A13. **Done when:** a scout finds unknown land in play, and the workers it takes
-are missing at home.
 
 #### C14 · Decisions v1
 1. [ ] Triggers (with A, in the simulation): hardship, discovery,

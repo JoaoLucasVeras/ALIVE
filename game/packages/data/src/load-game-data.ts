@@ -307,6 +307,7 @@ function readDefaults(defaults: Reader): T.Defaults {
   const roads = section('roads');
   const claims = section('claims');
   const spreading = section('spreading');
+  const scouts = section('scouts');
   const points = spreading.at.field('points');
   return {
     time: {
@@ -421,6 +422,17 @@ function readDefaults(defaults: Reader): T.Defaults {
       ownedRegion: section('sight').whole('ownedRegion'),
       settlement: section('sight').whole('settlement'),
       scout: section('sight').whole('scout'),
+    },
+    scouts: {
+      daysPerRegion: scouts.whole('daysPerRegion'),
+      daysPerMountain: scouts.whole('daysPerMountain'),
+      tripDays: scouts.whole('tripDays'),
+      firstDay: scouts.whole('firstDay'),
+      peopleAtHome: scouts.whole('peopleAtHome'),
+      everyDays: {
+        normal: scouts.at.field('everyDays').field('normal').whole(),
+        high: scouts.at.field('everyDays').field('high').whole(),
+      },
     },
     landmarksPerCity: defaults.field('landmarksPerCity').whole(),
     roleChangeDays: defaults.field('roleChangeDays').whole(),

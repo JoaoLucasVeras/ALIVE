@@ -28,6 +28,8 @@ export interface Settlement {
   /** Days of work on the next region. 0 while it needs none. */
   spreadDays: number;
   people: Fx;
+  /** How many of them are on the way somewhere, as scouts are. They still eat and live here, but do no work. */
+  away: number;
   /** What it is good at, the most important first. Ids from the design data. */
   roles: string[];
   /** The role it is giving up for another. Until then the old one counts. */
@@ -64,6 +66,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     regions: [region],
     spreadDays: 0,
     people: fx(0),
+    away: 0,
     roles: [],
     newRole: null,
     buildings: [],

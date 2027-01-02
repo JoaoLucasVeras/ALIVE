@@ -1,6 +1,6 @@
 import { Container, Sprite } from 'pixi.js';
 import type { Camera } from './camera.ts';
-import { countsOf } from './crowd-counts.ts';
+import { atHome, countsOf } from './crowd-counts.ts';
 import { GROWN_UPS, LOADED } from './crowd.ts';
 import { luckOf } from './dress.ts';
 import type { Times } from './errand.ts';
@@ -73,7 +73,7 @@ export class Carriers {
       const from = ways.get(home.id);
       if (!from || !home.jobs?.some(({ kind }) => kind === 'haul')) continue;
       const { drawn = 0 } =
-        countsOf(home.people, home.jobs).find(({ key }) => key === 'haul') ?? {};
+        countsOf(atHome(home), home.jobs).find(({ key }) => key === 'haul') ?? {};
       for (let i = 0; i < drawn; i++) {
         const way = from[i % from.length];
         if (!way) continue;

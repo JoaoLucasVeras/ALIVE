@@ -338,6 +338,7 @@ design is [docs/AI_DESIGN.md](../docs/AI_DESIGN.md). So far it knows the basics:
 | `work-day.ts`    | Hands out the workers of the day                                                                   |
 | `plan-day.ts`    | Food for today, then danger, then the goals by score, then daily work. Fills `plan` and `sites`    |
 | `way-of-life.ts` | What each way of life asks for. A change settles in over one season, kept in `civilisation.habits` |
+| `exploring.ts`   | Whether a scout leaves today                                                                       |
 | `reason.ts`      | Why, as data: `settlement.reasons`. The advisors will turn it into words                           |
 
 Tests that plan by hand give `step` the systems `WITHOUT_AI`, as the AI would replace their plans. Until research is built,
@@ -358,6 +359,17 @@ What is no longer in sight stays seen for good.
 
 Panels, the map and the AI use `viewRegion` and never read a region directly, so hidden ore and distant borders stay
 hidden.
+
+### Scouts
+
+A scout is a `Mover` of its people. `exploreFarther` (`sim/src/ai/exploring.ts`) decides once a day whether one leaves, and
+`sendScout` (`sim/src/scouts.ts`) sets them going. Each step goes to the next region: `nextStep` picks the one with the most
+unseen land per day of walking, and always leaves enough days to walk home. It uses only land the people knows. With
+`toward` it goes to a region first, for orders later. `systems/movers.ts` runs every tick. While a scout is out, `away` of
+their home is 1, and `workersOf` counts one fewer. The numbers are `scouts` in `DEFAULTS` of `docs/design/tech_tree.py`.
+
+On the map `scouts-view.ts` draws them, as the people who carry goods, and `footpath` in `road-course.ts` finds their way
+between two regions. `scout-says.ts` holds what the Pathfinder says about them.
 
 ### Saved games
 

@@ -9,6 +9,7 @@ import { eat } from './eating.ts';
 import { runEnvironment } from './environment.ts';
 import { gather } from './gathering.ts';
 import { assignLabour } from './labour.ts';
+import { moveMovers } from './movers.ts';
 import { updatePopulation } from './population.ts';
 import { research } from './research.ts';
 import { spoil } from './spoilage.ts';
@@ -24,7 +25,7 @@ const notBuiltYet = (): void => undefined;
 /** Every system, in the order it runs. The order comes from docs/ENGINE_DESIGN.md. */
 export const SYSTEMS: readonly System[] = [
   { name: 'commands', every: 'tick', run: applyCommands },
-  { name: 'movers', every: 'tick', run: notBuiltYet },
+  { name: 'movers', every: 'tick', run: moveMovers },
   {
     name: AI,
     every: 'day, in slices',
