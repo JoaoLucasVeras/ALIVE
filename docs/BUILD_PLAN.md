@@ -589,6 +589,8 @@ minute, and Skip starts in two clicks.
 
 One camp that lives by itself. It stays on one region: spreading comes in 0.5.
 
+Shared with teammates (report 060). The first speed check is postponed.
+
 #### A12 · Population ✅
 1. [x] Population, housing capacity, growth (0.5% a day when fed and housed,
    in fixed point), hunger (growth stops, then 1% a day leave after 5 days).

@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 64 done, 1 now, 73 left to do (138 items).
+Count on 2027-01-01: 65 done, 0 now, 73 left to do (138 items).
 
 ## Done
 
@@ -192,14 +192,13 @@ Count on 2027-01-01: 64 done, 1 now, 73 left to do (138 items).
 - [x] **136. The save and load screen:** buttons to save and load, a list of saves, automatic saving, files to download, and a
   button that saves a recording. A loaded game keeps its messages and its recording. Report 059, approved 2027-01-01.
   (C37)
+- [x] **138. Version 0.4 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j), with
+  notes on what changed, how to send a recording of a bug, and a question about speed, as item 53 is postponed.
+  Report 060, approved 2027-01-01.
 
 ## Now
 
-- [ ] **138. Version 0.4 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j), with
-  notes on what changed, how to send a recording of a bug, and a question about speed, as item 53 is postponed.
-  Report 060 waits for Lucas's decision. Added 2027-01-01.
-
-Version 0.4 is complete besides item 53. The next item is 60, research; it needs a breakdown and a go-ahead first.
+Nothing. Version 0.4 is complete besides item 53, the first speed check, which is postponed. The next item is 60, research; it needs a breakdown and a go-ahead first.
 
 ## Left to do
 
