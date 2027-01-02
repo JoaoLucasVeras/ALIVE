@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Land left empty by a famine, a mockup for ALIVE</title><meta name="claude:search" content="A mockup for the browser game ALIVE of how part of a Stone era village looks when a famine has left it empty: two looks for the houses and the land, with the village before the famine and after people come back."><style>/*fonts*/
+/*css*/
+:root{--bg:#fff;--fg:#1d2622;--soft:#5d6a64;--rule:#d5dcd8;--green:#0f6e56}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--fg:#e4ece8;--soft:#a3b1aa;--rule:#33403a;--green:#5fd3ac}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}html{overflow:auto}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow:visible;height:auto}main{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+main>h1,main>h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0}main>h1{font-size:30px}main>h2{font-size:21px;margin-top:36px}main p{margin:8px 0 0;max-width:70ch}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.row button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}.row button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}:focus-visible{outline:3px solid var(--fg);outline-offset:1px}.gap{width:12px}#day{flex:1 1 180px;height:40px;accent-color:var(--green)}
+#stage{position:relative;height:min(74vh,700px);min-height:460px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:12px}#map{position:absolute;inset:0;touch-action:none;cursor:grab}#stage #panels{position:absolute;inset:0;pointer-events:none}#date{position:absolute;left:10px;top:10px;padding:10px 12px;font-variant-numeric:tabular-nums}#stage .advisors{pointer-events:auto;max-height:none}#stage .advisors .feed{max-height:190px;-webkit-mask-image:none;mask-image:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:14px}.cards canvas{width:100%;display:block;border-radius:8px}.cards b{font-weight:600}.cards h3{grid-column:1/-1;font:600 16px "Space Grotesk","Segoe UI",sans-serif;margin:12px 0 0}
+main table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);font-weight:400}main tbody th{font-weight:600;width:11em}
+@media(max-width:860px){#stage .advisors{width:calc(100% - 20px)}.gap{display:none}main table,main tbody,main tr,main th,main td{display:block}main tbody th{border:0;padding-bottom:0;width:auto}}
+</style></head><body><main>
+<h1>Land left empty by a famine</h1>
+<p>A mockup for your approval. This village covers two regions, on both banks of a river. A famine took more than half its people, so nobody lives in the newer region. Two looks are ready for it, and the first one is my suggestion.</p>
+<div class="row"><button data-look="1">1. Left behind</button><button data-look="2">2. Falling apart</button><span class="gap"></span><button data-when="before">Before the famine</button><button data-when="empty">After the famine</button><button data-when="back">People come back</button></div>
+<div id="stage"><div id="map" role="application" aria-label="Map of a village on both banks of a river. Drag to move, and use the wheel or plus and minus to zoom."></div></div>
+<div class="row"><button data-zoom="far">Far</button><button data-zoom="middle">Middle</button><button data-zoom="near">Near</button><button data-zoom="nearest">Nearest</button><span class="gap"></span><button data-season="summer">Summer</button><button data-season="winter">Winter</button><button id="dark">Dark theme</button></div>
+<p class="soft">Drag to move, and scroll or pinch to zoom. The land and the buildings are from a world the game made, and the famine is made up for this page.</p>
+<h2>One house</h2>
+<div class="cards"><b>Lived in</b><b>1. Left behind</b><b>2. Falling apart</b><canvas data-of="lived" role="img" aria-label="A hut where people live"></canvas><canvas data-of="left" role="img" aria-label="A hut with a pale roof, moss, and boards across its door"></canvas><canvas data-of="ruin" role="img" aria-label="A hut with holes in its sunken roof and a bush at its wall"></canvas></div>
+<h2>How they differ</h2>
+<table><tbody>
+<tr><th scope="row">1. Left behind</th><td>The roofs turn pale and mossy, and boards close the doors. Weeds and flowers grow between the houses. This fits the rules: the houses still stand, and people can move back in at once.</td></tr>
+<tr><th scope="row">2. Falling apart</th><td>The roofs have sunk in, with holes and bare poles, and young trees grow. It tells more of a story, but it looks as if the houses were lost, while the village panel still counts them.</td></tr>
+</tbody></table>
+<h2>The same in both</h2>
+<table><tbody>
+<tr><th scope="row">No life</th><td>No smoke rises there, and nobody has their home there. The trodden ground is grown over. Fields, workshops and storehouses stay as they are, because people still use them.</td></tr>
+<tr><th scope="row">The change</th><td>People leave one house after another, and come back the same way. Press the buttons above the map to watch it.</td></tr>
+<tr><th scope="row">Seen from far away</th><td>Homes fade out there, as they do today, so only the number of people under the name tells you.</td></tr>
+</tbody></table>
+<h2>Already approved in mockup 0.2</h2>
+<p>The trodden ground under a village, the street between its two regions and the bridge over the river come from mockup 0.2. They are in the picture so that you see the whole village.</p>
+</main><script>/*code*/</script></body></html>

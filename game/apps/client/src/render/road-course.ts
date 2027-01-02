@@ -129,10 +129,11 @@ const isSame = (a: From, b: From): boolean =>
 
 function homesNear(cells: readonly Cell[], { homes }: SampleMap): MapHome[] {
   const middles = cells.map(centre);
-  return homes.filter(({ cell }) => {
-    const { x, y } = centre(cell);
-    return middles.some((at) => Math.hypot(at.x - x, at.y - y) < REACH + RADIUS);
-  });
+  return homes.filter(({ cell, more = [] }) =>
+    [cell, ...more.map((region) => region.cell)]
+      .map(centre)
+      .some(({ x, y }) => middles.some((at) => Math.hypot(at.x - x, at.y - y) < REACH + RADIUS)),
+  );
 }
 
 function run(

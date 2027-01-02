@@ -9,7 +9,7 @@ import type { Look } from './hard-land.ts';
 import { USUAL_LOOK } from './hard-land.ts';
 import { Builders } from './builders.ts';
 import { Built } from './built.ts';
-import type { Underway } from './sample-map.ts';
+import type { MapHome } from './sample-map.ts';
 import type { Climate } from './season-colours.ts';
 import type { Layout } from './settlement-layout.ts';
 import type { Atlas } from './sprites/atlas.ts';
@@ -154,8 +154,9 @@ export class CampView {
   }
 
   /** Takes in what stands there and what goes up. Whatever stood there already stays. */
-  build(layout: Layout, underway: readonly Underway[] = []): void {
-    this.#built.show(layout, underway);
+  build(layout: Layout, { underway = [], empty }: Pick<MapHome, 'underway' | 'empty'> = {}): void {
+    this.#built.show(layout, underway, empty);
+    this.#builders.know(layout.middles);
   }
 
   /** Shows every building as far as it really is, and nobody at work. */

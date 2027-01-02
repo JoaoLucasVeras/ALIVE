@@ -50,10 +50,11 @@ export class HomeLife {
     this.#here = new PlaceGround(home, map);
     const around = this.#lookAround();
     const sameLand = around.every((each, i) => each === this.#around[i]);
-    if (sameLand && this.#here.layout === before.layout) return;
+    const sameHouses = this.#here.layout === before.layout && home.empty === before.home.empty;
+    if (sameLand && sameHouses) return;
     this.#around = around;
     this.#crowd.move(this.#here);
-    if (this.#here.layout !== before.layout) this.#smoke.move(this.#here);
+    if (!sameHouses) this.#smoke.move(this.#here);
   }
 
   prepare(time: number, goOn: () => boolean): boolean {

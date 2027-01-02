@@ -9,6 +9,7 @@ import type { CampView, HutProgress } from './camp-view.ts';
 import type { Walker } from './decoration.ts';
 import { decorate, TOWN_SCALE } from './decoration.ts';
 import { FarSmoke } from './far-smoke.ts';
+import { PlaceFloors } from './place-floors.ts';
 import { HomeLabels } from './home-labels.ts';
 import { HomesView } from './homes-view.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
@@ -18,6 +19,7 @@ import { Fog } from './fog.ts';
 import type { Look } from './hard-land.ts';
 import { HardLand } from './hard-land.ts';
 import { keepRivers } from './rivers.ts';
+import { Overgrown } from './overgrown.ts';
 import { Outline } from './outline.ts';
 import { drawContested } from './overlay.ts';
 import { RoadsView } from './roads-view.ts';
@@ -72,6 +74,8 @@ export class MapView {
   #tin = new Sprite();
   #camps: HomesView;
   #roads: RoadsView;
+  #floors: PlaceFloors;
+  #overgrown: Overgrown;
   #carriers: Carriers;
   #scouts: ScoutsView;
   #palette: GroundPalette;
@@ -99,6 +103,8 @@ export class MapView {
     this.#standing = new Standing(map, atlas, look);
     this.#camps = new HomesView(map, atlas, (region) => this.#standing.near(region), look);
     this.#roads = new RoadsView(map, atlas, theme, this.#palette);
+    this.#floors = new PlaceFloors(map, this.#palette);
+    this.#overgrown = new Overgrown(map, atlas);
     this.#carriers = new Carriers(map, atlas);
     this.#scouts = new ScoutsView(map, atlas);
     this.#fog = new Fog(map, theme);
@@ -109,7 +115,9 @@ export class MapView {
     const { houses, walkers } = decorate(map);
     this.#world.addChild(
       this.#land.root,
+      this.#floors.root,
       this.#roads.ground,
+      this.#overgrown.root,
       this.#standing.root,
       this.#roads.people,
       this.#carriers.root,
@@ -221,6 +229,8 @@ export class MapView {
       this.#fog.update(map);
     }
     this.#roads.update(map);
+    this.#floors.update(map);
+    this.#overgrown.update(map);
     this.#camps.update(map);
     this.#carriers.update(map);
     this.#scouts.update(map);
@@ -351,6 +361,7 @@ export class MapView {
     this.#standing.follow(camera);
     this.#roads.follow(camera);
     this.#camps.follow(camera);
+    this.#floors.root.alpha = this.#overgrown.root.alpha = this.#camps.root.alpha;
     this.#carriers.follow(camera);
     this.#scouts.follow(camera);
     this.#labels.follow(camera);
@@ -369,6 +380,8 @@ export class MapView {
   keepUp(): void {
     this.#camps.keepUp();
     this.#roads.keepUp();
+    this.#floors.keepUp();
+    this.#overgrown.keepUp();
     this.#carriers.animate(0, 0, true);
     this.#scouts.animate(0, 0, true);
   }
@@ -378,6 +391,8 @@ export class MapView {
     const time = (this.#seconds += seconds);
     this.#camps.animate(time, seconds);
     this.#roads.animate(time, seconds);
+    this.#floors.animate(seconds);
+    this.#overgrown.animate(seconds);
     this.#carriers.animate(time, seconds);
     this.#scouts.animate(time, seconds);
     this.#smokeFar?.animate(time);

@@ -1,0 +1,5 @@
+// What the game's own people had built in world 13 when they were 185: taken from a run of the game.
+import type { MapHome } from '../../../../game/apps/client/src/render/sample-map.ts';
+
+export const BUILT: readonly string[] = ("house knappers_hut house storehouse house house house house house farm farm house house house house house farm house house house house house house house farm house house house house house house house house house farm house house house house house farm house house house house house house").split(' ');
+export const JOBS: NonNullable<MapHome['jobs']> = [{"kind": "gather", "resource": "grain", "workers": 15}, {"kind": "gather", "resource": "berries", "workers": 17}, {"kind": "gather", "resource": "game", "workers": 7}, {"kind": "gather", "resource": "fish", "workers": 34}, {"kind": "craft", "recipe": "flint_tools", "workers": 9}, {"kind": "gather", "resource": "wood", "workers": 19}, {"kind": "gather", "resource": "stone", "workers": 7}, {"kind": "gather", "resource": "wild_grain", "workers": 2}];

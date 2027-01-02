@@ -3,10 +3,11 @@ import type { GridSize } from '@alive/hex';
 import { idToCell } from '@alive/hex';
 import type { Land, Terrain as Ground } from '@alive/mapgen';
 import type { RegionView } from '@alive/sim';
-import { TICKS_PER_DAY } from '@alive/sim';
+import { emptyRegions, TICKS_PER_DAY } from '@alive/sim';
+import { DESIGN } from '../session/design-data.ts';
 import type { PlayerView } from '../session/player-view.ts';
 import { sameData } from '../session/same-data.ts';
-import { beginOrder, carryOn } from './building-order.ts';
+import { beginOrder, carryOn, goesOnAfter } from './building-order.ts';
 import { looksSame, regionsAround } from './changes.ts';
 import { centre } from './map-units.ts';
 import { keepRivers } from './rivers.ts';
@@ -18,6 +19,7 @@ import type {
   SampleRegion,
   Terrain,
 } from './sample-map.ts';
+import { withStreets } from './streets.ts';
 
 const DRAWN: Readonly<Record<Ground, Terrain>> = {
   plains: 'plains',
@@ -38,6 +40,7 @@ export const BELOW_CAMP = 30;
 export function knownMap(view: PlayerView, name: string): SampleMap {
   const home = view.settlements[0]?.regions[0] ?? view.start ?? 0;
   const { x, y } = centre(idToCell(view.size, home));
+  const homes = homesOf(view, name);
   return {
     size: view.size,
     // Close enough to see people, also on a phone.
@@ -46,12 +49,12 @@ export function knownMap(view: PlayerView, name: string): SampleMap {
     coastlines: true,
     // The later stages of a people are not in the world yet.
     bands: true,
-    homes: homesOf(view, name),
+    homes,
     scouts: scoutsOf(view),
     settlements: [],
     river: [],
     roads: [],
-    roadLinks: linksOf(view),
+    roadLinks: withStreets(view.size, linksOf(view), homes),
     wheel: knowsWheel(view),
     places: [],
   };
@@ -99,7 +102,8 @@ export class KnownMap {
       view.settlements === before.settlements
         ? old.homes
         : keepSame(old.homes, homesOf(view, this.#name));
-    const roadLinks = sameData(view.roads, before.roads) ? old.roadLinks : linksOf(view);
+    const links = withStreets(view.size, linksOf(view), homes);
+    const roadLinks = sameData(links, old.roadLinks) ? old.roadLinks : links;
     const scouts = sameData(view.movers, before.movers) ? old.scouts : scoutsOf(view);
     const wheel = knowsWheel(view);
     const sameRoads = roadLinks === old.roadLinks && wheel === old.wheel;
@@ -139,10 +143,19 @@ const scoutsOf = ({ size, movers }: PlayerView): MapScout[] =>
 
 function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
   return settlements.flatMap(
-    ({ id, name, civ, tier, people: count, away, regions, buildings, sites, jobs }, i) => {
-      const [middle] = regions;
+    (
+      { id, name, civ, tier, people: count, away, regions, buildings: finished, sites, jobs },
+      i,
+    ): MapHome[] => {
+      const [middle, ...later] = regions;
       if (middle === undefined || civ === null) return [];
-      return {
+      const { buildings, underway } = beginOrder(finished, sites);
+      const empty = emptyRegions({ regions, people: count }, DESIGN).length;
+      const more = later.map((region, k) => ({
+        cell: idToCell(size, region),
+        after: goesOnAfter(buildings, k),
+      }));
+      const home: MapHome = {
         id,
         name: name || people,
         civ,
@@ -151,10 +164,14 @@ function homesOf({ size, settlements }: PlayerView, people: string): MapHome[] {
         ...(away > 0 && { away }),
         cell: idToCell(size, middle),
         regions: regions.length,
+        ...(more.length > 0 && { more }),
+        ...(empty > 0 && { empty }),
         first: i === 0,
-        ...beginOrder(buildings, sites),
+        buildings,
+        ...(underway && { underway }),
         jobs,
       };
+      return [home];
     },
   );
 }
