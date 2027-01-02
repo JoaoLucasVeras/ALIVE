@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-02: 68 done, 1 now, 69 left to do (138 items).
+Count on 2027-01-01: 69 done, 0 now, 69 left to do (138 items).
 
 ## Done
 
@@ -204,11 +204,13 @@ Count on 2027-01-02: 68 done, 1 now, 69 left to do (138 items).
 - [x] **61. Villages, towns and roles:** a camp becomes a village with 50 people, a storehouse and food for a season, and
   is then good at farming, timber, mining or learning. The rule for towns is built and tested, and a town can be reached in
   play from item 122. Report 063, approved 2027-01-01. (A22)
+- [x] **66. The technology tree screen:** all seven eras, with what your people know and learn, live. Press a technology to
+  see whether they would pick it, and why. The Research box in the top bar opens it. Report 065, approved 2027-01-01.
+  (B17)
 
 ## Now
 
-- [ ] **66. The technology tree screen.** Started 2027-01-02, beside item 119. Lucas approved the mockup the same
-  day, with all seven eras shown. Built, and waiting for approval in report 065. (B17)
+Nothing.
 
 ## Left to do
 

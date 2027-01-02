@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 065 · Revision 1</div>
 <h1>The technology tree, in the game</h1>
 <p>The screen you approved as a mockup is now part of the real game. It shows all seven eras, what your people know, and what they are learning at this moment. Press any technology to see whether your people would pick it, and why. No rule of the game changed.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>1,344 of 1,344</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 2, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 66, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,344 of 1,344</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 66, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>About a minute, without sound. The real game in world 12</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -79,7 +79,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Later than planned:</b> nothing. “Ask them to learn this” stays grey, as in the mockup, until orders come with item 58.</li>
 <li><b>Small choices I made:</b> when nothing is being learned, the box names what comes next. Esc first closes the open technology, then the tree.</li>
 <li><b>New rules:</b> none. <b>New software:</b> none.</li>
-<li><b>Checklist:</b> item 66 moved from Left to do to Now. No items were added: 68 done, 1 now, 69 left, 138 in all. With your approval it moves to Done: 69 done, 0 now, 69 left. Item 119, which runs beside this one, is counted in its own report.</li></ul>
+<li><b>Checklist:</b> item 66 moved from Left to do to Now. No items were added: 68 done, 1 now, 69 left, 138 in all. With your approval it moved to Done. Together with item 119 of report 064: 70 done, 0 now, 68 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Later eras have short, dry texts</td><td>Bronze working says “Bronze and bronze tools (tools tier 2)”</td><td>Each step that builds a technology writes its words. A test makes sure none is forgotten</td></tr>
@@ -88,10 +88,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Crossroads only show what they will be</td><td>Nothing can be chosen there yet</td><td>Item 123</td></tr>
 <tr><td>Nothing left to learn after about five years</td><td>The tree then says that the next era comes later</td><td>Bronze, in version 0.6</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Decision</h2>
-<p>Answer with one of these:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 065</kbd> I record your decision, move item 66 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 065 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 065</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to running it beside item 119, January 2, 2027</td></tr><tr><th>The look</th><td>“Approve, show all seven eras”, chosen on a card, January 2, 2027 (<a href="https://claude.ai/artifact/1VcfYGe5Vnz4hobpFaMZ5N">the mockup</a>)</td></tr><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, saved in the commit <code>465730f</code>. Not on GitHub yet</td></tr><tr><th>Next if approved</th><td>Another screen or tool beside item 119. I suggest item 68, the tool that plays many games to balance the numbers. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to running it beside item 119, January 1, 2027</td></tr><tr><th>The look</th><td>“Approve, show all seven eras”, chosen on a card, January 1, 2027 (<a href="https://claude.ai/artifact/1VcfYGe5Vnz4hobpFaMZ5N">the mockup</a>)</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 1, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 065”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, saved in the commit <code>465730f</code>. Afterwards only the records were added, and report 064 was taken in, which changes the rules in its own right</td></tr><tr><th>Next if approved</th><td>Another screen or tool beside item 119. I suggest item 68, the tool that plays many games to balance the numbers. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
