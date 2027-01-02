@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2027-01-01. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2027-01-02. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 73 done, 1 now, 64 left to do (138 items).
+Count on 2027-01-02: 74 done, 0 now, 64 left to do (138 items).
 
 ## Done
 
@@ -218,11 +218,13 @@ Count on 2027-01-01: 73 done, 1 now, 64 left to do (138 items).
 - [x] **120. Scouts:** one of your people walks out, lifts the fog two regions around them and comes home, as Exploration
   says. The Pathfinder tells what they found. Lucas moved it before item 63, so that new camps have known land to go to.
   Sending one yourself is item 58. Report 068, approved 2027-01-01. (A40)
+- [x] **63. Founding new settlements:** ten people leave a village for good free land when Expansion is High or the village
+  is full, found a camp, and get a road home once it feeds itself. Hide working opened here, for cold land. Report 069,
+  approved 2027-01-02. (A24)
 
 ## Now
 
-- [ ] **63. Founding new settlements:** ten people leave a village for good free land, found a camp and get a road home.
-  Hide working opens here, for cold land. Report 069 is being made. (A24)
+Nothing in the game's rules. Item 71 or item 121 can come next. Each needs a breakdown and Lucas's go-ahead first.
 
 ## Left to do
 

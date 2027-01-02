@@ -866,7 +866,7 @@ through fog.
 **Needs:** A10, A13. **Done when:** a scout finds unknown land in play, and the workers it takes
 are missing at home.
 
-#### A24 · Founding settlements
+#### A24 · Founding settlements ✅
 1. [x] Settlers (10 people) travel as a mover to a known, unclaimed region,
    at least 4 regions from the centre of the civilisation's other places.
 2. [x] On arrival they found a camp with starting stores: what is left of the food they carry.

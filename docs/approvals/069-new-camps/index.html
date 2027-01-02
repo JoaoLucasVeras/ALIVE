@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 069 · Revision 1</div>
 <h1>Settlers found new camps</h1>
 <p>Ten people leave your village and walk to good free land that your scouts found. They start a camp there, with a name of its own. Once the camp can feed itself, your people lay a road to it, and then both places share one store. They leave by themselves when Expansion is High, or when the village is full. People also learn hide working now, which lets them settle cold land.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>1,486 of 1,486</dd></div><div><dt>Known problems</dt><dd>6, none blocking this step</dd></div><div><dt>Date</dt><dd>January 2, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 63, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,486 of 1,486</dd></div><div><dt>Known problems</dt><dd>6, none blocking this step</dd></div><div><dt>Date</dt><dd>January 2, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 63, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>49 seconds, without sound. The real game in world 12 from day 311, with the road work sped up</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -87,7 +87,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <li><b>Earlier than planned:</b> places beyond what a people holds well grow half as fast. That was part of item 121, but founding needs it.</li>
 <li><b>New rules:</b> only the ones above, now in the decision log and in your notes on the AI, settlements and stages. Settlers are the one exception to “big steps only on High”.</li>
 <li><b>New software:</b> none.</li>
-<li><b>Checklist:</b> item 63 moved from Left to do to Now: 73 done, 1 now, 64 left, 138 in all. Item 68 runs beside it in its own report, 070, and isn’t counted here. The number of days for a road is answered in item 105. No items were added. With your approval item 63 moves to Done.</li></ul>
+<li><b>Checklist:</b> item 63 moved from Left to do to Now: 73 done, 1 now, 64 left, 138 in all. Item 68 runs beside it in its own report, 070, and isn’t counted here. The number of days for a road is answered in item 105. No items were added. With your approval it moved to Done: 74 done, 0 now, 64 left.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Large villages run short of tools</td><td>The Steward warns about it for long stretches once about 200 people live in a place. It was so before this step, and nobody goes hungry from it</td><td>Item 93, balancing the Stone era</td></tr>
@@ -97,10 +97,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>You can’t choose where they go</td><td>They pick the land alone</td><td>Item 58, orders. That part is built and tested</td></tr>
 <tr><td>Old saves and recordings don’t open</td><td>The rules changed, so games saved in 0.4 are refused with a plain message. Version 0.4 itself still opens them</td><td>As you decided on December 30, 2026</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
-<p>Choose one:</p>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 069</kbd> I record your decision, move item 63 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 069 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 069</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, and “About 23 days” for the road, chosen on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="wait">Waiting for your decision</td></tr><tr><th>Your exact words</th><td>None yet</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, not merged yet</td></tr><tr><th>Next if approved</th><td>Item 71, decisions, or item 121, from band to tribe. Each needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, and “About 23 days” for the road, chosen on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 2, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 069”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, saved in the commit <code>00a362d</code>. Afterwards only the records were added</td></tr><tr><th>Next if approved</th><td>Item 71, decisions, or item 121, from band to tribe. Each needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};

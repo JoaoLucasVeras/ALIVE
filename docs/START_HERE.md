@@ -94,7 +94,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [066](approvals/066-villages-on-their-land/index.html) | Villages drawn on all their land | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/3HorA2XzWNvtmVmaVq9BKv)) |
 | [067](approvals/067-claims/index.html) | Claims and borders | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/RQpH2RuvJ4cjn2cFDN179V)) |
 | [068](approvals/068-scouts/index.html) | Scouts | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/13r62zTx5jt5LYNT74in7t)) |
-| [069](approvals/069-new-camps/index.html) | Founding new camps | Waiting for your decision (revision 1, [online page](https://claude.ai/artifact/WBMNR6Xr8HmLqnWPnToE9N)) |
+| [069](approvals/069-new-camps/index.html) | Founding new camps | Approved, January 2, 2027 (revision 1, [online page](https://claude.ai/artifact/WBMNR6Xr8HmLqnWPnToE9N)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build
