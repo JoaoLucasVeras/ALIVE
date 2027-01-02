@@ -142,8 +142,8 @@ describe('the layout of a place', () => {
     const [region] = places as [SampleRegion];
     const { buildings } = plan(region, ['storehouse', ...houses(3)], true);
     expect(buildings.slice(1, 3)).toEqual([
-      { of: 1, name: 'hut', x: -34, y: -50, size: 1 },
-      { of: 2, name: 'hut', x: 26, y: -56, size: 1 },
+      { of: 1, on: 0, name: 'hut', x: -34, y: -50, size: 1 },
+      { of: 2, on: 0, name: 'hut', x: 26, y: -56, size: 1 },
     ]);
     expect(buildings[3]?.size).toBeLessThan(1);
   });

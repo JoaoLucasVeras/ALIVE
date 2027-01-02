@@ -40,6 +40,10 @@ export interface MapHome {
   /** Its centre, and how many regions it covers. */
   cell: Cell;
   regions: number;
+  /** The regions it took after its first one, oldest first. Left out when there are none. */
+  more?: readonly MoreLand[];
+  /** In how many of them, the newest, nobody lives since people were lost. Left out when in none. */
+  empty?: number;
   /** The first home of its people, which is always shown. */
   first: boolean;
   /** What stands there or is going up, in the order it was begun. Ids from the design data. */
@@ -48,6 +52,11 @@ export interface MapHome {
   underway?: readonly Underway[];
   /** Who does what today. Nobody works when it is left out or empty. */
   jobs?: readonly Workers[];
+}
+export interface MoreLand {
+  cell: Cell;
+  /** How many buildings were begun before the place took it. Those keep their places. */
+  after: number;
 }
 export interface Underway {
   /** Its place in the list of buildings. */

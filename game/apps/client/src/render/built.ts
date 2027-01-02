@@ -23,6 +23,8 @@ const FADE = 0.45;
  */
 const TAKES: Partial<Record<SpriteName, number>> = { hut: 7, field: 12 };
 const USUALLY = 10;
+/** People leave their houses, and come back, one house after another: seconds between two. */
+const NEXT_DOOR = 0.35;
 
 /** One building, or the fields of one farm. */
 export interface Work {
@@ -36,6 +38,11 @@ export interface Work {
   waited: number;
 }
 interface Drawing extends Work {
+  /** Whether nobody lives there, and how it is drawn now. */
+  empty: boolean;
+  closed: boolean;
+  /** Seconds until people have left it or moved in again. */
+  turns: number;
   sprites: { now: Sprite | undefined; name: SpriteName | undefined }[];
 }
 
@@ -75,7 +82,8 @@ export class Built {
   }
 
   /** Takes in what stands there and what goes up. `animate` or `keepUp` draws it. */
-  show({ fields, buildings }: Layout, underway: readonly Underway[]): void {
+  show({ fields, buildings, middles }: Layout, underway: readonly Underway[], empty = 0): void {
+    const livedIn = middles.length - empty;
     const share = new Map(underway.map(({ at, done }) => [at, done]));
     const groups = new Map<number, Part[]>();
     for (const part of [...fields, ...buildings]) {
@@ -84,15 +92,25 @@ export class Built {
       else groups.set(part.of, [part]);
     }
     const gone = new Set(this.#works.keys());
+    let turned = 1;
     for (const [of, parts] of [...groups].sort(([a], [b]) => a - b)) {
       const key = parts.flatMap(({ name, x, y, size }) => [name, x, y, size]).join();
       gone.delete(key);
       const done = share.get(of) ?? 1;
       const work = this.#works.get(key);
+      const isEmpty = parts.some(({ name, on }) => name === 'hut' && on >= livedIn);
       if (!work) {
         const sprites = parts.map(() => ({ now: undefined, name: undefined }));
-        this.#works.set(key, { parts, done, shown: 0, begun: false, waited: 0, sprites });
-      } else if (done !== work.done) {
+        const start = { done, shown: 0, begun: false, waited: 0 };
+        const doors = { empty: isEmpty, closed: isEmpty, turns: 0 };
+        this.#works.set(key, { parts, ...start, ...doors, sprites });
+        continue;
+      }
+      if (work.empty !== isEmpty) {
+        work.empty = isEmpty;
+        work.turns = NEXT_DOOR * turned++;
+      }
+      if (done !== work.done) {
         work.done = done;
         work.waited = 0;
       }
@@ -106,6 +124,10 @@ export class Built {
   /** Lets what is going up rise, as far as the real work has come. */
   animate(seconds: number): void {
     for (const work of this.#works.values()) {
+      if (work.closed !== work.empty && (work.turns -= seconds) <= 0) {
+        work.closed = work.empty;
+        this.#draw(work, FADE);
+      }
       if (work.shown < 1 && work.begun) {
         const takes = TAKES[work.parts[0]?.name ?? 'hut'] ?? USUALLY;
         if (work.shown >= work.done) work.waited += seconds;
@@ -128,8 +150,9 @@ export class Built {
   /** Draws everything as far as it really is, at once. */
   keepUp(): void {
     for (const work of this.#works.values()) {
-      if (work.shown < work.done || !work.begun) {
+      if (work.shown < work.done || !work.begun || work.closed !== work.empty) {
         work.begun = true;
+        work.closed = work.empty;
         work.shown = work.done;
         this.#draw(work, 0);
       }
@@ -153,11 +176,12 @@ export class Built {
     return this.#atlas.textures[this.#look(inClimate(name, this.#climate), at)];
   }
 
-  #draw({ parts, shown, sprites }: Drawing, fade: number): void {
+  #draw({ parts, shown, sprites, closed }: Drawing, fade: number): void {
     parts.forEach((part, i) => {
       const drawn = sprites[i];
       // The fields of a farm are dug one after the other.
-      const name = stepAt(part.name, shown * parts.length - i, i === 0);
+      const step = stepAt(part.name, shown * parts.length - i, i === 0);
+      const name = closed && step === part.name ? whenEmpty(part) : step;
       if (!drawn || drawn.name === name) return;
       if (drawn.now && fade > 0) this.#fading.push({ sprite: drawn.now, left: fade });
       else drawn.now?.destroy();
@@ -180,6 +204,9 @@ export class Built {
     return this.#parentOf(part).addChild(sprite);
   }
 }
+
+/** How a house looks where nobody lives. */
+const whenEmpty = ({ name }: Part): SpriteName => name;
 
 /** Which drawing shows a building of which this much is done. */
 function stepAt(name: SpriteName, done: number, first: boolean): SpriteName | undefined {

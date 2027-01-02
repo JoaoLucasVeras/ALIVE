@@ -10,8 +10,11 @@ const textures = Object.fromEntries(
   SPRITE_NAMES.map((name) => [name, new Texture({ source: Texture.WHITE.source, label: name })]),
 );
 const atlas = { textures, whole: Texture.WHITE, paint: () => undefined } as unknown as Atlas;
-const layout = (...buildings: Part[]): Layout => ({ buildings, fields: [], kept: [], bottom: 0 });
-const hut = (of: number): Part => ({ of, name: 'hut', x: of * 30 - 60, y: 50, size: 0.6 });
+const layout = (...buildings: Part[]): Layout => ({
+  ...{ buildings, fields: [], kept: [], bottom: 0 },
+  middles: [{ x: 0, y: 0 }],
+});
+const hut = (of: number): Part => ({ of, on: 0, name: 'hut', x: of * 30 - 60, y: 50, size: 0.6 });
 
 let place: Container;
 let built: Built;

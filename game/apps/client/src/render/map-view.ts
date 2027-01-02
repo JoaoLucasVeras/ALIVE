@@ -9,6 +9,7 @@ import type { CampView, HutProgress } from './camp-view.ts';
 import type { Walker } from './decoration.ts';
 import { decorate, TOWN_SCALE } from './decoration.ts';
 import { FarSmoke } from './far-smoke.ts';
+import { PlaceFloors } from './place-floors.ts';
 import { HomeLabels } from './home-labels.ts';
 import { HomesView } from './homes-view.ts';
 import { MapLabels, TIN_ORIGIN, tinMark } from './labels.ts';
@@ -71,6 +72,7 @@ export class MapView {
   #tin = new Sprite();
   #camps: HomesView;
   #roads: RoadsView;
+  #floors: PlaceFloors;
   #carriers: Carriers;
   #palette: GroundPalette;
   #hard: HardLand;
@@ -97,6 +99,7 @@ export class MapView {
     this.#standing = new Standing(map, atlas, look);
     this.#camps = new HomesView(map, atlas, (region) => this.#standing.near(region), look);
     this.#roads = new RoadsView(map, atlas, theme, this.#palette);
+    this.#floors = new PlaceFloors(map, this.#palette);
     this.#carriers = new Carriers(map, atlas);
     this.#fog = new Fog(map, theme);
     this.#outline = new Outline(map.size, theme);
@@ -106,6 +109,7 @@ export class MapView {
     const { houses, walkers } = decorate(map);
     this.#world.addChild(
       this.#land.root,
+      this.#floors.root,
       this.#roads.ground,
       this.#standing.root,
       this.#roads.people,
@@ -217,6 +221,7 @@ export class MapView {
       this.#fog.update(map);
     }
     this.#roads.update(map);
+    this.#floors.update(map);
     this.#camps.update(map);
     this.#carriers.update(map);
     this.#homeLabels.update(map);
@@ -344,6 +349,7 @@ export class MapView {
     this.#standing.follow(camera);
     this.#roads.follow(camera);
     this.#camps.follow(camera);
+    this.#floors.root.alpha = this.#camps.root.alpha;
     this.#carriers.follow(camera);
     this.#labels.follow(camera);
     this.#homeLabels.follow(camera);
@@ -361,6 +367,7 @@ export class MapView {
   keepUp(): void {
     this.#camps.keepUp();
     this.#roads.keepUp();
+    this.#floors.keepUp();
     this.#carriers.animate(0, 0, true);
   }
 
@@ -369,6 +376,7 @@ export class MapView {
     const time = (this.#seconds += seconds);
     this.#camps.animate(time, seconds);
     this.#roads.animate(time, seconds);
+    this.#floors.animate(seconds);
     this.#carriers.animate(time, seconds);
     this.#smokeFar?.animate(time);
     for (const { sprite, road, speed, start } of this.#carts) {

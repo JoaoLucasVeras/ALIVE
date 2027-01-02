@@ -65,9 +65,10 @@ export class HomesView {
       const what = `${cellToId(size, home.cell)} ${home.first}`;
       const old = this.#homes.get(home.id);
       if (old?.what === what) {
-        const { buildings, underway } = old.home;
-        if (buildings !== home.buildings || underway !== home.underway) {
-          old.view.build(layoutOf(home, map), home.underway);
+        const { buildings, underway, more, empty } = old.home;
+        const sameLand = more === home.more && empty === home.empty;
+        if (buildings !== home.buildings || underway !== home.underway || !sameLand) {
+          old.view.build(layoutOf(home, map), home);
         }
         old.home = home;
         if (old.view instanceof CampView) old.view.showTen(!hasJobs(home));
@@ -78,7 +79,7 @@ export class HomesView {
       gone.delete(home.id);
       const view = home.first ? this.#firstCamp(home) : this.#smallCamp(home);
       this.#homes.set(home.id, { what, home, view });
-      view.build(layoutOf(home, map), home.underway);
+      view.build(layoutOf(home, map), home);
       // What was there before we looked is not built before our eyes.
       view.keepUp();
       this.root.addChild(view.root);

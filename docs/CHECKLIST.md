@@ -1,6 +1,6 @@
 # Completion checklist
 
-Updated 2027-01-01. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
+Updated 2027-01-02. Everything needed to complete ALIVE, in three groups: **Done**, **Now** and
 **Left to do**. There is no fixed release date: the aim is to finish as early as quality allows.
 
 How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
+Count on 2027-01-02: 70 done, 1 now, 67 left to do (138 items).
 
 ## Done
 
@@ -213,8 +213,9 @@ Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
 
 ## Now
 
-Nothing. The next step for the game's rules is item 109. Item 68 can run beside it. Each needs a breakdown and
-Lucas's go-ahead first.
+- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
+  region needs a mockup. Moved here on 2027-01-01, right after item 119, so that a village is soon drawn on all its
+  land. (B25)
 
 ## Left to do
 
@@ -227,9 +228,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
-  region needs a mockup. Moved here on 2027-01-01, right after item 119, so that a village is soon drawn on all its
-  land. (B25)
 - [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
 - [ ] **120. Scouts.** (A40)

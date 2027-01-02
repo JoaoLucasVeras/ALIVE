@@ -227,7 +227,7 @@ export class Crowd {
       const angle = (number * 2.4) % 6.283;
       const [wide, deep] = home.first ? [26, 14] : [19, 12];
       const seat = { x: Math.cos(angle) * wide, y: 7 + Math.sin(angle) * deep };
-      const houses = here.buildings('house');
+      const houses = here.homes;
       const door = houses[(number * 5) % Math.max(1, houses.length)];
       return here.way(
         seat,
@@ -236,7 +236,7 @@ export class Crowd {
     }
     const nearby = { x: store.x + 14, y: store.y + 10 };
     if (key === 'haul') {
-      const houses = here.buildings('house');
+      const houses = here.homes;
       const door = houses[(number * 3 + 1) % Math.max(1, houses.length)];
       return here.way(store, door ? { x: door.x, y: door.y + 16 * door.size } : nearby);
     }
