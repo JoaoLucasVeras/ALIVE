@@ -916,14 +916,15 @@ Research box of the top bar opens it. "Ask them to learn this" waits for A35. Th
 **Needs:** A06, A13, C03, A20, A24, A40. **Done when:** tests cover giving, finishing, cancelling midway and a full
 list, and replays give the same result.
 
-#### A25 · Balance harness v1
-1. [ ] `tools/harness.ts`: run N AI-only games headless at maximum speed.
-2. [ ] Report era times, population curves, shortages, idle buildings,
+#### A25 · Balance harness v1 ✅
+1. [x] `tools/harness.ts`: run N AI-only games headless at maximum speed.
+2. [x] Report era times, population curves, shortages, idle buildings,
    stalls, and write a CSV plus a short summary.
-3. [ ] Run 50 games in under 10 minutes.
+3. [x] Run 50 games in under 10 minutes.
 
 **Needs:** C09, A20. **Done when:** the harness reports the time to the
-Bronze era across 50 seeds.
+Bronze era across 50 seeds. Nobody can learn bronze before A41, so until then it reports that nobody
+gets there, and when peoples know enough Stone technologies for it.
 
 #### C13 · The people's AI: the whole Stone era
 1. [ ] Research choice by focus, needs and the way into the next era.

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>ALIVE approval report 070</title>
+<meta name="claude:search" content="Approval report for a tool of the ALIVE browser game that plays many games by itself: a page with the charts of 50 games, a clip, what was tested, known problems and a decision to make. White memo with green accents; also called a sign-off sheet or stage gate report.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121815);--ink:light-dark(#1d2622,#e4ece8);--soft:light-dark(#5d6a64,#a3b1aa);--line:light-dark(#d5dcd8,#33403a);--green:light-dark(#0f6e56,#5fd3ac);--tint:light-dark(#e6f5ef,#17332a);--amber:light-dark(#8a5710,#f0b95c);--atint:light-dark(#fcf1dc,#382b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+h1,h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin:6px 0 10px}h2{font-size:24px;margin:44px 0 12px}
+p{max-width:68ch;margin:0 0 12px}.soft{color:var(--soft);font-size:14.5px}
+.note{background:var(--atint);color:var(--amber);padding:10px 14px;border-radius:8px;font-size:14.5px;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:1px solid var(--line);margin:20px 0;padding:12px 0;gap:12px 20px}
+dt{color:var(--soft);font-size:13.5px}dd{margin:0;font-weight:600}
+video,img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+ol,ul{padding-left:22px;margin:0;max-width:72ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:500}
+.ok{color:var(--green);font-weight:600}.wait{color:var(--amber);font-weight:600}
+.sign{background:var(--tint);border-radius:12px;padding:clamp(18px,3vw,30px);margin-top:44px}.sign h2{margin-top:0}
+.sign th,.sign td{border-color:light-dark(#bfe0d3,#2d5446)}
+kbd{font:600 15px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}code{font-size:14px;overflow-wrap:anywhere}
+.shots .ph{max-width:300px}@media(max-width:600px){.shots{grid-template-columns:1fr}.shots .ph{max-width:240px}table{font-size:14.5px}th,td{padding-right:10px}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:14px}
+.play{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;background:var(--tint)}.play iframe{border:0;width:100%;height:100%}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:9px;border:0;background:var(--green);color:var(--bg);cursor:pointer}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:600px){.play{aspect-ratio:9/15}}
+pre{background:var(--tint);border-radius:8px;padding:12px 16px;overflow-x:auto;margin:0 0 8px}
+a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#12221c}.full iframe{flex:1;border:0;width:100%}.full div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 12px;color:#fff}.full button{font:inherit;font-weight:600;color:#12221c;background:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:600px){.three{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="soft">ALIVE · Approval report 070 · Revision 1</div>
+<h1>A tool that plays many games</h1>
+<p>The computer plays 50 games by itself in under two minutes and shows in charts how fast peoples grow, when they go hungry and where they get stuck. It is a tool for tuning the game’s numbers. Nothing in the game itself changes.</p>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,473 of 1,473</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 68, now Done</dd></div></dl>
+<h2 style="margin-top:28px">Watch it</h2>
+<figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>About 40 seconds, without sound. The real charts of 50 games</figcaption></figure>
+<h2>Try it yourself</h2>
+<p><button id="open">Open the charts</button></p>
+<p class="soft">It fills this window, and a bar at the top closes it. Point at a chart to read its numbers, or open “The numbers” below it. Compare the three ways of life for food, or press “Play this game too”, and your browser plays another 20 years and adds them. The row at the top belongs to the report. The charts are what the tool makes.</p>
+<h2>What the 50 games show</h2>
+<ul><li><b>The first five years are nearly the same in every game.</b> Villages come between day 287 and 323, which is about minute 10 at normal speed.</li>
+<li><b>Then there is a long time without anything new.</b> In most games everything is learned by year 5. After the second region, around day 407, the middle people has nothing new for the remaining 792 days, 26 minutes.</li>
+<li><b>Crowding doesn’t stop growth.</b> Two regions are meant for 200 people. In year 20 the middle village has 1,784.</li>
+<li><b>Farming villages grow to nearly twice the size:</b> 3,289 people, against 1,769 with timber and 1,741 with mining.</li>
+<li><b>Full meals always costs lives and brings nothing.</b> The game says “Your people grow fast”, but growth is the same. See the table.</li></ul>
+<div style="margin-top:16px"><div class="scroll"><table><thead><tr><th>The same 50 worlds</th><th>Peoples ever hungry, of 250</th><th>People lost</th><th>People in year 20</th></tr></thead><tbody>
+<tr><td>Save for winter</td><td>10</td><td>40</td><td>1,784</td></tr>
+<tr><td>Eat as needed</td><td>30</td><td>1,155</td><td>1,784</td></tr>
+<tr><td>Full meals always</td><td>81</td><td>4,145</td><td>1,759</td></tr>
+</tbody></table></div></div>
+<p class="soft" style="margin-top:12px">I changed none of this. Tuning is item 93, and items 63, 121 and 122 will fill much of the empty time.</p>
+<h2>How it works</h2>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>What it does</th><th>Why the game needs it</th></tr></thead><tbody>
+<tr><td>Playing games</td><td>Plays 50 worlds without a screen, several at once. The AI leads all five peoples in each, for 20 years</td><td>One game tells little. 250 peoples show what usually happens</td></tr>
+<tr><td>How fast they grow</td><td>People at the end of each year, and the day of each step from the first tools to 1,000 people</td><td>Shows whether a game goes at the speed you want</td></tr>
+<tr><td>Hunger</td><td>Who was hungry, how many people were lost, and the least food in store each year</td><td>Shows whether food matters, and when</td></tr>
+<tr><td>Where they get stuck</td><td>Days without room, waiting for goods or with nothing left to learn, what is short, workplaces nobody uses, and the longest time without anything new</td><td>Finds the dull stretches of a game</td></tr>
+<tr><td>Choices</td><td>Any priority or way of life can be set for everybody, in the same worlds</td><td>Shows whether a choice really changes something</td></tr>
+<tr><td>The results</td><td>A page with charts, a short text, and tables for a spreadsheet</td><td>You read the charts, and the numbers can be compared before and after a change</td></tr>
+<tr><td>Faults</td><td>If the rules break in one game, the others go on, and the tool names the world and the day</td><td>Finds bugs that one game would never show</td></tr>
+</tbody></table></div>
+<h2>Look closely at these</h2>
+<ol><li><b>Are these the right questions?</b> If you would like to know something else about the games, tell me and I can measure it.</li>
+<li><b>Are the charts easy to read?</b> You will see them again each time we tune numbers.</li>
+<li><b>Is 20 years long enough?</b> That is 40 minutes at normal speed. Longer games only take longer to run.</li></ol>
+<h2>How it looks</h2>
+<p>There is no approved look to compare with, because players never see this page. It is plain on purpose.</p>
+<div class="shots"><figure><img src="light.jpg" alt="Key numbers and a chart of people by year"><figcaption>How fast peoples grow</figcaption></figure><figure><img src="steps.jpg" alt="Chart with the day of each step"><figcaption>When they reach each step. The striped bar is when the plan wants the Bronze era</figcaption></figure><figure><img src="held.jpg" alt="Coloured grid of what holds peoples back by year"><figcaption>What holds them back</figcaption></figure><figure><img src="dark.jpg" alt="The same in the dark theme"><figcaption>Dark theme</figcaption></figure><figure class="ph"><img src="phone.jpg" alt="The page on a phone"><figcaption>On a phone</figcaption></figure></div>
+<h2>What was tested</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>What happened</th><th>Result</th></tr></thead><tbody>
+<tr><td>All tests of the game</td><td>1,473 tests, 26 of them for this tool. Style and types pass</td><td class=ok>Passed</td></tr>
+<tr><td>The time the plan asks for</td><td>50 games in 77 seconds on the cloud computer. The plan allows 10 minutes</td><td class=ok>Passed</td></tr>
+<tr><td>The time to the Bronze era, for 50 worlds</td><td>The tool measures it, and a test that hands a people bronze gets the right day. In real games it says “nobody”, because bronze can’t be learned before item 122</td><td class=ok>Passed, with that limit</td></tr>
+<tr><td>Nothing in the game changes</td><td>A watched game ends with the same fingerprint as an unwatched one. No rule or number was touched</td><td class=ok>Passed</td></tr>
+<tr><td>The counts are right</td><td>Compared with the world itself for two years: people, land and technologies. Hunger, unused workplaces, standstills and faults were caused on purpose, and all were noticed</td><td class=ok>Passed</td></tr>
+<tr><td>The same results again</td><td>The 50 games were played twice, with equal tables. World 7 played in a browser was equal to the tool’s own</td><td class=ok>Passed</td></tr>
+<tr><td>Against earlier reports</td><td>Report 064 measured 100 people on day 371 to 397 and 1,700 to 3,600 people in year 20. Now it is day 373 to 431 and 860 to 3,561. Scouts came in between</td><td class=ok>Fits</td></tr>
+<tr><td>Other worlds</td><td>3 games on small islands and 2 on large worlds of several continents, those for 10 years. No faults</td><td class=ok>Passed</td></tr>
+<tr><td>Wrong requests</td><td>Nine kinds, such as an unknown size or choice. Each is refused with the reason</td><td class=ok>Passed</td></tr>
+<tr><td>Using the page</td><td>All three choices, two more games, pointing and the keyboard. 320, 390, 768, 1280 and 1920 points wide. Nothing sticks out, and no errors</td><td class=ok>Passed</td></tr>
+</tbody></table></div>
+<p class="soft" style="margin-top:12px">Not tested: your laptop, a real phone, Windows, Firefox and Safari. Windows is checked on GitHub after your approval, but only the tests, not 50 whole games. Games longer than 20 years were not played.</p>
+<h2>What matches the plan, and what is new</h2>
+<ul><li><b>Matches the plan:</b> many games led by the AI, growth, shortages, unused buildings, standstills, tables and a short summary, and 50 games in under 10 minutes.</li>
+<li><b>Later than planned:</b> the time to the Bronze era, until item 122.</li>
+<li><b>New:</b> the page with charts, setting choices for everybody, and results by what a village is good at.</li>
+<li><b>Choices I made, so please check them:</b> medium worlds with one continent, five peoples, 20 years. “Nothing new” means no new technology, no larger place and no new land.</li>
+<li><b>New rules:</b> none.</li><li><b>New software:</b> none.</li>
+<li><b>Checklist:</b> item 68 moved from Left to do to Now: 73 done, 1 now, 64 left, 138 in all. Item 63 runs beside it in its own report, 069, and is not counted here. Item 93, tuning the numbers, now notes two of the findings above. No items were added. With your approval item 68 moved to Done: 74 done, 0 now, 64 left.</li></ul>
+<h2>Known problems</h2>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
+<tr><td>The Bronze era can’t be timed yet</td><td>The plan’s goal of 15 to 25 minutes can’t be checked</td><td>Item 122 makes bronze learnable. The tool then reports it without a change</td></tr>
+<tr><td>Nobody gives commands</td><td>It shows what peoples do alone, not how a player guides them</td><td>Orders are items 58 and 59. Priorities and ways of life can be set already</td></tr>
+<tr><td>The results will soon change</td><td>New camps, item 63, are being built now and give crowded villages somewhere to go</td><td>Play the 50 games again when item 63 is in</td></tr>
+<tr><td>Five peoples, but your own game has one</td><td>Your games still have no rivals. Peoples hardly touch each other yet, so this should matter little, but I didn’t compare the two</td><td>Item 69 brings the rivals</td></tr>
+<tr><td>“Short of” counts normal fetching too</td><td>Wood at 11% of days is mostly people on their way to get it, not trouble</td><td>Read it for changes, not as an alarm</td></tr>
+</tbody></table></div>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
+<ul><li><kbd>Approve 070</kbd> I record your decision, move item 68 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 070 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 070</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 2, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 070”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The tool and documents of revision 1, saved in the commit <code>5586d41</code>. Afterwards only the records were added</td></tr><tr><th>Next if approved</th><td>Another screen or tool can run beside the game’s rules. I suggest one with a short breakdown, and it needs your go-ahead first</td></tr></tbody></table></div>
+<p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
+</main><script>
+const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
+show('open','play.html','many games at once');
+</script></body></html>
