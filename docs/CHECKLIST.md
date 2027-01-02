@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 66 done, 1 now, 71 left to do (138 items).
+Count on 2027-01-01: 67 done, 0 now, 71 left to do (138 items).
 
 ## Done
 
@@ -198,13 +198,13 @@ Count on 2027-01-01: 66 done, 1 now, 71 left to do (138 items).
 - [x] **60. Research, and what the Stone technologies do:** people learn by themselves, farms, and the Scholar. Flint
   knapping stays known from the start. Four technologies wait for the steps that use them. Report 061, approved
   2027-01-01. (A20, A21)
+- [x] **118. Droughts and floods:** a place has a bad year about every 5 years. A drought takes all food for one season, in
+  autumn; a flood takes half for 8 days and leaves richer soil. The Steward warns five days before, and people gather more.
+  Report 062, approved 2027-01-01. (A37)
 
 ## Now
 
-- [ ] **118. Droughts and floods.** Started 2027-01-01. Agreed with Lucas that day, to be tested before the report: a place has
-  a bad year about every 5 years, with half the food for one season; a flood is shorter and leaves richer soil; a warning
-  comes about 5 days before. The look was approved the same day. Tests showed that half the food leaves nobody hungry, so how
-  hard a drought hits was asked again. Built and tested: report 062 waits for approval. (A37)
+Nothing. The next step is item 61, after a breakdown and Lucas's go-ahead.
 
 ## Left to do
 
