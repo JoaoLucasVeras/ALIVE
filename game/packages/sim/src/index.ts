@@ -33,6 +33,7 @@ export * from './roles.ts';
 export * from './season.ts';
 export * from './settlement.ts';
 export * from './sight.ts';
+export * from './spreading.ts';
 export * from './storage.ts';
 export * from './store.ts';
 export * from './start-game.ts';

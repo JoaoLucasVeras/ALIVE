@@ -126,6 +126,8 @@ function plan(home: MapHome, map: SampleMap): Layout {
   const farms = farmland(cell, map);
   const spots = spotsAround(cell);
   let huts = 0;
+  /** Kinds of building that no spot is left for. Spots are never given up, so none comes back. */
+  const noRoomFor = new Set<string>();
 
   const put = (of: number, look: BuildingLook, [x, y]: Spot, size: number): void => {
     if (look.name) layout.buildings.push({ of, name: look.name, x, y, size });
@@ -151,6 +153,7 @@ function plan(home: MapHome, map: SampleMap): Layout {
       put(i, look, hut, 1);
       continue;
     }
+    if (noRoomFor.has(building)) continue;
     const [toX, toY] = look.towards ? land.towards(look.towards) : [0, 0];
     let best: Spot | undefined;
     let least = Infinity;
@@ -162,6 +165,7 @@ function plan(home: MapHome, map: SampleMap): Layout {
       least = away;
     }
     if (best) put(i, look, best, look.size);
+    else noRoomFor.add(building);
   }
   return layout;
 }

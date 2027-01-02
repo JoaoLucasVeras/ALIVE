@@ -79,6 +79,7 @@ describe('when systems run', () => {
       'spoilage',
       'population',
       'tiers',
+      'spreading',
       'research',
       'territory',
       'diplomacy',

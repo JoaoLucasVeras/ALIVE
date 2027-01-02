@@ -240,6 +240,8 @@ export interface TierRow {
   id: string;
   name: string;
   people: number;
+  /** How many regions it can cover at most. */
+  regions: number;
   buildings: string[];
   /** Days that the food in store has to last. 0: does not matter. */
   foodDays: number;
@@ -355,6 +357,33 @@ export interface Defaults {
   roads: { stonePerRegion: Fx; pavedCutStonePerRegion: Fx };
   /** How many steps over land people go to gather, from the regions their place covers. */
   gathering: { regionsAround: number };
+  /** How a place takes one more region (docs/SETTLEMENT_DESIGN.md). */
+  spreading: {
+    peoplePerRegion: number;
+    /** How long it takes to cover one more. */
+    days: number;
+    /** No region of a place is further from its first one. */
+    regionsFromCentre: number;
+    /** What is left of the growth of a place with more people than room and nowhere to go. */
+    crowdedGrowthMultiplier: Fx;
+    /** What is left of the fields and the forest that a place covers. */
+    coveredLandMultiplier: Fx;
+    /** What speaks for a region. `stepOut` and `worked` speak against it. */
+    points: {
+      /** Ground that is not here has none. */
+      ground: { terrain: Terrain; points: number }[];
+      /** A river or the coast. */
+      water: number;
+      /** For each region of the place that it touches. */
+      touching: number;
+      /** It lies where the player ordered the place to grow. */
+      ordered: number;
+      /** For each step further out than the regions around the first one. */
+      stepOut: number;
+      /** People farm it or cut wood there. */
+      worked: number;
+    };
+  };
   /** How many regions around it a people sees from each of these. */
   sight: { ownedRegion: number; settlement: number; scout: number };
   landmarksPerCity: number;

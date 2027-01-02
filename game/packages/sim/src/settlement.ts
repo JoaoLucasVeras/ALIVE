@@ -25,6 +25,8 @@ export interface Settlement {
   tier: Tier;
   /** The regions it covers, oldest first. The first is its centre. */
   regions: number[];
+  /** Days of work on the next region. 0 while it needs none. */
+  spreadDays: number;
   people: Fx;
   /** What it is good at, the most important first. Ids from the design data. */
   roles: string[];
@@ -60,6 +62,7 @@ export function createSettlement(id: number, civ: number | null, region: number)
     name: '',
     tier: 'camp',
     regions: [region],
+    spreadDays: 0,
     people: fx(0),
     roles: [],
     newRole: null,

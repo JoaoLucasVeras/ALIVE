@@ -15,7 +15,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 11,
+    schemaVersion: 12,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -111,7 +111,14 @@ export function smallGameData() {
     ],
     tiers: [
       {
-        ...{ id: 'camp', name: 'Camp', people: 10, buildings: [] as string[], foodDays: 0 },
+        ...{
+          id: 'camp',
+          name: 'Camp',
+          people: 10,
+          regions: 1,
+          buildings: [] as string[],
+          foodDays: 0,
+        },
         ...{ besideOwned: 0, era: null as string | null, roles: 0 },
       },
     ],
@@ -164,6 +171,14 @@ export function smallGameData() {
       },
       roads: { stonePerRegion: 2, pavedCutStonePerRegion: 5 },
       gathering: { regionsAround: 2 },
+      spreading: {
+        ...{ peoplePerRegion: 100, days: 10, regionsFromCentre: 2 },
+        ...{ crowdedGrowthMultiplier: 0.5, coveredLandMultiplier: 0.5 },
+        points: {
+          ground: [{ terrain: 'plains', points: 2 }],
+          ...{ water: 1, touching: 1, ordered: 3, stepOut: 1, worked: 1 },
+        },
+      },
       sight: { ownedRegion: 1, settlement: 2, scout: 2 },
       landmarksPerCity: 1,
       roleChangeDays: 60,

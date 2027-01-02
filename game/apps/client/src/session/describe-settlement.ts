@@ -13,6 +13,7 @@ import {
   workersOf,
 } from '@alive/sim';
 import { DESIGN } from './design-data.ts';
+import { describeLand } from './land-words.ts';
 import type {
   FoodState,
   NextTier,
@@ -63,6 +64,7 @@ export function describeSettlement(
     people,
     regions: home.regions,
     ...(next && { next }),
+    land: describeLand(world, home),
     roles: home.roles.map((id) => ({
       name: roleName(id),
       words: `${roleGives(id)} ${roleReason(id, home, world.civilisation)}`.trim(),

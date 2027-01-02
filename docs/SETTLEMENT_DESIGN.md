@@ -55,7 +55,8 @@ Lucas chose these on 2026-12-21, on decision cards.
 Only a region that touches the place and is **all** of these:
 
 - land that is not mountain;
-- inside your border, and not contested;
+- inside your border, and not contested. Until borders are built (item 62), any land nobody owns counts
+  (Lucas, 2027-01-01);
 - not covered by another place, your own included. Places can touch but **never merge (new)**;
 - at most **2 regions from the first one (new)**, so a place stays round and never becomes a long
   string.
@@ -112,7 +113,7 @@ the player always wins, after 15 or 30 days.
 - **Claims are measured from every region the place covers (new),** not only from the first. The
   rings stay as they are: a village one, a town and a city two. Growing pushes your border out.
 - **Fields and forest there give half as much:** half the harvest, and half the forest's size. Mines
-  and quarries keep working.
+  and quarries keep working. This counts for the first region too, and people farm other land first.
 - **Each region gets its own part of the place,** such as the market or the workshops, as in mockup
   0.2. Item 109 builds this.
 

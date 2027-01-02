@@ -87,6 +87,8 @@ export interface SettlementState {
   /** Ids of the regions it covers. The first is its centre. */
   regions: readonly number[];
   next?: NextTier;
+  /** Left out in the sample game. */
+  land?: LandState;
   /** What it is good at. Empty for a camp. */
   roles: RoleState[];
   /** That it is giving up a role for another, in words. */
@@ -107,6 +109,16 @@ export interface SettlementState {
   /** The places that share the store by road. */
   sharedWith: string[];
   neighbours: string[];
+}
+
+export interface LandState {
+  /** How many people its regions have room for. */
+  room: number;
+  words: string;
+  /** More people than room, and nowhere to go. */
+  crowded: boolean;
+  /** How far the next region is, from 0 to 1. Left out while none is on its way. */
+  spreading?: number;
 }
 
 export interface NextTier {

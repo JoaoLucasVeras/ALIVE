@@ -129,7 +129,7 @@ without simulating individuals.
 | 6 | Crafting in buildings, and by hand where that is possible; then building, the most important first | Daily |
 | 7 | Stores: merge or split road-connected groups; what is over the room is lost | Daily |
 | 8 | Eating and diet groups, then spoilage | Daily |
-| 9 | Population growth, hunger, housing; then tiers and roles | Daily |
+| 9 | Population growth, hunger, housing; then tiers and roles; then spreading | Daily |
 | 10 | Research and teaching | Daily |
 | 11 | Territory: claims, contested regions, influence | Daily |
 | 12 | Diplomacy: deals run, trust changes and drift | Daily |
@@ -138,7 +138,7 @@ without simulating individuals.
 | 15 | Decisions: create, time out | Daily |
 | 16 | Winning check | Daily |
 
-Since then the design notes added more daily work. In order, after tiers: spreading, claims, stages, war, winning.
+Since then the design notes added more daily work. In order, after spreading: claims, stages, war, winning.
 
 Each system is a pure function of the state and the design data, so it can be tested alone.
 

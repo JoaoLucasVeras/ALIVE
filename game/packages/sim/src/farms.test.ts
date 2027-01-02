@@ -12,12 +12,13 @@ import { gather } from './systems/gathering.ts';
 import { createWorld } from './world.ts';
 
 const data = loadGameData(gameData);
+const CAMP = 44;
 const HERE = 45;
 const THERE = 46;
 const grain = data.resources.find(({ id }) => id === 'grain');
 if (!grain) throw new Error('no grain');
 
-/** A place on two regions of these grounds, with so many farms and people to work them. */
+/** A place beside two regions of these grounds, with so many farms and people to work them. */
 function place(grounds: [Terrain, Terrain], farms: number, workers: number, clears = false) {
   const map = testMap();
   [HERE, THERE].forEach((id, i) => {
@@ -28,13 +29,12 @@ function place(grounds: [Terrain, Terrain], farms: number, workers: number, clea
   });
   const world = createWorld({ seed: 1, civilisations: 1 }, data, map);
   for (const region of world.regions) {
-    if (region.id === HERE || region.id === THERE) region.fertility = fx(1);
+    if (region.id === HERE || region.id === THERE) [region.fertility, region.fog] = [fx(1), [2]];
     // So that nobody works anywhere else.
     else region.mix = [{ terrain: 'hills', share: fx(1) }];
   }
   const home = {
-    ...createSettlement(0, 0, HERE),
-    regions: [HERE, THERE],
+    ...createSettlement(0, 0, CAMP),
     store: 0,
     buildings: Array.from({ length: farms }, () => 'farm'),
     jobs: [{ kind: 'gather' as const, resource: 'grain', workers }],
@@ -88,7 +88,7 @@ describe('a farm', () => {
     const { world, home, known } = place(['plains', 'plains'], 3, 15);
     const there = world.regions[HERE];
     if (there) there.fertility = fx(0.5);
-    const fields = fieldsOf(world, home, home.regions, grain, knowledgeOf(known, data), data);
+    const fields = fieldsOf(world, home, [HERE, THERE], grain, knowledgeOf(known, data), data);
     expect(fields.map(({ region }) => region)).toEqual([THERE, HERE, THERE]);
   });
 });
@@ -96,7 +96,7 @@ describe('a farm', () => {
 describe('land for farms', () => {
   const land = (...args: Parameters<typeof place>): number[] => {
     const { world, home, known } = place(...args);
-    return farmlandOf(world, home.regions, grain, knowledgeOf(known, data)).map(
+    return farmlandOf(world, home, [HERE, THERE], grain, knowledgeOf(known, data), data).map(
       ({ region }) => region,
     );
   };

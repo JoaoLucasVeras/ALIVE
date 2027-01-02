@@ -846,3 +846,5 @@ To settle in the design document:
 | 2027-01-01 | Farming, Timber, Mining and Learning come first. Trade port and Culture wait until trade and influence are built | Lucas's "Yes" to the breakdown. Nobody takes a role that does nothing. Report 063 |
 | 2027-01-01 | Changing a role takes one year | Lucas's "Yes" to the breakdown. It is a real commitment. Report 063 |
 | 2027-01-01 | A role gives a quarter more: Farming on food and births, Timber on wood and building speed, Mining on stone and ores. Learning keeps its half more research | "A quarter more", chosen by Lucas from a card. Report 063 |
+| 2027-01-01 | Until borders are built, a place spreads onto any free land beside it that nobody owns. The region it covers becomes its people's land | Lucas's "Yes" to the breakdown. Borders are checklist item 62. Report 064 |
+| 2027-01-01 | Drawing places over several regions comes right after spreading | Lucas's "Yes" to the breakdown. Otherwise the second region would look empty for a long time. Checklist item 109. Report 064 |
