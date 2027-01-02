@@ -28,11 +28,12 @@ const count = await browser.newPage();
 const results = await Promise.all([[false, false, 1.7], [true, false, 1.7], [false, true, 1.7], [false, false, 2.7]].map(async ([dark, winter, zoom]) => {
   const [a, b] = await Promise.all([take(pathToFileURL(file('../mockup/empty-land.html')).href, dark, winter, zoom), take(pathToFileURL(page).href, dark, winter, zoom)]);
   const r = await count.evaluate(async ([x, y]) => {
-    const read = async (src) => { const i = new Image(); i.src = `data:image/png;base64,${src}`; await i.decode(); const c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0); return c.getImageData(0, 0, i.width, i.height).data; };
-    const [m, n] = [await read(x), await read(y)]; let differ = 0, clear = 0, most = 0; for (let i = 0; i < m.length; i += 4) { const d = Math.max(Math.abs(m[i] - n[i]), Math.abs(m[i + 1] - n[i + 1]), Math.abs(m[i + 2] - n[i + 2])); if (d) differ++; if (d > 8) clear++; most = Math.max(most, d); } return { pixels: m.length / 4, differ, clear, most };
+    const read = async (src) => { const i = new Image(); i.src = `data:image/png;base64,${src}`; await i.decode(); const c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0); w = i.width; return c.getImageData(0, 0, i.width, i.height).data; }; var w;
+    const [m, n] = [await read(x), await read(y)]; let differ = 0, clear = 0, left = 0, most = 0; for (let i = 0; i < m.length; i += 4) { const d = Math.max(Math.abs(m[i] - n[i]), Math.abs(m[i + 1] - n[i + 1]), Math.abs(m[i + 2] - n[i + 2])); if (d) differ++; if (d > 8) { clear++; const x = (i / 4) % w, y = Math.floor(i / 4 / w); if (x > 400 && x < 620 && y > 150 && y < 300) left++; } most = Math.max(most, d); } return { pixels: m.length / 4, differ, clear, left, most };
   }, [a.toString('base64'), b.toString('base64')]);
   const name = `${dark ? 'dark' : 'light'} ${winter ? 'winter' : 'summer'} ${zoom}`; if (name === 'light summer 1.7') { writeFileSync(join(tmpdir(), 'alive-066-mockup.png'), a); writeFileSync(join(tmpdir(), 'alive-066-build.png'), b); }
   return [name, r];
 }));
+// `clear` differs by more than 8 of 255, and `left` is the part of that on the empty land (zoom 1.7). The rest are people, who walk at their own pace.
 for (const [name, r] of results) console.log(name, JSON.stringify(r));
 await browser.close();

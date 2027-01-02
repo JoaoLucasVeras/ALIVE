@@ -34,27 +34,25 @@ function tuft(pen: Pen, x: number, y: number, tall = 1): void {
   pen.line(pen.t.tree2, 1.3, x, y, x + 3.2, y - 5.4 * tall);
 }
 
+/** The hut of mockup 0.1, closed up: a pale roof with moss, and boards across the door. */
+function closedHut(pen: Pen, theme: ThemeName): void {
+  const { thatch, moss, wall, wood, dark } = COLOURS[theme];
+  pen.ellipse(pen.t.shadow, 4, 11, 21, 6);
+  pen.rect(wall, -14, -2, 28, 12);
+  pen.rect(dark, -4, 1, 8, 9);
+  pen.path(thatch, ROOF);
+  for (const x of [-11, -4, 4, 11]) pen.line(pen.t.shadow, 1.2, x * 0.25, -20, x, 0);
+  for (const [x, y, wide, high] of MOSS) pen.ellipse(moss, x, y, wide, high, x < 0 ? -0.5 : 0.7);
+  pen.line(wood, 2, -5.6, 3, 5.6, 8.2);
+  pen.line(wood, 2, -5.6, 8.2, 5.6, 3);
+  tuft(pen, -14, 12);
+  tuft(pen, 10, 12.4, 0.8);
+  tuft(pen, 16, 11, 1.05);
+}
+
 /** What is seen where nobody lives any more. */
 export const LEFT_EMPTY = {
-  /** The hut of mockup 0.1, closed up: a pale roof with moss, and boards across the door. */
-  hutLeft: {
-    box: [-23, -29, 28, 20],
-    draw(pen) {
-      const { thatch, moss, wall, wood, dark } = COLOURS[themeName(pen.t)];
-      pen.ellipse(pen.t.shadow, 4, 11, 21, 6);
-      pen.rect(wall, -14, -2, 28, 12);
-      pen.rect(dark, -4, 1, 8, 9);
-      pen.path(thatch, ROOF);
-      for (const x of [-11, -4, 4, 11]) pen.line(pen.t.shadow, 1.2, x * 0.25, -20, x, 0);
-      for (const [x, y, wide, high] of MOSS)
-        pen.ellipse(moss, x, y, wide, high, x < 0 ? -0.5 : 0.7);
-      pen.line(wood, 2, -5.6, 3, 5.6, 8.2);
-      pen.line(wood, 2, -5.6, 8.2, 5.6, 3);
-      tuft(pen, -14, 12);
-      tuft(pen, 10, 12.4, 0.8);
-      tuft(pen, 16, 11, 1.05);
-    },
-  },
+  hutLeft: { box: [-23, -29, 28, 20], draw: (pen) => closedHut(pen, themeName(pen.t)) },
   weeds: {
     box: [-9, -12, 10, 3],
     draw(pen) {
@@ -81,5 +79,6 @@ export const LEFT_EMPTY = {
 /** The same in autumn and winter, when no flowers are out. */
 export function drawDry(pen: Pen, name: keyof typeof LEFT_EMPTY, theme: ThemeName): void {
   const dry = new Pen(pen.c, { ...pen.t, ...DRY[theme] });
-  LEFT_EMPTY[name === 'flowers' ? 'weeds' : name].draw(dry);
+  if (name === 'hutLeft') closedHut(dry, theme);
+  else LEFT_EMPTY.weeds.draw(dry);
 }

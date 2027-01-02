@@ -1,6 +1,6 @@
 import { cellAt, cellToId, neighbours } from '@alive/hex';
 import { Container, Sprite, Texture } from 'pixi.js';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { Built } from './built.ts';
 import { HearthSmoke } from './hearth-smoke.ts';
 import { centre, HEX_UNITS } from './map-units.ts';
@@ -15,6 +15,8 @@ import { layoutOf } from './settlement-layout.ts';
 import type { Atlas } from './sprites/atlas.ts';
 import { BLANK_ATLAS } from './sprites/blank-atlas.ts';
 import { SPRITE_NAMES } from './sprites/catalogue.ts';
+import { Pen } from './sprites/pen.ts';
+import { drawInSeason } from './sprites/seasonal.ts';
 import { wholeLand } from './whole-land.ts';
 import { THEMES } from '../theme.ts';
 
@@ -157,4 +159,25 @@ describe('what grows there', () => {
     floors.keepUp();
     expect(wide()).toBe(all);
   });
+});
+
+it('keeps to the colours of its theme, in any season', () => {
+  vi.stubGlobal('Path2D', Object);
+  for (const theme of ['light', 'dark'] as const) {
+    for (const season of [0, 1, 2, 3] as const) {
+      const inks = new Set<string>();
+      const ignore = (): undefined => undefined;
+      const c = new Proxy({} as Record<string, unknown>, {
+        get: () => ignore,
+        set: (_, key, value) => {
+          if (key === 'fillStyle' || key === 'strokeStyle') inks.add(String(value));
+          return true;
+        },
+      });
+      const pen = new Pen(c as unknown as Pen['c'], THEMES[theme]);
+      drawInSeason(pen, 'hutLeft', season, theme);
+      expect(inks.has(theme === 'dark' ? '#6a6350' : '#a89a78')).toBe(true);
+      expect(inks.has(theme === 'dark' ? '#a89a78' : '#6a6350')).toBe(false);
+    }
+  }
 });

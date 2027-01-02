@@ -13,14 +13,15 @@ const open = async ({ world = 12, width = 1280, height = 800, dark = false, scal
   p.look = (zoom) => p.inside.evaluate((z) => { CAMERA.stopZoom(); CAMERA.zoomTo(z); }, zoom);
   p.bare = () => p.addStyleTag({ content: 'form{display:none!important}' });
   p.shot = async (name, zoom) => { await p.pace(1); if (zoom) await p.look(zoom); await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/${name}.jpg`, type: 'jpeg', quality: 82 }); };
-  // Until every door has changed: the drawing lasts longer here than on a real screen.
-  p.famine = async () => { await p.press('famine'); await p.pace(4); await p.waitForFunction(() => people <= 90); await p.pace(1); assert.match(await p.panel(), /1 region stands empty/); await p.waitForTimeout(13_000); };
+  p.famine = async () => { await p.press('famine'); await p.pace(4); await p.waitForFunction(() => people <= 90); await p.pace(1); assert.match(await p.panel(), /1 region stands empty/); await p.draw(15); };
+  // The drawing is slower in this browser than on a real screen, so it catches up here.
+  p.draw = (seconds) => p.inside.evaluate((s) => { for (let i = 0; i < s * 20; i++) MAP.animate(0.05); }, seconds);
   return p;
 };
 const done = async (p, word) => { assert.deepEqual(p.faults, []); await p.close(); console.log(word); };
 const parts = {
   // From the first day on, to a full village, through a famine and back.
-  plains: async () => { const p = await open({ scale: 2 }); await p.bare(); await p.press('skip'); await p.more(100); await p.pace(4); await p.waitForFunction(() => people > 118); await p.shot('spread', 1.5); await p.press('skip'); await p.more(195); await p.shot('full', 1.5); await p.famine(); await p.shot('famine', 1.5); await p.pace(20); await p.more(108); await p.waitForTimeout(1500); assert.doesNotMatch(await p.panel(), /stands empty/); await p.pace(4); await p.waitForTimeout(6000); await p.shot('back', 1.5); await done(p, 'plains'); },
+  plains: async () => { const p = await open({ scale: 2 }); await p.bare(); await p.press('skip'); await p.more(100); await p.pace(4); await p.waitForFunction(() => people > 118); await p.shot('spread', 1.5); await p.press('skip'); await p.more(195); await p.shot('full', 1.5); await p.famine(); await p.shot('famine', 1.5); await p.pace(20); await p.more(108); await p.waitForTimeout(1500); assert.doesNotMatch(await p.panel(), /stands empty/); await p.pace(1); await p.draw(15); await p.shot('back', 1.5); await done(p, 'plains'); },
   river: async () => { const p = await open({ world: 2, scale: 2 }); await p.bare(); await p.press('skip'); await p.more(100); await p.press('skip'); await p.more(185); await p.shot('river', 1.7); await p.famine(); await p.shot('river-famine', 1.7); await done(p, 'river'); },
   forest: async () => { const p = await open({ world: 13, scale: 2 }); await p.bare(); await p.press('skip'); await p.more(100); await p.press('skip'); await p.more(185); await p.shot('forest', 1.5); await done(p, 'forest'); },
   ...Object.fromEntries([[320, 640], [390, 844], [1920, 1080]].map(([width, height]) => [`w${width}`, async () => {
