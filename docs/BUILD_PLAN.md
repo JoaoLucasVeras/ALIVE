@@ -847,7 +847,7 @@ are reproduced.
 
 **Needs:** B11, A38. **Done when:** a place grows over its regions as in mockup 0.2.
 
-#### A23 · Claims and borders
+#### A23 · Claims and borders ✅
 1. [x] Claims grow in worked regions; reach by tier, measured from every region a
    place covers. A band claims only the regions it stands on.
 2. [x] Regions a place covers never change hands by influence.

@@ -37,7 +37,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <div class="soft">ALIVE · Approval report 067 · Revision 1</div>
 <h1>The land around a tribe becomes its own</h1>
 <p>A band holds only the land it stands on. Once a people is a tribe, the land in reach of its places slowly becomes its own: after 15 days where its people work, and after 30 days elsewhere. Bigger places reach further. Your people can’t become a tribe in the game yet, so on this page you do it with a button.</p>
-<dl class="facts"><div><dt>Status</dt><dd class="wait">Waiting for your decision</dd></div><div><dt>Tests</dt><dd>1,405 of 1,405</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 62, in Now</dd></div></dl>
+<dl class="facts"><div><dt>Status</dt><dd class="ok">Approved</dd></div><div><dt>Tests</dt><dd>1,405 of 1,405</dd></div><div><dt>Known problems</dt><dd>5, none blocking this step</dd></div><div><dt>Date</dt><dd>January 1, 2027</dd></div><div><dt>Built and tested by</dt><dd>Claude</dd></div><div><dt>Approver</dt><dd>Lucas</dd></div><div><dt>Checklist</dt><dd>Item 62, now Done</dd></div></dl>
 <h2 style="margin-top:28px">Watch it</h2>
 <figure><video src="clip.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>About a minute, without sound. The real game in world 12, with the waiting sped up. The neighbour at the end was placed there for the test</figcaption></figure>
 <h2>Try it yourself</h2>
@@ -84,7 +84,7 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <ul><li>Claims grow twice as fast toward an order. The design gave no number.</li><li>A claim doesn’t grow on land another people already holds. Going after it is a choice for later steps.</li><li>Two places near the same land don’t make it grow faster.</li><li>A tribe that falls back to a band keeps what it has for now. Item 121 settles that.</li></ul></li>
 <li><b>New rules:</b> only the ones above, now in the decision log and in your notes on settlements.</li>
 <li><b>New software:</b> none.</li>
-<li><b>Checklist:</b> item 62 moved from Left to do to Now: 70 done, 1 now, 67 left, 138 in all. Item 109 runs beside it in its own report, 066. No items were added.</li></ul>
+<li><b>Checklist:</b> item 62 moved from Left to do to Now: 70 done, 1 now, 67 left, 138 in all. Item 109 runs beside it in its own report, 066. No items were added. With your approval it moved to Done: 71 done, 0 now, 67 left, not counting item 109 in its own report.</li></ul>
 <h2>Known problems</h2>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Effect</th><th>Plan</th></tr></thead><tbody>
 <tr><td>Nobody can become a tribe yet</td><td>In normal play nothing looks different</td><td>Item 121. New camps (item 63) come first</td></tr>
@@ -93,9 +93,10 @@ a{color:var(--green)}.full{position:fixed;inset:0;z-index:9;display:flex;flex-di
 <tr><td>Nobody tells you that new land is yours</td><td>You see it only on the map</td><td>Item 65 or 121, with the tribe</td></tr>
 <tr><td>Old saves and recordings don’t open</td><td>The rules changed, so games saved in 0.4 are refused with a plain message. Version 0.4 itself still opens them</td><td>As you decided on December 30, 2026</td></tr>
 </tbody></table></div>
-<section class="sign"><h2>Your decision</h2>
+<section class="sign"><h2>Decision: approved</h2>
+<p>These were the choices:</p>
 <ul><li><kbd>Approve 067</kbd> I record your decision, move item 62 to Done, and merge it to <code>main</code> once GitHub’s checks pass on Windows and Linux.</li><li><kbd>Approve 067 with changes</kbd> Tell me what to change. I change it and test again.</li><li><kbd>Reject 067</kbd> Say what is wrong. It is reworked and comes back as revision 2.</li></ul>
-<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, January 1, 2027</td></tr><tr><th>While building</th><td>“All of it, worked land sooner”, chosen on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="wait">Waiting</td></tr><tr><th>Your exact words</th><td></td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, saved in the commit <code>30294ae</code></td></tr><tr><th>Next if approved</th><td>Item 63: founding new settlements. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
+<div class="scroll"><table><tbody><tr><th>Before building</th><td>“Yes” to the breakdown, January 1, 2027</td></tr><tr><th>While building</th><td>“All of it, worked land sooner”, chosen on a card, January 1, 2027</td></tr><tr><th>Revision 1</th><td class="ok">Approved, January 1, 2027</td></tr><tr><th>Your exact words</th><td>“Approve 067”, chosen on the decision card</td></tr><tr><th>Version covered</th><td>The game code and documents of revision 1, saved in the commit <code>30294ae</code>. Afterwards only the records were added</td></tr><tr><th>Next if approved</th><td>Item 63: founding new settlements. It needs a breakdown and your go-ahead first</td></tr></tbody></table></div>
 <p class="soft" style="margin:12px 0 0">Approval covers only the version above. If it changes afterwards, it needs a new revision.</p></section>
 </main><script>
 const show=(id,src,name)=>{document.getElementById(id).onclick=()=>{const box=document.createElement('div');box.className='full';box.innerHTML=`<div><b>ALIVE · ${name}</b><button>Close</button></div><iframe src="${src}" title="${name}"></iframe>`;const close=()=>{box.remove();document.body.style.overflow='';document.getElementById(id).focus()};box.querySelector('button').onclick=close;document.body.append(box);document.body.style.overflow='hidden';box.querySelector('iframe').focus()}};
