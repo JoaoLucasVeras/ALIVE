@@ -4,6 +4,7 @@ import { costOf } from '../construction.ts';
 import type { Fx } from '../fx.ts';
 import { add, fx, max, min, mul, sub } from '../fx.ts';
 import { partsFor, totalOf } from '../materials.ts';
+import { strengthsOf } from '../roles.ts';
 import type { Settlement } from '../settlement.ts';
 import type { Store } from '../store.ts';
 import { amountOf, takeOut } from '../store.ts';
@@ -26,8 +27,9 @@ export function construct(world: World, data: GameData): void {
     if (!shared || home.sites.length === 0) continue;
     // Independent peoples know nothing yet.
     const technologies = (home.civ === null ? undefined : known.get(home.civ)) ?? new Set<string>();
-    const most = mul(fx(data.defaults.construction.buildersPerBuilding), home.workRate);
-    let left = mul(fx(buildersAt(home)), home.workRate);
+    const rate = mul(home.workRate, strengthsOf(home, data).building);
+    const most = mul(fx(data.defaults.construction.buildersPerBuilding), rate);
+    let left = mul(fx(buildersAt(home)), rate);
     const unfinished: Site[] = [];
     for (const site of home.sites) {
       const kind = kinds.get(site.building);

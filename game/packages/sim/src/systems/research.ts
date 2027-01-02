@@ -5,6 +5,7 @@ import type { Fx } from '../fx.ts';
 import { add, fx, min, mul } from '../fx.ts';
 import { knowledgeOf } from '../knowledge.ts';
 import { learn } from '../research.ts';
+import { strengthsOf } from '../roles.ts';
 import type { Settlement } from '../settlement.ts';
 import { takeOut } from '../store.ts';
 import type { World } from '../world.ts';
@@ -39,7 +40,7 @@ function advance(people: Civilisation, today: Fx, { technologies }: GameData): v
 
 /** What one place finds out in a day: from its people, and from what is written down. */
 function ideasOf(world: World, home: Settlement, data: GameData): Fx {
-  const { perPersonPerDay, learningRoleMultiplier, knowledgeGoodsPerDay } = data.defaults.research;
+  const { perPersonPerDay, knowledgeGoodsPerDay } = data.defaults.research;
   const store = world.stores.find(({ id }) => id === home.store);
   let ideas = mul(home.people, perPersonPerDay);
   for (const { id, researchPerDay } of data.knowledgeGoods) {
@@ -50,5 +51,5 @@ function ideasOf(world: World, home: Settlement, data: GameData): Fx {
       ideas = add(ideas, mul(researchPerDay, takeOut(store, id, knowledgeGoodsPerDay)));
     }
   }
-  return home.roles.includes('learning') ? mul(ideas, learningRoleMultiplier) : ideas;
+  return mul(ideas, strengthsOf(home, data).research);
 }

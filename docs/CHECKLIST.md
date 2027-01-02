@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 67 done, 0 now, 71 left to do (138 items).
+Count on 2027-01-01: 68 done, 0 now, 70 left to do (138 items).
 
 ## Done
 
@@ -201,10 +201,13 @@ Count on 2027-01-01: 67 done, 0 now, 71 left to do (138 items).
 - [x] **118. Droughts and floods:** a place has a bad year about every 5 years. A drought takes all food for one season, in
   autumn; a flood takes half for 8 days and leaves richer soil. The Steward warns five days before, and people gather more.
   Report 062, approved 2027-01-01. (A37)
+- [x] **61. Villages, towns and roles:** a camp becomes a village with 50 people, a storehouse and food for a season, and
+  is then good at farming, timber, mining or learning. The rule for towns is built and tested, and a town can be reached in
+  play from item 122. Report 063, approved 2027-01-01. (A22)
 
 ## Now
 
-Nothing. The next step is item 61, after a breakdown and Lucas's go-ahead.
+Nothing. The next step is item 119, after a breakdown and Lucas's go-ahead.
 
 ## Left to do
 
@@ -217,8 +220,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **61. Settlement tiers and roles.** Found with report 056: a village needs 15 days of food, and only a people
-  that saves for winter aims for that many. (A22)
 - [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
 - [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)

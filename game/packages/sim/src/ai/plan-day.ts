@@ -205,10 +205,20 @@ function doDailyWork(
   let makers = day.left - gatherers;
   for (const each of planned) makers -= send(each, makers);
   const free = day.left;
-  const materials = MATERIALS.map((resource) => ({
-    job: { kind: 'gather', resource } as const,
-    most: free,
-  })).sort((a, b) => here.held(a.job.resource) - here.held(b.job.resource));
+  // A place fetches what it is good at before anything else.
+  const best = here.gathersBest.filter((id) =>
+    here.sources.some(({ resource }) => resource.id === id && resource.food === null),
+  );
+  const rank = (id: string): number => Number(best.includes(id));
+  const materials = [...new Set<string>([...MATERIALS, ...best])]
+    .map((resource) => ({
+      job: { kind: 'gather', resource } as const,
+      most: free,
+    }))
+    .sort(
+      ({ job: a }, { job: b }) =>
+        rank(b.resource) - rank(a.resource) || here.held(a.resource) - here.held(b.resource),
+    );
   day.send(makers, materials);
   day.feed({ food: PLENTY }, day.left, scarceFirst(here));
   // The stores are full of food, so the last ones fetch materials too.

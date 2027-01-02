@@ -182,6 +182,14 @@ region, its resource, what is `left` and its full `size`. How much each holds an
 
 The environment system runs once a day, after gathering: living deposits regrow, and soil that was not farmed recovers.
 
+### Tiers and roles
+
+`sim/src/tiers.ts` says what a place needs to become larger, from the tables `tiers` and `roles` of the design data. The
+simulation and the settlement panel both ask it. `systems/tiers.ts` runs once a day after births: it makes a place larger,
+never smaller, and gives it a role. `roles.ts` weighs the land around a place and says what its roles give. Only the
+Technology priority changes a role later, over a year, and `settlement.newRole` keeps count. Once food is all that is
+missing for the next tier, people save up for it.
+
 ### Droughts and floods
 
 On the last day of a year the environment system settles the droughts and floods of the next one, in `sim/src/disasters.ts`.
@@ -407,6 +415,8 @@ const file = await session.save();
 | `advisor-news.ts`        | Picks what the advisors say: urgent at once, the rest at most one a minute                   |
 | `steward-says.ts`        | What the Steward could say today, and about what is in danger                                |
 | `hardship-news.ts`       | What the Steward says of a drought or flood, on the day it happens                           |
+| `place-news.ts`          | What the Steward says when a place becomes larger or turns to another role                   |
+| `role-words.ts`          | What a role gives and why a place has it, for the panel                                      |
 | `advisor-words.ts`       | Small words for the advisors: numbers, names, who does what                                  |
 | `supplies-left.ts`       | How many days food and tools last                                                            |
 | `describe-settlement.ts` | What the settlement panel shows: next tier, food, homes, buildings, work and stores          |

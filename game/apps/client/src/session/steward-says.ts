@@ -226,6 +226,11 @@ function note(home: Settlement, reason: Reason): Saying[] {
           )
         : say('making', 1, `We want tools for a whole season, so ${who} working on new ones.`);
     case 'food':
+      if (cause === 'growing') {
+        const { daysPerSeason } = DESIGN.defaults.time;
+        const text = `With food for ${daysPerSeason} days we become a village, so ${who} gathering more.`;
+        return say('growing', 3, text);
+      }
       return cause === 'way of life'
         ? say('saving', 2, `We save for winter, so ${who} gathering more food.`)
         : say('filling', 1, `We want more food in store, so ${who} gathering extra.`);

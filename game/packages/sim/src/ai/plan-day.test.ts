@@ -55,6 +55,44 @@ function begin(
 }
 const winter = (world: World, day = 0): void => void (world.tick = (45 + day) * TICKS_PER_DAY);
 
+describe('on the way to a village', () => {
+  const ready = {
+    people: 50,
+    buildings: ['storehouse', ...Array.from({ length: 9 }, () => 'house')],
+  };
+
+  it('everybody saves food for a season once nothing else is missing', () => {
+    // Food for 10 days, which is more than the 4 that these people want otherwise.
+    const { plan, why } = begin({ wild_grain: 200, flint_tools: 50 }, { ...ready, way: 2 });
+    plan();
+    expect(why('food')).toMatchObject({ cause: 'growing', days: fx(10) });
+    expect(why('food')?.workers).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ['too few people', { ...ready, people: 49 }],
+    ['no storehouse', { ...ready, buildings: ready.buildings.slice(1) }],
+  ])('but not with %s', (_, place) => {
+    const { plan, why } = begin({ berries: 50, game: 50, wild_grain: 100 }, { ...place, way: 2 });
+    plan();
+    expect(why('food')?.cause).not.toBe('growing');
+  });
+
+  it('a village fetches first what it is good at, also when it has less of something else', () => {
+    const food = { wild_grain: 150, berries: 150, game: 150, flint_tools: 50 };
+    const jobs = (role: string, goods: Record<string, number>): number[] => {
+      const { home, plan, on } = begin({ ...food, ...goods }, { ...ready, way: 2 });
+      Object.assign(home, { tier: 'village', roles: [role] });
+      home.buildings.push('house');
+      plan();
+      return [on('wood'), on('stone')];
+    };
+    expect(jobs('timber', { wood: 90, stone: 30 })).toEqual([6, 0]);
+    expect(jobs('mining', { wood: 30, stone: 90 })).toEqual([0, 6]);
+    expect(jobs('farming', { wood: 90, stone: 30 })[1]).toBeGreaterThan(0);
+  });
+});
+
 describe('survival comes first', () => {
   it('sends everybody for food when there is none', () => {
     const { plan, on, why, home } = begin();

@@ -1,7 +1,17 @@
 import type { FoodGroup, GameData } from '@alive/data';
 import { neighbourIds } from '@alive/hex';
-import type { JobKind, Settlement, Store, Tier } from '@alive/sim';
-import { add, fx, JOB_KINDS, mul, roomFor, roomOf, toNumber, workersOf } from '@alive/sim';
+import type { JobKind, Settlement, Store, TierNeed } from '@alive/sim';
+import {
+  foodDaysIn,
+  fx,
+  JOB_KINDS,
+  mul,
+  nextTier,
+  roomFor,
+  roomOf,
+  toNumber,
+  workersOf,
+} from '@alive/sim';
 import { DESIGN } from './design-data.ts';
 import type {
   FoodState,
@@ -10,6 +20,7 @@ import type {
   SiteState,
   StoreGroup,
 } from './session-view.ts';
+import { roleChange, roleGives, roleName, roleReason } from './role-words.ts';
 import { TIER_NAMES } from './tier-names.ts';
 import type { WorldState } from './worker-session.ts';
 
@@ -25,7 +36,7 @@ const FOOD_NAMES: readonly [FoodGroup, string][] = [
   ['protein', 'Protein'],
   ['extras', 'Extras'],
 ];
-const { people: PEOPLE_RULES, time: TIME } = DESIGN.defaults;
+const { people: PEOPLE_RULES } = DESIGN.defaults;
 const STORABLE = new Map([...DESIGN.resources, ...DESIGN.goods].map((row) => [row.id, row]));
 const BUILDINGS = new Map(DESIGN.buildings.map((row) => [row.id, row]));
 const MADE = madeForUse(DESIGN);
@@ -39,8 +50,9 @@ export function describeSettlement(
   const nameOf = (place: Settlement): string => place.name || civ;
   const store = world.stores.find(({ id }) => id === home.store);
   const sharing = world.settlements.filter((place) => store && place.store === store.id);
-  const food = store && describeFood(home, store, sharing);
-  const next = nextTier(world, home, food?.days ?? 0);
+  const food = store && describeFood(world, home);
+  const next = describeNext(world, home);
+  const change = roleChange(home);
   const people = Math.floor(toNumber(home.people));
   const others = describeOthers(home, people);
   return {
@@ -51,6 +63,11 @@ export function describeSettlement(
     people,
     regions: home.regions,
     ...(next && { next }),
+    roles: home.roles.map((id) => ({
+      name: roleName(id),
+      words: `${roleGives(id)} ${roleReason(id, home, world.civilisation)}`.trim(),
+    })),
+    ...(change && { roleChange: change }),
     ...(food && { food }),
     homes: describeHomes(home, people),
     sites: home.sites.map(describeSite),
@@ -63,58 +80,40 @@ export function describeSettlement(
   };
 }
 
-/**
- * What the next tier asks for, from the table of tiers in docs/GAME_VISION.md. A town's next step
- * needs landmarks and roles, which are not in the world yet, so it is left out.
- */
-function nextTier(world: WorldState, home: Settlement, days: number): NextTier | undefined {
-  const has = (building: string): boolean => home.buildings.includes(building);
-  const needs: Partial<Record<Tier, () => NextTier>> = {
-    camp: () => ({
-      tier: TIER_NAMES.village,
-      people: 50,
-      needs: [
-        { what: 'A storehouse', done: has('storehouse') },
-        { what: `Food for ${TIME.daysPerSeason} days`, done: days >= TIME.daysPerSeason },
-      ],
-    }),
-    village: () => ({
-      tier: TIER_NAMES.town,
-      people: 150,
-      needs: [
-        { what: 'A market', done: has('market') },
-        { what: 'A claimed region next to it', done: ownsLandBeside(world, home) },
-        { what: `A ${DESIGN.eras[1]?.name} era technology`, done: knowsSecondEra(world) },
-      ],
-    }),
-  };
-  return needs[home.tier]?.();
+/** What it takes to become larger, by the same rule as the simulation. Nothing for a town yet. */
+function describeNext(world: WorldState, home: Settlement): NextTier | undefined {
+  const { size, regions, people, civilisation } = world;
+  const beside = new Set(home.regions.flatMap((region) => neighbourIds(size, region)));
+  const besideOwned = [...beside].filter(
+    (id) => !home.regions.includes(id) && regions[id]?.now?.owner === people,
+  ).length;
+  const { technologies } = civilisation;
+  const facts = { foodDays: foodDaysIn(world, home, DESIGN), technologies, besideOwned };
+  const next = nextTier(home, facts, DESIGN);
+  if (!next) return undefined;
+  const needs = next.needs.map((need) => ({ what: needWords(need), done: need.done }));
+  return { tier: TIER_NAMES[next.tier], people: next.people, needs };
 }
 
-function ownsLandBeside({ size, regions, people }: WorldState, home: Settlement): boolean {
-  return home.regions
-    .flatMap((region) => neighbourIds(size, region))
-    .some((id) => !home.regions.includes(id) && regions[id]?.now?.owner === people);
+function needWords(need: TierNeed): string {
+  switch (need.kind) {
+    case 'building':
+      return `A ${lowerBuilding(need.building)}`;
+    case 'food':
+      return `Food for ${need.days} days`;
+    case 'land':
+      return 'A claimed region next to it';
+    case 'technology':
+      return `A ${DESIGN.eras.find(({ id }) => id === need.era)?.name ?? ''} era technology`;
+  }
 }
 
-function knowsSecondEra({ civilisation }: WorldState): boolean {
-  const era = DESIGN.eras[1]?.id;
-  return DESIGN.technologies.some(
-    (row) => row.era === era && civilisation.technologies.includes(row.id),
-  );
-}
+const lowerBuilding = (id: string): string => (BUILDINGS.get(id)?.name ?? id).toLowerCase();
 
-function describeFood(home: Settlement, store: Store, sharing: readonly Settlement[]): FoodState {
-  const held = store.goods
-    .filter(({ good }) => STORABLE.get(good)?.food)
-    .reduce((sum, { amount }) => add(sum, amount), fx(0));
-  const meal = sharing.reduce(
-    (sum, { people }) => add(sum, mul(people, PEOPLE_RULES.foodPerDay)),
-    fx(0),
-  );
+function describeFood(world: WorldState, home: Settlement): FoodState {
   const words = foodWords(home);
   return {
-    days: meal > 0 ? held / meal : 0,
+    days: toNumber(foodDaysIn(world, home, DESIGN)),
     groups: FOOD_NAMES.map(([id, name]) => ({ name, eaten: home.foodGroups.includes(id) })),
     ...(words && { words }),
     hungry: home.hungryDays > 0,

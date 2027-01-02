@@ -5,7 +5,7 @@ import type * as T from './types.ts';
 import { BRANCHES, EFFECTS, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -216,6 +216,32 @@ function readTables(file: Reader): T.GameData {
       workMultiplier: row.field('workMultiplier').positive(),
       lifetimeDays: row.field('lifetimeDays').orNull((at) => at.positive()),
     })),
+    tiers: rows('tiers').map((row) => ({
+      ...named(row),
+      people: row.field('people').whole(),
+      buildings: refs(row.field('buildings'), buildings, 'a building'),
+      foodDays: row.field('foodDays').whole(),
+      besideOwned: row.field('besideOwned').whole(),
+      era: row.field('era').orNull(era),
+      roles: row.field('roles').whole(),
+    })),
+    roles: rows('roles').map((row) => ({
+      ...named(row),
+      gathers: refs(row.field('gathers'), resources, 'a resource'),
+      work: row.field('work').positive(),
+      building: row.field('building').positive(),
+      growth: row.field('growth').positive(),
+      research: row.field('research').positive(),
+      land: row
+        .field('land')
+        .list()
+        .map((part) => ({
+          terrain: part.field('terrain').oneOf(TERRAINS),
+          counts: part.field('counts').positive(),
+        })),
+      rivers: row.field('rivers').amount(),
+      technology: row.field('technology').orNull(technology),
+    })),
     knowledgeGoods: rows('knowledgeGoods').map((row) => ({
       id: good(row.field('id')),
       researchPerDay: row.field('researchPerDay').positive(),
@@ -350,7 +376,6 @@ function readDefaults(defaults: Reader): T.Defaults {
     },
     research: {
       perPersonPerDay: research.amount('perPersonPerDay'),
-      learningRoleMultiplier: research.amount('learningRoleMultiplier'),
       knowledgeGoodsPerDay: research.amount('knowledgeGoodsPerDay'),
       taughtCostMultiplier: research.amount('taughtCostMultiplier'),
       signatureAfterTechnologies: research.whole('signatureAfterTechnologies'),
@@ -366,5 +391,6 @@ function readDefaults(defaults: Reader): T.Defaults {
       scout: section('sight').whole('scout'),
     },
     landmarksPerCity: defaults.field('landmarksPerCity').whole(),
+    roleChangeDays: defaults.field('roleChangeDays').whole(),
   };
 }

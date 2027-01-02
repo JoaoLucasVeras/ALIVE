@@ -8,7 +8,7 @@ import type { Temperature, Terrain, Waterside } from './ground.ts';
  * in a year. Fields named `...Percent...` hold percentages: 0.5% is `fx(0.5)`. `null` means there
  * is none, or, where the comment says so, that the design has not decided it yet.
  *
- * Tables are sorted by id. `eras` and `tools` are in the order the player meets them.
+ * Tables are sorted by id. `eras`, `tools` and `tiers` are in the order the player meets them.
  */
 export interface GameData {
   schemaVersion: number;
@@ -22,6 +22,9 @@ export interface GameData {
   deposits: Deposit[];
   tools: ToolTier[];
   knowledgeGoods: KnowledgeGood[];
+  /** Camp first. A city joins with the step that builds landmarks. */
+  tiers: TierRow[];
+  roles: Role[];
   defaults: Defaults;
 }
 
@@ -232,6 +235,39 @@ export interface KnowledgeGood {
   researchPerDay: Fx;
 }
 
+/** What a place needs to grow into a tier, and what it has from then on. */
+export interface TierRow {
+  id: string;
+  name: string;
+  people: number;
+  buildings: string[];
+  /** Days that the food in store has to last. 0: does not matter. */
+  foodDays: number;
+  /** Regions beside it that its people hold. */
+  besideOwned: number;
+  /** It takes a technology of this era or a later one. */
+  era: string | null;
+  roles: number;
+}
+
+/** What a place can be good at. Multipliers of 1 change nothing. */
+export interface Role {
+  id: string;
+  name: string;
+  /** Its people bring home more of these resources, by `work`. */
+  gathers: string[];
+  work: Fx;
+  building: Fx;
+  growth: Fx;
+  research: Fx;
+  /** How much each kind of ground near a place speaks for the role, next to the other roles. */
+  land: { terrain: Terrain; counts: Fx }[];
+  /** The same for regions with a river. */
+  rivers: Fx;
+  /** Without knowing this, no place takes the role. */
+  technology: string | null;
+}
+
 export interface FoodSetting {
   id: string;
   foodPerDay: Fx;
@@ -310,7 +346,6 @@ export interface Defaults {
   construction: { buildersPerBuilding: number };
   research: {
     perPersonPerDay: Fx;
-    learningRoleMultiplier: Fx;
     knowledgeGoodsPerDay: Fx;
     /** For a technology that a neighbour teaches. */
     taughtCostMultiplier: Fx;
@@ -323,4 +358,6 @@ export interface Defaults {
   /** How many regions around it a people sees from each of these. */
   sight: { ownedRegion: number; settlement: number; scout: number };
   landmarksPerCity: number;
+  /** How long it takes until a place has given up one role for another. */
+  roleChangeDays: number;
 }

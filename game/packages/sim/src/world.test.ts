@@ -120,7 +120,7 @@ describe('a generated world', () => {
 describe('the same settings give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld())).toBe('bc3bda7a00429670');
+    expect(hashWorld(newWorld())).toBe('d925e529c6b6f435');
     expect(hashWorld(newWorld())).toBe(hashWorld(newWorld()));
   });
 

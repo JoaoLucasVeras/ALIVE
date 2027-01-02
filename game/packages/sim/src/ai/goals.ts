@@ -65,21 +65,28 @@ export function foodInDanger({ food }: Look): boolean {
   return change < 0 && add(food.held, mul(change, fx(DANGER_DAYS))) < 0;
 }
 
+/** Days of food to keep: as the way of life has it, or what it takes to become larger. */
+function foodDaysWanted({ habits, foodToGrow }: Look): Fx {
+  // One day more, for what is eaten and goes bad before anybody counts.
+  return max(foodDaysOf(habits), foodToGrow > 0 ? fx(foodToGrow + 1) : fx(0));
+}
+
 function foodGoal(look: Look): Goal {
   const { eaten, held } = look.food;
   const { hardTime } = look;
   // They see it coming, and want to have what the land will not give.
   const ahead = hardTime?.until ? mul(fx(hardTime.lasts), hardTime.loses) : fx(0);
   const danger = foodInDanger(look);
-  const usual = foodDaysOf(look.habits);
+  const usual = foodDaysWanted(look);
   const wanted = add(usual, ahead);
   const target = mul(eaten, danger ? fx(DANGER_DAYS) : wanted);
   const days = eaten > 0 ? div(held, eaten) : fx(0);
   // People who lived in the usual way would stop here, and these go on.
-  const saving = days >= USUAL_FOOD_DAYS && usual > USUAL_FOOD_DAYS;
+  const saving = days >= USUAL_FOOD_DAYS && foodDaysOf(look.habits) > USUAL_FOOD_DAYS;
+  const growing = usual > foodDaysOf(look.habits) && days >= foodDaysOf(look.habits);
   return {
     goal: 'food',
-    cause: danger ? 'danger' : saving ? 'way of life' : 'need',
+    cause: danger ? 'danger' : growing ? 'growing' : saving ? 'way of life' : 'need',
     ...weigh(lacking(held, target), danger, false),
     days,
     food: div(max(fx(0), sub(target, held)), fx(hardTime?.until || FILL_DAYS)),
@@ -190,8 +197,8 @@ function toolsGoal(look: Look, supplies: Supplies, data: GameData): Goal[] {
 
 /** Room for the food that people want to keep. The first storehouse is also on the way to a village. */
 function storageGoal(look: Look): Goal {
-  const { home, food, habits, held, room } = look;
-  const wanted = mul(food.eaten, foodDaysOf(habits));
+  const { home, food, held, room } = look;
+  const wanted = mul(food.eaten, foodDaysWanted(look));
   const fits = food.sources.reduce((sum, { resource }) => add(sum, room(resource.id)), fx(0));
   const isFull = food.sources.some(({ resource: { id } }) => held(id) >= mul(room(id), fx(0.85)));
   const first = !home.buildings.includes('storehouse');

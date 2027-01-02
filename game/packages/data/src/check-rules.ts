@@ -35,10 +35,10 @@ export function checkRules(data: GameData, problems: string[]): void {
 
 function checkIds(data: GameData, problems: string[]): void {
   const { resources, goods, recipes, buildings, technologies } = data;
-  const { effectTypes, deposits, knowledgeGoods } = data;
+  const { effectTypes, deposits, knowledgeGoods, roles } = data;
   const sorted = {
     ...{ resources, goods, recipes, buildings, technologies },
-    ...{ effectTypes, deposits, knowledgeGoods },
+    ...{ effectTypes, deposits, knowledgeGoods, roles },
   };
   for (const [table, rows] of Object.entries(sorted)) {
     rows.forEach(({ id }, index) => {
@@ -47,7 +47,11 @@ function checkIds(data: GameData, problems: string[]): void {
       else if (before && before.id > id) problems.push(`${table} is not sorted by id at "${id}"`);
     });
   }
-  for (const [table, rows] of Object.entries({ eras: data.eras, tools: data.tools })) {
+  for (const [table, rows] of Object.entries({
+    eras: data.eras,
+    tools: data.tools,
+    tiers: data.tiers,
+  })) {
     const ids = rows.map(({ id }) => id);
     ids.forEach((id, index) => {
       if (ids.indexOf(id) !== index) problems.push(`${table} has the id "${id}" twice`);

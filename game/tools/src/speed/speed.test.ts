@@ -57,7 +57,7 @@ describe('the test world', () => {
   it('gives the same result every time, on every computer', () => {
     const { world } = played(200, 4, 10);
     // hashWorld also refuses fractions and unsorted tables.
-    expect(hashWorld(asWorld(world))).toBe('800f0c7474abb4a7');
+    expect(hashWorld(asWorld(world))).toBe('46c011cf3d79099a');
   });
 });
 

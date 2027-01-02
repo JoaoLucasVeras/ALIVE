@@ -6,6 +6,7 @@ const place = (id: number, ...regions: number[]): SettlementState => ({
   id,
   name: `Place ${id}`,
   tier: 'Camp',
+  roles: [],
   people: 10,
   regions,
   huts: [0, 0],

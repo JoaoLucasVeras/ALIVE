@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 10,
+  "schemaVersion": 11,
   "eras": [
     {
       "id": "stone",
@@ -7129,6 +7129,132 @@
       "researchPerDay": 3
     }
   ],
+  "tiers": [
+    {
+      "people": 10,
+      "buildings": [],
+      "foodDays": 0,
+      "besideOwned": 0,
+      "era": null,
+      "roles": 0,
+      "id": "camp",
+      "name": "Camp"
+    },
+    {
+      "people": 50,
+      "buildings": [
+        "storehouse"
+      ],
+      "foodDays": 15,
+      "besideOwned": 0,
+      "era": null,
+      "roles": 1,
+      "id": "village",
+      "name": "Village"
+    },
+    {
+      "people": 150,
+      "buildings": [
+        "market"
+      ],
+      "foodDays": 0,
+      "besideOwned": 1,
+      "era": "bronze",
+      "roles": 2,
+      "id": "town",
+      "name": "Town"
+    }
+  ],
+  "roles": [
+    {
+      "gathers": [
+        "berries",
+        "coffee",
+        "fish",
+        "game",
+        "grain",
+        "grapes",
+        "meat",
+        "milk",
+        "olives",
+        "potatoes_and_maize",
+        "sugar",
+        "wild_grain"
+      ],
+      "work": 1.25,
+      "building": 1,
+      "growth": 1.25,
+      "research": 1,
+      "land": [
+        {
+          "terrain": "plains",
+          "counts": 1
+        }
+      ],
+      "rivers": 0.1,
+      "technology": "agriculture",
+      "id": "farming",
+      "name": "Farming"
+    },
+    {
+      "gathers": [],
+      "work": 1,
+      "building": 1,
+      "growth": 1,
+      "research": 1.5,
+      "land": [],
+      "rivers": 0,
+      "technology": null,
+      "id": "learning",
+      "name": "Learning"
+    },
+    {
+      "gathers": [
+        "copper_ore",
+        "gold",
+        "iron_ore",
+        "stone",
+        "tin_ore"
+      ],
+      "work": 1.25,
+      "building": 1,
+      "growth": 1,
+      "research": 1,
+      "land": [
+        {
+          "terrain": "hills",
+          "counts": 3
+        },
+        {
+          "terrain": "mountain",
+          "counts": 3
+        }
+      ],
+      "rivers": 0,
+      "technology": null,
+      "id": "mining",
+      "name": "Mining"
+    },
+    {
+      "gathers": [
+        "wood"
+      ],
+      "work": 1.25,
+      "building": 1.25,
+      "growth": 1,
+      "research": 1,
+      "land": [
+        {
+          "terrain": "forest",
+          "counts": 2
+        }
+      ],
+      "rivers": 0,
+      "technology": null,
+      "id": "timber",
+      "name": "Timber"
+    }
+  ],
   "defaults": {
     "time": {
       "secondsPerDay": 2,
@@ -7226,7 +7352,6 @@
     },
     "research": {
       "perPersonPerDay": 0.05,
-      "learningRoleMultiplier": 1.5,
       "knowledgeGoodsPerDay": 1,
       "taughtCostMultiplier": 0.5,
       "signatureAfterTechnologies": 6
@@ -7243,6 +7368,7 @@
       "settlement": 2,
       "scout": 2
     },
-    "landmarksPerCity": 1
+    "landmarksPerCity": 1,
+    "roleChangeDays": 60
   }
 }

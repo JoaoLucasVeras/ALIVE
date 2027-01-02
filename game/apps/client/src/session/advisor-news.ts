@@ -8,6 +8,8 @@ import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
 import { hardshipNews } from './hardship-news.ts';
 import { learnedText, scholarSayings } from './scholar-says.ts';
+import type { PlaceBefore } from './place-news.ts';
+import { placeNews, placeNow } from './place-news.ts';
 import type { Advisor, Message } from './session-view.ts';
 import type { Basic, Past, Saying } from './steward-says.ts';
 import {
@@ -70,6 +72,7 @@ export interface KeptNews {
   ways?: Partial<Record<LifeArea, number>>;
   known?: readonly string[];
   hardships?: readonly string[];
+  places?: [number, PlaceBefore][];
   events: readonly Event[];
 }
 
@@ -94,6 +97,8 @@ export class AdvisorNews {
   #known: readonly string[] | undefined;
   /** What was told about droughts and floods. */
   #hardships: readonly string[];
+  /** How large each place was yesterday, and its roles. */
+  readonly #places: Map<number, PlaceBefore>;
   #events: readonly Event[];
 
   /** For a game that was saved, give what `kept` was then. */
@@ -110,6 +115,7 @@ export class AdvisorNews {
     this.#ways = kept?.ways;
     this.#known = kept?.known;
     this.#hardships = kept?.hardships ?? [];
+    this.#places = new Map(kept?.places);
     this.#events = kept?.events ?? [];
   }
 
@@ -129,6 +135,7 @@ export class AdvisorNews {
       ...(this.#ways && { ways: this.#ways }),
       ...(this.#known && { known: this.#known }),
       hardships: this.#hardships,
+      places: [...this.#places],
       events: this.#events,
     };
   }
@@ -157,6 +164,7 @@ export class AdvisorNews {
       this.#watchBuildings(home, first);
       const past: Past = { hadTools: this.#hadTools(world, home, first), firstDay: day === 0 };
       this.#watchLand(world, home);
+      this.#watchPlace(world, home);
       for (const basic of BASICS) this.#watchDanger(world, home, basic, past);
       const both = [...sayings(world, home, runsOut), ...scholarSayings(world, home)];
       const calm = both.filter(({ topic }) => !this.#isUrgent(home, topic));
@@ -233,6 +241,21 @@ export class AdvisorNews {
       this.#hardships = [...this.#hardships, key].slice(-MESSAGES_KEPT);
       this.#add(level, text, home);
     }
+  }
+
+  /** That a place has become larger is told at once. News of its role waits for its turn. */
+  #watchPlace({ civilisation }: WorldState, home: Settlement): void {
+    const before = this.#places.get(home.id);
+    this.#places.set(home.id, placeNow(home));
+    const news = before && placeNews(home, before, civilisation);
+    if (!news) return;
+    const topic = 'role';
+    this.#events = this.#events.filter((one) => one.topic !== topic || one.home !== home.id);
+    if (news.grew) return void this.#add('note', news.text, home);
+    this.#tellLater({
+      ...{ topic, key: `${this.#day}`, level: 'note', rank: 5, text: news.text },
+      ...{ until: this.#day + ANSWER_DAYS, home: home.id },
+    });
   }
 
   #isUrgent(home: Settlement, topic: string): boolean {

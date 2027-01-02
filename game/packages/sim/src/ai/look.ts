@@ -11,11 +11,14 @@ import type { FocusLevel } from '../guidance.ts';
 import type { Knowledge } from '../knowledge.ts';
 import { knowledgeOf } from '../knowledge.ts';
 import { workersOf } from '../population.ts';
+import type { Strengths } from '../roles.ts';
+import { strengthsOf } from '../roles.ts';
 import { dayOf, isWinter } from '../season.ts';
 import type { Settlement } from '../settlement.ts';
 import type { Room } from '../storage.ts';
 import { homesByStore, roomOf } from '../storage.ts';
 import { amountOf } from '../store.ts';
+import { nextTierIn } from '../systems/tiers.ts';
 import { workedLand } from '../worked-land.ts';
 import type { World } from '../world.ts';
 import type { Habits } from './way-of-life.ts';
@@ -53,6 +56,8 @@ export interface Look {
   workers: number;
   /** How fast everybody works. */
   rate: Fx;
+  /** The same for builders. */
+  buildRate: Fx;
   held: (good: string) => Fx;
   room: Room;
   sources: Source[];
@@ -71,6 +76,10 @@ export interface Look {
   };
   /** A drought or flood on land where it finds food, from the warning on. Null on most days. */
   hardTime: HardTime | null;
+  /** Days of food it needs to become larger, once it has everything else for that. 0 otherwise. */
+  foodToGrow: number;
+  /** What it is good at, its most important role first. */
+  gathersBest: readonly string[];
   /** Days until winter is over. 0 outside winter. */
   winterLeft: number;
 }
@@ -92,7 +101,8 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
   const bad = (amount: Fx, percent: Fx | null): Fx =>
     div(mul(mul(amount, percent ?? fx(0)), knowledge.spoilage), fx(100));
   const sum = (amounts: Fx[]): Fx => amounts.reduce((a, b) => add(a, b), fx(0));
-  const sources = sourcesOf(world, people, home, { land, lying, knowledge }, data);
+  const strengths = strengthsOf(home, data);
+  const sources = sourcesOf(world, people, home, { land, lying, knowledge, strengths }, data);
   const working = new Map(
     home.jobs.flatMap((job) => (job.kind === 'gather' ? [[job.resource, job.workers]] : [])),
   );
@@ -107,11 +117,12 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
     technology: people.focus.technology,
     workers: workersOf(home, data),
     rate: home.workRate,
+    buildRate: mul(home.workRate, strengths.building),
     held,
     room: (good) => part(wholeRoom(good)),
     sources,
     lying,
-    farming: farmYield(world, land, knowledge, data),
+    farming: farmYield(world, land, knowledge, strengths, data),
     food: {
       sources: food,
       eaten: mul(home.people, data.defaults.people.foodPerDay),
@@ -125,8 +136,20 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
       ),
     },
     hardTime: hardTimeOf(world, land, data),
+    foodToGrow: foodToGrow(world, people, home, data),
+    gathersBest: home.roles.flatMap(
+      (id) => data.roles.find((role) => role.id === id)?.gathers ?? [],
+    ),
     winterLeft: isWinter(day, data) ? daysPerYear - (day % daysPerYear) : 0,
   };
+}
+
+/** People save up for the next tier when nothing else is missing (Lucas, 2027-01-01). */
+function foodToGrow(world: World, people: Civilisation, home: Settlement, data: GameData): number {
+  const next = nextTierIn(world, people, home, data);
+  if (!next || home.people < fx(next.people)) return 0;
+  if (next.needs.some(({ kind, done }) => kind !== 'food' && !done)) return 0;
+  return next.needs.reduce((most, need) => (need.kind === 'food' ? need.days : most), 0);
 }
 
 /** The hard time that comes first, by what people see on the land around them. */
@@ -153,7 +176,12 @@ function sourcesOf(
   world: World,
   people: Civilisation,
   home: Settlement,
-  { land, lying, knowledge }: Pick<Look, 'lying'> & { land: number[]; knowledge: Knowledge },
+  {
+    land,
+    lying,
+    knowledge,
+    strengths,
+  }: Pick<Look, 'lying'> & { land: number[]; knowledge: Knowledge; strengths: Strengths },
   data: GameData,
 ): Source[] {
   const day = dayOf(world);
@@ -165,17 +193,18 @@ function sourcesOf(
     const usual = yieldWith(knowledge, day, resource, data);
     const knows = technology === null || people.technologies.includes(technology);
     if (usual === null || !knows) return [];
+    const rate = mul(home.workRate, strengths.work(id));
     if (resource.raisedIn) {
       const fields = fieldsOf(world, home, land, resource, knowledge, data, foodLeft);
       const [best] = fields;
       if (!best) return [];
-      const harvest = mul(mul(usual, home.workRate), best.fertility);
+      const harvest = mul(mul(usual, rate), best.fertility);
       const most = fields.reduce((sum, { workers }) => add(sum, mul(harvest, fx(workers))), fx(0));
       return [{ resource, each: harvest, most }];
     }
     if (!lying.has(id) || !canFind(people, id, data)) return [];
     const share = shareOf(whereFound(world, land, resource), foodLeft);
-    const each = mul(mul(usual, home.workRate), share);
+    const each = mul(mul(usual, rate), share);
     const kind = kinds.get(id);
     if (!kind) return [{ resource, each, most: null }];
     const here = deposits.filter((row) => row.resource === id);
@@ -191,12 +220,19 @@ function sourcesOf(
   return sources.sort((a, b) => b.each - a.each || (a.resource.id < b.resource.id ? -1 : 1));
 }
 
-function farmYield(world: World, land: number[], knowledge: Knowledge, data: GameData): Fx {
+function farmYield(
+  world: World,
+  land: number[],
+  knowledge: Knowledge,
+  strengths: Strengths,
+  data: GameData,
+): Fx {
   const crops = data.resources.filter(
     ({ raisedIn, id }) => raisedIn && knowledge.resources.has(id),
   );
   return crops.reduce((best, crop) => {
     const [field] = farmlandOf(world, land, crop, knowledge);
-    return field ? max(best, mul(crop.perWorkerPerDay ?? fx(0), field.fertility)) : best;
+    const each = mul(crop.perWorkerPerDay ?? fx(0), strengths.work(crop.id));
+    return field ? max(best, mul(each, field.fertility)) : best;
   }, fx(0));
 }

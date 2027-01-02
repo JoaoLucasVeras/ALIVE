@@ -72,7 +72,7 @@ export class Supplies {
 
   /** What it takes to put up one more building of a kind. */
   build(building: string): Steps {
-    const { home, known, rate } = this.#look;
+    const { home, known, buildRate } = this.#look;
     const kind = this.#data.buildings.find(({ id }) => id === building);
     if (!kind) throw new RangeError(`No such building: ${building}`);
     const at = this.#sites.findIndex((site) => site.building === building);
@@ -81,7 +81,7 @@ export class Supplies {
     const cost = done > 0 ? [] : costOf(kind, known, this.#data);
     const steps = together(cost.map((material) => this.obtain(material)));
     const { buildersPerBuilding } = this.#data.defaults.construction;
-    const most = Math.min(buildersPerBuilding, timesInto(sub(kind.days, done), rate));
+    const most = Math.min(buildersPerBuilding, timesInto(sub(kind.days, done), buildRate));
     if (steps.waitsFor.length === 0) steps.tasks.unshift({ job: { kind: 'build' }, most });
     // A workshop that goes up for a material is on the way to this one, and comes before it.
     return { ...steps, buildings: home.civ === null ? [] : [...steps.buildings, building] };
