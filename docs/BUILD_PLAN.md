@@ -847,11 +847,11 @@ are reproduced.
 
 **Needs:** B11, A38. **Done when:** a place grows over its regions as in mockup 0.2.
 
-#### A23 · Claims and borders
-1. [ ] Claims grow in worked regions; reach by tier, measured from every region a
+#### A23 · Claims and borders ✅
+1. [x] Claims grow in worked regions; reach by tier, measured from every region a
    place covers. A band claims only the regions it stands on.
-2. [ ] Regions a place covers never change hands by influence.
-3. [ ] Claims grow toward where an order points.
+2. [x] Regions a place covers never change hands by influence.
+3. [x] Claims grow toward where an order points.
 
 **Needs:** A08, A22, A38. **Done when:** a village's border grows as designed, and nothing is claimed
 through fog.

@@ -137,20 +137,20 @@ map with the map stream of the seed. A map made by hand can be given as a third 
 A region is what nature made (`Land`, in `mapgen/src/land.ts`) plus what people did with it
 (`Region`, in `sim/src/region.ts`):
 
-| Field                     | What it holds                                                       |
-| ------------------------- | ------------------------------------------------------------------- |
-| `id`, `col`, `row`        | Its place. The id counts the map row by row                         |
-| `mix`                     | Kinds of ground and their shares, the largest first, adding up to 1 |
-| `temperature`, `rainfall` | Its climate                                                         |
-| `rivers`                  | Edges a river runs along. The region across lists the same river    |
-| `coast`                   | Land that touches the sea. A lake shore does not count              |
-| `site`                    | A special site, or `null`                                           |
-| `resources`               | Ids of the resources that lie here, sorted                          |
-| `owner`                   | The civilisation that holds it, or `null`                           |
-| `claims`                  | How strong each claim is. Change it with `setClaim`                 |
-| `fog`                     | For each civilisation: unknown, seen before or in sight (`FOG`)     |
-| `fertility`               | How good the soil is, from 0 to 1. Water has 0                      |
-| `farmed`                  | Whether it was farmed today                                         |
+| Field                     | What it holds                                                         |
+| ------------------------- | --------------------------------------------------------------------- |
+| `id`, `col`, `row`        | Its place. The id counts the map row by row                           |
+| `mix`                     | Kinds of ground and their shares, the largest first, adding up to 1   |
+| `temperature`, `rainfall` | Its climate                                                           |
+| `rivers`                  | Edges a river runs along. The region across lists the same river      |
+| `coast`                   | Land that touches the sea. A lake shore does not count                |
+| `site`                    | A special site, or `null`                                             |
+| `resources`               | Ids of the resources that lie here, sorted                            |
+| `owner`                   | The civilisation that holds it, or `null`                             |
+| `claims`                  | How far each claim is, up to `claims.full`. Change it with `setClaim` |
+| `fog`                     | For each civilisation: unknown, seen before or in sight (`FOG`)       |
+| `fertility`               | How good the soil is, from 0 to 1. Water has 0                        |
+| `farmed`                  | Whether it was farmed today                                           |
 
 `checkMap` refuses a map whose regions do not agree with each other, and lists every problem.
 
@@ -198,6 +198,14 @@ its tier, the land or its size. `spreadChoices` lists the regions it could take 
 points for a direction once orders exist. `coverLand` makes a region part of a place and halves its forest. `emptyRegions`
 counts the newest regions that nobody lives on. The numbers are `spreading` in `DEFAULTS` and `regions` in `TIERS` of
 `docs/design/tech_tree.py`.
+
+### Claims and borders
+
+`stage` of a people says whether it is still a band. A band holds only the regions it covers. From the tribe on (`hasBorder`),
+`growClaims` in `sim/src/claims.ts` adds to its claim on every region in `claimReach` once a day, more in `landAtWork`, and
+the land is its own when the claim is full. `systems/territory.ts` runs it after spreading and research. Land that two
+peoples claim (`isContested`) stays nobody's. Nothing makes a people a tribe yet: only tests and reports set `stage`. The
+numbers are `claims` in `DEFAULTS` and `claimReach` in `TIERS` of `docs/design/tech_tree.py`.
 
 ### Droughts and floods
 

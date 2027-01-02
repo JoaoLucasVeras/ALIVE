@@ -61,3 +61,7 @@ export function setClaim(region: Region, civ: number, strength: Fx): void {
   if (strength > 0) others.push({ civ, strength });
   region.claims = others.sort((a, b) => a.civ - b.civ);
 }
+
+/** Whether another people has a claim here too. Who gets contested land is settled by later steps. */
+export const isContested = ({ claims }: { claims: readonly Claim[] }, civ: number): boolean =>
+  claims.some((claim) => claim.civ !== civ);

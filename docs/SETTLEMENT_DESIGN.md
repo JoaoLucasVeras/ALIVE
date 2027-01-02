@@ -55,8 +55,8 @@ Lucas chose these on 2026-12-21, on decision cards.
 Only a region that touches the place and is **all** of these:
 
 - land that is not mountain;
-- inside your border, and not contested. Until borders are built (item 62), any land nobody owns counts
-  (Lucas, 2027-01-01);
+- inside your border, and not contested. A band has no border, so its village takes any land nobody owns
+  or claims, until its people become a tribe (Lucas, 2027-01-01);
 - not covered by another place, your own included. Places can touch but **never merge (new)**;
 - at most **2 regions from the first one (new)**, so a place stays round and never becomes a long
   string.
@@ -112,6 +112,7 @@ the player always wins, after 15 or 30 days.
   take it, as in [WAR_DESIGN.md](WAR_DESIGN.md).
 - **Claims are measured from every region the place covers (new),** not only from the first. The
   rings stay as they are: a village one, a town and a city two. Growing pushes your border out.
+  How claims grow is in [GAME_VISION.md](GAME_VISION.md#claiming).
 - **Fields and forest there give half as much:** half the harvest, and half the forest's size. Mines
   and quarries keep working. This counts for the first region too, and people farm other land first.
 - **Each region gets its own part of the place,** such as the market or the workshops, as in mockup
@@ -125,7 +126,8 @@ the player always wins, after 15 or 30 days.
 A place is crowded when it has more people than room and no new region is on its way: its tier allows
 no more, nothing around it is free, or it is a city on 7 regions. Then:
 
-- it grows **half as fast**. Nothing else changes, and nobody leaves because of it;
+- it grows **half as fast**. Nothing else changes, and nobody leaves because of it. This also counts while a
+  tribe's place waits for the land beside it to become its own;
 - the Steward or the Pathfinder says why and what would help. Examples: "Cliffside is full. The sea
   and the mountains leave no room. Settlers could start a new place", or "Riverbend is full. It needs
   a market to become a town."

@@ -306,6 +306,9 @@ DEFAULTS = {
         'peoplePerRegion': 100, 'days': 10, 'regionsFromCentre': 2, 'crowdedGrowthMultiplier': 0.5, 'coveredLandMultiplier': 0.5,
         'points': {'ground': [{'terrain': t, 'points': p} for t, p in [('plains', 2), ('forest', 1), ('wetland', 1), ('desert', 1), ('tundra', 1)]],
                    'water': 1, 'touching': 1, 'ordered': 3, 'stepOut': 1, 'worked': 1}},
+    # From the tribe on, a people claims the land in reach of its places. A claim grows by so much a day, and the land is
+    # its own once it is `full`, so after 15 days where people work and after 30 elsewhere.
+    'claims': {'full': 30, 'perDay': 1, 'workedPerDay': 2, 'orderedMultiplier': 2},
     'sight': {'ownedRegion': 1, 'settlement': 2, 'scout': 2},   # regions around it
     'landmarksPerCity': 1,
 }
@@ -484,12 +487,13 @@ PROJECT_TIMES = 3                                # a great project costs this ma
 
 
 # What a place needs to become each tier, and how many roles it has from then on. A city needs landmarks, so it
-# joins with the step that builds them. `regions` are the most it can cover. `foodDays` is one season. `besideOwned` are
+# joins with the step that builds them. `regions` are the most it can cover, and `claimReach`
+# is how far around them its claims reach. `foodDays` is one season. `besideOwned` are
 # regions next to it.
 TIERS = {
-    'Camp': {'people': 10, 'regions': 1, 'buildings': [], 'foodDays': 0, 'besideOwned': 0, 'era': None, 'roles': 0},
-    'Village': {'people': 50, 'regions': 2, 'buildings': ['Storehouse'], 'foodDays': TIME['daysPerSeason'], 'besideOwned': 0, 'era': None, 'roles': 1},
-    'Town': {'people': 150, 'regions': 4, 'buildings': ['Market'], 'foodDays': 0, 'besideOwned': 1, 'era': 1, 'roles': 2},
+    'Camp': {'people': 10, 'regions': 1, 'claimReach': 0, 'buildings': [], 'foodDays': 0, 'besideOwned': 0, 'era': None, 'roles': 0},
+    'Village': {'people': 50, 'regions': 2, 'claimReach': 1, 'buildings': ['Storehouse'], 'foodDays': TIME['daysPerSeason'], 'besideOwned': 0, 'era': None, 'roles': 1},
+    'Town': {'people': 150, 'regions': 4, 'claimReach': 2, 'buildings': ['Market'], 'foodDays': 0, 'besideOwned': 1, 'era': 1, 'roles': 2},
 }
 # What a place is good at. `work` is how much more its people bring home of `gathers`. `land`: how much each kind of
 # ground near it speaks for the role, next to the others. Plains lie around almost every start, and the others count
@@ -594,7 +598,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -779,6 +783,14 @@ def spread_text():
             f"Fields and forest it covers give {s['coveredLandMultiplier']} times as much.")
 
 
+def claim_text():
+    c = DEFAULTS['claims']
+    return ('A band holds only the regions it stands on. From the tribe on, the land in reach of its places becomes its own: '
+            f"after {c['full'] // c['workedPerDay']} days where its people gather or farm, and after {c['full'] // c['perDay']} days elsewhere, "
+            f"{c['orderedMultiplier']} times as fast toward an order. Never water, land it does not see, or land that somebody holds. "
+            'Where two peoples claim the same land, it is nobody\'s until that is settled.')
+
+
 def role_text(r):
     more = lambda x: f'+{x - 1:.0%}'
     what = 'food' if 'berries' in r['gathers'] else 'wood' if r['gathers'] == ['wood'] else 'stone and ores'
@@ -832,9 +844,9 @@ def numbers_md():
           '| Era | Base research | Amount of each needed good |\n| --- | --- | --- |']
     o += [f'| {ERAS[e]} | {ERA_COST[e]} | {NEED_QTY[e]} |' for e in range(len(ERAS))]
     o += ['', '### Tiers and roles\n', 'What a place needs to become larger. It never drops a tier. A city joins this table once landmarks are built.\n',
-          '| Tier | People | Also needs | Regions at most | Roles |\n| --- | --- | --- | --- | --- |']
-    o += [f"| {name} | {t['people']} | {tier_text(t)} | {t['regions']} | {t['roles']} |" for name, t in TIERS.items()]
-    o += ['', spread_text()]
+          '| Tier | People | Also needs | Regions at most | Claims around it | Roles |\n| --- | --- | --- | --- | --- | --- |']
+    o += [f"| {name} | {t['people']} | {tier_text(t)} | {t['regions']} | {t['claimReach'] or '—'} | {t['roles']} |" for name, t in TIERS.items()]
+    o += ['', spread_text(), '', claim_text()]
     o += ['', f'A place takes a role from the land around it, or Learning when Technology is High. Changing it takes {ROLE_CHANGE_DAYS} days.\n',
           '| Role | What it gives | Land that speaks for it |\n| --- | --- | --- |']
     o += [f'| {name} | {role_text(r)} | {role_land(r)} |' for name, r in ROLES.items()]

@@ -209,7 +209,7 @@ describe('the name of a people', () => {
 describe('the same choices and seed give the same world', () => {
   it('the fingerprint never changes', () => {
     // Change this on purpose only, when a new world is meant to be different.
-    expect(hashWorld(newWorld([MINE]))).toBe('847579b03263d814');
+    expect(hashWorld(newWorld([MINE]))).toBe('418c4d0275010a10');
     expect(hashWorld(newWorld([MINE]))).toBe(hashWorld(newWorld([MINE])));
   });
 

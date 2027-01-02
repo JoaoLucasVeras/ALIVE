@@ -15,7 +15,7 @@ export function smallGameData() {
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 12,
+    schemaVersion: 13,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -116,6 +116,7 @@ export function smallGameData() {
           name: 'Camp',
           people: 10,
           regions: 1,
+          claimReach: 0,
           buildings: [] as string[],
           foodDays: 0,
         },
@@ -171,6 +172,7 @@ export function smallGameData() {
       },
       roads: { stonePerRegion: 2, pavedCutStonePerRegion: 5 },
       gathering: { regionsAround: 2 },
+      claims: { full: 30, perDay: 1, workedPerDay: 2, orderedMultiplier: 2 },
       spreading: {
         ...{ peoplePerRegion: 100, days: 10, regionsFromCentre: 2 },
         ...{ crowdedGrowthMultiplier: 0.5, coveredLandMultiplier: 0.5 },

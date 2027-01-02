@@ -242,6 +242,8 @@ export interface TierRow {
   people: number;
   /** How many regions it can cover at most. */
   regions: number;
+  /** How many regions around those it covers it claims, from the tribe on. */
+  claimReach: number;
   buildings: string[];
   /** Days that the food in store has to last. 0: does not matter. */
   foodDays: number;
@@ -357,6 +359,15 @@ export interface Defaults {
   roads: { stonePerRegion: Fx; pavedCutStonePerRegion: Fx };
   /** How many steps over land people go to gather, from the regions their place covers. */
   gathering: { regionsAround: number };
+  /** How land around the places of a tribe becomes its own. A claim grows every day until it is full. */
+  claims: {
+    full: Fx;
+    perDay: Fx;
+    /** Where its people gather or farm. */
+    workedPerDay: Fx;
+    /** How much faster it grows toward where the player ordered. */
+    orderedMultiplier: Fx;
+  };
   /** How a place takes one more region (docs/SETTLEMENT_DESIGN.md). */
   spreading: {
     peoplePerRegion: number;

@@ -78,12 +78,17 @@ describe('what the player reads about a region', () => {
     expect(line).toEqual({ name: 'Wood', left: 250, size: 1000 });
   });
 
-  it('shows how strong each claim is, and never makes up a name', () => {
-    setClaim(regionOf(home), 2, fx(10));
-    setClaim(regionOf(home), 0, fx(30));
-    expect(tell(home)?.claims).toEqual([
-      { by: { civ: 0, name: 'Ashvale', you: true }, strength: 30, percent: 75 },
-      { by: { civ: 2, name: 'Another people', you: false }, strength: 10, percent: 25 },
+  it('shows how far each claim is, and never makes up a name', () => {
+    const { full } = data.defaults.claims;
+    const free = world.regions.find(({ id, fog }) => id !== home && fog[0] === FOG.visible);
+    if (!free) throw new Error('No free land in sight');
+    setClaim(free, 0, fx(toNumber(full) / 2));
+    const you = { civ: 0, name: 'Ashvale', you: true };
+    expect(tell(free.id)).toMatchObject({ owner: null, claims: [{ by: you, percent: 50 }] });
+    setClaim(free, 2, full);
+    expect(tell(free.id)?.claims).toEqual([
+      { by: you, percent: 50 },
+      { by: { civ: 2, name: 'Another people', you: false }, percent: 100 },
     ]);
   });
 

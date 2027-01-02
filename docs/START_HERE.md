@@ -91,6 +91,7 @@ Updated 2027-01-01. If another file disagrees with this page, this page is right
 | [063](approvals/063-villages/index.html) | Villages and what each place is good at | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/Efwi8SYAGqRRrDxJ9e5qQV)) |
 | [064](approvals/064-spreading/index.html) | Places that spread over several regions | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/V899133mokhxacxoEAp5qT)) |
 | [065](approvals/065-technology-tree/index.html) | The technology tree, in the game | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/AwZYpUbLmMvhMLb7iVpGod)) |
+| [067](approvals/067-claims/index.html) | Claims and borders | Approved, January 1, 2027 (revision 1, [online page](https://claude.ai/artifact/RQpH2RuvJ4cjn2cFDN179V)) |
 
 `000` was the example report. `005` was an early team page, replaced by the versions page.
 `006` was the decision guide. Each report keeps the game as it was on that day; do not build

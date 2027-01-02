@@ -180,8 +180,11 @@ stages:
 A band claims only the regions it stands on. From the tribe on, a settlement's
 reach grows with its tier: a camp claims only its own region, a village
 reaches neighbouring regions, a town and a city reach further. People also gather
-on land up to two regions away that nobody else holds, without claiming it. Claims grow
-toward wherever the player's orders point ("expand toward this valley").
+on land up to two regions away that nobody else holds, without claiming it.
+
+Land in reach where its people gather or farm becomes a tribe's own after 15 days, and other land after 30.
+Water, land it does not see and land that somebody holds are never claimed. Land that two peoples claim is
+nobody's until that is settled. Claims grow twice as fast toward wherever the player's orders point ("expand toward this valley").
 
 #### Founding
 
@@ -847,4 +850,6 @@ To settle in the design document:
 | 2027-01-01 | Changing a role takes one year | Lucas's "Yes" to the breakdown. It is a real commitment. Report 063 |
 | 2027-01-01 | A role gives a quarter more: Farming on food and births, Timber on wood and building speed, Mining on stone and ores. Learning keeps its half more research | "A quarter more", chosen by Lucas from a card. Report 063 |
 | 2027-01-01 | Until borders are built, a place spreads onto any free land beside it that nobody owns. The region it covers becomes its people's land | Lucas's "Yes" to the breakdown. Borders are checklist item 62. Report 064 |
+| 2027-01-01 | A band's village may keep spreading onto free land nobody owns until its people become a tribe. From the tribe on, a place spreads only inside its border, and never onto contested land | Lucas's "Yes" to the breakdown. A band has no border, so its village could never spread otherwise. Settles the row on spreading before borders. Report 067 |
+| 2027-01-01 | All land in reach of a tribe's places becomes its own: after 15 days where its people gather or farm, after 30 elsewhere | "All of it, worked land sooner", chosen by Lucas from a card. Work builds a claim, and the border is still one whole. Report 067 |
 | 2027-01-01 | Drawing places over several regions comes right after spreading | Lucas's "Yes" to the breakdown. Otherwise the second region would look empty for a long time. Checklist item 109. Report 064 |

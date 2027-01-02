@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
+Count on 2027-01-01: 71 done, 0 now, 67 left to do (138 items).
 
 ## Done
 
@@ -210,11 +210,13 @@ Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
 - [x] **66. The technology tree screen:** all seven eras, with what your people know and learn, live. Press a technology to
   see whether they would pick it, and why. The Research box in the top bar opens it. Report 065, approved 2027-01-01.
   (B17)
+- [x] **62. Claims and borders:** the land around the places of a tribe slowly becomes its own, and a tribe's places spread
+  only inside it. A band holds only the land it stands on. Nobody can become a tribe before item 121, and contested land
+  is item 124. Report 067, approved 2027-01-01. (A23)
 
 ## Now
 
-Nothing. The next step for the game's rules is item 109. Item 68 can run beside it. Each needs a breakdown and
-Lucas's go-ahead first.
+Nothing in the game's rules. The next step there is item 63. Each step needs a breakdown and Lucas's go-ahead first.
 
 ## Left to do
 
@@ -230,7 +232,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
   region needs a mockup. Moved here on 2027-01-01, right after item 119, so that a village is soon drawn on all its
   land. (B25)
-- [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
 - [ ] **120. Scouts.** (A40)
 - [ ] **71. Decisions, first version.** (C14)
