@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 71 done, 1 now, 66 left to do (138 items).
+Count on 2027-01-01: 72 done, 0 now, 66 left to do (138 items).
 
 ## Done
 
@@ -213,13 +213,13 @@ Count on 2027-01-01: 71 done, 1 now, 66 left to do (138 items).
 - [x] **62. Claims and borders:** the land around the places of a tribe slowly becomes its own, and a tribe's places spread
   only inside it. A band holds only the land it stands on. Nobody can become a tribe before item 121, and contested land
   is item 124. Report 067, approved 2027-01-01. (A23)
+- [x] **109. Places drawn over several regions:** houses fill the second region, a street joins both parts, with a bridge
+  over a river, and land that a famine left empty looks left behind. Report 066, approved 2027-01-01. (B25)
 
 ## Now
 
-- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The look of the
-  empty land was approved on 2027-01-01. Report 066. (B25)
-
-The next step in the game's rules is item 63. Each step needs a breakdown and Lucas's go-ahead first.
+Nothing. The next step in the game's rules is item 63. Item 68 can run beside it. Each needs a breakdown and
+Lucas's go-ahead first.
 
 ## Left to do
 

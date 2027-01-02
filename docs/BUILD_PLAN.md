@@ -838,10 +838,10 @@ town with the right requirements.
 **Needs:** A22. **Done when:** the worked examples of [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md)
 are reproduced.
 
-#### B25 · Places over several regions
-1. [ ] Each region gets its own part of the place; bridges join both banks.
-2. [ ] An empty region after a famine.
-3. [ ] The layout stays stable as regions are added.
+#### B25 · Places over several regions ✅
+1. [x] Each region gets its own part of the place; bridges join both banks.
+2. [x] An empty region after a famine.
+3. [x] The layout stays stable as regions are added.
 
 **Look:** mockup 0.2, and for empty land the mockup approved on 2027-01-01, look 1, in
 [approvals/066-villages-on-their-land/mockup](approvals/066-villages-on-their-land/mockup/empty-land.html).
