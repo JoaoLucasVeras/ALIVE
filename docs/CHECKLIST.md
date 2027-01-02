@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 68 done, 0 now, 70 left to do (138 items).
+Count on 2027-01-02: 68 done, 1 now, 69 left to do (138 items).
 
 ## Done
 
@@ -207,7 +207,8 @@ Count on 2027-01-01: 68 done, 0 now, 70 left to do (138 items).
 
 ## Now
 
-Nothing. The next step is item 119, after a breakdown and Lucas's go-ahead.
+- [ ] **66. The technology tree screen.** Started 2027-01-02, beside item 119. First a mockup for Lucas to approve, then
+  the build and report 065. (B17)
 
 ## Left to do
 
@@ -226,7 +227,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **120. Scouts.** (A40)
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **121. From band to tribe,** the first step of item 19. (A39)
-- [ ] **66. The technology tree screen.** Needs a mockup. (B17)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
 - [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
 - [ ] **67. The civilisation's AI, second version,** for the whole Stone era. The six priorities change what people

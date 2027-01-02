@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The technology tree, a mockup for ALIVE</title><meta name="claude:search" content="A mockup of the technology tree screen for the browser game ALIVE. All seven eras on one map you drag and zoom, with what a people knows, is learning, could learn next and why it would or would not pick each technology."><style>/*fonts*/
+/*css*/
+:root{--bg:#fff;--fg:#1d2622;--soft:#5d6a64;--rule:#d5dcd8;--green:#0f6e56}:root[data-theme=dark]{color-scheme:dark;--bg:#121815;--fg:#e4ece8;--soft:#a3b1aa;--rule:#33403a;--green:#5fd3ac}:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}html{overflow:auto}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow:visible;height:auto}main{max-width:1320px;margin:0 auto;padding:28px 20px 48px}
+main>h1,main>h2{font-family:"Space Grotesk","Segoe UI",sans-serif;line-height:1.2;margin:0}main>h1{font-size:30px}main>h2{font-size:21px;margin-top:36px}main>p{margin:8px 0 0;max-width:72ch}#words{min-height:3em}.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}.row button{font:600 14px Inter,"Segoe UI",sans-serif;min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--fg);padding:0 14px;cursor:pointer}.row button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}.row button:focus-visible{outline:3px solid var(--fg);outline-offset:1px}#dark{margin-left:auto}
+#stage{position:relative;height:800px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:12px}#map{position:absolute;inset:0;background-size:1900px 1240px;background-position:50% 46%}
+#stage #panels{position:absolute}#live,#layer{position:absolute;inset:0;pointer-events:none}#panels :is(#live,#layer)>*{pointer-events:auto}
+main table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}main th,main td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);font-weight:400}main tbody th{font-weight:600;width:13em}
+@media(max-width:860px){#dark{margin-left:0}main table,main tbody,main tr,main th,main td{display:block}main tbody th{border:0;padding-bottom:0;width:auto}}
+@media(max-width:580px){main{padding:20px 10px 40px}}
+</style></head><body><main>
+<h1>The technology tree</h1>
+<p>A mockup for your approval. It shows everything a people can ever learn, where yours are now, and why they would or would not pick each technology.</p>
+<div class="row" role="group" aria-label="Which day"><button data-day="middle">Learning</button><button data-day="start">Waiting for goods</button><button data-day="dry">No reeds nearby</button><button data-day="all">All learned</button><button id="dark">Dark theme</button></div>
+<p id="words" aria-live="polite"></p>
+<div id="stage"><div id="map" role="img" aria-label="The game's map"></div><div id="panels"><div id="live"></div><div id="layer"></div></div></div>
+<p class="soft">Drag to move, and scroll or pinch to zoom. Close the tree to see the game behind it, and open it again with the Research box in the top bar. The map is a picture. The days, goods and reasons come from three real worlds, worked out with the game's own rules.</p>
+<h2>One choice for you: how much of the future is shown?</h2>
+<div class="row" role="group" aria-label="How much of the future is shown"><button data-far="all">All seven eras (recommended)</button><button data-far="next">Only the next era</button></div>
+<p>With all seven, you can plan toward something far away, such as steam or electricity. With only the next era, the future stays a surprise, and later eras show just their names.</p>
+<h2>How it works</h2>
+<table><tbody>
+<tr><th scope="row">The way in</th><td>The Research box in the top bar opens and closes the tree. Today that box goes away when nothing is being learned. Here it always stays. Phones also get a “Research” button beside “Orders”.</td></tr>
+<tr><th scope="row">The game goes on</th><td>The top bar stays in sight on a computer, so you can pause there. The percent moves while you look. A decision still shows on top of the tree.</td></tr>
+<tr><th scope="row">Your people choose</th><td>You press a technology to ask about it, not to order it. They look first at what helps where they live, and then at what takes the least work to get ready for.</td></tr>
+<tr><th scope="row">What you can change</th><td>The Technology priority, the same one as in the Orders panel. “Ask them to learn this” keeps its place in grey until orders are built.</td></tr>
+<tr><th scope="row">Small drawings</th><td>Each shows what a technology does: a house for a building, an eye for something that becomes visible, a jar for stores. There are 13, one for each kind of effect, so new technologies get one by themselves.</td></tr>
+<tr><th scope="row">Crossroads</th><td>The two ways of each era stand in the lowest row, in round boxes. They can be read now and chosen from version 0.6.</td></tr>
+<tr><th scope="row">What comes later</th><td>Four Stone technologies have a dashed edge, because they do nothing yet. The other eras say “Comes later”.</td></tr>
+</tbody></table>
+</main><script>/*code*/</script></body></html>
