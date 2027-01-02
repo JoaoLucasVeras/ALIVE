@@ -14,8 +14,8 @@ import { WorkerSession } from './worker-session.ts';
 const data = loadGameData(gameData);
 const settings = { seed: 7, civilisations: 1, size: 'small' } as const;
 const MINUTE = 60_000;
-// Minutes of play take seconds, and longer on a busy computer.
-vi.setConfig({ testTimeout: 30_000 });
+// Minutes of play take seconds, and on the Windows computers of GitHub up to half a minute.
+vi.setConfig({ testTimeout: 60_000 });
 
 /** A page that can be hidden and closed. */
 function testPage() {

@@ -1,6 +1,6 @@
 import type { Speed } from '@alive/sim';
 import { render } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import type { GameKeeper } from '../session/game-keeper.ts';
 import type { SaveShelf } from '../session/save-shelf.ts';
 import type { Selection } from '../session/selection.ts';
@@ -20,9 +20,13 @@ import { SettlementPanel } from './settlement-panel.tsx';
 import type { MapControl } from './small-map.tsx';
 import { SmallMap } from './small-map.tsx';
 import { StoppedCard } from './stopped-card.tsx';
+import { TechnologyTree } from './technology-tree.tsx';
 import { TopBar } from './top-bar.tsx';
 import { useSelection } from './use-selection.ts';
+import { useGame } from './use-session.ts';
 
+/** The research box of the top bar, unless it has no room there, and the button for phones. */
+const WAYS_TO_TREE = '.toTree:not(.unseen), .toggles .research';
 type Side = 'guidance' | 'settlement';
 
 interface Props {
@@ -46,13 +50,19 @@ function App({ session, map, selection, saving }: Props) {
   const [side, setSide] = useState<Side>();
   const [composing, setComposing] = useState(false);
   const [saves, setSaves] = useState(false);
-  /** Whether something in front of the game has the keyboard. */
-  const busy = composing || saves;
+  const [treeAsked, setTree] = useState(false);
+  const canLearn = useGame(session, (game) => game.learning !== undefined);
+  const tree = treeAsked && canLearn;
+  /** Whether something holds the game still. */
+  const held = composing || saves;
+  /** Whether something in front of the map has the keyboard. */
+  const busy = held || tree;
   const speedBefore = useRef<Speed>(1);
 
   const openSaves = (): void => {
     saving?.keeper.hold();
     setSide(undefined);
+    setTree(false);
     setSaves(true);
   };
   const closeSaves = (): void => {
@@ -60,6 +70,24 @@ function App({ session, map, selection, saving }: Props) {
     setSaves(false);
     requestAnimationFrame(() => document.querySelector<HTMLElement>('.toSaves')?.focus());
   };
+
+  /** What opened the tree, to give the keyboard back to it. */
+  const way = useRef<HTMLElement | undefined>(undefined);
+  /** The game goes on behind the tree. */
+  const openTree = (): void => {
+    const pressed = document.activeElement;
+    way.current =
+      pressed instanceof HTMLElement && pressed.matches(WAYS_TO_TREE) ? pressed : undefined;
+    setSide(undefined);
+    setTree(true);
+  };
+  const closeTree = useCallback((): void => {
+    setTree(false);
+    requestAnimationFrame(() => {
+      const ways = [way.current, ...document.querySelectorAll<HTMLElement>(WAYS_TO_TREE)];
+      ways.find((one) => one?.isConnected && one.offsetParent !== null)?.focus();
+    });
+  }, []);
 
   /** Takes the map to the place of a message. On a phone no panel opens, so that the map stays in sight. */
   const onlyMap = useRef(false);
@@ -76,6 +104,7 @@ function App({ session, map, selection, saving }: Props) {
     speedBefore.current = session.getState().speed;
     session.send({ type: 'SetSpeed', speed: 0 });
     setSide(undefined);
+    setTree(false);
     setComposing(true);
   };
   const closeComposer = (): void => {
@@ -144,7 +173,8 @@ function App({ session, map, selection, saving }: Props) {
     <>
       <TopBar
         session={session}
-        held={busy}
+        held={held}
+        tree={{ open: tree, toggle: tree ? closeTree : openTree }}
         onSaves={saving && !composing ? openSaves : undefined}
       />
       <GuidancePanel session={session} open={side === 'guidance'} onGiveOrder={openComposer} />
@@ -170,6 +200,7 @@ function App({ session, map, selection, saving }: Props) {
         />
       )}
       <AdvisorsFeed session={session} onPlace={jump} />
+      {tree && <TechnologyTree session={session} onClose={closeTree} />}
       {composing && <OrderComposer session={session} onClose={closeComposer} />}
       {!composing && <DecisionCard session={session} />}
       <StoppedCard session={session} keeper={saving?.keeper} onSaves={saving && openSaves} />
@@ -180,6 +211,11 @@ function App({ session, map, selection, saving }: Props) {
       <div class="toggles">
         {toggle('guidance', 'Orders')}
         {toggle('settlement', picked && picked.settlement === undefined ? 'Land' : 'Settlement')}
+        {canLearn && (
+          <button class="research" aria-expanded={tree} onClick={openTree}>
+            Research
+          </button>
+        )}
       </div>
       {saving && saves && (
         <SavesScreen

@@ -1,8 +1,16 @@
 import type { GameData } from '@alive/data';
-import type { PrintSoFar, RecordedSoFar, ReplayOptions, Speed, World } from '@alive/sim';
+import type {
+  LearningOutlook,
+  PrintSoFar,
+  RecordedSoFar,
+  ReplayOptions,
+  Speed,
+  World,
+} from '@alive/sim';
 import {
   applyCommands,
   DailyFingerprint,
+  learningOutlook,
   loadSave,
   Recorder,
   SaveError,
@@ -17,6 +25,7 @@ import {
 import type { DayCode, FromWorker, Reason, ScreenCommand, ToWorker } from './messages.ts';
 import type { Clock } from './pace.ts';
 import { Pace } from './pace.ts';
+import { sameData } from './same-data.ts';
 import { ViewFeed } from './view-feed.ts';
 
 /** In single player, the player leads the first people. */
@@ -44,6 +53,7 @@ interface Game {
   world: World;
   print: DailyFingerprint;
   feed: ViewFeed;
+  learning: LearningFeed;
   /** Left out only for a save that says nothing of what came before it. */
   recorder?: Recorder;
 }
@@ -101,8 +111,16 @@ export class GameHost {
     const feed = new ViewFeed(world, PLAYER, this.#options.data);
     const print = new DailyFingerprint(world, sofar);
     const recorder = recorded && new Recorder(recorded.settings, recorded);
-    this.#game = { world, print, feed, ...(recorder && { recorder }) };
-    this.#options.post({ type: 'ready', view: feed.told, speed, screen });
+    const learning = new LearningFeed(this.#options.data);
+    this.#game = { world, print, feed, learning, ...(recorder && { recorder }) };
+    const ahead = learning.next(world);
+    this.#options.post({
+      type: 'ready',
+      view: feed.told,
+      speed,
+      ...(ahead && { learning: ahead }),
+      screen,
+    });
     this.#speed = speed;
     this.#keepPace();
   }
@@ -188,14 +206,40 @@ export class GameHost {
   /** Tells the screen what changed since the last time. */
   #tell(dayCode?: DayCode): void {
     if (!this.#game) return;
-    const { feed, world } = this.#game;
+    const { feed, learning, world } = this.#game;
+    const ahead = learning.next(world);
     const changes = feed.next(world) ?? { tick: world.tick };
     this.#options.post({
       type: 'changed',
       changes,
       speed: this.#speed,
       ...(dayCode && { dayCode }),
+      ...(ahead && { learning: ahead }),
     });
+  }
+}
+
+/** Works out what the people would learn, once a day and when they turn to something else. */
+class LearningFeed {
+  readonly #data: GameData;
+  #told: LearningOutlook | undefined;
+  #for: unknown;
+
+  constructor(data: GameData) {
+    this.#data = data;
+  }
+
+  /** The outlook when it is another one than before. */
+  next(world: World): LearningOutlook | undefined {
+    const people = world.civilisations[PLAYER];
+    const { technology, next } = people?.research ?? {};
+    const now = [Math.floor(world.tick / TICKS_PER_DAY), technology, next, people?.technologies];
+    if (sameData(this.#for, now)) return undefined;
+    this.#for = structuredClone(now);
+    const outlook = learningOutlook(world, PLAYER, this.#data);
+    if (!outlook || sameData(this.#told, outlook)) return undefined;
+    this.#told = outlook;
+    return outlook;
   }
 }
 

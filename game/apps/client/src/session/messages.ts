@@ -1,4 +1,11 @@
-import type { DummyCommand, PlayerCommand, SaveProblem, Speed, WorldSettings } from '@alive/sim';
+import type {
+  DummyCommand,
+  LearningOutlook,
+  PlayerCommand,
+  SaveProblem,
+  Speed,
+  WorldSettings,
+} from '@alive/sim';
 import type { PlayerView, ViewChanges } from './player-view.ts';
 
 /** What the screen may command. The thread adds which people it is for. */
@@ -21,11 +28,18 @@ export type ToWorker =
 /** What the thread that runs the world tells the screen. */
 export type FromWorker =
   /** The world is there, and time begins to pass. Everything the player knows. */
-  | { type: 'ready'; view: PlayerView; speed: Speed; screen?: unknown }
+  | { type: 'ready'; view: PlayerView; speed: Speed; learning?: LearningOutlook; screen?: unknown }
   /** The world could not be started or loaded. */
   | { type: 'refused'; reason: Reason }
   /** After every tick, and after a command that changed something. */
-  | { type: 'changed'; changes: ViewChanges; speed: Speed; dayCode?: DayCode }
+  | {
+      type: 'changed';
+      changes: ViewChanges;
+      speed: Speed;
+      dayCode?: DayCode;
+      /** Only when it is another one than before. */
+      learning?: LearningOutlook;
+    }
   | { type: 'saved'; request: number; file: Uint8Array }
   | { type: 'not saved'; request: number; reason: Reason }
   /**

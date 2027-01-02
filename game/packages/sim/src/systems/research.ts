@@ -15,15 +15,17 @@ import type { World } from '../world.ts';
  * they are learning. While they still look for its goods it is lost, but for people who keep their ideas.
  */
 export function research(world: World, data: GameData): void {
-  for (const people of world.civilisations) {
-    const homes = world.settlements.filter(({ civ }) => civ === people.id);
-    const thought = homes.reduce((sum, home) => add(sum, ideasOf(world, home, data)), fx(0));
-    const today = mul(
-      mul(thought, knowledgeOf(people.technologies, data).research),
-      learningOf(people.habits).research,
-    );
-    advance(people, today, data);
-  }
+  for (const people of world.civilisations) advance(people, ideasToday(world, people, data), data);
+}
+
+/** What one day brings a people. Uses up what its places read that day. */
+export function ideasToday(world: World, people: Civilisation, data: GameData): Fx {
+  const homes = world.settlements.filter(({ civ }) => civ === people.id);
+  const thought = homes.reduce((sum, home) => add(sum, ideasOf(world, home, data)), fx(0));
+  return mul(
+    mul(thought, knowledgeOf(people.technologies, data).research),
+    learningOf(people.habits).research,
+  );
 }
 
 function advance(people: Civilisation, today: Fx, { technologies }: GameData): void {

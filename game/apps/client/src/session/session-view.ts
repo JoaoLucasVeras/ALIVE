@@ -1,4 +1,13 @@
-import type { FocusArea, Guidance, LifeArea, OrderKind, PlayerCommand, Speed } from '@alive/sim';
+import type {
+  FocusArea,
+  Fx,
+  Guidance,
+  LearningOutlook,
+  LifeArea,
+  OrderKind,
+  PlayerCommand,
+  Speed,
+} from '@alive/sim';
 
 /**
  * The only way the interface reads the game and changes it. The real world stands behind it
@@ -30,6 +39,8 @@ export interface GameState {
   stores?: readonly StoreState[];
   /** Left out while nothing is being learned. */
   research?: ResearchState;
+  /** What the technology tree shows. Left out for a people without a home, and in the sample game. */
+  learning?: LearningState;
   guidance: Guidance;
   /** What of the guidance people act on already. The rest can be set, and counts later. */
   followed: { focus: readonly FocusArea[]; life: readonly LifeArea[] };
@@ -74,6 +85,19 @@ export interface ResearchState {
   technology: string;
   /** From 0 to 100, rounded down. */
   percent: number;
+}
+
+/** What a people knows, and everything that decides what it learns from here on. */
+export interface LearningState extends LearningOutlook {
+  /** Ids of the technologies. */
+  known: readonly string[];
+  technology: string | null;
+  next: string | null;
+  /** How much of `technology` is done. */
+  done: Fx;
+  /** Goods for the next one that are missing, or that other work needs first. */
+  waitsFor: readonly string[];
+  people: number;
 }
 
 /** One home. A part that is left out is not in the world yet, so its place stays empty. */

@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 69 done, 0 now, 69 left to do (138 items).
+Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
 
 ## Done
 
@@ -207,10 +207,14 @@ Count on 2027-01-01: 69 done, 0 now, 69 left to do (138 items).
 - [x] **119. Places spread over regions,** by the rules of item 18. A village with more than 100 people takes the best
   free region beside it. Until item 62 builds borders, that is any land nobody owns. Report 064, approved
   2027-01-01. (A38)
+- [x] **66. The technology tree screen:** all seven eras, with what your people know and learn, live. Press a technology to
+  see whether they would pick it, and why. The Research box in the top bar opens it. Report 065, approved 2027-01-01.
+  (B17)
 
 ## Now
 
-Nothing from the game's rules. The next step there is item 109, after a breakdown and Lucas's go-ahead.
+Nothing. The next step for the game's rules is item 109. Item 68 can run beside it. Each needs a breakdown and
+Lucas's go-ahead first.
 
 ## Left to do
 
@@ -231,7 +235,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **120. Scouts.** (A40)
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **121. From band to tribe,** the first step of item 19. (A39)
-- [ ] **66. The technology tree screen.** Needs a mockup. (B17)
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
 - [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
 - [ ] **67. The civilisation's AI, second version,** for the whole Stone era. The six priorities change what people

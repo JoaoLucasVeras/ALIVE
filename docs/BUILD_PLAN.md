@@ -892,13 +892,16 @@ each with a visible effect.
 **Needs:** A23, A24, C14. **Done when:** a people becomes a tribe, its border appears, and a tribe that
 stays too small for a year falls back.
 
-#### B17 · Technology tree screen
-1. [ ] Bring the existing graph view into the game.
-2. [ ] Live states: known, available, researching (with percent), locked;
+#### B17 · Technology tree screen ✅
+1. [x] Bring the existing graph view into the game.
+2. [x] Live states: known, available, researching (with percent), locked;
    costs and needs from the data.
-3. [ ] Click a technology to see why the AI would or would not pick it.
+3. [x] Click a technology to see why the AI would or would not pick it.
 
-**Look:** needs a mockup (checklist item 66).
+**Look:** the mockup approved with report 065 on 2027-01-01, in
+[approvals/065-technology-tree/mockup](approvals/065-technology-tree/mockup/tree.html). All seven eras are shown. The
+Research box of the top bar opens it. "Ask them to learn this" waits for A35. The ways of the crossroads are read from
+`docs/design/paths.json` until A42 puts them in the game data.
 
 **Needs:** A20. **Done when:** the tree reflects live research in a game.
 

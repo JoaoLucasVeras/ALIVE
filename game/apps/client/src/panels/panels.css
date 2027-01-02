@@ -166,7 +166,7 @@
   flex-wrap: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.res div {
+.res :is(div, button) {
   flex: none;
   white-space: nowrap;
   display: flex;

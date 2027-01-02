@@ -40,6 +40,27 @@ describe('the panels on a real world', () => {
     expect(world.getState().settlements[0]?.regions).toEqual([world.getState().start]);
   });
 
+  it('tells the technology tree what people know, and follows their research', async () => {
+    const { clock, session, world } = await begin();
+    expect(session.getState().learning).toMatchObject({
+      known: ['flint_knapping'],
+      technology: null,
+      people: 10,
+    });
+    const line = session.getState().learning?.line ?? [];
+    expect(line.length).toBeGreaterThan(3);
+    for (let day = 0; day < 75; day++) {
+      clock.pass(DAY);
+      await new Promise((done) => setImmediate(done));
+    }
+    // Something has begun by now, or is known already.
+    const { research } = (await loadWorld(await world.save(), data)).civilisations[0] ?? {};
+    const now = session.getState().learning;
+    expect(now).toMatchObject({ technology: research?.technology, done: research?.done });
+    expect(now?.technology ?? now?.known[1]).toBeTruthy();
+    expect(now?.line).not.toContain(now?.technology);
+  });
+
   it('makes nothing up that the world does not have', async () => {
     const { session } = await begin();
     const {
