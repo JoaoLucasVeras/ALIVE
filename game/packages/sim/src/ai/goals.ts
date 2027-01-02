@@ -22,8 +22,6 @@ const FILL_DAYS = 5;
 const SOME = fx(0.3);
 const CLEAR = fx(0.6);
 const STRONG = fx(1);
-/** One region has room for this many people (docs/SETTLEMENT_DESIGN.md). */
-const PEOPLE_PER_REGION = 100;
 
 /** Something worth having, and how much. The work for it is found when its turn comes. */
 export interface Goal extends Pick<Reason, 'cause' | 'need' | 'score' | 'days'> {
@@ -141,17 +139,14 @@ function homesGoal(look: Look, data: GameData): Goal {
   const faster = growthByFoodGroups[home.foodGroups.length - 1] ?? fx(1);
   const perDay = div(mul(mul(home.people, growthPercentPerDay), faster), fx(100));
   const born = mul(perDay, fx(data.defaults.time.daysPerSeason));
-  const most = fx(PEOPLE_PER_REGION * home.regions.length);
   const wanted = max(born, fx(peoplePerHouse));
-  const target = add(home.people, wanted) > most ? max(fx(0), sub(most, home.people)) : wanted;
   const free = max(fx(0), sub(room, home.people));
   const danger = home.people > room;
-  const missing = sub(target, sub(room, home.people));
+  const missing = sub(wanted, sub(room, home.people));
   const houses = missing > 0 ? Math.trunc((missing - 1) / (peoplePerHouse * SCALE)) + 1 : 0;
   return {
     goal: 'homes',
     cause: danger ? 'danger' : 'need',
-    // A full place has to build, also when the region has no room for many more.
     ...weigh(houses > 0 ? lacking(free, wanted) : fx(0), danger, isBegun(look, 'house')),
     days: null,
     food: fx(0),

@@ -3,13 +3,17 @@ import type { Fx } from '../fx.ts';
 import { add, div, fx, max, min, mul, sub } from '../fx.ts';
 import { roomFor } from '../population.ts';
 import { strengthsOf } from '../roles.ts';
+import { isCrowded, stateIn } from '../spreading.ts';
 import type { World } from '../world.ts';
 
 /**
  * Births and deaths, after everyone has eaten. A fed place with room grows, faster on a varied diet.
- * A hungry one stops at once, and loses people once it has been hungry for more days than it can bear.
+ * One with more people than its land has room for grows more slowly. A hungry one stops at once, and loses people once it has been hungry for more days than it can bear.
  */
-export function updatePopulation(world: World, data: Pick<GameData, 'defaults' | 'roles'>): void {
+export function updatePopulation(
+  world: World,
+  data: Pick<GameData, 'defaults' | 'roles' | 'tiers'>,
+): void {
   const rules = data.defaults.people;
   for (const home of world.settlements) {
     if (home.hungryDays > rules.hungryDaysBeforeLoss) {
@@ -19,7 +23,9 @@ export function updatePopulation(world: World, data: Pick<GameData, 'defaults' |
     } else if (home.foodGroups.length > 0) {
       const faster = rules.growthByFoodGroups[home.foodGroups.length - 1] ?? fx(1);
       const usual = mul(share(home.people, rules.growthPercentPerDay), faster);
-      const born = mul(usual, strengthsOf(home, data).growth);
+      const crowded = isCrowded(stateIn(world, home, data));
+      const room = crowded ? data.defaults.spreading.crowdedGrowthMultiplier : fx(1);
+      const born = mul(mul(usual, strengthsOf(home, data).growth), room);
       // A place with more people than homes keeps them, but does not grow.
       home.people = max(home.people, min(roomFor(home, data), add(home.people, born)));
     }

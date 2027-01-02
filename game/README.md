@@ -190,6 +190,15 @@ never smaller, and gives it a role. `roles.ts` weighs the land around a place an
 Technology priority changes a role later, over a year, and `settlement.newRole` keeps count. Once food is all that is
 missing for the next tier, people save up for it.
 
+### Spreading over regions
+
+`sim/src/spreading.ts` holds the rules of [SETTLEMENT_DESIGN.md](../docs/SETTLEMENT_DESIGN.md), and `systems/spreading.ts`
+runs them once a day after tiers. `spreadState` says how a place stands: it has room, is spreading, or is crowded because of
+its tier, the land or its size. `spreadChoices` lists the regions it could take with their points, best first, and adds
+points for a direction once orders exist. `coverLand` makes a region part of a place and halves its forest. `emptyRegions`
+counts the newest regions that nobody lives on. The numbers are `spreading` in `DEFAULTS` and `regions` in `TIERS` of
+`docs/design/tech_tree.py`.
+
 ### Droughts and floods
 
 On the last day of a year the environment system settles the droughts and floods of the next one, in `sim/src/disasters.ts`.
@@ -417,6 +426,7 @@ const file = await session.save();
 | `hardship-news.ts`       | What the Steward says of a drought or flood, on the day it happens                           |
 | `place-news.ts`          | What the Steward says when a place becomes larger or turns to another role                   |
 | `role-words.ts`          | What a role gives and why a place has it, for the panel                                      |
+| `land-words.ts`          | How much room a place has and where it spreads, for the panel and the Pathfinder             |
 | `advisor-words.ts`       | Small words for the advisors: numbers, names, who does what                                  |
 | `supplies-left.ts`       | How many days food and tools last                                                            |
 | `describe-settlement.ts` | What the settlement panel shows: next tier, food, homes, buildings, work and stores          |

@@ -11,6 +11,8 @@ export interface PlaceBefore {
   roles: readonly string[];
   /** The role it was changing to. */
   to: string | null;
+  /** How many regions it covered. */
+  regions: number;
 }
 
 export interface PlaceNews {
@@ -19,10 +21,11 @@ export interface PlaceNews {
   grew: boolean;
 }
 
-export const placeNow = ({ tier, roles, newRole }: Settlement): PlaceBefore => ({
+export const placeNow = ({ tier, roles, newRole, regions }: Settlement): PlaceBefore => ({
   tier,
   roles,
   to: newRole?.to ?? null,
+  regions: regions.length,
 });
 
 const WHY: Readonly<Record<string, string>> = {

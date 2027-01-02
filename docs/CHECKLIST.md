@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 69 done, 0 now, 69 left to do (138 items).
+Count on 2027-01-01: 70 done, 0 now, 68 left to do (138 items).
 
 ## Done
 
@@ -204,13 +204,17 @@ Count on 2027-01-01: 69 done, 0 now, 69 left to do (138 items).
 - [x] **61. Villages, towns and roles:** a camp becomes a village with 50 people, a storehouse and food for a season, and
   is then good at farming, timber, mining or learning. The rule for towns is built and tested, and a town can be reached in
   play from item 122. Report 063, approved 2027-01-01. (A22)
+- [x] **119. Places spread over regions,** by the rules of item 18. A village with more than 100 people takes the best
+  free region beside it. Until item 62 builds borders, that is any land nobody owns. Report 064, approved
+  2027-01-01. (A38)
 - [x] **66. The technology tree screen:** all seven eras, with what your people know and learn, live. Press a technology to
   see whether they would pick it, and why. The Research box in the top bar opens it. Report 065, approved 2027-01-01.
   (B17)
 
 ## Now
 
-Nothing.
+Nothing. The next step for the game's rules is item 109. Item 68 can run beside it. Each needs a breakdown and
+Lucas's go-ahead first.
 
 ## Left to do
 
@@ -223,7 +227,9 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
+- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
+  region needs a mockup. Moved here on 2027-01-01, right after item 119, so that a village is soon drawn on all its
+  land. (B25)
 - [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
 - [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
 - [ ] **120. Scouts.** (A40)
@@ -235,8 +241,6 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
   do from here on, as agreed with item 55. Technology does since item 60. Slash-and-burn opens here, for places without
   plains. (C13)
 - [ ] **59. Order cards and the order box,** working with suggestions only. (C26)
-- [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
-  region needs a mockup. (B25)
 - [ ] **65. Territory on the map,** with the border of a tribe. Look: mockup 0.2. (B16)
 - [ ] **73. First-time hints.** (C16)
 

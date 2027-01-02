@@ -300,6 +300,12 @@ DEFAULTS = {
                  'taughtCostMultiplier': 0.5, 'signatureAfterTechnologies': 6},
     'roads': {'stonePerRegion': 2, 'pavedCutStonePerRegion': 5},
     'gathering': {'regionsAround': 2},   # in steps on land from the regions a place covers
+    # A place with more people than room takes one more region beside it (docs/SETTLEMENT_DESIGN.md). TIERS has how many
+    # each tier can cover. The best region has the most `points`; the last two of them are taken off.
+    'spreading': {
+        'peoplePerRegion': 100, 'days': 10, 'regionsFromCentre': 2, 'crowdedGrowthMultiplier': 0.5, 'coveredLandMultiplier': 0.5,
+        'points': {'ground': [{'terrain': t, 'points': p} for t, p in [('plains', 2), ('forest', 1), ('wetland', 1), ('desert', 1), ('tundra', 1)]],
+                   'water': 1, 'touching': 1, 'ordered': 3, 'stepOut': 1, 'worked': 1}},
     'sight': {'ownedRegion': 1, 'settlement': 2, 'scout': 2},   # regions around it
     'landmarksPerCity': 1,
 }
@@ -478,11 +484,12 @@ PROJECT_TIMES = 3                                # a great project costs this ma
 
 
 # What a place needs to become each tier, and how many roles it has from then on. A city needs landmarks, so it
-# joins with the step that builds them. `foodDays` is one season. `besideOwned` are regions next to it.
+# joins with the step that builds them. `regions` are the most it can cover. `foodDays` is one season. `besideOwned` are
+# regions next to it.
 TIERS = {
-    'Camp': {'people': 10, 'buildings': [], 'foodDays': 0, 'besideOwned': 0, 'era': None, 'roles': 0},
-    'Village': {'people': 50, 'buildings': ['Storehouse'], 'foodDays': TIME['daysPerSeason'], 'besideOwned': 0, 'era': None, 'roles': 1},
-    'Town': {'people': 150, 'buildings': ['Market'], 'foodDays': 0, 'besideOwned': 1, 'era': 1, 'roles': 2},
+    'Camp': {'people': 10, 'regions': 1, 'buildings': [], 'foodDays': 0, 'besideOwned': 0, 'era': None, 'roles': 0},
+    'Village': {'people': 50, 'regions': 2, 'buildings': ['Storehouse'], 'foodDays': TIME['daysPerSeason'], 'besideOwned': 0, 'era': None, 'roles': 1},
+    'Town': {'people': 150, 'regions': 4, 'buildings': ['Market'], 'foodDays': 0, 'besideOwned': 1, 'era': 1, 'roles': 2},
 }
 # What a place is good at. `work` is how much more its people bring home of `gathers`. `land`: how much each kind of
 # ground near it speaks for the role, next to the others. Plains lie around almost every start, and the others count
@@ -587,7 +594,7 @@ def validate():
 
 
 # ---------------------------------------------------------------- data for the game
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 # Needs that are a place, not a good.
 LAND_NEEDS = {'*a region on another continent': None, '*a warm region on another continent': 'warm'}
 
@@ -761,6 +768,17 @@ def tier_text(t):
     return ', '.join(parts) or '—'
 
 
+def spread_text():
+    s = DEFAULTS['spreading']
+    p = s['points']
+    ground = ', '.join(f"{g['terrain']} {g['points']}" for g in p['ground'])
+    return (f"One region has room for {s['peoplePerRegion']} people. A place with more takes the best free region beside it in {s['days']} days, "
+            f"at most {s['regionsFromCentre']} regions from its centre and never water or mountains. Points: {ground}; a river or the coast {p['water']}; "
+            f"{p['touching']} for each region of the place it touches; {p['ordered']} toward an order; {p['stepOut']} less for a step further out; "
+            f"{p['worked']} less where people farm or cut wood. With nowhere to go it is crowded and grows {s['crowdedGrowthMultiplier']} times as fast. "
+            f"Fields and forest it covers give {s['coveredLandMultiplier']} times as much.")
+
+
 def role_text(r):
     more = lambda x: f'+{x - 1:.0%}'
     what = 'food' if 'berries' in r['gathers'] else 'wood' if r['gathers'] == ['wood'] else 'stone and ores'
@@ -814,8 +832,9 @@ def numbers_md():
           '| Era | Base research | Amount of each needed good |\n| --- | --- | --- |']
     o += [f'| {ERAS[e]} | {ERA_COST[e]} | {NEED_QTY[e]} |' for e in range(len(ERAS))]
     o += ['', '### Tiers and roles\n', 'What a place needs to become larger. It never drops a tier. A city joins this table once landmarks are built.\n',
-          '| Tier | People | Also needs | Roles |\n| --- | --- | --- | --- |']
-    o += [f"| {name} | {t['people']} | {tier_text(t)} | {t['roles']} |" for name, t in TIERS.items()]
+          '| Tier | People | Also needs | Regions at most | Roles |\n| --- | --- | --- | --- | --- |']
+    o += [f"| {name} | {t['people']} | {tier_text(t)} | {t['regions']} | {t['roles']} |" for name, t in TIERS.items()]
+    o += ['', spread_text()]
     o += ['', f'A place takes a role from the land around it, or Learning when Technology is High. Changing it takes {ROLE_CHANGE_DAYS} days.\n',
           '| Role | What it gives | Land that speaks for it |\n| --- | --- | --- |']
     o += [f'| {name} | {role_text(r)} | {role_land(r)} |' for name, r in ROLES.items()]

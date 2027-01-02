@@ -122,7 +122,7 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
     room: (good) => part(wholeRoom(good)),
     sources,
     lying,
-    farming: farmYield(world, land, knowledge, strengths, data),
+    farming: farmYield(world, home, land, knowledge, strengths, data),
     food: {
       sources: food,
       eaten: mul(home.people, data.defaults.people.foodPerDay),
@@ -222,6 +222,7 @@ function sourcesOf(
 
 function farmYield(
   world: World,
+  home: Settlement,
   land: number[],
   knowledge: Knowledge,
   strengths: Strengths,
@@ -231,7 +232,7 @@ function farmYield(
     ({ raisedIn, id }) => raisedIn && knowledge.resources.has(id),
   );
   return crops.reduce((best, crop) => {
-    const [field] = farmlandOf(world, land, crop, knowledge);
+    const [field] = farmlandOf(world, home, land, crop, knowledge, data);
     const each = mul(crop.perWorkerPerDay ?? fx(0), strengths.work(crop.id));
     return field ? max(best, mul(each, field.fertility)) : best;
   }, fx(0));

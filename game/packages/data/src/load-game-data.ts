@@ -5,7 +5,7 @@ import type * as T from './types.ts';
 import { BRANCHES, EFFECTS, FOOD_GROUPS, RESOURCE_GROUPS } from './types.ts';
 
 /** The version of `game_data.json` this loader reads. It changes when the shape of the file does. */
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 
 /**
  * Checks the design data and turns it into what the game uses, with amounts in fixed point.
@@ -219,6 +219,7 @@ function readTables(file: Reader): T.GameData {
     tiers: rows('tiers').map((row) => ({
       ...named(row),
       people: row.field('people').whole(),
+      regions: row.field('regions').whole(),
       buildings: refs(row.field('buildings'), buildings, 'a building'),
       foodDays: row.field('foodDays').whole(),
       besideOwned: row.field('besideOwned').whole(),
@@ -303,6 +304,8 @@ function readDefaults(defaults: Reader): T.Defaults {
   const factory = crafting.at.field('factory');
   const research = section('research');
   const roads = section('roads');
+  const spreading = section('spreading');
+  const points = spreading.at.field('points');
   return {
     time: {
       secondsPerDay: time.whole('secondsPerDay'),
@@ -385,6 +388,27 @@ function readDefaults(defaults: Reader): T.Defaults {
       pavedCutStonePerRegion: roads.amount('pavedCutStonePerRegion'),
     },
     gathering: { regionsAround: section('gathering').whole('regionsAround') },
+    spreading: {
+      peoplePerRegion: spreading.whole('peoplePerRegion'),
+      days: spreading.whole('days'),
+      regionsFromCentre: spreading.whole('regionsFromCentre'),
+      crowdedGrowthMultiplier: spreading.amount('crowdedGrowthMultiplier'),
+      coveredLandMultiplier: spreading.amount('coveredLandMultiplier'),
+      points: {
+        ground: points
+          .field('ground')
+          .list()
+          .map((row) => ({
+            terrain: row.field('terrain').oneOf(TERRAINS),
+            points: row.field('points').whole(),
+          })),
+        water: points.field('water').whole(),
+        touching: points.field('touching').whole(),
+        ordered: points.field('ordered').whole(),
+        stepOut: points.field('stepOut').whole(),
+        worked: points.field('worked').whole(),
+      },
+    },
     sight: {
       ownedRegion: section('sight').whole('ownedRegion'),
       settlement: section('sight').whole('settlement'),

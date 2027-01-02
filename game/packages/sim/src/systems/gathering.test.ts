@@ -6,6 +6,7 @@ import type { Fx } from '../fx.ts';
 import { add, fx, mul, sub, toNumber } from '../fx.ts';
 import { yieldOn } from '../gathering.ts';
 import { deserialize, serialize } from '../save/index.ts';
+import { FOG } from '../region.ts';
 import type { Settlement } from '../settlement.ts';
 import { createSettlement } from '../settlement.ts';
 import { step, TICKS_PER_DAY } from '../step.ts';
@@ -58,6 +59,9 @@ describe('what a day of gathering brings', () => {
     'one worker brings %s by the table',
     (id, amount) => {
       const { world, held } = place({ [id]: 1 });
+      // Fields next to the place, as those under it give half.
+      const beside = world.regions[THERE];
+      if (beside) beside.fog = [FOG.visible];
       gather(world, data);
       expect(fx(held(id))).toBe(amount);
     },

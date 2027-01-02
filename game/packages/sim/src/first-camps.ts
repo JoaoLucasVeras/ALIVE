@@ -2,6 +2,7 @@ import type { GameData } from '@alive/data';
 import { fx } from './fx.ts';
 import { createSettlement } from './settlement.ts';
 import { updateSight } from './sight.ts';
+import { coverLand } from './spreading.ts';
 import type { World } from './world.ts';
 
 /** How many people a camp starts with (docs/GAME_VISION.md, the table of tiers). */
@@ -16,11 +17,10 @@ export function placeFirstCamps(world: World, data: Pick<GameData, 'defaults'>):
     throw new RangeError('First camps belong in a new world, with nobody in it yet');
   }
   world.starts.forEach((start, civ) => {
-    const home = world.regions[start];
-    if (!home)
+    if (!world.regions[start])
       throw new RangeError(`People ${civ} begins in region ${start}, which does not exist`);
-    home.owner = civ;
     const camp = createSettlement(world.settlements.length, civ, start);
+    coverLand(world, camp, start, data);
     world.settlements.push({ ...camp, people: FIRST_CAMP_PEOPLE });
   });
   updateSight(world, data);

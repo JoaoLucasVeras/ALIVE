@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 11,
+  "schemaVersion": 12,
   "eras": [
     {
       "id": "stone",
@@ -7132,6 +7132,7 @@
   "tiers": [
     {
       "people": 10,
+      "regions": 1,
       "buildings": [],
       "foodDays": 0,
       "besideOwned": 0,
@@ -7142,6 +7143,7 @@
     },
     {
       "people": 50,
+      "regions": 2,
       "buildings": [
         "storehouse"
       ],
@@ -7154,6 +7156,7 @@
     },
     {
       "people": 150,
+      "regions": 4,
       "buildings": [
         "market"
       ],
@@ -7362,6 +7365,42 @@
     },
     "gathering": {
       "regionsAround": 2
+    },
+    "spreading": {
+      "peoplePerRegion": 100,
+      "days": 10,
+      "regionsFromCentre": 2,
+      "crowdedGrowthMultiplier": 0.5,
+      "coveredLandMultiplier": 0.5,
+      "points": {
+        "ground": [
+          {
+            "terrain": "plains",
+            "points": 2
+          },
+          {
+            "terrain": "forest",
+            "points": 1
+          },
+          {
+            "terrain": "wetland",
+            "points": 1
+          },
+          {
+            "terrain": "desert",
+            "points": 1
+          },
+          {
+            "terrain": "tundra",
+            "points": 1
+          }
+        ],
+        "water": 1,
+        "touching": 1,
+        "ordered": 3,
+        "stepOut": 1,
+        "worked": 1
+      }
     },
     "sight": {
       "ownedRegion": 1,

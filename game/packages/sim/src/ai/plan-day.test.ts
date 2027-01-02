@@ -215,17 +215,10 @@ describe('homes, tools and storage', () => {
     expect(saving.why('storage')).toMatchObject({ need: fx(1), building: 'storehouse' });
   });
 
-  it('stops at the hundred people that one region has room for', () => {
-    const houses = (count: number) => ({
-      people: 96,
-      buildings: Array<string>(count).fill('house'),
-    });
-    const nearly = begin(FED, houses(17));
-    nearly.plan();
-    expect(nearly.why('homes')?.building).toBe('house');
-    const full = begin(FED, { ...houses(18), people: 100 });
+  it('goes on when the land has no room for more than the hundred people there are', () => {
+    const full = begin(FED, { buildings: Array<string>(18).fill('house'), people: 100 });
     full.plan();
-    expect(full.why('homes')).toBeUndefined();
+    expect(full.why('homes')?.building).toBe('house');
   });
 });
 
