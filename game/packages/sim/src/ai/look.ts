@@ -3,12 +3,16 @@ import type { Civilisation } from '../civilisation.ts';
 import { canFind, depositsIn, kindsByResource, regrowth } from '../deposit.ts';
 import type { Fx } from '../fx.ts';
 import { add, div, fx, max, min, mul } from '../fx.ts';
-import { yieldOn } from '../gathering.ts';
+import { farmlandOf, fieldsOf } from '../farms.ts';
+import { yieldWith } from '../gathering.ts';
+import type { FocusLevel } from '../guidance.ts';
+import type { Knowledge } from '../knowledge.ts';
+import { knowledgeOf } from '../knowledge.ts';
 import { workersOf } from '../population.ts';
 import { dayOf, isWinter } from '../season.ts';
 import type { Settlement } from '../settlement.ts';
 import type { Room } from '../storage.ts';
-import { homesByStore, POTTERY, roomOf } from '../storage.ts';
+import { homesByStore, roomOf } from '../storage.ts';
 import { amountOf } from '../store.ts';
 import { workedLand } from '../worked-land.ts';
 import type { World } from '../world.ts';
@@ -29,12 +33,20 @@ export interface Look {
   home: Settlement;
   habits: Habits;
   known: ReadonlySet<string>;
+  /** What its people are learning. Only their first home sees to the goods for it. */
+  research: Civilisation['research'] | null;
+  /** How much they care about learning. */
+  technology: FocusLevel;
   workers: number;
   /** How fast everybody works. */
   rate: Fx;
   held: (good: string) => Fx;
   room: Room;
   sources: Source[];
+  /** Everything that lies near, also what people cannot gather yet. */
+  lying: ReadonlySet<string>;
+  /** What one worker on a farm here brings on a usual day. 0 where there is no land for farms. */
+  farming: Fx;
   food: {
     sources: Source[];
     eaten: Fx;
@@ -58,14 +70,14 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
   const held = (good: string): Fx => (store ? part(amountOf(store, good)) : fx(0));
   const wholeRoom = roomOf(world, sharing, data);
   const day = dayOf(world);
-  const sources = sourcesOf(world, people, home, data);
+  const land = workedLand(world, home, data);
+  const lying = new Set(land.flatMap((id) => world.regions[id]?.resources ?? []));
   const foods = [...data.resources, ...data.goods].filter((row) => row.food !== null);
-  const slower = people.technologies.includes(POTTERY)
-    ? data.defaults.storage.potterySpoilageMultiplier
-    : fx(1);
+  const knowledge = knowledgeOf(people.technologies, data);
   const bad = (amount: Fx, percent: Fx | null): Fx =>
-    div(mul(mul(amount, percent ?? fx(0)), slower), fx(100));
+    div(mul(mul(amount, percent ?? fx(0)), knowledge.spoilage), fx(100));
   const sum = (amounts: Fx[]): Fx => amounts.reduce((a, b) => add(a, b), fx(0));
+  const sources = sourcesOf(world, people, home, { land, lying, knowledge }, data);
   const working = new Map(
     home.jobs.flatMap((job) => (job.kind === 'gather' ? [[job.resource, job.workers]] : [])),
   );
@@ -75,11 +87,16 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
     home,
     habits: people.habits,
     known: new Set(people.technologies),
+    research:
+      world.settlements.find(({ civ }) => civ === people.id) === home ? people.research : null,
+    technology: people.focus.technology,
     workers: workersOf(home, data),
     rate: home.workRate,
     held,
     room: (good) => part(wholeRoom(good)),
     sources,
+    lying,
+    farming: farmYield(world, land, knowledge, data),
     food: {
       sources: food,
       eaten: mul(home.people, data.defaults.people.foodPerDay),
@@ -97,17 +114,30 @@ export function look(world: World, people: Civilisation, home: Settlement, data:
 }
 
 /** Everything that can be gathered near a place, the best yield first. */
-function sourcesOf(world: World, people: Civilisation, home: Settlement, data: GameData): Source[] {
+function sourcesOf(
+  world: World,
+  people: Civilisation,
+  home: Settlement,
+  { land, lying, knowledge }: Pick<Look, 'lying'> & { land: number[]; knowledge: Knowledge },
+  data: GameData,
+): Source[] {
   const day = dayOf(world);
-  const land = workedLand(world, home, data);
-  const lying = new Set(land.flatMap((id) => world.regions[id]?.resources ?? []));
   const deposits = land.flatMap((id) => depositsIn(world, id));
   const kinds = kindsByResource(data);
   const sources = data.resources.flatMap((resource): Source[] => {
     const { id, technology } = resource;
-    const usual = yieldOn(day, resource, data);
+    const usual = yieldWith(knowledge, day, resource, data);
     const knows = technology === null || people.technologies.includes(technology);
-    if (usual === null || !knows || !lying.has(id) || !canFind(people, id, data)) return [];
+    if (usual === null || !knows) return [];
+    if (resource.raisedIn) {
+      const fields = fieldsOf(world, home, land, resource, knowledge, data);
+      const [best] = fields;
+      if (!best) return [];
+      const harvest = mul(mul(usual, home.workRate), best.fertility);
+      const most = fields.reduce((sum, { workers }) => add(sum, mul(harvest, fx(workers))), fx(0));
+      return [{ resource, each: harvest, most }];
+    }
+    if (!lying.has(id) || !canFind(people, id, data)) return [];
     const each = mul(usual, home.workRate);
     const kind = kinds.get(id);
     if (!kind) return [{ resource, each, most: null }];
@@ -122,4 +152,14 @@ function sourcesOf(world: World, people: Civilisation, home: Settlement, data: G
     return [{ resource, each, most: max(most, fx(0)) }];
   });
   return sources.sort((a, b) => b.each - a.each || (a.resource.id < b.resource.id ? -1 : 1));
+}
+
+function farmYield(world: World, land: number[], knowledge: Knowledge, data: GameData): Fx {
+  const crops = data.resources.filter(
+    ({ raisedIn, id }) => raisedIn && knowledge.resources.has(id),
+  );
+  return crops.reduce((best, crop) => {
+    const [field] = farmlandOf(world, land, crop, knowledge);
+    return field ? max(best, mul(crop.perWorkerPerDay ?? fx(0), field.fertility)) : best;
+  }, fx(0));
 }

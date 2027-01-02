@@ -9,6 +9,7 @@ import { deserialize, serialize } from '../save/index.ts';
 import { createSettlement } from '../settlement.ts';
 import { TICKS_PER_DAY } from '../step.ts';
 import { amountOf, createStore, putIn } from '../store.ts';
+import { livesByElders } from '../test-people.ts';
 import { createWorld } from '../world.ts';
 import { handOutTools } from './tools.ts';
 
@@ -22,6 +23,7 @@ const TIERS = data.tools.flatMap(({ good, lifetimeDays, workMultiplier }) =>
 /** Places that share one store, with so many workers each. */
 function places(workers: number[], tools: Record<string, Fx> = {}) {
   const world = createWorld({ seed: 1, civilisations: 1 }, data, testMap());
+  livesByElders(world);
   const store = createStore(0);
   for (const [good, amount] of Object.entries(tools)) putIn(store, good, amount);
   world.stores.push(store);

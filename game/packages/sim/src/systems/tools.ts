@@ -1,4 +1,5 @@
 import type { GameData, ToolTier } from '@alive/data';
+import { learningOf } from '../ai/way-of-life.ts';
 import type { Fx } from '../fx.ts';
 import { add, div, fx, min, mul, sub } from '../fx.ts';
 import { dayOf } from '../season.ts';
@@ -13,7 +14,8 @@ type Tool = ToolTier & { good: string; lifetimeDays: Fx };
 /**
  * Everyone with a job wears out a little of a tool, and works faster for it. The best tools go first.
  * Places that share a store share its tools, so all of them work at the same rate. When there are too
- * few, only part of the work goes faster, and with none everybody works by hand.
+ * few, only part of the work goes faster, and with none everybody works by hand. People who try new
+ * ideas all the time get less done.
  */
 export function handOutTools(world: World, { tools }: Pick<GameData, 'tools'>): void {
   const best = tools.filter(isTool).sort((a, b) => b.workMultiplier - a.workMultiplier);
@@ -23,7 +25,10 @@ export function handOutTools(world: World, { tools }: Pick<GameData, 'tools'>): 
     const workers = homes.reduce((sum, home) => sum + workersAt(home), 0);
     if (workers === 0) continue;
     const rate = useTools(store, fx(workers), dayOf(world), best);
-    for (const home of homes) home.workRate = rate;
+    for (const home of homes) {
+      const people = world.civilisations.find(({ id }) => id === home.civ);
+      home.workRate = people ? mul(rate, learningOf(people.habits).work) : rate;
+    }
   }
 }
 

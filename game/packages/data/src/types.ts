@@ -71,6 +71,11 @@ export interface Resource extends Storable {
    * what is only gathered for itself.
    */
   comesWith: string | null;
+  /**
+   * The building people raise it in, such as grain on a farm, and the ground that the building needs.
+   * Null for what is found.
+   */
+  raisedIn: { building: string; ground: Terrain[] } | null;
   /** Where a new map has it. The first kind of place that fits counts. Empty: made by people. */
   places: ResourcePlace[];
 }
@@ -156,9 +161,44 @@ export interface Technology {
   /** A region the civilisation must hold. */
   needsRegion: { continent: 'another'; climate: 'warm' | null } | null;
   effectTypes: string[];
-  /** What it does, in words. Task A21 adds the numbers. */
+  /** What it does, in words. */
   effect: string;
+  /** The same in numbers, one for each effect type. Empty until the step that builds it. */
+  effects: Effect[];
+  /** Whether people can learn it yet. Nobody learns something that does nothing. */
+  offered: boolean;
 }
+
+/** What a technology does. Multipliers of 1 change nothing. */
+export type Effect =
+  /** More of these resources for the same work. */
+  | { type: 'yield'; resources: string[]; multiplier: Fx }
+  /** The rows of the other tables that name this technology. The loader checks that they agree. */
+  | { type: 'recipe'; recipes: string[] }
+  | { type: 'building'; buildings: string[] }
+  | { type: 'reveal'; deposits: string[] }
+  /** New things to gather, and climates where people can settle. */
+  | { type: 'land'; resources: string[]; temperatures: Temperature[] }
+  | { type: 'storage'; foodRoomMultiplier: Fx; spoilageMultiplier: Fx }
+  | { type: 'learn'; researchMultiplier: Fx; teachingMultiplier: Fx }
+  /** Soil that farming does not tire, and ground that can be cleared for farms. */
+  | { type: 'environment'; steadySoil: boolean; clears: Terrain[] }
+  /** Recipe inputs, speed on roads, growth of a people, and influence. */
+  | { type: 'fewer' | 'move' | 'growth' | 'influence'; multiplier: Fx }
+  | { type: 'victory' };
+export const EFFECTS = [
+  ...([
+    'building',
+    'environment',
+    'fewer',
+    'growth',
+    'influence',
+    'land',
+    'learn',
+    'move',
+  ] as const),
+  ...(['recipe', 'reveal', 'storage', 'victory', 'yield'] as const),
+] as const satisfies readonly Effect['type'][];
 
 export interface EffectType {
   id: string;
@@ -227,9 +267,6 @@ export interface Defaults {
     storehouseHoldsOfEachGood: Fx;
     /** What a place without a storehouse can keep. */
     placeHoldsOfEachGood: Fx;
-    potteryFoodMultiplier: Fx;
-    basketsFoodMultiplier: Fx;
-    potterySpoilageMultiplier: Fx;
   };
   /** Lost on a day of farming, and won back on a day of rest. */
   farmland: { fertilityLossPercentPerDay: Fx; fertilityRestPercentPerDay: Fx };

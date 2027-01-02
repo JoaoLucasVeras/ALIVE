@@ -3,10 +3,7 @@ import { placeFirstCamps } from './first-camps.ts';
 import type { World, WorldSettings } from './world.ts';
 import { createWorld } from './world.ts';
 
-/**
- * What every people knows when a game begins. Only until research is built: with it, checklist item 60,
- * this is looked at again.
- */
+/** What every people knows when a game begins. Without tools the first winter would be too hard. */
 export const KNOWN_AT_START: readonly string[] = ['flint_knapping'];
 
 /** The world of a new game, as every game begins. A replay begins with it too. */

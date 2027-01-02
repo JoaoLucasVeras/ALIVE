@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 65 done, 0 now, 73 left to do (138 items).
+Count on 2027-01-01: 66 done, 0 now, 72 left to do (138 items).
 
 ## Done
 
@@ -195,10 +195,14 @@ Count on 2027-01-01: 65 done, 0 now, 73 left to do (138 items).
 - [x] **138. Version 0.4 for teammates,** on the [versions page](https://claude.ai/artifact/WtBCQvU3D3bktpzKqZUv1j), with
   notes on what changed, how to send a recording of a bug, and a question about speed, as item 53 is postponed.
   Report 060, approved 2027-01-01.
+- [x] **60. Research, and what the Stone technologies do:** people learn by themselves, farms, and the Scholar. Flint
+  knapping stays known from the start. Four technologies wait for the steps that use them. Report 061, approved
+  2027-01-01. (A20, A21)
 
 ## Now
 
-Nothing. Version 0.4 is complete besides item 53, the first speed check, which is postponed. The next item is 60, research; it needs a breakdown and a go-ahead first.
+Nothing. The next item is 118, droughts and floods. It needs a breakdown, a go-ahead, rules decided with Lucas and a
+mockup first.
 
 ## Left to do
 
@@ -211,14 +215,12 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.5, The Stone era
 
-- [ ] **60. Research, and what the Stone technologies do.** Until then every people knows Flint knapping from the
-  start, as Lucas chose with item 55. Looked at again here. (A20, A21)
 - [ ] **118. Droughts and floods.** Needs a mockup, and rules decided with Lucas. (A37)
 - [ ] **61. Settlement tiers and roles.** Found with report 056: a village needs 15 days of food, and only a people
   that saves for winter aims for that many. (A22)
 - [ ] **119. Places spread over regions,** by the rules of item 18. (A38)
 - [ ] **62. Claims and borders,** as changed by items 18 and 19. Contested land is item 124. (A23)
-- [ ] **63. Founding new settlements.** (A24)
+- [ ] **63. Founding new settlements.** Hide working opens here, for cold land. (A24)
 - [ ] **120. Scouts.** (A40)
 - [ ] **71. Decisions, first version.** (C14)
 - [ ] **121. From band to tribe,** the first step of item 19. (A39)
@@ -226,7 +228,8 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 - [ ] **58. Order rules:** three slots, progress, finishing, cancelling. (A35)
 - [ ] **68. The balance harness,** many games run by the computer to test the numbers. (A25)
 - [ ] **67. The civilisation's AI, second version,** for the whole Stone era. The six priorities change what people
-  do from here on, as agreed with item 55. (C13)
+  do from here on, as agreed with item 55. Technology does since item 60. Slash-and-burn opens here, for places without
+  plains. (C13)
 - [ ] **59. Order cards and the order box,** working with suggestions only. (C26)
 - [ ] **109. Places drawn over several regions,** and what an empty region looks like after a famine. The empty
   region needs a mockup. (B25)
@@ -235,14 +238,14 @@ In the [build order](BUILD_PLAN.md#build-order), version by version.
 
 ### Version 0.6, Stone to Bronze, with a rival
 
-- [ ] **122. What the Bronze technologies do.** (A41)
+- [ ] **122. What the Bronze technologies do.** Charcoal burning opens here, as bronze needs charcoal. (A41)
 - [ ] **123. Crossroads and ways,** by the rules of item 117, with the Bronze crossroads. (A42)
 - [ ] **25. Optional: each people builds in its own way,** instead of differing only in colour.
   A mockup, if Lucas wants it. Decided no later than item 64.
 - [ ] **64. Bronze era art:** buildings and places in the Stone era camp's style. Needs a mockup.
   (B15)
 - [ ] **69. Rival civilisations and independent peoples.** (A26)
-- [ ] **124. Contested land and influence.** (A43)
+- [ ] **124. Contested land and influence.** Storytelling opens here. (A43)
 - [ ] **70. Diplomacy rules:** trust, deals and pressure. War is item 127. (A27)
 - [ ] **125. The civilisation's AI in the Bronze era.** (C29)
 - [ ] **74. Rival personalities.** (C17)
@@ -342,7 +345,7 @@ One version for each era, as in [ERAS_DESIGN.md](ERAS_DESIGN.md) (item 22). Each
   it, because four grain make one bread now (before farms and milling); how many days of work a road takes,
   beside its 2 stone for each region (before item 63); how fast coffee, sugar, and potatoes and maize spoil
   (with the Renaissance); how long a road can be for places to share a store before the wheel (before item
-  122); how much slower fire keeping makes food spoil, and how much more foragers carry with baskets (before
-  item 60); the food group of canned food, how long a batch takes in the Industrial and Modern eras, and how
+  122); the food group of canned food, how long a batch takes in the Industrial and Modern eras, and how
   their first buildings are paid for, decided in item 22 and still to go into the data (with those eras). The
-  size of forests, game herds and fishing grounds was decided on 2026-12-22, for item 29.
+  size of forests, game herds and fishing grounds was decided on 2026-12-22, for item 29. What fire keeping and
+  baskets do was decided on 2027-01-01, for item 60.

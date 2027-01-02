@@ -1,4 +1,4 @@
-import type { LifeArea } from '@alive/sim';
+import type { FocusArea, FocusLevel, LifeArea } from '@alive/sim';
 
 type Words = readonly [first: string, middle: string, last: string];
 
@@ -19,6 +19,22 @@ export const DOES: Partial<Readonly<Record<LifeArea, Words>>> = {
     'Your people will cut at most twice the wood that grows back.',
     'Your people will cut as much wood as they want.',
   ],
+  learning: [
+    'Your people will learn a quarter slower, but keep thinking while they look for what they need.',
+    'Your people will work a tenth faster and learn at the usual pace.',
+    'Your people will learn half as fast again, and work a tenth slower.',
+  ],
+};
+
+/** What each level of a priority makes people do. */
+export const FOCUS_DOES: Partial<
+  Readonly<Record<FocusArea, Readonly<Record<FocusLevel, string>>>>
+> = {
+  technology: {
+    low: 'Your people get what the next technology needs when little else is to be done.',
+    normal: 'Your people get what the next technology needs after homes and tools.',
+    high: 'Your people get what the next technology needs before most other work.',
+  },
 };
 
 /** Said after it. The rule for wood is there, but a small people does not reach it. */

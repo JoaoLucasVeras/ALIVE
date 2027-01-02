@@ -5,6 +5,7 @@ import {
   days,
   fetched,
   foodWork,
+  listOf,
   moreDays,
   nameOf,
   ordinal,
@@ -13,14 +14,17 @@ import {
 } from './advisor-words.ts';
 import { DESIGN } from './design-data.ts';
 import { foodDaysLeft, toolDaysLeft } from './supplies-left.ts';
+import type { Advisor } from './session-view.ts';
 import type { WorldState } from './worker-session.ts';
 
 /** What can be in danger. */
 export type Basic = 'food' | 'tools' | 'homes';
 export const BASICS: readonly Basic[] = ['food', 'tools', 'homes'];
 
-/** Something the Steward could say today. */
+/** Something an advisor could say today. */
 export interface Saying {
+  /** Who says it. Without a name it is the Steward. */
+  advisor?: Advisor;
   /** News about the same topic is not repeated until its `key` is another one. */
   topic: string;
   key: string;
@@ -42,6 +46,12 @@ export interface Past {
 
 const WORKSHOPS = new Map(
   DESIGN.recipes.map(({ building, makes }) => [building, nameOf(makes)] as const),
+);
+/** What grows on a farm. */
+const CROPS = new Map(
+  DESIGN.resources.flatMap(({ id, raisedIn }) =>
+    raisedIn ? [[raisedIn.building, nameOf(id)] as const] : [],
+  ),
 );
 
 const isAbout = (basic: Basic, { goal }: Reason): boolean =>
@@ -100,8 +110,6 @@ function toolsWait(reason: Reason | undefined, everybody: string | undefined): s
   if (reason?.waitsFor.length) return `New ones wait for ${listOf(reason.waitsFor)}.`;
   return 'New ones have to wait for what matters more.';
 }
-
-const listOf = (goods: readonly string[]): string => goods.map(nameOf).join(' and ');
 
 export function daysLeft(world: WorldState, home: Settlement, basic: Basic): number {
   if (basic === 'homes') return 0;
@@ -177,7 +185,8 @@ function note(home: Settlement, reason: Reason): Saying[] {
   const say = (key: string, rank: number, text: string): Saying[] => [
     { topic: goal, key, level: 'note', rank, text },
   ];
-  if (goal === 'meals' || goal === 'daily work') return [];
+  // The Scholar tells about learning.
+  if (goal === 'meals' || goal === 'daily work' || goal === 'learning') return [];
   if (workers === 0) {
     if (!building || waitsFor.length === 0) return [];
     const wanted = `${capital(withArticle(nameOf(building)))} waits for ${listOf(waitsFor)}`;
@@ -193,6 +202,13 @@ function note(home: Settlement, reason: Reason): Saying[] {
         `${count}`,
         2,
         `We want room for children, so ${who} ${buildingWork(home, reason, building)}.`,
+      );
+    case 'farms':
+      if (!building) return [];
+      return say(
+        `${count}`,
+        2,
+        `We know how to grow food, so ${who} ${buildingWork(home, reason, building)}.`,
       );
     case 'storage':
       if (!building) return [];
@@ -227,6 +243,11 @@ export function builtText(home: Settlement, building: string): string {
     return `Our ${number > 1 ? `${ordinal(number)} ` : ''}storehouse is ready, so we can keep more food.`;
   }
   const makes = WORKSHOPS.get(building);
+  const grows = CROPS.get(building);
+  if (grows) {
+    const which = number > 1 ? `${ordinal(number)} ` : '';
+    return `Our ${which}${nameOf(building)} is ready, so we can grow ${number > 1 ? 'more ' : ''}${grows}.`;
+  }
   return `Our ${nameOf(building)} is ready${makes ? `, so we can make ${makes}` : ''}.`;
 }
 

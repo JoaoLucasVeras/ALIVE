@@ -1,13 +1,17 @@
 import type { FoodGroup, GameData } from '@alive/data';
 import type { Fx } from '../fx.ts';
 import { add, div, fx, max, SCALE, sub } from '../fx.ts';
+import type { Civilisation } from '../civilisation.ts';
+import type { WorkPlan } from '../jobs.ts';
 import { shareWorkers } from '../jobs.ts';
 import type { Settlement } from '../settlement.ts';
 import { planBuilding } from '../construction.ts';
+import { beginLearning, canPayFor } from '../research.ts';
 import { openStore } from '../storage.ts';
 import type { Row, World } from '../world.ts';
 import type { Goal } from './goals.ts';
 import { foodInDanger, goalsOf } from './goals.ts';
+import { nextToLearn } from './learning.ts';
 import type { Look, Source } from './look.ts';
 import { look } from './look.ts';
 import type { Reason } from './reason.ts';
@@ -36,6 +40,7 @@ export function planDay(world: World, { id }: Row, data: GameData): void {
     // Who works needs somewhere to bring it.
     if (home.store === null) openStore(world, home);
     planPlace(look(world, people, home, data), data);
+    learnSomething(world, people, home, data);
   }
 }
 
@@ -47,7 +52,45 @@ interface Planned {
 }
 
 function planPlace(here: Look, data: GameData): void {
-  const { home, workers } = here;
+  const { home, research } = here;
+  if (research) research.next = nextToLearn(here, data);
+  const { plan, reasons, buildings } = draft(here, data);
+  const learning = reasons.find(({ goal }) => goal === 'learning');
+  if (learning && learning.workers > 0 && here.technology === 'high') {
+    // The same day with this area at Normal. Only if less is done then, the priority is the reason.
+    const usual = draft({ ...here, technology: 'normal' }, data).reasons;
+    const before = usual.find(({ goal }) => goal === 'learning')?.workers ?? 0;
+    if (learning.workers > before) learning.cause = 'priority';
+  }
+  home.plan = plan;
+  home.reasons = reasons;
+  listBuildings(home, buildings);
+}
+
+/** Begins what people want to learn, when its goods are there and nothing that matters more needs them. */
+function learnSomething(
+  world: World,
+  people: Civilisation,
+  home: Settlement,
+  data: GameData,
+): void {
+  const { research } = people;
+  const reason = home.reasons.find(({ goal }) => goal === 'learning');
+  const technology = data.technologies.find(({ id }) => id === research.next);
+  const store = world.stores.find(({ id }) => id === home.store);
+  if (!technology || !store || !reason || research.technology) return;
+  if (technology.needs.length > 0 && home.reasons.some(({ cause }) => cause === 'danger')) return;
+  if (reason.waitsFor.length === 0 && canPayFor(technology, store)) {
+    beginLearning(people, technology, store);
+  }
+}
+
+/** What a place would do today. Changes nothing. */
+function draft(
+  here: Look,
+  data: GameData,
+): { plan: WorkPlan; reasons: Reason[]; buildings: string[] } {
+  const { workers } = here;
   const day = new WorkDay(here);
   const supplies = new Supplies(here, data);
   const meals = workers > 0 ? [feedEverybody(here, day)] : [];
@@ -68,24 +111,28 @@ function planPlace(here: Look, data: GameData): void {
   // Danger takes whom it needs before anybody else.
   for (const each of planned) if (isDanger(each.goal)) send(each, day.left);
   shareOut(
-    planned.filter(({ goal }) => !isDanger(goal)),
+    // With its goods ready, learning needs nobody, so something else has its turn.
+    planned.filter(
+      ({ goal, steps }) => !isDanger(goal) && (goal.goal !== 'learning' || steps.tasks.length > 0),
+    ),
     day,
     send,
   );
   const daily = doDailyWork(here, day, planned, send);
 
-  home.plan = day.plan;
+  let { plan } = day;
   const [best] = here.food.sources;
   // With nothing of use to do anywhere, people look for food all the same.
-  if (workers > 0 && home.plan.length === 0 && best) {
-    home.plan = [{ kind: 'gather', resource: best.resource.id, share: fx(1) }];
+  if (workers > 0 && plan.length === 0 && best) {
+    plan = [{ kind: 'gather', resource: best.resource.id, share: fx(1) }];
   }
-  home.reasons = [...meals, ...planned.map(({ reason }) => reason), ...daily];
-  const taken = planned.filter(({ reason }) => reason.workers > 0);
-  listBuildings(
-    home,
-    taken.flatMap(({ steps }) => steps.buildings),
-  );
+  return {
+    plan,
+    reasons: [...meals, ...planned.map(({ reason }) => reason), ...daily],
+    buildings: planned
+      .filter(({ reason }) => reason.workers > 0)
+      .flatMap(({ steps }) => steps.buildings),
+  };
 }
 
 const isDanger = ({ cause }: Goal): boolean => cause === 'danger';

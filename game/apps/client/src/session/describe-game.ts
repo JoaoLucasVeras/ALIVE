@@ -7,6 +7,7 @@ import type { StoreHistory } from './describe-stores.ts';
 import { describeStores } from './describe-stores.ts';
 import { DESIGN } from './design-data.ts';
 import { FOLLOWED_FOCUS, FOLLOWED_LIFE } from './followed.ts';
+import { scholarStatus } from './scholar-says.ts';
 import { NAME_IDEAS } from './story.ts';
 import { stewardStatus } from './steward-says.ts';
 import type { AdvisorStatus, GameState, ResearchState } from './session-view.ts';
@@ -21,7 +22,6 @@ export const nameOfPeople = ({ name }: Civilisation): string => name || USUAL_NA
 /** A step that gives one of these advisors work replaces its line here. */
 const WAITING = {
   Pathfinder: { text: 'Waits until you can claim land.', waits: true },
-  Scholar: { text: 'Waits until research begins.', waits: true },
   Envoy: { text: 'Waits to meet other peoples.', waits: true },
 } satisfies Record<string, AdvisorStatus>;
 
@@ -58,7 +58,11 @@ export function describeGame(
     offers: [],
     ordersFinished: 0,
     messages: news?.messages ?? [],
-    advisors: { Steward: { text: stewardStatus(world) }, ...WAITING },
+    advisors: {
+      Steward: { text: stewardStatus(world) },
+      Scholar: scholarStatus(world),
+      ...WAITING,
+    },
     ...(stopped !== undefined && { stopped }),
   };
 }

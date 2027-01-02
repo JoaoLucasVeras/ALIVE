@@ -786,24 +786,24 @@ it was.
 
 The base game. Everything a single people does in the Stone era works here, up to the first step into the Bronze era.
 
-#### A20 · Research and technology effects
-Every people knows Flint knapping from the start until this is built
-(`KNOWN_AT_START`, report 056). Look at it again with Lucas.
+#### A20 · Research and technology effects ✅
+Every people knows Flint knapping from the start (`KNOWN_AT_START`, report 056), and Lucas kept it so.
+Report 061.
 
-1. [ ] Research per day from people, Learning role and knowledge goods; cost
+1. [x] Research per day from people, Learning role and knowledge goods; cost
    per technology from the data; needed goods used up.
-2. [ ] One handler per effect type (yield, recipe, building, fewer inputs,
+2. [x] One handler per effect type (yield, recipe, building, fewer inputs,
    storage, movement, reveal, land, growth, learning, influence,
    environment, victory).
-3. [ ] Era advance: signature technology available after six of the previous
+3. [x] Era advance: signature technology available after six of the previous
    era.
 
 **Needs:** A16. **Done when:** every effect type has a test.
 
-#### A21 · What the Stone technologies do
-1. [ ] In `tech_tree.py`, add parameters to the 12 Stone technologies (for example
+#### A21 · What the Stone technologies do ✅
+1. [x] In `tech_tree.py`, add parameters to the 12 Stone technologies (for example
    `yield berries +50%`).
-2. [ ] Regenerate the JSON; the loader checks parameters by effect type.
+2. [x] Regenerate the JSON; the loader checks parameters by effect type.
 
 **Needs:** A20, A03. **Done when:** all 12 load and apply in tests.
 

@@ -161,7 +161,8 @@ function drawnRegion({ land, now }: RegionView): SampleRegion {
   const wood = now?.deposits.find(({ resource }) => resource === 'wood');
   return {
     ...drawnLand(land),
-    ...(wood && wood.size > 0 && { wood: wood.left / wood.size }),
+    // A forest that was cleared for farms has no size left.
+    ...(wood && { wood: wood.size > 0 ? wood.left / wood.size : 0 }),
     owner: now?.owner ?? undefined,
     fog: now ? 'clear' : 'dimmed',
   };

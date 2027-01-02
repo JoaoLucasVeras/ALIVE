@@ -3,14 +3,19 @@
  * and a tool made from them. Each call returns a new copy that a test may break.
  */
 export function smallGameData() {
-  const technology = { needsRegion: null, effectTypes: ['recipe'], effect: 'Something new' };
+  const technology = {
+    needsRegion: null,
+    effectTypes: ['recipe'],
+    effect: 'Something new',
+    offered: true,
+  };
   const place = {
     ...{ percent: 50, ground: ['forest'] as string[] | null, patches: true, apart: 0 },
     ...{ temperatures: null, beside: null, overseas: false },
   };
   const building = { days: 5, workers: 1 };
   return {
-    schemaVersion: 9,
+    schemaVersion: 10,
     eras: [
       {
         ...{ id: 'stone', name: 'Stone', order: 0, signature: null as string | null },
@@ -25,19 +30,19 @@ export function smallGameData() {
       {
         ...{ id: 'berries', name: 'Berries', group: 'food', food: 'extras', found: 'Forest' },
         ...{ technology: null, perWorkerPerDay: 1.2, spoilsPercentPerDay: 2 },
-        comesWith: null as string | null,
+        ...{ comesWith: null as string | null, raisedIn: null },
         places: [{ ...place }],
       },
       {
         ...{ id: 'stone', name: 'Stone', group: 'material', food: null, found: 'Hills' },
         ...{ technology: null, perWorkerPerDay: 0.6, spoilsPercentPerDay: null },
-        comesWith: null as string | null,
+        ...{ comesWith: null as string | null, raisedIn: null },
         places: [{ ...place, ground: ['hills'] }],
       },
       {
         ...{ id: 'wood', name: 'Wood', group: 'material', food: null, found: 'Forest' },
         ...{ technology: null, perWorkerPerDay: 1 as number | null, spoilsPercentPerDay: null },
-        comesWith: null,
+        ...{ comesWith: null, raisedIn: null },
         places: [{ ...place, percent: 100 }],
       },
     ],
@@ -83,11 +88,13 @@ export function smallGameData() {
         ...{ ...technology, id: 'bronze_working', name: 'Bronze working', era: 'bronze' },
         ...{ branch: 'craft', signature: true, requires: ['knapping'], research: 120 },
         needs: [{ good: 'flint', qty: 20 }],
+        effects: [{ type: 'recipe', recipes: ['bronze'] }],
       },
       {
         ...{ ...technology, id: 'knapping', name: 'Knapping', era: 'stone' },
         ...{ branch: 'craft', signature: false, requires: [] as string[], research: 30 },
         needs: [{ good: 'stone', qty: 10 }],
+        effects: [{ type: 'recipe', recipes: ['flint'] }],
       },
     ],
     effectTypes: [{ id: 'recipe', name: 'Unlock a recipe' }],
@@ -117,8 +124,7 @@ export function smallGameData() {
       foodSettings: [{ id: 'eat_less', foodPerDay: 0.4, foodWorkMultiplier: 1 }],
       winter: { plantFoodMultiplier: 0.25, animalFoodMultiplier: 0.5, regrowthMultiplier: 0.5 },
       storage: {
-        ...{ storehouseHoldsOfEachGood: 200, placeHoldsOfEachGood: 50, potteryFoodMultiplier: 2 },
-        ...{ basketsFoodMultiplier: 1.5, potterySpoilageMultiplier: 0.5 },
+        ...{ storehouseHoldsOfEachGood: 200, placeHoldsOfEachGood: 50 },
       },
       farmland: { fertilityLossPercentPerDay: 0.1, fertilityRestPercentPerDay: 0.1 },
       crafting: {

@@ -417,7 +417,7 @@ Technology cost: the era base below, +10% for each column deeper in its era, and
 | Foraging lore | Land | — | 30 | — | Fruit and berry yield +50% |
 | Hunting traps | Land | — | 30 | wood 10 | Game yield +50% |
 | Fishing nets | Land | — | 30 | reeds 10 | Fish from coasts, rivers and lakes |
-| Basket weaving | Craft | — | 30 | reeds 10 | Baskets: food stores +50% |
+| Basket weaving | Craft | — | 30 | reeds 10 | Baskets: food stores +50%; foragers carry more |
 | Flint knapping | Craft | — | 30 | stone 10, wood 10 | Flint tools (tools tier 1) |
 | Fire keeping | Craft | — | 30 | wood 10 | Smoked food; food spoils more slowly |
 | Hide working | Craft | Hunting traps | 35 | hides 10 | Hide clothing; cold regions can be settled |

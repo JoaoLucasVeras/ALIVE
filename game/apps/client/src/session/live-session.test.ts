@@ -126,7 +126,10 @@ describe('the panels on a real world', () => {
       const learn = (done: number) =>
         describeGame({
           ...view,
-          civilisation: { ...view.civilisation, research: { technology: id, done: done as Fx } },
+          civilisation: {
+            ...view.civilisation,
+            research: { technology: id, done: done as Fx, next: null },
+          },
         }).research;
       expect(learn(0)).toEqual({ technology: name, percent: 0 });
       expect(learn(Math.ceil(price * 0.62))).toEqual({ technology: name, percent: 62 });
@@ -141,7 +144,11 @@ describe('the panels on a real world', () => {
       every: 'tick',
       run({ civilisations: [people] }) {
         if (!people) return;
-        people.research = { technology: 'pottery', done: add(people.research.done, fx(1)) };
+        people.research = {
+          technology: 'pottery',
+          done: add(people.research.done, fx(1)),
+          next: null,
+        };
       },
     };
     const { clock, session } = await begin({ systems: [...SYSTEMS, learn] });

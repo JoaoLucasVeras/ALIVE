@@ -5,6 +5,7 @@ import { useState } from 'preact/hooks';
 import type { SessionView } from '../session/session-view.ts';
 import { CountsLater } from './counts-later.tsx';
 import { useGame } from './use-session.ts';
+import { FOCUS_DOES } from './way-words.ts';
 import { FOCUS_NAMES, LEVEL_NAMES } from './words.ts';
 
 export function FocusPriorities({ session }: { session: SessionView }) {
@@ -67,7 +68,7 @@ function wordsFor(
   if (answer === 'full') return 'Two areas are already High. Lower one first.';
   if (answer) {
     const then = followed.includes(answer)
-      ? 'Your people plan with it from the next morning.'
+      ? (FOCUS_DOES[answer]?.[focus[answer]] ?? 'Your people plan with it from the next morning.')
       : 'Your people will follow it once that part of the game is built.';
     return `${FOCUS_NAMES[answer]} is now ${LEVEL_NAMES[focus[answer]]}. ${then}`;
   }
