@@ -830,10 +830,10 @@ seen in the harvest.
 **Needs:** A17, A20. **Done when:** a camp becomes a village in play, and a test place goes on to
 town with the right requirements.
 
-#### A38 · Spreading over regions
-1. [ ] A place keeps its regions, oldest first: 100 people each, up to its tier's most.
-2. [ ] Which region is next, by points; an order adds 3.
-3. [ ] Crowding; empty regions after a famine; half yield on covered land.
+#### A38 · Spreading over regions ✅
+1. [x] A place keeps its regions, oldest first: 100 people each, up to its tier's most.
+2. [x] Which region is next, by points; an order adds 3.
+3. [x] Crowding; empty regions after a famine; half yield on covered land.
 
 **Needs:** A22. **Done when:** the worked examples of [SETTLEMENT_DESIGN.md](SETTLEMENT_DESIGN.md)
 are reproduced.

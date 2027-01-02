@@ -18,7 +18,7 @@ How this list is kept (rules in [WORKFLOW.md](WORKFLOW.md), section 3):
 - "Needs a mockup" means the look is not approved yet: it gets a mockup that Lucas approves
   before it is built ([WORKFLOW.md](WORKFLOW.md), section 5).
 
-Count on 2027-01-01: 68 done, 1 now, 69 left to do (138 items).
+Count on 2027-01-01: 69 done, 0 now, 69 left to do (138 items).
 
 ## Done
 
@@ -204,12 +204,13 @@ Count on 2027-01-01: 68 done, 1 now, 69 left to do (138 items).
 - [x] **61. Villages, towns and roles:** a camp becomes a village with 50 people, a storehouse and food for a season, and
   is then good at farming, timber, mining or learning. The rule for towns is built and tested, and a town can be reached in
   play from item 122. Report 063, approved 2027-01-01. (A22)
+- [x] **119. Places spread over regions,** by the rules of item 18. A village with more than 100 people takes the best
+  free region beside it. Until item 62 builds borders, that is any land nobody owns. Report 064, approved
+  2027-01-01. (A38)
 
 ## Now
 
-- [ ] **119. Places spread over regions,** by the rules of item 18. A village with more than 100 people takes the best
-  free region beside it. Until item 62 builds borders, that is any land nobody owns. Report 064 waits for Lucas's
-  decision. (A38)
+Nothing from the game's rules. The next step there is item 109, after a breakdown and Lucas's go-ahead.
 
 ## Left to do
 
