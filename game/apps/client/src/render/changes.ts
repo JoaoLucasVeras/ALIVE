@@ -59,14 +59,17 @@ export function regionsWithOtherRoads(before: SampleMap, map: SampleMap): Sample
 /** The regions where a home came, went, built or became the first one, and those around them. */
 export function regionsWithOtherHomes(before: SampleMap, map: SampleMap): SampleRegion[] {
   if (before.homes === map.homes) return [];
-  const placeOf = ({ cell, first, buildings }: MapHome): string =>
-    [cellToId(map.size, cell), first, ...buildings].join();
+  const placeOf = ({ cell, first, buildings, more = [] }: MapHome): string => {
+    const land = more.flatMap((region) => [cellToId(map.size, region.cell), region.after]);
+    return [cellToId(map.size, cell), first, ...land, ...buildings].join();
+  };
   const [old, now] = [new Set(before.homes.map(placeOf)), new Set(map.homes.map(placeOf))];
   const other = [
     ...before.homes.filter((home) => !now.has(placeOf(home))),
     ...map.homes.filter((home) => !old.has(placeOf(home))),
   ];
   return other
-    .flatMap(({ cell }) => [map.regions[cellToId(map.size, cell)], ...regionsAround(map, cell)])
+    .flatMap(({ cell, more = [] }) => [cell, ...more.map((region) => region.cell)])
+    .flatMap((cell) => [map.regions[cellToId(map.size, cell)], ...regionsAround(map, cell)])
     .filter((region) => region !== undefined);
 }

@@ -148,4 +148,27 @@ describe('the map of what a people knows', () => {
     expect(map?.homes[0]?.first).toBe(true);
     expect(map?.regions).toBe(regions);
   });
+
+  it('covers all the land of a place, with a street, and says which part is empty', () => {
+    const world = begun();
+    const known = new KnownMap(viewWorld(world, 0, data), 'Ashvale');
+    const [home] = world.settlements;
+    if (!home) throw new Error('No camp');
+    const [middle = 0] = home.regions;
+    const next = neighbourIds(world.size, middle).find((id) => {
+      const region = world.regions[id];
+      return region && !isWater(region);
+    });
+    if (next === undefined) throw new Error('No land beside the camp');
+    home.tier = 'village';
+    home.people = fx(120);
+    home.buildings = new Array<string>(25).fill('house');
+    home.regions.push(next);
+    const map = known.update(viewWorld(world, 0, data));
+    expect(map?.homes[0]?.more).toEqual([{ cell: idToCell(world.size, next), after: 22 }]);
+    expect(map?.homes[0]?.empty ?? 0).toBe(0);
+    expect(map?.roadLinks?.map(({ id }) => id)).toEqual([-1 - next]);
+    home.people = fx(60);
+    expect(known.update(viewWorld(world, 0, data))?.homes[0]?.empty).toBe(1);
+  });
 });

@@ -1,3 +1,4 @@
+import type { Point } from '@alive/hex';
 import type { Container } from 'pixi.js';
 import { Sprite } from 'pixi.js';
 import type { Work } from './built.ts';
@@ -9,8 +10,8 @@ import { LOOKS, personAt, VISITOR } from './sprites/people.ts';
 export const TEAMS = 4;
 const WALKING = 34; // map units a second
 const FADE = 0.5;
-/** Where they come from, in front of the fire. */
-const HOME = [0, 18] as const;
+/** Where they come from: in front of the fire, or the middle of another region of their place. */
+const IN_FRONT = 18;
 /** Builders go home when nothing was done for this long. */
 const PATIENCE = 6;
 
@@ -21,6 +22,9 @@ interface Builder {
   y: number;
 }
 interface Team {
+  /** The region of the place they are from. They go only to work there, so no one wades a river. */
+  on: number;
+  home: Point;
   work: Work | undefined;
   /** One builds, and the other one brings logs. */
   builder: Builder;
@@ -38,6 +42,7 @@ export class Builders {
   #size: number;
   #look: number;
   #teams: Team[] = [];
+  #middles: readonly Point[] = [];
 
   /** `first` chooses who they are, so that not every place has the same people. */
   constructor(crowd: Container, atlas: Atlas, { size, first }: { size: number; first: number }) {
@@ -47,6 +52,11 @@ export class Builders {
     this.#look = first;
   }
 
+  /** Takes in the middles of the regions that the place covers. */
+  know(middles: readonly Point[]): void {
+    this.#middles = middles;
+  }
+
   animate(open: readonly Work[], time: number, seconds: number): void {
     const wanted = open.filter((work) => work.waited < PATIENCE);
     for (const team of this.#teams) {
@@ -54,11 +64,14 @@ export class Builders {
     }
     for (const work of wanted) {
       if (this.#teams.some((team) => team.work === work)) continue;
+      const on = work.parts[0]?.on ?? 0;
+      const idle = this.#teams.filter((team) => !team.work);
       const free =
-        this.#teams.find((team) => !team.work) ??
-        (this.#teams.length < TEAMS ? this.#newTeam() : undefined);
+        idle.find((team) => team.on === on) ??
+        (this.#teams.length < TEAMS ? this.#newTeam(on) : undefined);
       if (free) free.work = work;
-      else work.begun = true;
+      // Those from another region go home first, and then somebody from here comes.
+      else if (idle.length === 0) work.begun = true;
     }
     this.#teams = this.#teams.filter((team) => {
       if (team.work) this.#build(team, team.work, time, seconds);
@@ -106,9 +119,9 @@ export class Builders {
   /** Tells whether both are gone. */
   #goHome(team: Team, time: number, seconds: number): boolean {
     team.log.visible = false;
-    const { builder, carrier } = team;
-    const there = this.#walk(builder, HOME[0] - 5, HOME[1], time, seconds);
-    const too = this.#walk(carrier, HOME[0] + 5, HOME[1] + 2, time, seconds);
+    const { builder, carrier, home } = team;
+    const there = this.#walk(builder, home.x - 5, home.y, time, seconds);
+    const too = this.#walk(carrier, home.x + 5, home.y + 2, time, seconds);
     if (!there || !too) return false;
     builder.sprite.alpha = carrier.sprite.alpha = builder.sprite.alpha - seconds / FADE;
     if (builder.sprite.alpha > 0) return false;
@@ -131,17 +144,19 @@ export class Builders {
     return there;
   }
 
-  #newTeam(): Team {
+  #newTeam(on: number): Team {
+    const { x, y } = this.#middles[on] ?? { x: 0, y: 0 };
+    const home = { x, y: on === 0 ? y + IN_FRONT : y };
     const somebody = (): Builder => {
       const look = this.#look++ % VISITOR;
       // Children do not build.
       if (LOOKS[look]?.small) return somebody();
       const sprite = this.#sprite(personAt(look, undefined), this.#size);
       sprite.alpha = 0;
-      return { look, sprite, x: HOME[0], y: HOME[1] };
+      return { look, sprite, ...home };
     };
     const team = {
-      work: undefined,
+      ...{ on, home, work: undefined },
       builder: somebody(),
       carrier: somebody(),
       log: this.#sprite('log', 0.76 * this.#size),

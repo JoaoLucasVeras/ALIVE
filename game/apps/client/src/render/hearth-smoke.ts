@@ -44,11 +44,13 @@ export class HearthSmoke {
     for (const { sprite } of this.#puffs) sprite.destroy();
     this.#puffs = [];
     let n = 0;
-    for (const { of, x, y, size } of layout.buildings) {
+    const livedIn = layout.middles.length - (home.empty ?? 0);
+    for (const { of, on, x, y, size } of layout.buildings) {
       const building = home.buildings[of] ?? '';
       const fire = FIRES[building];
       if (building !== 'house' && !fire) continue;
       n++;
+      if (!fire && on >= livedIn) continue;
       const many = fire ? 5 : 3;
       for (let i = 0; i < many; i++) {
         const sprite = this.root.addChild(new Sprite(this.#atlas.textures.haze));

@@ -17,6 +17,32 @@ const listOf = (buildings: readonly string[], underway: Underway[]): Buildings =
   ...(underway.length > 0 && { underway }),
 });
 
+/**
+ * After how many houses buildings go to the second region, and how many more go there before the
+ * third. Villages have the first number when they spread: 22 in every one of the worlds tried.
+ */
+const HOUSES = { first: 22, more: 20 };
+
+/**
+ * After which building a place goes on building in the region it took as number `k`, from 0. It comes
+ * from the list alone, so a loaded game puts every house where it stood. `Infinity` before that.
+ */
+export function goesOnAfter(buildings: readonly string[], k: number): number {
+  let left = HOUSES.first + k * HOUSES.more;
+  const last = buildings.findIndex((building) => building === 'house' && --left === 0);
+  return last < 0 ? Infinity : last + 1;
+}
+
+/** Keeps where each region began. In one that is new nothing may stand yet that is there already. */
+function carryLand(before: MapHome, more: MapHome['more'], order: readonly string[]) {
+  return more?.map((region, k) => {
+    const old = before.more?.[k]?.after;
+    if (old !== undefined && old !== Infinity) return { ...region, after: old };
+    const begun = old === undefined ? before.buildings.length : 0;
+    return { ...region, after: Math.max(begun, goesOnAfter(order, k)) };
+  });
+}
+
 /** What stands in a place, and then what people have begun to build. Plans are left out. */
 export function beginOrder(finished: readonly string[], sites: Settlement['sites']): Buildings {
   const begun = sites.filter(({ work }) => work > fx(0));
@@ -31,7 +57,7 @@ export function beginOrder(finished: readonly string[], sites: Settlement['sites
  * then it would change places with the other one. Here each keeps its own place, so nothing moves.
  */
 export function carryOn(before: MapHome, now: MapHome): MapHome {
-  const { buildings: list, underway = [], ...rest } = now;
+  const { buildings: list, underway = [], more, ...rest } = now;
   const finished = list.slice(0, list.length - underway.length);
   const order = [...before.buildings];
   const wasUnderway = before.underway ?? [];
@@ -53,5 +79,11 @@ export function carryOn(before: MapHome, now: MapHome): MapHome {
   const buildings = sameData(order, before.buildings) ? before.buildings : order;
   still.sort((a, b) => a.at - b.at);
   const same = sameData(still, wasUnderway) ? before.underway : still;
-  return { ...rest, buildings, ...(same && same.length > 0 && { underway: same }) };
+  const land = carryLand(before, more, buildings);
+  return {
+    ...rest,
+    buildings,
+    ...(land && { more: land }),
+    ...(same && same.length > 0 && { underway: same }),
+  };
 }
